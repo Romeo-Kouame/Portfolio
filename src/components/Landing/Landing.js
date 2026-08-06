@@ -5,6 +5,7 @@ import { makeStyles } from '@material-ui/core/styles';
 
 import './Landing.css';
 import { ThemeContext } from '../../contexts/ThemeContext';
+import { LanguageContext } from '../../contexts/LanguageContext';
 import { headerData } from '../../data/headerData';
 import { socialsData } from '../../data/socialsData';
 
@@ -14,10 +15,13 @@ import {
     FaGithub,
     FaYoutube,
     FaBlogger,
+    FaFacebookF,
+    FaWhatsapp,
 } from 'react-icons/fa';
 
 function Landing() {
     const { theme, drawerOpen } = useContext(ThemeContext);
+    const { language, t } = useContext(LanguageContext);
 
     const useStyles = makeStyles((t) => ({
         resumeBtn: {
@@ -25,20 +29,28 @@ function Landing() {
             borderRadius: '30px',
             textTransform: 'inherit',
             textDecoration: 'none',
-            width: '150px',
-            fontSize: '1rem',
+            minWidth: '150px',
+            width: 'auto',
+            padding: '0 1.2rem',
+            fontSize: '0.85rem',
             fontWeight: '500',
             height: '50px',
             fontFamily: 'var(--primaryFont)',
             border: `3px solid ${theme.primary}`,
             transition: '100ms ease-out',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            whiteSpace: 'nowrap',
             '&:hover': {
                 backgroundColor: theme.tertiary,
                 color: theme.secondary,
                 border: `3px solid ${theme.tertiary}`,
             },
             [t.breakpoints.down('sm')]: {
-                width: '180px',
+                width: 'auto',
+                minWidth: '180px',
             },
         },
         contactBtn: {
@@ -47,13 +59,20 @@ function Landing() {
             borderRadius: '30px',
             textTransform: 'inherit',
             textDecoration: 'none',
-            width: '150px',
+            minWidth: '150px',
+            width: 'auto',
+            padding: '0 1.2rem',
             height: '50px',
-            fontSize: '1rem',
+            fontSize: '0.85rem',
             fontWeight: '500',
             fontFamily: 'var(--primaryFont)',
             border: `3px solid ${theme.primary}`,
             transition: '100ms ease-out',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            whiteSpace: 'nowrap',
             '&:hover': {
                 backgroundColor: theme.secondary,
                 color: theme.tertiary,
@@ -98,6 +117,32 @@ function Landing() {
                                     className='landing--social'
                                     style={{ color: theme.secondary }}
                                     aria-label='GitHub'
+                                />
+                            </a>
+                        )}
+                        {socialsData.whatsapp && (
+                            <a
+                                href={socialsData.whatsapp}
+                                target='_blank'
+                                rel='noreferrer'
+                            >
+                                <FaWhatsapp
+                                    className='landing--social'
+                                    style={{ color: theme.secondary }}
+                                    aria-label='WhatsApp'
+                                />
+                            </a>
+                        )}
+                        {socialsData.facebook && (
+                            <a
+                                href={socialsData.facebook}
+                                target='_blank'
+                                rel='noreferrer'
+                            >
+                                <FaFacebookF
+                                    className='landing--social'
+                                    style={{ color: theme.secondary }}
+                                    aria-label='Facebook'
                                 />
                             </a>
                         )}
@@ -159,20 +204,20 @@ function Landing() {
                         className='lcr--content'
                         style={{ color: theme.tertiary }}
                     >
-                        <h6>{headerData.title}</h6>
+                        <h6>{headerData.title[language]}</h6>
                         <h1>{headerData.name}</h1>
-                        <p>{headerData.desciption}</p>
+                        <p>{headerData.desciption[language]}</p>
 
                         <div className='lcr-buttonContainer'>
                             {headerData.resumePdf && (
                                 <a
                                     href={headerData.resumePdf}
-                                    download='resume'
+                                    download='CV_Roméo_Kouamé__Dev_Full-Stack.pdf'
                                     target='_blank'
                                     rel='noreferrer'
                                 >
                                     <Button className={classes.resumeBtn}>
-                                        Download CV
+                                        {t.landing.downloadCV}
                                     </Button>
                                 </a>
                             )}
@@ -183,7 +228,7 @@ function Landing() {
                                 duration={2000}
                             >
                                 <Button className={classes.contactBtn}>
-                                    Contact
+                                    {t.landing.contact}
                                 </Button>
                             </NavLink>
                         </div>

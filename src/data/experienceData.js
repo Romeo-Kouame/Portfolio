@@ -1,23 +1,42 @@
 export const experienceData = [
     {
         id: 1,
-        company: 'Globex Corporation',
-        jobtitle: 'Frontend Developer',
-        startYear: '2018',
-        endYear: '2019'
+        company: 'SAID',
+        jobtitle: {
+            fr: 'Développeur Web & Mobile',
+            en: 'Web & Mobile Developer',
+        },
+        startYear: '2026',
+        endYear: 'Present'
     },
     {
         id: 2,
-        company: 'Vehement Capital Partners',
-        jobtitle: 'Backend Developer',
-        startYear: '2019',
-        endYear: '2020'
+        company: 'KW Legal et Technologie',
+        jobtitle: {
+            fr: 'Développeur',
+            en: 'Developer',
+        },
+        startYear: 'Juin 2025',
+        endYear: 'Sept 2025'
     },
     {
         id: 3,
-        company: 'Wonka Industries',
-        jobtitle: 'Marketing',
-        startYear: '2020',
-        endYear: 'Present'
+        company: 'Mandigo',
+        jobtitle: {
+            fr: 'Développeur',
+            en: 'Developer',
+        },
+        startYear: 'Sept 2022',
+        endYear: 'Jan 2023'
+    },
+    {
+        id: 4,
+        company: 'Hôpital Général de Katiola (EPHR)',
+        jobtitle: {
+            fr: 'Stagiaire en développement',
+            en: 'Development Intern',
+        },
+        startYear: '2022',
+        endYear: '2023'
     },
 ]

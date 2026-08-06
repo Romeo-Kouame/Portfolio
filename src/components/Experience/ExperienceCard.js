@@ -3,6 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import Fade from 'react-reveal/Fade';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
+import { LanguageContext } from '../../contexts/LanguageContext';
 
 import expImgWhite from '../../assets/svg/experience/expImgWhite.svg'
 import expImgBlack from '../../assets/svg/experience/expImgBlack.svg'
@@ -12,6 +13,9 @@ import './Experience.css'
 function ExperienceCard({id, company, jobtitle, startYear, endYear}) {
 
     const { theme } = useContext(ThemeContext);
+    const { language } = useContext(LanguageContext);
+
+    const displayEndYear = endYear === 'Present' ? (language === 'fr' ? 'Présent' : 'Present') : endYear;
 
     const useStyles = makeStyles((t) => ({
         experienceCard : {
@@ -32,8 +36,8 @@ function ExperienceCard({id, company, jobtitle, startYear, endYear}) {
                     <img src={theme.type === 'light' ? expImgBlack : expImgWhite} alt="" />
                 </div>
                 <div className="experience-details">
-                    <h6 style={{color: theme.primary}}>{startYear}-{endYear}</h6>
-                    <h4 style={{color: theme.tertiary}}>{jobtitle}</h4>
+                    <h6 style={{color: theme.primary}}>{startYear}-{displayEndYear}</h6>
+                    <h4 style={{color: theme.tertiary}}>{jobtitle[language]}</h4>
                     <h5 style={{color: theme.tertiary80}}>{company}</h5>
                 </div>
             </div>

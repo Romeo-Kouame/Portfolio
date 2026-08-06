@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import './Footer.css'
 import { ThemeContext } from '../../contexts/ThemeContext'
+import { LanguageContext } from '../../contexts/LanguageContext'
 import { headerData } from '../../data/headerData'
 
 function Footer() {
@@ -14,15 +15,16 @@ function Footer() {
     }
 
     const { theme }  = useContext(ThemeContext)
+    const { t } = useContext(LanguageContext)
 
     return (
         <div className="footer" style={{backgroundColor: theme.secondary}}>
             <p style={{color: theme.tertiary}}>
-                Made with  
+                {t.footer.madeWith}
                 <span style={{color: theme.primary, margin: '0 0.5rem -1rem 0.5rem'}}>
                     ❤
                 </span>
-                 by {shortname(headerData.name)}
+                 {t.footer.by} {shortname(headerData.name)}
             </p>
         </div>
     )

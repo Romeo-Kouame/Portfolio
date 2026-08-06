@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { makeStyles } from '@material-ui/core/styles';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
+import { LanguageContext } from '../../contexts/LanguageContext';
 import { projectsData } from '../../data/projectsData'
 import { HiArrowRight } from "react-icons/hi";
 
@@ -12,8 +13,9 @@ import SingleProject from './SingleProject/SingleProject';
 function Projects() {
 
     const { theme } = useContext(ThemeContext);
+    const { language, t } = useContext(LanguageContext);
 
-    
+
     const useStyles = makeStyles(() => ({
         viewAllBtn : {
             color: theme.tertiary, 
@@ -48,7 +50,7 @@ function Projects() {
             {projectsData.length > 0 && (
                 <div className="projects" id="projects" style={{backgroundColor: theme.secondary}}>
                     <div className="projects--header">
-                        <h1 style={{color: theme.primary}}>Projects</h1>
+                        <h1 style={{color: theme.primary}}>{t.projects.title}</h1>
                     </div>
                     <div className="projects--body">
                         <div className="projects--bodyContainer">
@@ -58,20 +60,20 @@ function Projects() {
                                     key={project.id}
                                     id={project.id}
                                     name={project.projectName}
-                                    desc={project.projectDesc}
+                                    desc={project.projectDesc[language]}
                                     tags={project.tags}
                                     code={project.code}
                                     demo={project.demo}
                                     image={project.image}
                                 />
                             ))}
-                        </div> 
+                        </div>
 
                         {projectsData.length > 3 && (
                             <div className="projects--viewAll">
                                 <Link to="/projects">
                                     <button className={classes.viewAllBtn}>
-                                        View All
+                                        {t.projects.viewAll}
                                         <HiArrowRight className={classes.viewArr} />
                                     </button>
                                 </Link>

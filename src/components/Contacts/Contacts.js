@@ -16,12 +16,16 @@ import {
     FaInstagram,
     FaGitlab,
     FaMediumM,
+    FaFacebookF,
+    FaWhatsapp,
+    FaEnvelopeOpenText,
 } from 'react-icons/fa';
 import { AiOutlineSend, AiOutlineCheckCircle } from 'react-icons/ai';
 import { FiPhone, FiAtSign } from 'react-icons/fi';
 import { HiOutlineLocationMarker } from 'react-icons/hi';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
+import { LanguageContext } from '../../contexts/LanguageContext';
 
 import { socialsData } from '../../data/socialsData';
 import { contactsData } from '../../data/contactsData';
@@ -38,6 +42,7 @@ function Contacts() {
     const [errMsg, setErrMsg] = useState('');
 
     const { theme } = useContext(ThemeContext);
+    const { language, t } = useContext(LanguageContext);
 
     const handleClose = (event, reason) => {
         if (reason === 'clickaway') {
@@ -151,11 +156,11 @@ function Contacts() {
                     setOpen(false);
                 });
             } else {
-                setErrMsg('Invalid email');
+                setErrMsg(t.contacts.invalidEmail);
                 setOpen(true);
             }
         } else {
-            setErrMsg('Enter all the fields');
+            setErrMsg(t.contacts.fillAllFields);
             setOpen(true);
         }
     };
@@ -167,16 +172,16 @@ function Contacts() {
             style={{ backgroundColor: theme.secondary }}
         >
             <div className='contacts--container'>
-                <h1 style={{ color: theme.primary }}>Contacts</h1>
+                <h1 style={{ color: theme.primary }}>{t.contacts.title}</h1>
                 <div className='contacts-body'>
                     <div className='contacts-form'>
                         <form onSubmit={handleContactForm}>
                             <div className='input-container'>
                                 <label htmlFor='Name' className={classes.label}>
-                                    Name
+                                    {t.contacts.name}
                                 </label>
                                 <input
-                                    placeholder='John Doe'
+                                    placeholder={t.contacts.namePlaceholder}
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     type='text'
@@ -189,10 +194,10 @@ function Contacts() {
                                     htmlFor='Email'
                                     className={classes.label}
                                 >
-                                    Email
+                                    {t.contacts.email}
                                 </label>
                                 <input
-                                    placeholder='John@doe.com'
+                                    placeholder={t.contacts.emailPlaceholder}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     type='email'
@@ -205,10 +210,10 @@ function Contacts() {
                                     htmlFor='Message'
                                     className={classes.label}
                                 >
-                                    Message
+                                    {t.contacts.message}
                                 </label>
                                 <textarea
-                                    placeholder='Type your message....'
+                                    placeholder={t.contacts.messagePlaceholder}
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                     type='text'
@@ -222,7 +227,7 @@ function Contacts() {
                                     type='submit'
                                     className={classes.submitBtn}
                                 >
-                                    <p>{!success ? 'Send' : 'Sent'}</p>
+                                    <p>{!success ? t.contacts.send : t.contacts.sent}</p>
                                     <div className='submit-icon'>
                                         <AiOutlineSend
                                             className='send-icon'
@@ -308,7 +313,7 @@ function Contacts() {
                                 <HiOutlineLocationMarker />
                             </div>
                             <p style={{ color: theme.tertiary }}>
-                                {contactsData.address}
+                                {contactsData.address[language]}
                             </p>
                         </div>
 
@@ -341,6 +346,26 @@ function Contacts() {
                                     className={classes.socialIcon}
                                 >
                                     <FaLinkedinIn aria-label='LinkedIn' />
+                                </a>
+                            )}
+                            {socialsData.whatsapp && (
+                                <a
+                                    href={socialsData.whatsapp}
+                                    target='_blank'
+                                    rel='noreferrer'
+                                    className={classes.socialIcon}
+                                >
+                                    <FaWhatsapp aria-label='WhatsApp' />
+                                </a>
+                            )}
+                            {socialsData.facebook && (
+                                <a
+                                    href={socialsData.facebook}
+                                    target='_blank'
+                                    rel='noreferrer'
+                                    className={classes.socialIcon}
+                                >
+                                    <FaFacebookF aria-label='Facebook' />
                                 </a>
                             )}
                             {socialsData.instagram && (
@@ -427,10 +452,10 @@ function Contacts() {
                     </div>
                 </div>
             </div>
-            <img
-                src={theme.contactsimg}
-                alt='contacts'
+            <FaEnvelopeOpenText
                 className='contacts--img'
+                style={{ width: '280px', height: '280px', color: theme.primary }}
+                aria-hidden='true'
             />
         </div>
     );

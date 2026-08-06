@@ -1,81 +1,64 @@
 /* eslint-disable */
-import { BiShoppingBag, BiPencil } from "react-icons/bi";
-import { BsCodeSlash, BsClipboardData } from "react-icons/bs";
-import { AiOutlineMail, AiFillAudio } from "react-icons/ai";
-import { FaInternetExplorer,  FaChalkboardTeacher, FaCameraRetro, FaPinterest, FaVideo, FaTabletAlt, FaRegNewspaper } from "react-icons/fa";
-
- 
+import { BsCodeSlash } from "react-icons/bs";
+import { FaServer, FaDatabase, FaMobileAlt, FaCut } from "react-icons/fa";
+import { AiOutlineApi } from "react-icons/ai";
+import { MdDescription } from "react-icons/md";
 
 export const servicesData = [
-    // {
-    //     id: 1,
-    //     title: 'Marketing',
-    //     icon: <BiShoppingBag/>
-    // },
     {
-        id: 2,
-        title: 'Content Writing',
-        icon: <BiPencil /> 
-    },
-    {
-        id: 3,
-        title: 'Email Marketing',
-        icon: <AiOutlineMail />
-    },
-    // {
-    //     id: 4,
-    //     title: 'Internet Research',
-    //     icon: <FaInternetExplorer />
-    // },
-    // {
-    //     id: 5,
-    //     title: 'Tutoring',
-    //     icon: <FaChalkboardTeacher />
-    // },
-
-    {
-        id: 6,
-        title: 'Web Design',
+        id: 1,
+        title: {
+            fr: 'Développement Web',
+            en: 'Web Development',
+        },
         icon: <BsCodeSlash />
     },
     {
+        id: 2,
+        title: {
+            fr: 'Développement Backend',
+            en: 'Backend Development',
+        },
+        icon: <FaServer />
+    },
+    {
+        id: 3,
+        title: {
+            fr: 'API REST',
+            en: 'REST APIs',
+        },
+        icon: <AiOutlineApi />
+    },
+    {
+        id: 4,
+        title: {
+            fr: 'Conception de bases de données',
+            en: 'Database Design',
+        },
+        icon: <FaDatabase />
+    },
+    {
+        id: 5,
+        title: {
+            fr: 'Applications mobiles',
+            en: 'Mobile Apps',
+        },
+        icon: <FaMobileAlt />
+    },
+    {
+        id: 6,
+        title: {
+            fr: 'Mise en forme de mémoire (BTS, Licence, Master, Doctorat...)',
+            en: 'Thesis & Dissertation Formatting (BTS, Bachelor, Master, PhD...)',
+        },
+        icon: <MdDescription />
+    },
+    {
         id: 7,
-        title: 'Photography',
-        icon: <FaCameraRetro />
+        title: {
+            fr: 'Coiffure',
+            en: 'Hairdressing',
+        },
+        icon: <FaCut />
     },
-    // {
-    //     id: 8,
-    //     title: 'Pinterest Virtual Assistant',
-    //     icon: <FaPinterest />
-    // }, 
-    {
-        id: 9,
-        title: 'Video Editing',
-        icon: <FaVideo />
-    },
-    // {
-    //     id: 10,
-    //     title: 'Data Entry', 
-    //     icon: <BsClipboardData />
-    // },
-    {
-        id: 11,
-        title: 'Ebook Writing',
-        icon: <FaTabletAlt />
-    },
-    // {
-    //     id: 12,
-    //     title: 'Audio Transcription',
-    //     icon: <AiFillAudio />
-    // },
-    {
-        id: 13,
-        title: 'Blog Posting',
-        icon: <FaRegNewspaper />
-    },
-
 ]
-
-// Uncomment your required service.
-// Couldn't find the required services? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
-// You can also add on your own 😉.

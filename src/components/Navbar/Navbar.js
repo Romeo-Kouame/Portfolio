@@ -5,7 +5,7 @@ import { IoMenuSharp, IoHomeSharp } from 'react-icons/io5';
 import { HiDocumentText } from 'react-icons/hi';
 import { BsFillGearFill } from 'react-icons/bs';
 import { MdPhone } from 'react-icons/md';
-import { FaUser, FaFolderOpen } from 'react-icons/fa';
+import { FaUser } from 'react-icons/fa';
 import { makeStyles } from '@material-ui/core/styles';
 import Drawer from '@material-ui/core/Drawer';
 import CloseIcon from '@material-ui/icons/Close';
@@ -13,9 +13,11 @@ import CloseIcon from '@material-ui/icons/Close';
 import './Navbar.css';
 import { headerData } from '../../data/headerData';
 import { ThemeContext } from '../../contexts/ThemeContext';
+import { LanguageContext } from '../../contexts/LanguageContext';
 
 function Navbar() {
     const { theme, setHandleDrawer } = useContext(ThemeContext);
+    const { toggleLanguage, t } = useContext(LanguageContext);
 
     const [open, setOpen] = useState(false);
 
@@ -118,6 +120,25 @@ function Navbar() {
                 fontSize: '1.385rem',
             },
         },
+        langBtn: {
+            fontFamily: 'var(--primaryFont)',
+            fontWeight: 700,
+            fontSize: '1rem',
+            color: theme.secondary,
+            backgroundColor: theme.primary,
+            border: 'none',
+            borderRadius: '20px',
+            padding: '0.4rem 0.9rem',
+            cursor: 'pointer',
+            transition: 'transform 0.2s',
+            '&:hover': {
+                transform: 'scale(1.08)',
+            },
+            [t.breakpoints.down('sm')]: {
+                fontSize: '0.9rem',
+                padding: '0.3rem 0.7rem',
+            },
+        },
     }));
 
     const classes = useStyles();
@@ -137,11 +158,23 @@ function Navbar() {
                     {shortname(headerData.name)}
                 </h1>
 
-                <IoMenuSharp
-                    className={classes.navMenu}
-                    onClick={handleDrawerOpen}
-                    aria-label='Menu'
-                />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <button
+                        type='button'
+                        className={classes.langBtn}
+                        onClick={toggleLanguage}
+                        aria-label={t.language.switchTo}
+                        title={t.language.switchTo}
+                    >
+                        {t.language.toggleLabel}
+                    </button>
+
+                    <IoMenuSharp
+                        className={classes.navMenu}
+                        onClick={handleDrawerOpen}
+                        aria-label='Menu'
+                    />
+                </div>
             </div>
             <Drawer
                 variant='temporary'
@@ -189,7 +222,7 @@ function Navbar() {
                                         className={classes.drawerIcon}
                                     />
                                     <span className={classes.drawerLinks}>
-                                        Home
+                                        {t.nav.home}
                                     </span>
                                 </div>
                             </NavLink>
@@ -205,7 +238,7 @@ function Navbar() {
                                 <div className={classes.drawerItem}>
                                     <FaUser className={classes.drawerIcon} />
                                     <span className={classes.drawerLinks}>
-                                        About
+                                        {t.nav.about}
                                     </span>
                                 </div>
                             </NavLink>
@@ -223,7 +256,7 @@ function Navbar() {
                                         className={classes.drawerIcon}
                                     />
                                     <span className={classes.drawerLinks}>
-                                        Resume
+                                        {t.nav.resume}
                                     </span>
                                 </div>
                             </NavLink>
@@ -241,25 +274,7 @@ function Navbar() {
                                         className={classes.drawerIcon}
                                     />
                                     <span className={classes.drawerLinks}>
-                                        Services
-                                    </span>
-                                </div>
-                            </NavLink>
-                        </Fade>
-
-                        <Fade left>
-                            <NavLink
-                                to='/#blog'
-                                smooth={true}
-                                spy='true'
-                                duration={2000}
-                            >
-                                <div className={classes.drawerItem}>
-                                    <FaFolderOpen
-                                        className={classes.drawerIcon}
-                                    />
-                                    <span className={classes.drawerLinks}>
-                                        Blog
+                                        {t.nav.services}
                                     </span>
                                 </div>
                             </NavLink>
@@ -275,7 +290,7 @@ function Navbar() {
                                 <div className={classes.drawerItem}>
                                     <MdPhone className={classes.drawerIcon} />
                                     <span className={classes.drawerLinks}>
-                                        Contact
+                                        {t.nav.contact}
                                     </span>
                                 </div>
                             </NavLink>

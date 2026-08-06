@@ -1,7 +1,10 @@
 export const contactsData = {
-    email: 'janedoe.test@gmail.com',
-    phone: '+915588776600',
-    address: 'Menlo Park, California, United States - 673822 ',
+    email: 'kouameromeo962@gmail.com',
+    phone: '+2250798419730',
+    address: {
+        fr: 'Abidjan, Côte d\'Ivoire',
+        en: 'Abidjan, Ivory Coast',
+    },
 
     sheetAPI: ''
 }
