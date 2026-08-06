@@ -1,8 +1,35 @@
 const jwt = require('jsonwebtoken');
-const cookie = require('cookie');
 
 const COOKIE_NAME = 'admin_session';
 const SESSION_MAX_AGE = 60 * 60 * 8; // 8 hours
+
+// Hand-rolled cookie serialize/parse (no external "cookie" package): recent
+// versions of that package ship ESM-only, which crashes under require() in
+// Vercel's Node.js functions. This tiny subset is all we need.
+function serializeCookie(name, value, { maxAge } = {}) {
+    const parts = [`${name}=${encodeURIComponent(value)}`];
+    parts.push('Path=/');
+    parts.push('HttpOnly');
+    parts.push('SameSite=Strict');
+    parts.push('Secure');
+    if (maxAge !== undefined) {
+        parts.push(`Max-Age=${maxAge}`);
+    }
+    return parts.join('; ');
+}
+
+function parseCookies(header) {
+    const result = {};
+    if (!header) return result;
+    for (const pair of header.split(';')) {
+        const idx = pair.indexOf('=');
+        if (idx === -1) continue;
+        const key = pair.slice(0, idx).trim();
+        const value = pair.slice(idx + 1).trim();
+        if (key) result[key] = decodeURIComponent(value);
+    }
+    return result;
+}
 
 function getSecret() {
     const secret = process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD;
@@ -14,27 +41,15 @@ function getSecret() {
 
 function createSessionCookie() {
     const token = jwt.sign({ role: 'admin' }, getSecret(), { expiresIn: SESSION_MAX_AGE });
-    return cookie.serialize(COOKIE_NAME, token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/',
-        maxAge: SESSION_MAX_AGE,
-    });
+    return serializeCookie(COOKIE_NAME, token, { maxAge: SESSION_MAX_AGE });
 }
 
 function clearSessionCookie() {
-    return cookie.serialize(COOKIE_NAME, '', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/',
-        maxAge: 0,
-    });
+    return serializeCookie(COOKIE_NAME, '', { maxAge: 0 });
 }
 
 function isAuthenticated(req) {
-    const cookies = cookie.parse(req.headers.cookie || '');
+    const cookies = parseCookies(req.headers.cookie);
     const token = cookies[COOKIE_NAME];
     if (!token) return false;
     try {

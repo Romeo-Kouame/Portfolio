@@ -39,7 +39,7 @@ const seedData = {
         address: { fr: "Abidjan, Côte d'Ivoire", en: 'Abidjan, Ivory Coast' },
         github: 'https://github.com/RomeoKouame',
         linkedIn: 'https://www.linkedin.com/in/romeo-kouame',
-        whatsapp: 'https://wa.me/225798419730',
+        whatsapp: 'https://wa.me/2250798419730',
         facebook: '',
         instagram: '',
         twitter: '',

@@ -34,7 +34,6 @@ module.exports = async (req, res) => {
         res.setHeader('Set-Cookie', createSessionCookie());
         res.status(200).json({ ok: true });
     } catch (err) {
-        // TEMPORARY: surface the real error for debugging (remove after).
-        res.status(500).json({ error: err.message, stack: err.stack });
+        res.status(500).json({ error: 'Erreur serveur.' });
     }
 };
