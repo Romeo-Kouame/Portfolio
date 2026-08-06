@@ -153,8 +153,9 @@
     line-height: 110%;
     font-weight: 500;
     font-family: var(--primaryFont);
-    width: 45%;
-    word-break: break-word;
+    width: auto;
+    max-width: 100%;
+    white-space: nowrap;
 }
 
 .socialmedia-icons {
@@ -201,6 +202,8 @@
     .personal-details p {
         margin-left: 1rem;
         font-size: 1rem;
+        white-space: normal;
+        width: 100%;
     }
 }
 

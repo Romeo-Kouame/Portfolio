@@ -1,21 +1,30 @@
 import React, { createContext, useState } from 'react'
 
-import { themeData } from '../data/themeData'
+import { orangeThemeDark, orangeThemeLight } from '../theme/theme'
 
 export const ThemeContext = createContext()
 
 function ThemeContextProvider(props) {
-    // eslint-disable-next-line
-    const [theme, setTheme] = useState(themeData.theme)
+    const [themeMode, setThemeMode] = useState(
+        localStorage.getItem('portfolio-theme-mode') === 'light' ? 'light' : 'dark'
+    )
     const [drawerOpen, setDrawerOpen] = useState(false)
+
+    const theme = themeMode === 'light' ? orangeThemeLight : orangeThemeDark
 
     const setHandleDrawer = () => {
         setDrawerOpen(!drawerOpen)
     }
 
+    const toggleThemeMode = () => {
+        setThemeMode((prev) => {
+            const next = prev === 'light' ? 'dark' : 'light'
+            localStorage.setItem('portfolio-theme-mode', next)
+            return next
+        })
+    }
 
-
-    const value = { theme, drawerOpen, setHandleDrawer }
+    const value = { theme, themeMode, toggleThemeMode, drawerOpen, setHandleDrawer }
     return (
         <ThemeContext.Provider value={value}>
             {props.children}

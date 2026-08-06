@@ -5,7 +5,7 @@ import { IoMenuSharp, IoHomeSharp } from 'react-icons/io5';
 import { HiDocumentText } from 'react-icons/hi';
 import { BsFillGearFill } from 'react-icons/bs';
 import { MdPhone } from 'react-icons/md';
-import { FaUser } from 'react-icons/fa';
+import { FaUser, FaSun, FaMoon } from 'react-icons/fa';
 import { makeStyles } from '@material-ui/core/styles';
 import Drawer from '@material-ui/core/Drawer';
 import CloseIcon from '@material-ui/icons/Close';
@@ -17,7 +17,7 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 import { useSectionData } from '../../hooks/useSectionData';
 
 function Navbar() {
-    const { theme, setHandleDrawer } = useContext(ThemeContext);
+    const { theme, themeMode, toggleThemeMode, setHandleDrawer } = useContext(ThemeContext);
     const { toggleLanguage, t } = useContext(LanguageContext);
     const headerData = useSectionData('header', headerDataFallback);
 
@@ -141,6 +141,28 @@ function Navbar() {
                 padding: '0.3rem 0.7rem',
             },
         },
+        themeBtn: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '2.1rem',
+            height: '2.1rem',
+            fontSize: '1rem',
+            color: theme.secondary,
+            backgroundColor: theme.primary,
+            border: 'none',
+            borderRadius: '50%',
+            cursor: 'pointer',
+            transition: 'transform 0.2s',
+            '&:hover': {
+                transform: 'scale(1.08)',
+            },
+            [t.breakpoints.down('sm')]: {
+                width: '1.9rem',
+                height: '1.9rem',
+                fontSize: '0.9rem',
+            },
+        },
     }));
 
     const classes = useStyles();
@@ -161,6 +183,16 @@ function Navbar() {
                 </h1>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <button
+                        type='button'
+                        className={classes.themeBtn}
+                        onClick={toggleThemeMode}
+                        aria-label={themeMode === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                        title={themeMode === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                    >
+                        {themeMode === 'dark' ? <FaSun /> : <FaMoon />}
+                    </button>
+
                     <button
                         type='button'
                         className={classes.langBtn}
