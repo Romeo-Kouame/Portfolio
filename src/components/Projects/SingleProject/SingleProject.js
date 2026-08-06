@@ -45,6 +45,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
     const classes = useStyles();
 
     return (
+        <>
         <Fade bottom>
             <div
                 key={id}
@@ -122,6 +123,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
                     ))}
                 </div>
             </div>
+        </Fade>
 
             {hasCaseStudy && (
                 <Dialog
@@ -163,7 +165,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
                     </DialogContent>
                 </Dialog>
             )}
-        </Fade>
+        </>
     );
 }
 
