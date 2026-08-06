@@ -13,23 +13,28 @@ function timingSafeEqual(a, b) {
 }
 
 module.exports = async (req, res) => {
-    if (req.method !== 'POST') {
-        res.status(405).json({ error: 'Méthode non autorisée.' });
-        return;
-    }
+    try {
+        if (req.method !== 'POST') {
+            res.status(405).json({ error: 'Méthode non autorisée.' });
+            return;
+        }
 
-    const adminPassword = process.env.ADMIN_PASSWORD;
-    if (!adminPassword) {
-        res.status(500).json({ error: "ADMIN_PASSWORD n'est pas configuré côté serveur." });
-        return;
-    }
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (!adminPassword) {
+            res.status(500).json({ error: "ADMIN_PASSWORD n'est pas configuré côté serveur." });
+            return;
+        }
 
-    const { password } = req.body || {};
-    if (!password || !timingSafeEqual(password, adminPassword)) {
-        res.status(401).json({ error: 'Mot de passe incorrect.' });
-        return;
-    }
+        const { password } = req.body || {};
+        if (!password || !timingSafeEqual(password, adminPassword)) {
+            res.status(401).json({ error: 'Mot de passe incorrect.' });
+            return;
+        }
 
-    res.setHeader('Set-Cookie', createSessionCookie());
-    res.status(200).json({ ok: true });
+        res.setHeader('Set-Cookie', createSessionCookie());
+        res.status(200).json({ ok: true });
+    } catch (err) {
+        // TEMPORARY: surface the real error for debugging (remove after).
+        res.status(500).json({ error: err.message, stack: err.stack });
+    }
 };
