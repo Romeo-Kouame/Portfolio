@@ -12,5 +12,10 @@ export const headerData = {
         en: "Full-Stack Developer finishing a Master's in Big Data & AI, specialized in designing scalable web applications (Laravel, Django, React, Angular). I turn business needs into high-performing technical solutions, combining technical rigor with strong collaboration skills.",
     },
     photoUrl: profilImage,
-    resumeUrl: resume
+    resumeUrl: resume,
+    availabilityStatus: 'available',
+    availabilityLabel: {
+        fr: 'Disponible pour un stage / CDI',
+        en: 'Available for internship / full-time roles',
+    },
 }

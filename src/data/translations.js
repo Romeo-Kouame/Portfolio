@@ -14,6 +14,9 @@ export const translations = {
         },
         about: {
             title: 'Qui je suis',
+            yearsExperienceSuffix: "ans d'expérience",
+            languagesTitle: 'Langues',
+            hobbiesTitle: "Centres d'intérêt",
         },
         skills: {
             title: 'Compétences',
@@ -80,6 +83,9 @@ export const translations = {
         },
         about: {
             title: 'Who I am',
+            yearsExperienceSuffix: 'years of experience',
+            languagesTitle: 'Languages',
+            hobbiesTitle: 'Hobbies',
         },
         skills: {
             title: 'Skills',

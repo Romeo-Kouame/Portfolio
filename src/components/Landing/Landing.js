@@ -207,6 +207,21 @@ function Landing() {
                         className='lcr--content'
                         style={{ color: theme.tertiary }}
                     >
+                        {headerData.availabilityLabel && headerData.availabilityLabel[language] && (
+                            <div
+                                className="availability-badge"
+                                style={{ borderColor: theme.primary, color: theme.tertiary }}
+                            >
+                                <span
+                                    className="availability-dot"
+                                    style={{
+                                        backgroundColor:
+                                            headerData.availabilityStatus === 'busy' ? '#e74c3c' : '#2ecc71',
+                                    }}
+                                />
+                                {headerData.availabilityLabel[language]}
+                            </div>
+                        )}
                         <h6>{headerData.title[language]}</h6>
                         <h1>{headerData.name}</h1>
                         <p>{headerData.description[language]}</p>

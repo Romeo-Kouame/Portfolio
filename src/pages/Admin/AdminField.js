@@ -120,6 +120,21 @@ function FileField({ label, value, onChange, accept }) {
     );
 }
 
+function SelectField({ label, value, onChange, options }) {
+    return (
+        <label className="admin-field">
+            <span>{label}</span>
+            <select value={value || options[0]?.value || ''} onChange={(e) => onChange(e.target.value)}>
+                {options.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                    </option>
+                ))}
+            </select>
+        </label>
+    );
+}
+
 function TagsField({ label, value, onChange }) {
     const text = Array.isArray(value) ? value.join(', ') : '';
     return (
@@ -154,6 +169,8 @@ export default function AdminField({ field, value, onChange }) {
             return <FileField label={field.label} value={value} onChange={onChange} accept={field.accept} />;
         case 'tags':
             return <TagsField label={field.label} value={value} onChange={onChange} />;
+        case 'select':
+            return <SelectField label={field.label} value={value} onChange={onChange} options={field.options} />;
         case 'text':
         default:
             return <TextField label={field.label} value={value} onChange={onChange} />;

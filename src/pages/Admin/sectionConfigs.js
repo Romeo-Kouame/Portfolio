@@ -8,6 +8,8 @@ import { experienceData } from '../../data/experienceData';
 import { educationData } from '../../data/educationData';
 import { projectsData } from '../../data/projectsData';
 import { servicesData } from '../../data/servicesData';
+import { languagesData } from '../../data/languagesData';
+import { hobbiesData } from '../../data/hobbiesData';
 
 export const sectionConfigs = {
     header: {
@@ -19,6 +21,8 @@ export const sectionConfigs = {
             description: headerData.description,
             photoUrl: typeof headerData.photoUrl === 'string' ? headerData.photoUrl : '',
             resumeUrl: typeof headerData.resumeUrl === 'string' ? headerData.resumeUrl : '',
+            availabilityStatus: headerData.availabilityStatus || 'available',
+            availabilityLabel: headerData.availabilityLabel || { fr: '', en: '' },
         },
         fields: [
             { key: 'name', label: 'Nom affiché', type: 'text' },
@@ -26,6 +30,16 @@ export const sectionConfigs = {
             { key: 'description', label: 'Description', type: 'bilingual-textarea' },
             { key: 'photoUrl', label: 'Photo de profil', type: 'image' },
             { key: 'resumeUrl', label: 'CV (PDF)', type: 'file', accept: 'application/pdf' },
+            {
+                key: 'availabilityStatus',
+                label: 'Statut de disponibilité',
+                type: 'select',
+                options: [
+                    { value: 'available', label: 'Disponible' },
+                    { value: 'busy', label: 'Non disponible' },
+                ],
+            },
+            { key: 'availabilityLabel', label: 'Texte affiché (ex: "Disponible pour un stage / CDI")', type: 'bilingual-text' },
         ],
     },
     about: {
@@ -126,6 +140,25 @@ export const sectionConfigs = {
         ],
         summarize: (item) => item.title?.fr || '',
     },
+    languages: {
+        kind: 'list',
+        title: 'Langues parlées',
+        fallback: languagesData,
+        fields: [
+            { key: 'name', label: 'Langue', type: 'bilingual-text' },
+            { key: 'level', label: 'Niveau', type: 'bilingual-text' },
+        ],
+        summarize: (item) => `${item.name?.fr || ''} — ${item.level?.fr || ''}`,
+    },
+    hobbies: {
+        kind: 'list',
+        title: "Centres d'intérêt",
+        fallback: hobbiesData,
+        fields: [
+            { key: 'label', label: "Centre d'intérêt", type: 'bilingual-text' },
+        ],
+        summarize: (item) => item.label?.fr || '',
+    },
 };
 
 export const sectionOrder = [
@@ -135,6 +168,8 @@ export const sectionOrder = [
     'skills',
     'experiences',
     'education',
+    'languages',
+    'hobbies',
     'projects',
     'services',
 ];

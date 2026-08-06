@@ -9,6 +9,8 @@ const SECTIONS = {
     education: 'list',
     projects: 'list',
     services: 'list',
+    languages: 'list',
+    hobbies: 'list',
 };
 
 function isValidSection(key) {

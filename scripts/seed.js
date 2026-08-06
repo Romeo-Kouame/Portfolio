@@ -20,6 +20,11 @@ const seedData = {
         },
         photoUrl: '',
         resumeUrl: '',
+        availabilityStatus: 'available',
+        availabilityLabel: {
+            fr: 'Disponible pour un stage / CDI',
+            en: 'Available for internship / full-time roles',
+        },
     },
     about: {
         title: { fr: 'Qui je suis', en: 'Who I am' },
@@ -259,6 +264,8 @@ const seedData = {
         },
         { id: 7, title: { fr: 'Coiffure', en: 'Hairdressing' }, iconUrl: '' },
     ],
+    languages: [],
+    hobbies: [],
 };
 
 async function seed() {
