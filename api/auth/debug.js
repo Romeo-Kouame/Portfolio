@@ -2,6 +2,11 @@
 // they're set and their length/whitespace shape, to debug env var issues.
 // Delete this file once the login issue is resolved.
 module.exports = async (req, res) => {
+    const mask = (value) => {
+        if (value.length <= 4) return '*'.repeat(value.length);
+        return `${value.slice(0, 2)}${'*'.repeat(value.length - 4)}${value.slice(-2)}`;
+    };
+
     const describe = (value) => {
         if (value === undefined) return { set: false };
         return {
@@ -9,6 +14,7 @@ module.exports = async (req, res) => {
             length: value.length,
             hasLeadingOrTrailingSpace: value !== value.trim(),
             trimmedLength: value.trim().length,
+            masked: mask(value),
         };
     };
 
