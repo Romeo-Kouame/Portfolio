@@ -9,14 +9,17 @@ import './ProjectPage.css'
 import { SingleProject } from '../../components';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
-import { projectsData } from '../../data/projectsData'
-import { headerData } from '../../data/headerData'
+import { projectsData as projectsDataFallback } from '../../data/projectsData'
+import { headerData as headerDataFallback } from '../../data/headerData'
+import { useSectionData } from '../../hooks/useSectionData'
 
 function ProjectPage() {
 
     const [search, setSearch] = useState('')
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
+    const projectsData = useSectionData('projects', projectsDataFallback);
+    const headerData = useSectionData('header', headerDataFallback);
 
     const filteredArticles = projectsData.filter((project) => {
         const content = project.projectName + project.projectDesc.fr + project.projectDesc.en + project.tags
@@ -96,7 +99,7 @@ function ProjectPage() {
                                 tags={project.tags}
                                 code={project.code}
                                 demo={project.demo}
-                                image={project.image} 
+                                image={project.imageUrl}
                             />
                         ))}
                    </Grid>

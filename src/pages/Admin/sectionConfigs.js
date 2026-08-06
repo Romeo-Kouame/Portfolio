@@ -1,0 +1,140 @@
+// Field definitions + fallback defaults for every admin-editable section.
+// Shared by ObjectEditor/ListEditor (generic form renderers) and AdminDashboard.
+import { headerData } from '../../data/headerData';
+import { aboutData } from '../../data/aboutData';
+import { contactInfoData } from '../../data/contactInfoData';
+import { skillsData } from '../../data/skillsData';
+import { experienceData } from '../../data/experienceData';
+import { educationData } from '../../data/educationData';
+import { projectsData } from '../../data/projectsData';
+import { servicesData } from '../../data/servicesData';
+
+export const sectionConfigs = {
+    header: {
+        kind: 'object',
+        title: 'En-tête (Hero)',
+        fallback: {
+            name: headerData.name,
+            title: headerData.title,
+            description: headerData.description,
+            photoUrl: typeof headerData.photoUrl === 'string' ? headerData.photoUrl : '',
+            resumeUrl: typeof headerData.resumeUrl === 'string' ? headerData.resumeUrl : '',
+        },
+        fields: [
+            { key: 'name', label: 'Nom affiché', type: 'text' },
+            { key: 'title', label: 'Titre / poste', type: 'bilingual-text' },
+            { key: 'description', label: 'Description', type: 'bilingual-textarea' },
+            { key: 'photoUrl', label: 'Photo de profil', type: 'image' },
+            { key: 'resumeUrl', label: 'CV (PDF)', type: 'file', accept: 'application/pdf' },
+        ],
+    },
+    about: {
+        kind: 'object',
+        title: 'À propos',
+        fallback: {
+            title: aboutData.title,
+            description1: aboutData.description1,
+            description2: aboutData.description2,
+            photoUrl: aboutData.photoUrl || '',
+        },
+        fields: [
+            { key: 'title', label: 'Titre', type: 'bilingual-text' },
+            { key: 'description1', label: 'Description (partie 1)', type: 'bilingual-textarea' },
+            { key: 'description2', label: 'Description (partie 2)', type: 'bilingual-textarea' },
+            { key: 'photoUrl', label: 'Photo (optionnel)', type: 'image' },
+        ],
+    },
+    contactInfo: {
+        kind: 'object',
+        title: 'Coordonnées & réseaux',
+        fallback: contactInfoData,
+        fields: [
+            { key: 'email', label: 'Email', type: 'text' },
+            { key: 'phone', label: 'Téléphone', type: 'text' },
+            { key: 'address', label: 'Adresse', type: 'bilingual-text' },
+            { key: 'github', label: 'GitHub', type: 'text' },
+            { key: 'linkedIn', label: 'LinkedIn', type: 'text' },
+            { key: 'whatsapp', label: 'WhatsApp (lien wa.me)', type: 'text' },
+            { key: 'facebook', label: 'Facebook', type: 'text' },
+            { key: 'instagram', label: 'Instagram', type: 'text' },
+            { key: 'twitter', label: 'Twitter / X', type: 'text' },
+            { key: 'youtube', label: 'YouTube', type: 'text' },
+            { key: 'medium', label: 'Medium', type: 'text' },
+            { key: 'blogger', label: 'Blogger', type: 'text' },
+            { key: 'stackOverflow', label: 'Stack Overflow', type: 'text' },
+            { key: 'codepen', label: 'CodePen', type: 'text' },
+            { key: 'reddit', label: 'Reddit', type: 'text' },
+            { key: 'gitlab', label: 'GitLab', type: 'text' },
+            { key: 'sheetAPI', label: 'Endpoint du formulaire de contact (optionnel)', type: 'text' },
+        ],
+    },
+    skills: {
+        kind: 'list',
+        title: 'Compétences',
+        fallback: skillsData,
+        fields: [
+            { key: 'name', label: 'Nom', type: 'text' },
+            { key: 'iconUrl', label: 'Icône', type: 'image' },
+        ],
+        summarize: (item) => item.name,
+    },
+    experiences: {
+        kind: 'list',
+        title: 'Expériences',
+        fallback: experienceData,
+        fields: [
+            { key: 'company', label: 'Entreprise', type: 'text' },
+            { key: 'jobtitle', label: 'Poste', type: 'bilingual-text' },
+            { key: 'startYear', label: 'Début', type: 'text' },
+            { key: 'endYear', label: 'Fin (ou "Present")', type: 'text' },
+        ],
+        summarize: (item) => `${item.jobtitle?.fr || ''} — ${item.company} (${item.startYear}–${item.endYear})`,
+    },
+    education: {
+        kind: 'list',
+        title: 'Formations',
+        fallback: educationData,
+        fields: [
+            { key: 'institution', label: 'Établissement', type: 'bilingual-text' },
+            { key: 'course', label: 'Formation suivie', type: 'bilingual-text' },
+            { key: 'startYear', label: 'Début', type: 'text' },
+            { key: 'endYear', label: 'Fin (ou "Present")', type: 'text' },
+        ],
+        summarize: (item) => `${item.course?.fr || ''} — ${item.institution?.fr || ''} (${item.startYear}–${item.endYear})`,
+    },
+    projects: {
+        kind: 'list',
+        title: 'Projets',
+        fallback: projectsData,
+        fields: [
+            { key: 'projectName', label: 'Nom du projet', type: 'text' },
+            { key: 'projectDesc', label: 'Description', type: 'bilingual-textarea' },
+            { key: 'tags', label: 'Tags', type: 'tags' },
+            { key: 'code', label: 'Lien code (GitHub...)', type: 'text' },
+            { key: 'demo', label: 'Lien démo', type: 'text' },
+            { key: 'imageUrl', label: 'Image', type: 'image' },
+        ],
+        summarize: (item) => item.projectName,
+    },
+    services: {
+        kind: 'list',
+        title: 'Services',
+        fallback: servicesData,
+        fields: [
+            { key: 'title', label: 'Titre', type: 'bilingual-text' },
+            { key: 'iconUrl', label: 'Icône', type: 'image' },
+        ],
+        summarize: (item) => item.title?.fr || '',
+    },
+};
+
+export const sectionOrder = [
+    'header',
+    'about',
+    'contactInfo',
+    'skills',
+    'experiences',
+    'education',
+    'projects',
+    'services',
+];

@@ -6,13 +6,15 @@ import './Skills.css'
 
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
-import { skillsData } from '../../data/skillsData'
+import { skillsData as skillsDataFallback } from '../../data/skillsData'
 import { skillsImage } from '../../utils/skillsImage'
+import { useSectionData } from '../../hooks/useSectionData'
 
 function Skills() {
 
     const { theme } = useContext(ThemeContext);
     const { t } = useContext(LanguageContext);
+    const skillsData = useSectionData('skills', skillsDataFallback);
 
     const skillBoxStyle = {
         backgroundColor: theme.secondary,
@@ -35,15 +37,17 @@ function Skills() {
                         play={true} 
                         direction="left"
                     >
-                        {skillsData.map((skill, id) => (
-                            <div className="skill--box" key={id} style={skillBoxStyle}>
-                                {skill.toLowerCase() === 'laravel' ? (
+                        {skillsData.map((skill) => (
+                            <div className="skill--box" key={skill.id} style={skillBoxStyle}>
+                                {skill.iconUrl ? (
+                                    <img src={skill.iconUrl} alt={skill.name} />
+                                ) : skill.name.toLowerCase() === 'laravel' ? (
                                     <FaLaravel style={{ fontSize: '50px', color: '#FF2D20' }} />
                                 ) : (
-                                    <img src={skillsImage(skill)} alt={skill} />
+                                    <img src={skillsImage(skill.name)} alt={skill.name} />
                                 )}
                                 <h3 style={{color: theme.tertiary}}>
-                                    {skill}
+                                    {skill.name}
                                 </h3>
                             </div>
                         ))}

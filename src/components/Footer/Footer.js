@@ -2,7 +2,8 @@ import React, { useContext } from 'react'
 import './Footer.css'
 import { ThemeContext } from '../../contexts/ThemeContext'
 import { LanguageContext } from '../../contexts/LanguageContext'
-import { headerData } from '../../data/headerData'
+import { headerData as headerDataFallback } from '../../data/headerData'
+import { useSectionData } from '../../hooks/useSectionData'
 
 function Footer() {
 
@@ -16,6 +17,7 @@ function Footer() {
 
     const { theme }  = useContext(ThemeContext)
     const { t } = useContext(LanguageContext)
+    const headerData = useSectionData('header', headerDataFallback)
 
     return (
         <div className="footer" style={{backgroundColor: theme.secondary}}>

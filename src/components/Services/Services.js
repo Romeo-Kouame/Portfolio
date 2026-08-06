@@ -3,15 +3,17 @@ import React,{useContext} from 'react';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
 
-import { servicesData } from '../../data/servicesData';
+import { servicesData as servicesDataFallback, serviceIcons } from '../../data/servicesData';
 
 import './Services.css'
 import SingleService from './SingleService/SingleService';
+import { useSectionData } from '../../hooks/useSectionData';
 
 function Services() {
 
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
+    const servicesData = useSectionData('services', servicesDataFallback);
     return (
         <>
             {servicesData.length > 0 && (
@@ -29,7 +31,8 @@ function Services() {
                                 key={services.id}
                                 id={services.id}
                                 title={services.title[language]}
-                                icon={services.icon}/>
+                                icon={serviceIcons[services.id]}
+                                iconUrl={services.iconUrl}/>
                             ))}
                         </div>
                     </div>

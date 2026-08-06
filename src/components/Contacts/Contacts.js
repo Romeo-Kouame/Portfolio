@@ -27,8 +27,8 @@ import { HiOutlineLocationMarker } from 'react-icons/hi';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
 
-import { socialsData } from '../../data/socialsData';
-import { contactsData } from '../../data/contactsData';
+import { contactInfoData } from '../../data/contactInfoData';
+import { useSectionData } from '../../hooks/useSectionData';
 import './Contacts.css';
 
 function Contacts() {
@@ -43,6 +43,7 @@ function Contacts() {
 
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
+    const contactInfo = useSectionData('contactInfo', contactInfoData);
 
     const handleClose = (event, reason) => {
         if (reason === 'clickaway') {
@@ -145,7 +146,7 @@ function Contacts() {
                     message: message,
                 };
 
-                axios.post(contactsData.sheetAPI, responseData).then((res) => {
+                axios.post(contactInfo.sheetAPI, responseData).then((res) => {
                     console.log('success');
                     setSuccess(true);
                     setErrMsg('');
@@ -287,25 +288,25 @@ function Contacts() {
 
                     <div className='contacts-details'>
                         <a
-                            href={`mailto:${contactsData.email}`}
+                            href={`mailto:${contactInfo.email}`}
                             className='personal-details'
                         >
                             <div className={classes.detailsIcon}>
                                 <FiAtSign />
                             </div>
                             <p style={{ color: theme.tertiary }}>
-                                {contactsData.email}
+                                {contactInfo.email}
                             </p>
                         </a>
                         <a
-                            href={`tel:${contactsData.phone}`}
+                            href={`tel:${contactInfo.phone}`}
                             className='personal-details'
                         >
                             <div className={classes.detailsIcon}>
                                 <FiPhone />
                             </div>
                             <p style={{ color: theme.tertiary }}>
-                                {contactsData.phone}
+                                {contactInfo.phone}
                             </p>
                         </a>
                         <div className='personal-details'>
@@ -313,14 +314,14 @@ function Contacts() {
                                 <HiOutlineLocationMarker />
                             </div>
                             <p style={{ color: theme.tertiary }}>
-                                {contactsData.address[language]}
+                                {contactInfo.address[language]}
                             </p>
                         </div>
 
                         <div className='socialmedia-icons'>
-                            {socialsData.twitter && (
+                            {contactInfo.twitter && (
                                 <a
-                                    href={socialsData.twitter}
+                                    href={contactInfo.twitter}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -328,9 +329,9 @@ function Contacts() {
                                     <FaTwitter aria-label='Twitter' />
                                 </a>
                             )}
-                            {socialsData.github && (
+                            {contactInfo.github && (
                                 <a
-                                    href={socialsData.github}
+                                    href={contactInfo.github}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -338,9 +339,9 @@ function Contacts() {
                                     <FaGithub aria-label='GitHub' />
                                 </a>
                             )}
-                            {socialsData.linkedIn && (
+                            {contactInfo.linkedIn && (
                                 <a
-                                    href={socialsData.linkedIn}
+                                    href={contactInfo.linkedIn}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -348,9 +349,9 @@ function Contacts() {
                                     <FaLinkedinIn aria-label='LinkedIn' />
                                 </a>
                             )}
-                            {socialsData.whatsapp && (
+                            {contactInfo.whatsapp && (
                                 <a
-                                    href={socialsData.whatsapp}
+                                    href={contactInfo.whatsapp}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -358,9 +359,9 @@ function Contacts() {
                                     <FaWhatsapp aria-label='WhatsApp' />
                                 </a>
                             )}
-                            {socialsData.facebook && (
+                            {contactInfo.facebook && (
                                 <a
-                                    href={socialsData.facebook}
+                                    href={contactInfo.facebook}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -368,9 +369,9 @@ function Contacts() {
                                     <FaFacebookF aria-label='Facebook' />
                                 </a>
                             )}
-                            {socialsData.instagram && (
+                            {contactInfo.instagram && (
                                 <a
-                                    href={socialsData.instagram}
+                                    href={contactInfo.instagram}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -378,9 +379,9 @@ function Contacts() {
                                     <FaInstagram aria-label='Instagram' />
                                 </a>
                             )}
-                            {socialsData.medium && (
+                            {contactInfo.medium && (
                                 <a
-                                    href={socialsData.medium}
+                                    href={contactInfo.medium}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -388,9 +389,9 @@ function Contacts() {
                                     <FaMediumM aria-label='Medium' />
                                 </a>
                             )}
-                            {socialsData.blogger && (
+                            {contactInfo.blogger && (
                                 <a
-                                    href={socialsData.blogger}
+                                    href={contactInfo.blogger}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -398,9 +399,9 @@ function Contacts() {
                                     <FaBloggerB aria-label='Blogger' />
                                 </a>
                             )}
-                            {socialsData.youtube && (
+                            {contactInfo.youtube && (
                                 <a
-                                    href={socialsData.youtube}
+                                    href={contactInfo.youtube}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -408,9 +409,9 @@ function Contacts() {
                                     <FaYoutube aria-label='YouTube' />
                                 </a>
                             )}
-                            {socialsData.reddit && (
+                            {contactInfo.reddit && (
                                 <a
-                                    href={socialsData.reddit}
+                                    href={contactInfo.reddit}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -418,9 +419,9 @@ function Contacts() {
                                     <FaRedditAlien aria-label='Reddit' />
                                 </a>
                             )}
-                            {socialsData.stackOverflow && (
+                            {contactInfo.stackOverflow && (
                                 <a
-                                    href={socialsData.stackOverflow}
+                                    href={contactInfo.stackOverflow}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -428,9 +429,9 @@ function Contacts() {
                                     <FaStackOverflow aria-label='Stack Overflow' />
                                 </a>
                             )}
-                            {socialsData.codepen && (
+                            {contactInfo.codepen && (
                                 <a
-                                    href={socialsData.codepen}
+                                    href={contactInfo.codepen}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -438,9 +439,9 @@ function Contacts() {
                                     <FaCodepen aria-label='CodePen' />
                                 </a>
                             )}
-                            {socialsData.gitlab && (
+                            {contactInfo.gitlab && (
                                 <a
-                                    href={socialsData.gitlab}
+                                    href={contactInfo.gitlab}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}

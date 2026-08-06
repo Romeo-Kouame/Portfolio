@@ -21,7 +21,7 @@ export const projectsData = [
         tags: ['Marketplace', 'Automobile'],
         code: githubProfile,
         demo: githubProfile,
-        image: one
+        imageUrl:one
     },
     {
         id: 2,
@@ -33,7 +33,7 @@ export const projectsData = [
         tags: ['SaaS', 'Multi-tenant'],
         code: githubProfile,
         demo: githubProfile,
-        image: two
+        imageUrl:two
     },
     {
         id: 3,
@@ -45,7 +45,7 @@ export const projectsData = [
         tags: ['HealthTech'],
         code: githubProfile,
         demo: githubProfile,
-        image: three
+        imageUrl:three
     },
     {
         id: 4,
@@ -57,7 +57,7 @@ export const projectsData = [
         tags: ['Laravel', 'React JS', 'MySQL', 'JWT'],
         code: githubProfile,
         demo: githubProfile,
-        image: four
+        imageUrl:four
     },
     {
         id: 5,
@@ -69,7 +69,7 @@ export const projectsData = [
         tags: ['EdTech'],
         code: githubProfile,
         demo: githubProfile,
-        image: five
+        imageUrl:five
     },
     {
         id: 6,
@@ -81,7 +81,7 @@ export const projectsData = [
         tags: ['Streaming'],
         code: githubProfile,
         demo: githubProfile,
-        image: six
+        imageUrl:six
     },
     {
         id: 7,
@@ -93,7 +93,7 @@ export const projectsData = [
         tags: ['GED', 'GEC'],
         code: githubProfile,
         demo: githubProfile,
-        image: seven
+        imageUrl:seven
     },
     {
         id: 8,
@@ -105,7 +105,7 @@ export const projectsData = [
         tags: ['Django', 'Tailwind CSS', 'Render.com'],
         code: githubProfile,
         demo: githubProfile,
-        image: eight
+        imageUrl:eight
     },
     {
         id: 9,
@@ -117,7 +117,7 @@ export const projectsData = [
         tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
         code: githubProfile,
         demo: githubProfile,
-        image: nine
+        imageUrl:nine
     },
 ]
 

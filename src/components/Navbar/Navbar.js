@@ -11,13 +11,15 @@ import Drawer from '@material-ui/core/Drawer';
 import CloseIcon from '@material-ui/icons/Close';
 
 import './Navbar.css';
-import { headerData } from '../../data/headerData';
+import { headerData as headerDataFallback } from '../../data/headerData';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
+import { useSectionData } from '../../hooks/useSectionData';
 
 function Navbar() {
     const { theme, setHandleDrawer } = useContext(ThemeContext);
     const { toggleLanguage, t } = useContext(LanguageContext);
+    const headerData = useSectionData('header', headerDataFallback);
 
     const [open, setOpen] = useState(false);
 

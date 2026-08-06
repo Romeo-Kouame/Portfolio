@@ -7,12 +7,14 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 import './Education.css'
 import EducationCard from './EducationCard';
 
-import { educationData } from '../../data/educationData'
+import { educationData as educationDataFallback } from '../../data/educationData'
+import { useSectionData } from '../../hooks/useSectionData'
 
 function Education() {
 
     const { theme } = useContext(ThemeContext);
     const { t } = useContext(LanguageContext);
+    const educationData = useSectionData('education', educationDataFallback);
     return (
         <div className="education" id="resume" style={{backgroundColor: theme.secondary}}>
 

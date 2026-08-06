@@ -4,16 +4,18 @@ import { makeStyles } from '@material-ui/core/styles';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
-import { projectsData } from '../../data/projectsData'
+import { projectsData as projectsDataFallback } from '../../data/projectsData'
 import { HiArrowRight } from "react-icons/hi";
 
 import './Projects.css'
 import SingleProject from './SingleProject/SingleProject';
+import { useSectionData } from '../../hooks/useSectionData';
 
 function Projects() {
 
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
+    const projectsData = useSectionData('projects', projectsDataFallback);
 
 
     const useStyles = makeStyles(() => ({
@@ -64,7 +66,7 @@ function Projects() {
                                     tags={project.tags}
                                     code={project.code}
                                     demo={project.demo}
-                                    image={project.image}
+                                    image={project.imageUrl}
                                 />
                             ))}
                         </div>

@@ -11,5 +11,6 @@ export const aboutData = {
         fr: "Je suis passionné par la transformation des besoins métier en solutions techniques performantes : je combine rigueur technique et forte capacité de collaboration pour livrer des projets à fort impact, du backend à l'interface utilisateur.",
         en: "I'm passionate about turning business needs into high-performing technical solutions: I combine technical rigor with strong collaboration skills to deliver high-impact projects, from the backend to the user interface.",
     },
-    image: 2
+    image: 2,
+    photoUrl: ''
 }

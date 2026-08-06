@@ -36,6 +36,14 @@
     /* color: #000000; */
 }
 
+.service-icon-img {
+    position: absolute;
+    top: 15%;
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: contain;
+}
+
 .single-service:hover svg{
     animation: magic 0.7s ease-in-out both;
 }

@@ -6,8 +6,9 @@ import { makeStyles } from '@material-ui/core/styles';
 import './Landing.css';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
-import { headerData } from '../../data/headerData';
-import { socialsData } from '../../data/socialsData';
+import { headerData as headerDataFallback } from '../../data/headerData';
+import { contactInfoData } from '../../data/contactInfoData';
+import { useSectionData } from '../../hooks/useSectionData';
 
 import {
     FaTwitter,
@@ -22,6 +23,8 @@ import {
 function Landing() {
     const { theme, drawerOpen } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
+    const headerData = useSectionData('header', headerDataFallback);
+    const socialsData = useSectionData('contactInfo', contactInfoData);
 
     const useStyles = makeStyles((t) => ({
         resumeBtn: {
@@ -188,7 +191,7 @@ function Landing() {
                     </div>
                 </div>
                 <img
-                    src={headerData.image}
+                    src={headerData.photoUrl}
                     alt=''
                     className='landing--img'
                     style={{
@@ -206,12 +209,12 @@ function Landing() {
                     >
                         <h6>{headerData.title[language]}</h6>
                         <h1>{headerData.name}</h1>
-                        <p>{headerData.desciption[language]}</p>
+                        <p>{headerData.description[language]}</p>
 
                         <div className='lcr-buttonContainer'>
-                            {headerData.resumePdf && (
+                            {headerData.resumeUrl && (
                                 <a
-                                    href={headerData.resumePdf}
+                                    href={headerData.resumeUrl}
                                     download='CV_Roméo_Kouamé__Dev_Full-Stack.pdf'
                                     target='_blank'
                                     rel='noreferrer'

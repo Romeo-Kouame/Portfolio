@@ -6,13 +6,15 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 
 import './Experience.css';
 
-import { experienceData } from '../../data/experienceData'
+import { experienceData as experienceDataFallback } from '../../data/experienceData'
 import ExperienceCard from './ExperienceCard';
+import { useSectionData } from '../../hooks/useSectionData';
 
 function Experience() {
 
     const { theme } = useContext(ThemeContext);
     const { t } = useContext(LanguageContext);
+    const experienceData = useSectionData('experiences', experienceDataFallback);
     return (
         <div className="experience" id="experience" style={{backgroundColor: theme.secondary}}>
              <div className="experience-body">
