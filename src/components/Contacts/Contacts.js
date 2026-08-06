@@ -1,7 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { Snackbar, IconButton, SnackbarContent } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
-import axios from 'axios';
 import isEmail from 'validator/lib/isEmail';
 import { makeStyles } from '@material-ui/core/styles';
 import {
@@ -36,9 +35,11 @@ function Contacts() {
 
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
     const [message, setMessage] = useState('');
 
     const [success, setSuccess] = useState(false);
+    const [sending, setSending] = useState(false);
     const [errMsg, setErrMsg] = useState('');
 
     const { theme } = useContext(ThemeContext);
@@ -135,27 +136,37 @@ function Contacts() {
 
     const classes = useStyles();
 
-    const handleContactForm = (e) => {
+    const handleContactForm = async (e) => {
         e.preventDefault();
 
         if (name && email && message) {
             if (isEmail(email)) {
-                const responseData = {
-                    name: name,
-                    email: email,
-                    message: message,
-                };
+                setSending(true);
+                try {
+                    const res = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, email, phone, message }),
+                    });
+                    if (!res.ok) {
+                        const json = await res.json().catch(() => null);
+                        throw new Error((json && json.error) || t.contacts.sendError);
+                    }
 
-                axios.post(contactInfo.sheetAPI, responseData).then((res) => {
-                    console.log('success');
                     setSuccess(true);
                     setErrMsg('');
 
                     setName('');
                     setEmail('');
+                    setPhone('');
                     setMessage('');
                     setOpen(false);
-                });
+                } catch (err) {
+                    setErrMsg(err.message);
+                    setOpen(true);
+                } finally {
+                    setSending(false);
+                }
             } else {
                 setErrMsg(t.contacts.invalidEmail);
                 setOpen(true);
@@ -208,6 +219,22 @@ function Contacts() {
                             </div>
                             <div className='input-container'>
                                 <label
+                                    htmlFor='Phone'
+                                    className={classes.label}
+                                >
+                                    {t.contacts.phone} ({t.contacts.optional})
+                                </label>
+                                <input
+                                    placeholder={t.contacts.phonePlaceholder}
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    type='tel'
+                                    name='Phone'
+                                    className={`form-input ${classes.input}`}
+                                />
+                            </div>
+                            <div className='input-container'>
+                                <label
                                     htmlFor='Message'
                                     className={classes.label}
                                 >
@@ -227,8 +254,9 @@ function Contacts() {
                                 <button
                                     type='submit'
                                     className={classes.submitBtn}
+                                    disabled={sending}
                                 >
-                                    <p>{!success ? t.contacts.send : t.contacts.sent}</p>
+                                    <p>{!success ? (sending ? t.contacts.sending : t.contacts.send) : t.contacts.sent}</p>
                                     <div className='submit-icon'>
                                         <AiOutlineSend
                                             className='send-icon'
