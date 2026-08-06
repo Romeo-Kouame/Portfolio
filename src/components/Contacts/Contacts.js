@@ -185,6 +185,7 @@ function Contacts() {
         >
             <div className='contacts--container'>
                 <h1 style={{ color: theme.primary }}>{t.contacts.title}</h1>
+                <p className='contacts--headline' style={{ color: theme.tertiary }}>{t.contacts.headline}</p>
                 <div className='contacts-body'>
                     <div className='contacts-form'>
                         <form onSubmit={handleContactForm}>

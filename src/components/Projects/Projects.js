@@ -59,6 +59,7 @@ function Projects() {
                             {projectsData.slice(0, 3).map(project => (
                                 <SingleProject
                                     theme={theme}
+                                    t={t}
                                     key={project.id}
                                     id={project.id}
                                     name={project.projectName}
@@ -67,6 +68,11 @@ function Projects() {
                                     code={project.code}
                                     demo={project.demo}
                                     image={project.imageUrl}
+                                    problem={project.problem?.[language]}
+                                    architecture={project.architecture?.[language]}
+                                    solution={project.solution?.[language]}
+                                    difficulties={project.difficulties?.[language]}
+                                    result={project.result?.[language]}
                                 />
                             ))}
                         </div>

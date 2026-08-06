@@ -1,54 +1,51 @@
 export const educationData = [
     {
         id: 1,
-        institution: {
-            fr: 'ESATIC, Abidjan',
-            en: 'ESATIC, Abidjan',
+        diploma: { fr: 'Master', en: "Master's" },
+        field: {
+            fr: 'Big Data & Intelligence Artificielle',
+            en: 'Big Data & Artificial Intelligence',
         },
-        course: {
-            fr: 'Master — Big Data & Intelligence Artificielle',
-            en: "Master's — Big Data & Artificial Intelligence",
-        },
+        institution: { fr: 'ESATIC, Abidjan', en: 'ESATIC, Abidjan' },
+        level: { fr: 'Bac+5', en: 'Bac+5' },
+        specialization: { fr: '', en: '' },
         startYear: '2025',
-        endYear: 'Present'
+        endYear: 'Present',
     },
     {
         id: 2,
-        institution: {
-            fr: 'ESATIC, Abidjan',
-            en: 'ESATIC, Abidjan',
+        diploma: { fr: 'Licence', en: 'Bachelor' },
+        field: {
+            fr: "Développement d'Applications & Systèmes d'Information",
+            en: 'Application Development & Information Systems',
         },
-        course: {
-            fr: "Licence — Développement d'Applications & Systèmes d'Information",
-            en: 'Bachelor — Application Development & Information Systems',
-        },
+        institution: { fr: 'ESATIC, Abidjan', en: 'ESATIC, Abidjan' },
+        level: { fr: 'Bac+3', en: 'Bac+3' },
+        specialization: { fr: '', en: '' },
         startYear: '2022',
-        endYear: '2025'
+        endYear: '2025',
     },
     {
         id: 3,
-        institution: {
-            fr: 'EPCT, Bouaké',
-            en: 'EPCT, Bouaké',
+        diploma: { fr: 'BTS Informatique', en: 'BTS in Computer Science' },
+        field: {
+            fr: "Développement d'Applications",
+            en: 'Application Development',
         },
-        course: {
-            fr: "BTS Informatique — Développement d'Applications",
-            en: 'BTS in Computer Science — Application Development',
-        },
+        institution: { fr: 'EPCT, Bouaké', en: 'EPCT, Bouaké' },
+        level: { fr: 'Bac+2', en: 'Bac+2' },
+        specialization: { fr: '', en: '' },
         startYear: '2020',
-        endYear: '2022'
+        endYear: '2022',
     },
     {
         id: 4,
-        institution: {
-            fr: 'Lycée Moderne G. O. Koné, Katiola',
-            en: 'Lycée Moderne G. O. Koné, Katiola',
-        },
-        course: {
-            fr: 'Baccalauréat',
-            en: 'High School Diploma',
-        },
+        diploma: { fr: 'Baccalauréat', en: 'High School Diploma' },
+        field: { fr: '', en: '' },
+        institution: { fr: 'Lycée Moderne G. O. Koné, Katiola', en: 'Lycée Moderne G. O. Koné, Katiola' },
+        level: { fr: '', en: '' },
+        specialization: { fr: '', en: '' },
         startYear: '2019',
-        endYear: '2020'
+        endYear: '2020',
     },
 ]

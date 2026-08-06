@@ -14,7 +14,7 @@ export const translations = {
         },
         about: {
             title: 'Qui je suis',
-            yearsExperienceSuffix: "ans d'expérience",
+            yearsExperienceSuffix: "d'expérience",
             languagesTitle: 'Langues',
             hobbiesTitle: "Centres d'intérêt",
         },
@@ -23,13 +23,26 @@ export const translations = {
         },
         experience: {
             title: 'Expérience',
+            showDetails: 'Voir les détails',
+            hideDetails: 'Masquer les détails',
+            context: 'Contexte',
+            role: 'Rôle',
+            responsibilities: 'Responsabilités',
+            results: 'Résultats',
         },
         education: {
             title: 'Formation',
+            certificationsTitle: 'Certifications',
         },
         projects: {
             title: 'Projets',
             viewAll: 'Voir tout',
+            problem: 'Problème',
+            architecture: 'Architecture',
+            solution: 'Solution',
+            technologies: 'Technologies',
+            difficulties: 'Difficultés',
+            result: 'Résultat',
         },
         services: {
             title: 'Services',
@@ -43,6 +56,7 @@ export const translations = {
         },
         contacts: {
             title: 'Contact',
+            headline: 'Vous avez un problème métier à résoudre ? Construisons la solution.',
             name: 'Nom',
             email: 'Email',
             phone: 'Téléphone',
@@ -83,7 +97,7 @@ export const translations = {
         },
         about: {
             title: 'Who I am',
-            yearsExperienceSuffix: 'years of experience',
+            yearsExperienceSuffix: 'of experience',
             languagesTitle: 'Languages',
             hobbiesTitle: 'Hobbies',
         },
@@ -92,13 +106,26 @@ export const translations = {
         },
         experience: {
             title: 'Experience',
+            showDetails: 'Show details',
+            hideDetails: 'Hide details',
+            context: 'Context',
+            role: 'Role',
+            responsibilities: 'Responsibilities',
+            results: 'Results',
         },
         education: {
             title: 'Education',
+            certificationsTitle: 'Certifications',
         },
         projects: {
             title: 'Projects',
             viewAll: 'View All',
+            problem: 'Problem',
+            architecture: 'Architecture',
+            solution: 'Solution',
+            technologies: 'Technologies',
+            difficulties: 'Challenges',
+            result: 'Result',
         },
         services: {
             title: 'Services',
@@ -112,6 +139,7 @@ export const translations = {
         },
         contacts: {
             title: 'Contacts',
+            headline: "Got a business problem to solve? Let's build the solution.",
             name: 'Name',
             email: 'Email',
             phone: 'Phone',

@@ -24,13 +24,18 @@ function Experience() {
                  <div className="experience-description">
                     <h1 style={{color:theme.primary}}>{t.experience.title}</h1>
                     {experienceData.map(exp =>(
-                        <ExperienceCard 
+                        <ExperienceCard
                             key={exp.id}
                             id={exp.id}
                             jobtitle={exp.jobtitle}
                             company={exp.company}
                             startYear={exp.startYear}
-                            endYear={exp.endYear}/>
+                            endYear={exp.endYear}
+                            context={exp.context}
+                            role={exp.role}
+                            responsibilities={exp.responsibilities}
+                            technologies={exp.technologies}
+                            results={exp.results}/>
                     ))}
                  </div>
              </div>

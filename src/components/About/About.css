@@ -74,9 +74,10 @@
 
 .about-stat--number {
     font-family: var(--primaryFont);
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .about-stat--label {

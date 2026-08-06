@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
+import { Dialog, DialogContent } from '@material-ui/core';
 import { FaPlay, FaCode } from 'react-icons/fa';
+import { IoClose } from 'react-icons/io5';
 import Fade from 'react-reveal/Fade';
 
 import placeholder from '../../../assets/png/placeholder.png';
 import './SingleProject.css';
 
-function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
+function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem, architecture, solution, difficulties, result, t }) {
+    const [open, setOpen] = useState(false);
+
+    const hasCaseStudy = Boolean(problem || architecture || solution || difficulties || result);
+
     const useStyles = makeStyles((t) => ({
         iconBtn: {
             display: 'flex',
@@ -30,6 +36,10 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
             transition: 'all 0.2s',
             '&:hover': {},
         },
+        dialogPaper: {
+            backgroundColor: theme.secondary,
+            borderRadius: '16px',
+        },
     }));
 
     const classes = useStyles();
@@ -39,7 +49,8 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
             <div
                 key={id}
                 className='singleProject'
-                style={{ backgroundColor: theme.primary400 }}
+                style={{ backgroundColor: theme.primary400, cursor: hasCaseStudy ? 'pointer' : 'default' }}
+                onClick={() => hasCaseStudy && setOpen(true)}
             >
                 <div className='projectContent'>
                     <h2
@@ -49,7 +60,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
                         {name}
                     </h2>
                     <img src={image ? image : placeholder} alt={name} />
-                    <div className='project--showcaseBtn'>
+                    <div className='project--showcaseBtn' onClick={(e) => e.stopPropagation()}>
                         <a
                             href={demo}
                             target='_blank'
@@ -111,6 +122,47 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme }) {
                     ))}
                 </div>
             </div>
+
+            {hasCaseStudy && (
+                <Dialog
+                    open={open}
+                    onClose={() => setOpen(false)}
+                    maxWidth='sm'
+                    fullWidth
+                    classes={{ paper: classes.dialogPaper }}
+                >
+                    <DialogContent>
+                        <div className='project-caseStudy'>
+                            <div className='project-caseStudy--header'>
+                                <h3 style={{ color: theme.primary }}>{name}</h3>
+                                <IoClose
+                                    className='project-caseStudy--close'
+                                    style={{ color: theme.tertiary }}
+                                    onClick={() => setOpen(false)}
+                                />
+                            </div>
+                            {problem && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.problem}: </strong>{problem}</p>
+                            )}
+                            {architecture && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.architecture}: </strong>{architecture}</p>
+                            )}
+                            {solution && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.solution}: </strong>{solution}</p>
+                            )}
+                            {tags && tags.length > 0 && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.technologies}: </strong>{tags.join(', ')}</p>
+                            )}
+                            {difficulties && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.difficulties}: </strong>{difficulties}</p>
+                            )}
+                            {result && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.result}: </strong>{result}</p>
+                            )}
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            )}
         </Fade>
     );
 }

@@ -16,8 +16,8 @@ export const experienceData = [
             fr: 'Développeur',
             en: 'Developer',
         },
-        startYear: 'Juin 2025',
-        endYear: 'Sept 2025'
+        startYear: '2025-06',
+        endYear: '2025-09'
     },
     {
         id: 3,
@@ -26,8 +26,8 @@ export const experienceData = [
             fr: 'Développeur',
             en: 'Developer',
         },
-        startYear: 'Sept 2022',
-        endYear: 'Jan 2023'
+        startYear: '2022-09',
+        endYear: '2023-01'
     },
     {
         id: 4,

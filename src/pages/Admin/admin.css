@@ -234,6 +234,19 @@
     margin: 0.35rem 0 0;
 }
 
+.admin-field--checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    color: var(--admin-text-dim);
+}
+
+.admin-field--checkbox input {
+    width: auto;
+}
+
 .admin-editor--actions {
     display: flex;
     align-items: center;

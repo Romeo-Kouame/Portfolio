@@ -109,11 +109,12 @@ function Navbar() {
         },
         drawerLinks: {
             fontFamily: 'var(--primaryFont)',
-            width: '50%',
-            fontSize: '1.3rem',
+            flex: 1,
+            whiteSpace: 'nowrap',
+            fontSize: '1.15rem',
             fontWeight: 600,
             [t.breakpoints.down('sm')]: {
-                fontSize: '1.125rem',
+                fontSize: '1.05rem',
             },
         },
         drawerIcon: {

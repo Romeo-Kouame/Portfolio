@@ -353,3 +353,16 @@ export const yellowThemeDark = {
     contactsimg: contactsYellow
 }
 
+// Named palettes for the admin's color picker — pairs an already-tuned
+// light/dark variant so a chosen palette always has legible text in both modes.
+export const themePalettes = {
+    orange: { light: orangeThemeLight, dark: orangeThemeDark, label: 'Orange' },
+    blue: { light: blueThemeLight, dark: blueThemeDark, label: 'Bleu' },
+    green: { light: greenThemeLight, dark: greenThemeDark, label: 'Vert' },
+    red: { light: redThemeLight, dark: redThemeDark, label: 'Rouge' },
+    purple: { light: purpleThemeLight, dark: purpleThemeDark, label: 'Violet' },
+    pink: { light: pinkThemeLight, dark: pinkThemeDark, label: 'Rose' },
+    yellow: { light: yellowThemeLight, dark: yellowThemeDark, label: 'Jaune' },
+    bw: { light: bwThemeLight, dark: bwThemeDark, label: 'Noir & Blanc' },
+}
+

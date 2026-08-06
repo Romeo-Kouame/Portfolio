@@ -34,11 +34,59 @@
     align-items:flex-start;
     justify-content: flex-start;
     width: 90%;
-    height: 140px;
+    min-height: 140px;
     padding: 1.5rem;
     border-radius: 20px;
     margin-bottom: 1.5rem;
     transition: background-color 200ms ease-in-out;
+}
+
+.education-field {
+    font-weight: 400 !important;
+    font-size: 1rem !important;
+    opacity: 0.9;
+}
+
+.education-extra {
+    font-family: var(--primaryFont);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+}
+
+.certifications-block {
+    width: 90%;
+    margin-top: 1rem;
+}
+
+.certifications-block h3 {
+    font-family: var(--primaryFont);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.certifications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.certification-item {
+    font-family: var(--primaryFont);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+}
+
+.certification-item a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.certification-item a:hover {
+    text-decoration: underline;
+}
+
+.certification-meta {
+    font-size: 0.85rem;
 }
 
 .educard-img {

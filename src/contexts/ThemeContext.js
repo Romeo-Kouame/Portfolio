@@ -1,16 +1,21 @@
 import React, { createContext, useState } from 'react'
 
-import { orangeThemeDark, orangeThemeLight } from '../theme/theme'
+import { themePalettes } from '../theme/theme'
+import { useSectionData } from '../hooks/useSectionData'
 
 export const ThemeContext = createContext()
+
+const defaultThemeConfig = { paletteName: 'orange' }
 
 function ThemeContextProvider(props) {
     const [themeMode, setThemeMode] = useState(
         localStorage.getItem('portfolio-theme-mode') === 'light' ? 'light' : 'dark'
     )
     const [drawerOpen, setDrawerOpen] = useState(false)
+    const themeConfig = useSectionData('theme', defaultThemeConfig)
 
-    const theme = themeMode === 'light' ? orangeThemeLight : orangeThemeDark
+    const palette = themePalettes[themeConfig?.paletteName] || themePalettes.orange
+    const theme = themeMode === 'light' ? palette.light : palette.dark
 
     const setHandleDrawer = () => {
         setDrawerOpen(!drawerOpen)

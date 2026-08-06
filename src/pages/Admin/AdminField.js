@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { uploadFile } from './adminApi';
+import { translateFrToEn } from './translate';
 
 function TextField({ label, value, onChange, multiline }) {
     const Tag = multiline ? 'textarea' : 'input';
@@ -18,6 +19,22 @@ function TextField({ label, value, onChange, multiline }) {
 function BilingualField({ label, value, onChange, multiline }) {
     const val = value || { fr: '', en: '' };
     const Tag = multiline ? 'textarea' : 'input';
+    const [translating, setTranslating] = useState(false);
+    const [translateError, setTranslateError] = useState('');
+
+    const handleTranslate = async () => {
+        setTranslating(true);
+        setTranslateError('');
+        try {
+            const translated = await translateFrToEn(val.fr);
+            onChange({ ...val, en: translated });
+        } catch (err) {
+            setTranslateError(err.message);
+        } finally {
+            setTranslating(false);
+        }
+    };
+
     return (
         <div className="admin-field admin-field--bilingual">
             <span>{label}</span>
@@ -39,6 +56,15 @@ function BilingualField({ label, value, onChange, multiline }) {
                     />
                 </label>
             </div>
+            <button
+                type="button"
+                className="admin-link-btn"
+                onClick={handleTranslate}
+                disabled={translating || !val.fr}
+            >
+                {translating ? 'Traduction...' : 'Traduire FR → EN'}
+            </button>
+            {translateError && <p className="admin-field--error">{translateError}</p>}
         </div>
     );
 }
@@ -135,6 +161,31 @@ function SelectField({ label, value, onChange, options }) {
     );
 }
 
+function MonthField({ label, value, onChange, allowPresent }) {
+    const isPresent = value === 'Present';
+    return (
+        <div className="admin-field">
+            <span>{label}</span>
+            <input
+                type="month"
+                value={isPresent ? '' : (value || '')}
+                onChange={(e) => onChange(e.target.value)}
+                disabled={isPresent}
+            />
+            {allowPresent && (
+                <label className="admin-field--checkbox">
+                    <input
+                        type="checkbox"
+                        checked={isPresent}
+                        onChange={(e) => onChange(e.target.checked ? 'Present' : '')}
+                    />
+                    En cours / Présent
+                </label>
+            )}
+        </div>
+    );
+}
+
 function TagsField({ label, value, onChange }) {
     const text = Array.isArray(value) ? value.join(', ') : '';
     return (
@@ -171,6 +222,8 @@ export default function AdminField({ field, value, onChange }) {
             return <TagsField label={field.label} value={value} onChange={onChange} />;
         case 'select':
             return <SelectField label={field.label} value={value} onChange={onChange} options={field.options} />;
+        case 'month':
+            return <MonthField label={field.label} value={value} onChange={onChange} allowPresent={field.allowPresent} />;
         case 'text':
         default:
             return <TextField label={field.label} value={value} onChange={onChange} />;

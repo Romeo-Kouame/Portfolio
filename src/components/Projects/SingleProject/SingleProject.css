@@ -104,6 +104,32 @@
 .project--lang > span {
     font-family: var(--primaryFont);
     font-weight: 500;
-    word-break: break-word; 
+    word-break: break-word;
     line-height: 100%;
+}
+
+.project-caseStudy--header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.project-caseStudy--header h3 {
+    font-family: var(--primaryFont);
+    font-size: 1.5rem;
+}
+
+.project-caseStudy--close {
+    font-size: 1.5rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.project-caseStudy p {
+    font-family: var(--primaryFont);
+    font-size: 0.95rem;
+    line-height: 150%;
+    margin-bottom: 0.8rem;
+    text-align: left;
 }

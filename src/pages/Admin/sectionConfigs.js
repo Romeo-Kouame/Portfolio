@@ -3,15 +3,31 @@
 import { headerData } from '../../data/headerData';
 import { aboutData } from '../../data/aboutData';
 import { contactInfoData } from '../../data/contactInfoData';
-import { skillsData } from '../../data/skillsData';
+import { skillsData, skillCategories } from '../../data/skillsData';
 import { experienceData } from '../../data/experienceData';
 import { educationData } from '../../data/educationData';
 import { projectsData } from '../../data/projectsData';
 import { servicesData } from '../../data/servicesData';
 import { languagesData } from '../../data/languagesData';
 import { hobbiesData } from '../../data/hobbiesData';
+import { languageLevels } from '../../data/languageLevels';
+import { certificationsData } from '../../data/certificationsData';
+import { themePalettes } from '../../theme/theme';
 
 export const sectionConfigs = {
+    theme: {
+        kind: 'object',
+        title: 'Couleurs du site',
+        fallback: { paletteName: 'orange' },
+        fields: [
+            {
+                key: 'paletteName',
+                label: 'Palette de couleurs',
+                type: 'select',
+                options: Object.entries(themePalettes).map(([key, val]) => ({ value: key, label: val.label })),
+            },
+        ],
+    },
     header: {
         kind: 'object',
         title: 'En-tête (Hero)',
@@ -89,8 +105,14 @@ export const sectionConfigs = {
         fields: [
             { key: 'name', label: 'Nom', type: 'text' },
             { key: 'iconUrl', label: 'Icône', type: 'image' },
+            {
+                key: 'category',
+                label: 'Catégorie',
+                type: 'select',
+                options: skillCategories.map((c) => ({ value: c, label: c })),
+            },
         ],
-        summarize: (item) => item.name,
+        summarize: (item) => `${item.name} (${item.category || 'Autre'})`,
     },
     experiences: {
         kind: 'list',
@@ -99,8 +121,13 @@ export const sectionConfigs = {
         fields: [
             { key: 'company', label: 'Entreprise', type: 'text' },
             { key: 'jobtitle', label: 'Poste', type: 'bilingual-text' },
-            { key: 'startYear', label: 'Début', type: 'text' },
-            { key: 'endYear', label: 'Fin (ou "Present")', type: 'text' },
+            { key: 'startYear', label: 'Début', type: 'month' },
+            { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
+            { key: 'context', label: 'Contexte (optionnel)', type: 'bilingual-textarea' },
+            { key: 'role', label: 'Rôle (optionnel)', type: 'bilingual-textarea' },
+            { key: 'responsibilities', label: 'Responsabilités (optionnel)', type: 'bilingual-textarea' },
+            { key: 'technologies', label: 'Technologies (optionnel)', type: 'tags' },
+            { key: 'results', label: 'Résultats (optionnel)', type: 'bilingual-textarea' },
         ],
         summarize: (item) => `${item.jobtitle?.fr || ''} — ${item.company} (${item.startYear}–${item.endYear})`,
     },
@@ -109,12 +136,15 @@ export const sectionConfigs = {
         title: 'Formations',
         fallback: educationData,
         fields: [
+            { key: 'diploma', label: 'Diplôme', type: 'bilingual-text' },
             { key: 'institution', label: 'Établissement', type: 'bilingual-text' },
-            { key: 'course', label: 'Formation suivie', type: 'bilingual-text' },
-            { key: 'startYear', label: 'Début', type: 'text' },
-            { key: 'endYear', label: 'Fin (ou "Present")', type: 'text' },
+            { key: 'field', label: 'Filière (optionnel)', type: 'bilingual-text' },
+            { key: 'level', label: 'Niveau (optionnel, ex: Bac+5)', type: 'bilingual-text' },
+            { key: 'specialization', label: 'Spécialisation (optionnel)', type: 'bilingual-text' },
+            { key: 'startYear', label: 'Début', type: 'month' },
+            { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
         ],
-        summarize: (item) => `${item.course?.fr || ''} — ${item.institution?.fr || ''} (${item.startYear}–${item.endYear})`,
+        summarize: (item) => `${item.diploma?.fr || item.course?.fr || ''} — ${item.institution?.fr || ''} (${item.startYear}–${item.endYear})`,
     },
     projects: {
         kind: 'list',
@@ -127,6 +157,11 @@ export const sectionConfigs = {
             { key: 'code', label: 'Lien code (GitHub...)', type: 'text' },
             { key: 'demo', label: 'Lien démo', type: 'text' },
             { key: 'imageUrl', label: 'Image', type: 'image' },
+            { key: 'problem', label: 'Problème (optionnel, fiche détaillée)', type: 'bilingual-textarea' },
+            { key: 'architecture', label: 'Architecture (optionnel)', type: 'bilingual-textarea' },
+            { key: 'solution', label: 'Solution (optionnel)', type: 'bilingual-textarea' },
+            { key: 'difficulties', label: 'Difficultés (optionnel)', type: 'bilingual-textarea' },
+            { key: 'result', label: 'Résultat (optionnel)', type: 'bilingual-textarea' },
         ],
         summarize: (item) => item.projectName,
     },
@@ -146,9 +181,14 @@ export const sectionConfigs = {
         fallback: languagesData,
         fields: [
             { key: 'name', label: 'Langue', type: 'bilingual-text' },
-            { key: 'level', label: 'Niveau', type: 'bilingual-text' },
+            {
+                key: 'level',
+                label: 'Niveau',
+                type: 'select',
+                options: languageLevels.map((l) => ({ value: l.value, label: l.fr })),
+            },
         ],
-        summarize: (item) => `${item.name?.fr || ''} — ${item.level?.fr || ''}`,
+        summarize: (item) => `${item.name?.fr || ''} — ${languageLevels.find((l) => l.value === item.level)?.fr || item.level || ''}`,
     },
     hobbies: {
         kind: 'list',
@@ -159,9 +199,22 @@ export const sectionConfigs = {
         ],
         summarize: (item) => item.label?.fr || '',
     },
+    certifications: {
+        kind: 'list',
+        title: 'Certifications',
+        fallback: certificationsData,
+        fields: [
+            { key: 'title', label: 'Titre', type: 'bilingual-text' },
+            { key: 'issuer', label: 'Organisme', type: 'text' },
+            { key: 'year', label: 'Année', type: 'text' },
+            { key: 'url', label: 'Lien (optionnel)', type: 'text' },
+        ],
+        summarize: (item) => `${item.title?.fr || ''}${item.issuer ? ' — ' + item.issuer : ''}`,
+    },
 };
 
 export const sectionOrder = [
+    'theme',
     'header',
     'about',
     'contactInfo',
@@ -170,6 +223,7 @@ export const sectionOrder = [
     'education',
     'languages',
     'hobbies',
+    'certifications',
     'projects',
     'services',
 ];

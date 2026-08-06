@@ -11,6 +11,8 @@ const SECTIONS = {
     services: 'list',
     languages: 'list',
     hobbies: 'list',
+    certifications: 'list',
+    theme: 'object',
 };
 
 function isValidSection(key) {

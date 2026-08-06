@@ -8,20 +8,8 @@ import { experienceData as experienceDataFallback } from '../../data/experienceD
 import { languagesData as languagesDataFallback } from '../../data/languagesData'
 import { hobbiesData as hobbiesDataFallback } from '../../data/hobbiesData'
 import { useSectionData } from '../../hooks/useSectionData'
-
-// Derived from experience entries at render time (never manually entered) so
-// it can't go stale when a new job is added via the admin.
-function computeYearsOfExperience(experiences) {
-    const years = (experiences || [])
-        .map((exp) => {
-            const match = String(exp.startYear).match(/\d{4}/);
-            return match ? parseInt(match[0], 10) : null;
-        })
-        .filter((y) => y !== null);
-    if (years.length === 0) return null;
-    const earliest = Math.min(...years);
-    return Math.max(1, new Date().getFullYear() - earliest);
-}
+import { computeYearsOfExperience, formatDuration } from '../../utils/experienceDuration'
+import { getLanguageLevelLabel } from '../../data/languageLevels'
 
 function About() {
 
@@ -48,7 +36,9 @@ function About() {
                         <div className="about-extra">
                             {yearsOfExperience && (
                                 <div className="about-stat">
-                                    <span className="about-stat--number" style={{color: theme.primary}}>{yearsOfExperience}+</span>
+                                    <span className="about-stat--number" style={{color: theme.primary}}>
+                                        {formatDuration(yearsOfExperience, language)}
+                                    </span>
                                     <span className="about-stat--label" style={{color: theme.tertiary80}}>{t.about.yearsExperienceSuffix}</span>
                                 </div>
                             )}
@@ -59,7 +49,7 @@ function About() {
                                     <ul className="about-list">
                                         {languages.map((lang) => (
                                             <li key={lang.id} style={{color: theme.tertiary80}}>
-                                                {lang.name?.[language]}{lang.level?.[language] ? ` — ${lang.level[language]}` : ''}
+                                                {lang.name?.[language]}{lang.level ? ` — ${getLanguageLevelLabel(lang.level, language)}` : ''}
                                             </li>
                                         ))}
                                     </ul>
