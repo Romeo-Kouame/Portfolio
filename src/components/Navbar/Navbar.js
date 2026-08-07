@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { NavHashLink as NavLink } from 'react-router-hash-link';
+import { motion, AnimatePresence } from 'framer-motion';
 import Fade from 'react-reveal/Fade';
 import { IoMenuSharp, IoHomeSharp } from 'react-icons/io5';
 import { HiDocumentText } from 'react-icons/hi';
@@ -184,25 +185,41 @@ function Navbar() {
                 </h1>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <button
+                    <motion.button
                         type='button'
                         className={classes.themeBtn}
                         onClick={toggleThemeMode}
                         aria-label={themeMode === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
                         title={themeMode === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                        whileHover={{ scale: 1.15 }}
+                        whileTap={{ scale: 0.9 }}
+                        style={{ overflow: 'hidden' }}
                     >
-                        {themeMode === 'dark' ? <FaSun /> : <FaMoon />}
-                    </button>
+                        <AnimatePresence mode='wait' initial={false}>
+                            <motion.span
+                                key={themeMode}
+                                initial={{ rotate: -90, opacity: 0 }}
+                                animate={{ rotate: 0, opacity: 1 }}
+                                exit={{ rotate: 90, opacity: 0 }}
+                                transition={{ duration: 0.25 }}
+                                style={{ display: 'flex' }}
+                            >
+                                {themeMode === 'dark' ? <FaSun /> : <FaMoon />}
+                            </motion.span>
+                        </AnimatePresence>
+                    </motion.button>
 
-                    <button
+                    <motion.button
                         type='button'
                         className={classes.langBtn}
                         onClick={toggleLanguage}
                         aria-label={t.language.switchTo}
                         title={t.language.switchTo}
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
                     >
                         {t.language.toggleLabel}
-                    </button>
+                    </motion.button>
 
                     <IoMenuSharp
                         className={classes.navMenu}

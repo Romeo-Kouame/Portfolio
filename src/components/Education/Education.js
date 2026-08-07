@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { FaGraduationCap } from 'react-icons/fa';
+import Zoom from 'react-reveal/Zoom';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
@@ -62,9 +63,11 @@ function Education() {
                         </div>
                     )}
                 </div>
-                <div className="education-image">
-                    <FaGraduationCap style={{ width: '100%', height: 'auto', color: theme.primary }} />
-                </div>
+                <Zoom>
+                    <div className="education-image">
+                        <FaGraduationCap style={{ width: '100%', height: 'auto', color: theme.primary }} />
+                    </div>
+                </Zoom>
             </div>
         </div>
     )

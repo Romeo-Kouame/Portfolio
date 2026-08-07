@@ -3,6 +3,7 @@ import { Snackbar, IconButton, SnackbarContent } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import isEmail from 'validator/lib/isEmail';
 import { makeStyles } from '@material-ui/core/styles';
+import { motion } from 'framer-motion';
 import {
     FaTwitter,
     FaLinkedinIn,
@@ -320,9 +321,13 @@ function Contacts() {
                             href={`mailto:${contactInfo.email}`}
                             className='personal-details'
                         >
-                            <div className={classes.detailsIcon}>
+                            <motion.div
+                                className={classes.detailsIcon}
+                                whileHover={{ scale: 1.12, rotate: -6 }}
+                                transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                            >
                                 <FiAtSign />
-                            </div>
+                            </motion.div>
                             <p style={{ color: theme.tertiary }}>
                                 {contactInfo.email}
                             </p>
@@ -331,17 +336,25 @@ function Contacts() {
                             href={`tel:${contactInfo.phone}`}
                             className='personal-details'
                         >
-                            <div className={classes.detailsIcon}>
+                            <motion.div
+                                className={classes.detailsIcon}
+                                whileHover={{ scale: 1.12, rotate: -6 }}
+                                transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                            >
                                 <FiPhone />
-                            </div>
+                            </motion.div>
                             <p style={{ color: theme.tertiary }}>
                                 {contactInfo.phone}
                             </p>
                         </a>
                         <div className='personal-details'>
-                            <div className={classes.detailsIcon}>
+                            <motion.div
+                                className={classes.detailsIcon}
+                                whileHover={{ scale: 1.12, rotate: -6 }}
+                                transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                            >
                                 <HiOutlineLocationMarker />
-                            </div>
+                            </motion.div>
                             <p style={{ color: theme.tertiary }}>
                                 {contactInfo.address[language]}
                             </p>
@@ -349,134 +362,173 @@ function Contacts() {
 
                         <div className='socialmedia-icons'>
                             {contactInfo.twitter && (
-                                <a
+                                <motion.a
                                     href={contactInfo.twitter}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaTwitter aria-label='Twitter' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.github && (
-                                <a
+                                <motion.a
                                     href={contactInfo.github}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaGithub aria-label='GitHub' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.linkedIn && (
-                                <a
+                                <motion.a
                                     href={contactInfo.linkedIn}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaLinkedinIn aria-label='LinkedIn' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.whatsapp && (
-                                <a
+                                <motion.a
                                     href={contactInfo.whatsapp}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaWhatsapp aria-label='WhatsApp' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.facebook && (
-                                <a
+                                <motion.a
                                     href={contactInfo.facebook}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaFacebookF aria-label='Facebook' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.instagram && (
-                                <a
+                                <motion.a
                                     href={contactInfo.instagram}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaInstagram aria-label='Instagram' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.medium && (
-                                <a
+                                <motion.a
                                     href={contactInfo.medium}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaMediumM aria-label='Medium' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.blogger && (
-                                <a
+                                <motion.a
                                     href={contactInfo.blogger}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaBloggerB aria-label='Blogger' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.youtube && (
-                                <a
+                                <motion.a
                                     href={contactInfo.youtube}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaYoutube aria-label='YouTube' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.reddit && (
-                                <a
+                                <motion.a
                                     href={contactInfo.reddit}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaRedditAlien aria-label='Reddit' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.stackOverflow && (
-                                <a
+                                <motion.a
                                     href={contactInfo.stackOverflow}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaStackOverflow aria-label='Stack Overflow' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.codepen && (
-                                <a
+                                <motion.a
                                     href={contactInfo.codepen}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaCodepen aria-label='CodePen' />
-                                </a>
+                                </motion.a>
                             )}
                             {contactInfo.gitlab && (
-                                <a
+                                <motion.a
                                     href={contactInfo.gitlab}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
+                                    whileHover={{ scale: 1.15, rotate: 6 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                                 >
                                     <FaGitlab aria-label='GitLab' />
-                                </a>
+                                </motion.a>
                             )}
                         </div>
                     </div>
