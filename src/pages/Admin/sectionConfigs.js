@@ -3,7 +3,7 @@
 import { headerData } from '../../data/headerData';
 import { aboutData } from '../../data/aboutData';
 import { contactInfoData } from '../../data/contactInfoData';
-import { skillsData, skillCategories } from '../../data/skillsData';
+import { skillsData } from '../../data/skillsData';
 import { experienceData } from '../../data/experienceData';
 import { educationData } from '../../data/educationData';
 import { projectsData } from '../../data/projectsData';
@@ -105,14 +105,8 @@ export const sectionConfigs = {
         fields: [
             { key: 'name', label: 'Nom', type: 'text' },
             { key: 'iconUrl', label: 'Icône', type: 'image' },
-            {
-                key: 'category',
-                label: 'Catégorie',
-                type: 'select',
-                options: skillCategories.map((c) => ({ value: c, label: c })),
-            },
         ],
-        summarize: (item) => `${item.name} (${item.category || 'Autre'})`,
+        summarize: (item) => item.name,
     },
     experiences: {
         kind: 'list',
