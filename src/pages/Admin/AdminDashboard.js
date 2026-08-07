@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchAllContent, logout } from './adminApi';
+import { fetchAllContent, fetchVisitCount, logout } from './adminApi';
 import { sectionConfigs, sectionOrder } from './sectionConfigs';
 import ObjectEditor from './ObjectEditor';
 import ListEditor from './ListEditor';
@@ -9,11 +9,13 @@ export default function AdminDashboard({ onLoggedOut }) {
     const [content, setContent] = useState(null);
     const [error, setError] = useState('');
     const [activeSection, setActiveSection] = useState(sectionOrder[0]);
+    const [visitCount, setVisitCount] = useState(null);
 
     useEffect(() => {
         fetchAllContent()
             .then(setContent)
             .catch((err) => setError(err.message));
+        fetchVisitCount().then(setVisitCount);
     }, []);
 
     const handleLogout = async () => {
@@ -46,9 +48,16 @@ export default function AdminDashboard({ onLoggedOut }) {
         <div className="admin-shell">
             <header className="admin-header">
                 <h1>Back-office — Roméo Kouamé</h1>
-                <button type="button" className="admin-link-btn" onClick={handleLogout}>
-                    Se déconnecter
-                </button>
+                <div className="admin-header--actions">
+                    {visitCount !== null && (
+                        <span className="admin-visit-count" title="Visites (~1 par visiteur et par jour)">
+                            👁 {visitCount} visite{visitCount > 1 ? 's' : ''}
+                        </span>
+                    )}
+                    <button type="button" className="admin-link-btn" onClick={handleLogout}>
+                        Se déconnecter
+                    </button>
+                </div>
             </header>
             <div className="admin-body">
                 <nav className="admin-nav">

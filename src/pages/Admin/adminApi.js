@@ -51,6 +51,13 @@ export async function saveSection(section, data) {
     return true;
 }
 
+export async function fetchVisitCount() {
+    const res = await fetch('/api/visit');
+    const json = await parseJsonSafe(res);
+    if (!res.ok) return null;
+    return json.visitCount;
+}
+
 export async function uploadFile(file) {
     const res = await fetch('/api/upload', {
         method: 'POST',

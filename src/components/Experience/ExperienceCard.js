@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
+import { IoChevronDown } from 'react-icons/io5';
 import Fade from 'react-reveal/Fade';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
@@ -57,6 +58,7 @@ function ExperienceCard({id, company, jobtitle, startYear, endYear, context, rol
                                 onClick={() => setExpanded((prev) => !prev)}
                             >
                                 {expanded ? t.experience.hideDetails : t.experience.showDetails}
+                                <IoChevronDown className={expanded ? 'experience-details--toggle-open' : ''} />
                             </button>
 
                             {expanded && (

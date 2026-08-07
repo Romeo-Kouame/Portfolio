@@ -10,10 +10,31 @@ import { skillsData as skillsDataFallback, skillCategories } from '../../data/sk
 import { skillsImage } from '../../utils/skillsImage'
 import { useSectionData } from '../../hooks/useSectionData'
 
+// Skills saved via the admin before the category field existed have no
+// `category` at all — infer one from the name so they don't all collapse
+// into a single undifferentiated "Autre" group.
+const KNOWN_SKILL_CATEGORIES = {
+    laravel: 'Backend',
+    php: 'Backend',
+    django: 'Backend',
+    python: 'Data & IA',
+    react: 'Frontend',
+    angular: 'Frontend',
+    javascript: 'Frontend',
+    mysql: 'Database',
+    postgresql: 'Database',
+    git: 'DevOps/Cloud',
+};
+
+function categoryForSkill(skill) {
+    if (skill.category && skillCategories.includes(skill.category)) return skill.category;
+    return KNOWN_SKILL_CATEGORIES[skill.name.toLowerCase()] || 'Autre';
+}
+
 function groupByCategory(skills) {
     const groups = {};
     for (const skill of skills) {
-        const category = skill.category || 'Autre';
+        const category = categoryForSkill(skill);
         if (!groups[category]) groups[category] = [];
         groups[category].push(skill);
     }

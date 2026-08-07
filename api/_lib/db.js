@@ -47,4 +47,25 @@ async function setSection(sectionKey, data) {
     `;
 }
 
-module.exports = { getSql, ensureSchema, getSection, setSection };
+// Atomic increment so concurrent visits never lose a count to a race between
+// two read-then-write requests.
+async function incrementVisitCount() {
+    const sql = getSql();
+    await ensureSchema();
+    const rows = await sql`
+        INSERT INTO content_sections (section_key, data, updated_at)
+        VALUES ('stats', jsonb_build_object('visitCount', 1), now())
+        ON CONFLICT (section_key)
+        DO UPDATE SET
+            data = jsonb_set(
+                content_sections.data,
+                '{visitCount}',
+                to_jsonb(COALESCE((content_sections.data->>'visitCount')::int, 0) + 1)
+            ),
+            updated_at = now()
+        RETURNING data
+    `;
+    return rows[0].data;
+}
+
+module.exports = { getSql, ensureSchema, getSection, setSection, incrementVisitCount };
