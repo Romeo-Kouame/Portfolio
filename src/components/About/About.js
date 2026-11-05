@@ -24,16 +24,17 @@ function About() {
         <div className="about" id="about" style={{backgroundColor: theme.secondary}}>
             <div className="line-styling">
               <div className="style-circle" style={{backgroundColor: theme.primary}}></div>
-              <div className="style-circle" style={{backgroundColor: theme.primary}}></div>
               <div className="style-line" style={{backgroundColor: theme.primary}}></div>
+              <div className="style-circle" style={{backgroundColor: theme.primary}}></div>
             </div>
             <div className="about-body">
                 <div className="about-description">
+                    <span className="about--eyebrow" style={{ color: theme.tertiary }}>{`// à propos`}</span>
                     <h2 style={{color: theme.primary}}>{aboutData.title[language]}</h2>
                     <p style={{color:theme.tertiary80}}>{aboutData.description1[language]}<br/><br/>{aboutData.description2[language]}</p>
 
                     {(yearsOfExperience || (languages && languages.length > 0) || (hobbies && hobbies.length > 0)) && (
-                        <div className="about-extra">
+                        <div className="about-extra" style={{ borderTopColor: theme.primary30 }}>
                             {yearsOfExperience && (
                                 <div className="about-stat">
                                     <span className="about-stat--number" style={{color: theme.primary}}>

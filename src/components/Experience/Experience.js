@@ -1,6 +1,4 @@
 import React,{useContext} from 'react';
-import { FaBriefcase } from 'react-icons/fa';
-import Zoom from 'react-reveal/Zoom';
 import Fade from 'react-reveal/Fade';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
@@ -21,11 +19,7 @@ function Experience() {
     return (
         <div className="experience" id="experience" style={{backgroundColor: theme.secondary}}>
             <div className="experience-header">
-                <Zoom>
-                    <div className="experience-header--icon">
-                        <FaBriefcase style={{ color: theme.primary, width: '100%', height: '100%' }} />
-                    </div>
-                </Zoom>
+                <span className="experience--eyebrow" style={{ color: theme.tertiary }}>{`// parcours professionnel`}</span>
                 <h1 style={{color:theme.primary}}>{t.experience.title}</h1>
             </div>
 

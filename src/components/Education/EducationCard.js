@@ -22,11 +22,14 @@ function EducationCard({ id, institution, diploma, field, level, specialization,
     const title = diploma?.[language] || course?.[language] || '';
     const hasExtra = Boolean(level?.[language] || specialization?.[language]);
 
-    const useStyles = makeStyles((t) => ({
-        educationCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
+    const useStyles = makeStyles(() => ({
+        educationCard: {
+            backgroundColor: theme.secondary70 || theme.secondary,
+            borderColor: theme.primary30,
+            '&:hover': {
+                backgroundColor: theme.secondary50 || theme.secondary,
+                borderColor: theme.primary50,
+                boxShadow: `0 6px 24px ${theme.primary30}`,
             },
         },
     }));
@@ -36,7 +39,7 @@ function EducationCard({ id, institution, diploma, field, level, specialization,
     return (
         <Fade bottom>
             <div key={id} className={`education-card ${classes.educationCard}`} >
-                <div className="educard-img" style={{backgroundColor: theme.primary}}>
+                <div className="educard-img" style={{ backgroundColor: theme.primary30, border: `1px solid ${theme.primary50}` }}>
                     <img src={theme.type === 'light' ? eduImgBlack : eduImgWhite} alt="" />
                 </div>
                 <div className="education-details">

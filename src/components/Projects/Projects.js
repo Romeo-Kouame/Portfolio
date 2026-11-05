@@ -52,6 +52,7 @@ function Projects() {
             {projectsData.length > 0 && (
                 <div className="projects" id="projects" style={{backgroundColor: theme.secondary}}>
                     <div className="projects--header">
+                        <span className="projects--eyebrow" style={{ color: theme.tertiary }}>{`// portfolio`}</span>
                         <h1 style={{color: theme.primary}}>{t.projects.title}</h1>
                     </div>
                     <div className="projects--body">

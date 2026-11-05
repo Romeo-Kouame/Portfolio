@@ -353,11 +353,56 @@ export const yellowThemeDark = {
     contactsimg: contactsYellow
 }
 
+// === SIGNAL THEME — bleu premium, style Linear/Vercel ===
+export const signalThemeLight = {
+    type: 'light',
+    primary: '#3B62FF',
+    primary400: '#5577FF',
+    primary600: '#2448F0',
+    primary80: '#3B62FFcc',
+    primary50: '#3B62FF80',
+    primary30: '#3B62FF4d',
+    secondary: '#FAFAF8',
+    secondary70: '#FAFAF8b3',
+    secondary50: '#FAFAF880',
+    tertiary: '#0A0A0C',
+    tertiary80: '#0A0A0Ccc',
+    tertiary70: '#0A0A0Cb3',
+    tertiary50: '#0A0A0C80',
+    aboutimg1: blueThemeboy,
+    aboutimg2: blueThemegirl,
+    eduimg: eduBlue,
+    expimg: expBlue,
+    contactsimg: contactsBlue
+}
+export const signalThemeDark = {
+    type: 'dark',
+    primary: '#3B62FF',
+    primary400: '#1C2B66',
+    primary600: '#2448F0',
+    primary80: '#3B62FFcc',
+    primary50: '#3B62FF4d',
+    primary30: '#3B62FF26',
+    secondary: '#0A0A0C',
+    secondary70: '#111214',
+    secondary50: '#17181B',
+    tertiary: '#FAFAF8',
+    tertiary80: '#FAFAF8cc',
+    tertiary70: '#8A8D93',
+    tertiary50: '#5C5F65',
+    aboutimg1: blueThemeboy,
+    aboutimg2: blueThemegirl,
+    eduimg: eduBlue,
+    expimg: expBlue,
+    contactsimg: contactsBlue
+}
+
 // Named palettes for the admin's color picker — pairs an already-tuned
 // light/dark variant so a chosen palette always has legible text in both modes.
 export const themePalettes = {
+    signal: { light: signalThemeLight, dark: signalThemeDark, label: 'Signal (Bleu)' },
     orange: { light: orangeThemeLight, dark: orangeThemeDark, label: 'Orange' },
-    blue: { light: blueThemeLight, dark: blueThemeDark, label: 'Bleu' },
+    blue: { light: blueThemeLight, dark: blueThemeDark, label: 'Bleu classique' },
     green: { light: greenThemeLight, dark: greenThemeDark, label: 'Vert' },
     red: { light: redThemeLight, dark: redThemeDark, label: 'Rouge' },
     purple: { light: purpleThemeLight, dark: purpleThemeDark, label: 'Violet' },

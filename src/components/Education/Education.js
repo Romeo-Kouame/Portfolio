@@ -23,6 +23,7 @@ function Education() {
 
             <div className="education-body">
                 <div className="education-description">
+                <span className="education--eyebrow" style={{ color: theme.tertiary }}>{`// formation`}</span>
                 <h1 style={{color:theme.primary}}>{t.education.title}</h1>
                     {educationData.map(edu => (
                         <EducationCard

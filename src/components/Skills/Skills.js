@@ -17,13 +17,15 @@ function Skills() {
     const skillsData = useSectionData('skills', skillsDataFallback);
 
     const skillBoxStyle = {
-        backgroundColor: theme.secondary,
-        boxShadow: `0px 0px 30px ${theme.primary30}`
+        backgroundColor: theme.secondary70 || theme.secondary,
+        borderColor: theme.primary30,
+        boxShadow: `0 2px 12px ${theme.primary30}`,
     }
 
     return (
-        <div className="skills" style={{backgroundColor: theme.secondary}}>
+        <div className="skills" id="skills" style={{backgroundColor: theme.secondary}}>
             <div className="skillsHeader">
+                <span className="skills--eyebrow" style={{ color: theme.tertiary }}>{`// stack technique`}</span>
                 <h2 style={{color: theme.primary}}>{t.skills.title}</h2>
             </div>
             <div className="skillsContainer">

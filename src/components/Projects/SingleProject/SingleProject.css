@@ -1,135 +1,139 @@
 .singleProject {
-    box-shadow: 4px 4px 8px rgba(36, 3, 3, 0.2);
-    width: 304px;
-    height: 360px;
-    border-radius: 10px;
+    width: 100%;
+    border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 1.4rem 2rem;
+    padding: 1.5rem;
     position: relative;
     cursor: pointer;
     overflow: hidden;
+    border: 1px solid;
+    transition: transform 240ms ease-out, box-shadow 240ms ease-out, border-color 240ms ease-out;
 }
 
+.singleProject:hover {
+    transform: translateY(-5px);
+}
+
+/* Image du projet */
 .projectContent {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+}
+
+.singleProject--img-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: rgba(59, 98, 255, 0.05);
+    display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+}
+
+.singleProject--img-wrapper img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease-out;
+}
+
+.singleProject:hover .singleProject--img-wrapper img {
+    transform: scale(1.04);
+}
+
+/* Info zone */
+.singleProject--info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
 }
 
 .projectContent > h2 {
-    font-family: var(--primaryFont);
+    font-family: var(--font-heading);
     font-style: normal;
-    font-weight: 600;
-    font-size: 1.525rem;
-    line-height: 110%;
-    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
 }
 
-.projectContent > img {
-    width: 100%;
-    height: 60%;
-    transition: opacity 0.7s 0.3s;
+/* Tags */
+.project--lang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
 }
 
-.singleProject:hover img{
-    opacity: 0;
+.project--lang > span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    border: 1px solid;
+    white-space: nowrap;
 }
 
+/* Description */
+.project--desc {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    opacity: 0.75;
+}
+
+/* Boutons showcase */
 .project--showcaseBtn {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
 }
 
 .project--showcaseBtn > a {
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.5s 0.3s;
+    transition: transform 0.2s;
 }
 
-.singleProject:hover .project--showcaseBtn a:nth-child(2) {
-    transform: translateX(-140px) scale(1.1) !important;
-}
-
-
-.singleProject .project--desc{
-    position: absolute;
-    width: 95%;
-    height: 160px;
-    left: 0;
-    top: 0;
-    transform: translate(-110%,40%);
-    padding: 15px;
-    border-radius: 0 20px 20px 0;
-    transition: transform 0.9s;
-    line-height: 110%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: justify;
-    font-family: var(--primaryFont);
-}
-  
-.singleProject:hover .project--desc{
-    transform: translate(-2%,40%);
-}
-  
-.singleProject .project--lang{
-    position: absolute;
-    bottom: 20px;
-    right: 0;
-    width: 140px;
-    font-size: 0.8rem;
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-direction: column;
-    border-radius: 10px 0 0 10px;
-    transform: translateX(100%);
-    transition: transform 0.5s 0.3s;
-    padding: 0.825rem;
-}
-  
-.singleProject:hover .project--lang{
-    transform: translateX(0);
-}
-
-.project--lang > span {
-    font-family: var(--primaryFont);
-    font-weight: 500;
-    word-break: break-word;
-    line-height: 100%;
-}
-
+/* Case study modal */
 .project-caseStudy--header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(100, 100, 120, 0.15);
 }
 
 .project-caseStudy--header h3 {
-    font-family: var(--primaryFont);
-    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
 }
 
 .project-caseStudy--close {
     font-size: 1.5rem;
     cursor: pointer;
     flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+.project-caseStudy--close:hover {
+    opacity: 1;
 }
 
 .project-caseStudy p {
-    font-family: var(--primaryFont);
+    font-family: var(--font-body);
     font-size: 0.95rem;
-    line-height: 150%;
-    margin-bottom: 0.8rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
     text-align: left;
 }

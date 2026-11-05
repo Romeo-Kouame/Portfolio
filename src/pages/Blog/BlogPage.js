@@ -1,9 +1,8 @@
 import React, { useContext, useState } from 'react'
 import { Helmet } from 'react-helmet'
-import { Grid } from '@material-ui/core'
 import { Link } from 'react-router-dom'
 import { makeStyles } from '@material-ui/core/styles';
-import { AiOutlineHome } from "react-icons/ai";
+import { AiOutlineArrowLeft } from "react-icons/ai";
 
 import './BlogPage.css'
 import { SingleBlog } from '../../components'
@@ -21,47 +20,50 @@ function BlogPage() {
         return content.toLowerCase().includes(search.toLowerCase())
     })
 
-
     const useStyles = makeStyles((t) => ({
         search : {
             color: theme.tertiary, 
-            width: '40%',
+            width: '100%',
+            maxWidth: '460px',
             height: '2.75rem',
             outline: 'none',
-            border: 'none',
-            borderRadius: '20px',
-            padding: '0.95rem 1rem',
-            fontFamily: "'Noto Sans TC', sans-serif",
-            fontWeight: 500,
+            border: `1px solid ${theme.primary30}`,
+            borderRadius: 'var(--radius-sm)',
+            padding: '0.75rem 1rem',
+            fontFamily: "var(--font-body)",
+            fontWeight: 400,
             fontSize: '0.9rem',  
-            backgroundColor: theme.secondary, 
-            boxShadow: theme.type === 'dark' ? 'inset 3px 3px 6px #ffffff10, inset -3px -3px 6px #00000060' : 'inset 3px 3px 6px #ffffffbd, inset -3px -3px 6px #00000030',
+            backgroundColor: theme.secondary70, 
+            transition: 'border-color 200ms ease',
+            "&:focus": {
+                borderColor: theme.primary,
+            },
             "&::placeholder": {
                 color: theme.tertiary80, 
-            },
-            [t.breakpoints.down('sm')]: {
-                width:'350px',
+                opacity: 0.6,
             },
         },
         home: {
-            color: theme.secondary,
+            color: theme.tertiary,
             position: 'absolute',
             top: 25,
             left: 25,
-            padding: '7px',
-            borderRadius: '50%',
-            boxSizing: 'content-box',
-            fontSize: '2rem',
+            width: '40px',
+            height: '40px',
+            padding: '8px',
+            borderRadius: 'var(--radius-sm)',
+            border: `1px solid ${theme.primary30}`,
+            backgroundColor: theme.secondary70,
             cursor: 'pointer',
-            boxShadow: theme.type === 'dark' ? '3px 3px 6px #ffffff40, -3px -3px 6px #00000050' : '3px 3px 6px #ffffff40, -3px -3px 6px #00000050',
-            transition: 'all 0.3s ease-in-out',
-            "&:hover": 
-            {
-                color: theme.tertiary,
-                transform: 'scale(1.1)',
+            transition: 'all 0.2s ease',
+            "&:hover": {
+                borderColor: theme.primary50,
+                color: theme.primary,
+                transform: 'translateX(-2px)',
             },
             [t.breakpoints.down('sm')]: {
-                fontSize: '1.8rem',
+                top: 15,
+                left: 15,
             },
         },
     }));
@@ -73,18 +75,19 @@ function BlogPage() {
             <Helmet>
                 <title>{headerData.name} | Blog</title>
             </Helmet>
-            <div className="blogPage--header" style={{backgroundColor: theme.primary}}>
+            <div className="blogPage--header" style={{backgroundColor: theme.secondary, borderBottomColor: theme.primary30}}>
                 <Link to="/">
-                    <AiOutlineHome className={classes.home}/>
+                    <AiOutlineArrowLeft className={classes.home} aria-label="Retour" />
                 </Link>
-                <h1 style={{color: theme.secondary}}>Blogs</h1>
+                <span className="blogPage--eyebrow" style={{ color: theme.tertiary }}>{`// articles`}</span>
+                <h1 style={{color: theme.primary}}>Blog</h1>
             </div>
             <div className="blogPage--container">
                 <div className="blog--search">
-                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Seach blog..." className={classes.search}/>
+                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un article..." className={classes.search}/>
                 </div>
                 <div className="blogs--container">
-                    <Grid className="blog-grid" container direction="row" alignItems="center" justifyContent="center">
+                    <div className="blog-grid">
                         {filteredArticles.reverse().map(blog => (
                             <SingleBlog 
                                 theme={theme}
@@ -97,7 +100,7 @@ function BlogPage() {
                                 id={blog.id}
                             />
                         ))}
-                    </Grid>
+                    </div>
                 </div>
             </div>
         </div>

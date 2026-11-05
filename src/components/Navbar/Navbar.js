@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { NavHashLink as NavLink } from 'react-router-hash-link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Fade from 'react-reveal/Fade';
@@ -23,6 +23,13 @@ function Navbar() {
     const headerData = useSectionData('header', headerDataFallback);
 
     const [open, setOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 60);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const handleDrawerOpen = () => {
         setOpen(true);
@@ -178,9 +185,15 @@ function Navbar() {
     };
 
     return (
-        <div className='navbar'>
+        <div className={`navbar${scrolled ? ' scrolled' : ''}`}>
             <div className='navbar--container'>
-                <h1 style={{ color: theme.secondary }}>
+                <h1 style={{ color: theme.tertiary }}>
+                    <span
+                        className='navbar--logo-initials'
+                        style={{ backgroundColor: theme.primary, color: theme.secondary }}
+                    >
+                        RK
+                    </span>
                     {shortname(headerData.name)}
                 </h1>
 

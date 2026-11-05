@@ -1,5 +1,5 @@
 import React,{useContext} from 'react';
-import Fade from 'react-reveal/Fade';
+import { motion } from 'framer-motion';
 import { BsGearFill } from 'react-icons/bs';
 
 import { ThemeContext } from '../../../contexts/ThemeContext';
@@ -11,18 +11,29 @@ function SingleService({id, title, icon, iconUrl}) {
 
     const { theme } = useContext(ThemeContext);
     return (
-        <Fade bottom>
-            <div key={id} className="single-service" style={{backgroundColor:theme.primary400}}>
-                <div className="service-content"  style={{color:theme.tertiary}}>
-                    {iconUrl ? (
-                        <img src={iconUrl} alt="" className="service-icon-img" />
-                    ) : (
-                        <i className="service-icon">{icon || <BsGearFill />}</i>
-                    )}
-                    <h4  style={{color:theme.tertiary}}>{title}</h4>
-                </div>
+        <motion.div
+            key={id}
+            className="single-service"
+            style={{
+                backgroundColor: theme.secondary70,
+                borderColor: theme.primary30,
+                color: theme.tertiary,
+            }}
+            whileHover={{ borderColor: theme.primary50 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
+            <div className="service-content" style={{color: theme.tertiary}}>
+                {iconUrl ? (
+                    <img src={iconUrl} alt="" className="service-icon-img" />
+                ) : (
+                    <i className="service-icon">{icon || <BsGearFill />}</i>
+                )}
+                <h4 style={{color: theme.tertiary}}>{title}</h4>
             </div>
-        </Fade>
+        </motion.div>
     )
 }
 

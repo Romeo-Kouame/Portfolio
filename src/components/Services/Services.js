@@ -19,6 +19,7 @@ function Services() {
             {servicesData.length > 0 && (
                 <div className="services" id="services" style={{backgroundColor:theme.secondary}}>
                     <div className="services-header">
+                        <span className="services--eyebrow" style={{ color: theme.tertiary }}>{`// expertises`}</span>
                         <h1 style={{color: theme.primary}}>{t.services.title}</h1>
                     </div>
                     <div className="services-body">

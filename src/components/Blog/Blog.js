@@ -1,40 +1,28 @@
-import React,{ useContext} from 'react';
-import { Link } from 'react-router-dom'
+import React, { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { makeStyles } from '@material-ui/core/styles';
 import { HiArrowRight } from "react-icons/hi";
 
 import './Blog.css';
 import { ThemeContext } from '../../contexts/ThemeContext';
-import { blogData } from '../../data/blogData'
+import { blogData } from '../../data/blogData';
 import SingleBlog from './SingleBlog/SingleBlog';
 
-
 function Blog() {
-
     const { theme } = useContext(ThemeContext);
 
     const useStyles = makeStyles(() => ({
-        viewAllBtn : {
-            color: theme.tertiary, 
+        viewAllBtn: {
+            color: '#FFFFFF',
             backgroundColor: theme.primary,
+            borderColor: theme.primary,
             "&:hover": {
-                color: theme.secondary, 
-                backgroundColor: theme.primary,
+                backgroundColor: theme.primary80 || theme.primary,
             }
         },
-        viewArr : {
-            color: theme.tertiary, 
-            backgroundColor: theme.secondary70,
-            width: '40px',
-            height: '40px',
-            padding: '0.5rem',
-            fontSize: '1.05rem',
-            borderRadius: '50%',
-            cursor: 'pointer',
-            "&:hover": {
-                color: theme.tertiary, 
-                backgroundColor: theme.secondary,
-            }
+        viewArr: {
+            fontSize: '1rem',
+            transition: 'transform 200ms ease',
         },
     }));
 
@@ -43,9 +31,10 @@ function Blog() {
     return (
         <>
             {blogData.length > 0 && (
-                <div className="blog" id="blog" style={{backgroundColor: theme.secondary}}>
+                <div className="blog" id="blog" style={{ backgroundColor: theme.secondary }}>
                     <div className="blog--header">
-                        <h1 style={{color: theme.primary}}>Blog</h1>
+                        <span className="blog--eyebrow" style={{ color: theme.tertiary }}>{`// articles récents`}</span>
+                        <h1 style={{ color: theme.primary }}>Blog</h1>
                     </div>
                     <div className="blog--body">
                         <div className="blog--bodyContainer">
@@ -67,7 +56,7 @@ function Blog() {
                             <div className="blog--viewAll">
                                 <Link to="/blog">
                                     <button className={classes.viewAllBtn}>
-                                        View All
+                                        <span>Voir tous les articles</span>
                                         <HiArrowRight className={classes.viewArr} />
                                     </button>
                                 </Link>
@@ -76,9 +65,8 @@ function Blog() {
                     </div>
                 </div>
             )}
-
         </>
-    )
+    );
 }
 
-export default Blog
+export default Blog;

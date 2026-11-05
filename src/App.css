@@ -1,6 +1,9 @@
 :root {
-    --primaryFont: 'Poppins', sans-serif;
-    /* --primaryFont: 'Montserrat', sans-serif; */
-    /* --primaryFont: 'Raleway', sans-serif; */
+    /* Primary font — heritage variable conservée pour compatibilité avec les composants qui l'utilisent */
+    --primaryFont: 'Space Grotesk', 'Poppins', sans-serif;
 }
 
+/* Application shell */
+.app {
+    min-height: 100vh;
+}

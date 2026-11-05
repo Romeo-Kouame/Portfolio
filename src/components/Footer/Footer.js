@@ -7,30 +7,32 @@ import { useSectionData } from '../../hooks/useSectionData'
 
 function Footer() {
 
-    const shortname = (name) => {
-        if(name.length > 10) {
-            return name.split(" ")[0]
-        } else {
-            return name
-        }
-    }
-
-    const { theme }  = useContext(ThemeContext)
+    const { theme } = useContext(ThemeContext)
     const { t } = useContext(LanguageContext)
     const headerData = useSectionData('header', headerDataFallback)
 
+    const year = new Date().getFullYear()
+
     return (
-        <div className="footer" style={{backgroundColor: theme.secondary}}>
-            <p style={{color: theme.tertiary}}>
-                {t.footer.madeWith}
-                <span style={{color: theme.primary, margin: '0 0.5rem -1rem 0.5rem'}}>
-                    ❤
+        <div
+            className="footer"
+            style={{
+                backgroundColor: theme.secondary,
+                borderColor: theme.primary30,
+            }}
+        >
+            <div className="footer--content">
+                <p style={{ color: theme.tertiary }}>
+                    {t.footer.madeWith}
+                    <span style={{ color: theme.primary, margin: '0 0.4rem' }}>♥</span>
+                    {t.footer.by} {headerData.name}
+                </p>
+                <span className="footer--mono" style={{ color: theme.tertiary }}>
+                    © {year} — Tous droits réservés
                 </span>
-                 {t.footer.by} {shortname(headerData.name)}
-            </p>
+            </div>
         </div>
     )
 }
 
 export default Footer
-

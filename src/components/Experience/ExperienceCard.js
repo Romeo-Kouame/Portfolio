@@ -25,11 +25,14 @@ function ExperienceCard({id, company, jobtitle, startYear, endYear, context, rol
         (technologies && technologies.length > 0) || results?.[language]
     );
 
-    const useStyles = makeStyles((t) => ({
-        experienceCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
+    const useStyles = makeStyles(() => ({
+        experienceCard: {
+            backgroundColor: theme.secondary70 || theme.secondary,
+            borderColor: theme.primary30,
+            '&:hover': {
+                backgroundColor: theme.secondary50 || theme.secondary,
+                borderColor: theme.primary50,
+                boxShadow: `0 6px 24px ${theme.primary30}`,
             },
         },
     }));
@@ -39,7 +42,7 @@ function ExperienceCard({id, company, jobtitle, startYear, endYear, context, rol
 
     return (
             <div key={id} className={`experience-card ${classes.experienceCard} ${hasDetails ? 'experience-card--expandable' : ''}`}>
-                <div className="expcard-img" style={{backgroundColor: theme.primary}}>
+                <div className="expcard-img" style={{ backgroundColor: theme.primary30, border: `1px solid ${theme.primary50}` }}>
                     <img src={theme.type === 'light' ? expImgBlack : expImgWhite} alt="" />
                 </div>
                 <div className="experience-details">

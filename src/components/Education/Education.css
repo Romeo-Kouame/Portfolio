@@ -8,13 +8,12 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    color: hsla(117, 56%, 49%, 0.702);
 }
 
 .education-description {
     width: 100%;
     flex: 0.65;
-    padding: 2rem;
+    padding: 5rem 2rem 4rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -22,45 +21,65 @@
     margin-left: 7%;
 }
 
-.education-description > h1{
-    font-size: 3.5rem;
-    font-family: var(--primaryFont);
+.education--eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.education-description > h1 {
+    font-size: 2.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.025em;
     margin-bottom: 2rem;
 }
 
 .education-card {
     display: flex;
     flex-direction: row;
-    align-items:flex-start;
+    align-items: flex-start;
     justify-content: flex-start;
     width: 90%;
-    min-height: 140px;
-    padding: 1.5rem;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    transition: background-color 200ms ease-in-out;
+    min-height: 110px;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.2rem;
+    transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    border: 1px solid;
 }
 
 .education-field {
     font-weight: 400 !important;
-    font-size: 1rem !important;
-    opacity: 0.9;
+    font-size: 0.9rem !important;
+    opacity: 0.75;
+    font-family: var(--font-body) !important;
 }
 
 .education-extra {
-    font-family: var(--primaryFont);
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     margin-top: 0.4rem;
+    opacity: 0.6;
 }
 
 .certifications-block {
     width: 90%;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid;
 }
 
 .certifications-block h3 {
-    font-family: var(--primaryFont);
-    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     margin-bottom: 1rem;
 }
 
@@ -71,9 +90,10 @@
 }
 
 .certification-item {
-    font-family: var(--primaryFont);
-    font-size: 0.95rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
     margin-bottom: 0.6rem;
+    line-height: 1.5;
 }
 
 .certification-item a {
@@ -86,13 +106,15 @@
 }
 
 .certification-meta {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    opacity: 0.6;
 }
 
 .educard-img {
-    border-radius: 50%;
-    width: 55px;
-    height: 55px;
+    border-radius: 10px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,50 +122,46 @@
 }
 
 .educard-img > img {
-    width: 40px;
+    width: 30px;
 }
 
-.education-details{
-    margin-left: 0.6rem;
+.education-details {
+    margin-left: 0.75rem;
 }
 
 .education-details > h6 {
-    font-family: var(--primaryFont);
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    opacity: 0.6;
+    letter-spacing: 0.03em;
 }
 
 .education-details > h4 {
-    font-family: var(--primaryFont);
-    font-size: 1.225rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
 }
 
 .education-details > h5 {
-    font-family: var(--primaryFont);
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.75;
 }
 
 .education-image {
     box-sizing: border-box;
-    padding: 1rem;
+    padding: 2rem;
     flex: 0.35;
-    margin-top: 1rem;
     pointer-events: none;
 }
 
 .education-image > img {
     width: 100%;
 }
-
-
-
-@media (min-width: 992px) and (max-width: 1380px) {
-
-}
-
 
 @media screen and (max-width: 992px) {
     .education {
@@ -155,72 +173,43 @@
     .education-description {
         flex: 1;
         margin: auto;
-    }    
-    .education-description > h1{
-        font-size: 3.2rem;
+        padding: 4rem 1.5rem 3rem;
+    }
+    .education-description > h1 {
+        font-size: 2.4rem;
     }
     .education-card {
         width: 100%;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
+        padding: 1.2rem;
+        margin-bottom: 1.2rem;
     }
 }
 
 @media screen and (max-width: 800px) {
-    .education-description > h1{
-        font-size: 3rem;
-        margin-bottom: 2rem;
+    .education-description > h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
         align-self: center;
     }
     .education-description {
-        padding: 1rem;
+        padding: 3rem 1rem 2.5rem;
     }
     .education-card {
         padding: 1rem;
-        margin-bottom: 1.5rem;
-        height: 130px;
+        margin-bottom: 1rem;
+        min-height: auto;
     }
     .educard-img {
-        border-radius: 50%;
-        width: 45px;
-        height: 45px;
+        width: 40px;
+        height: 40px;
     }
-    
     .educard-img > img {
-        width: 30px;
-    }
-    .education-details > h6 {
-        font-size: 0.85rem;
-        margin-bottom: 0.45rem;
-    }
-    
-    .education-details > h4 {
-        font-size: 1.125rem;
-        line-height: 126%;
-    }
-    
-    .education-details > h5 {
-        font-size: 1.05rem;
-        line-height: 126%;
+        width: 24px;
     }
 }
 
 @media screen and (max-width: 600px) {
-    .education-description > h1{
-        font-size: 2.5rem;
+    .education-description > h1 {
+        font-size: 2rem;
     }
-}
-
-@media screen and (max-width: 400px) {
-
-}
-  
-@media only screen and (min-device-width: 320px) and (max-device-width: 
-  480px) and (-webkit-device-pixel-ratio: 2) and (device-aspect-ratio: 2/3) {
-
-}
-
-
-@media only screen and (device-width: 768px) {
-
 }

@@ -4,7 +4,18 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: flex-start;
-    padding: 3rem;
+    padding: 5rem 4rem;
+}
+
+.achievement--eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    display: block;
+    margin-bottom: 0.75rem;
+    opacity: 0.75;
 }
 
 .achievement-body {
@@ -17,15 +28,20 @@
 }
 
 .achievement-body h1 {
-    font-family: var(--primaryFont);
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
 }
 
 .achievement-body h4 {
-    font-size: 1.75rem;
-    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-family: var(--font-body);
     font-weight: 400;
+    line-height: 1.6;
+    opacity: 0.8;
 }
 
 .achievement-cards {
@@ -44,14 +60,19 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
-    height: 170px;
+    min-height: 150px;
     padding: 1.5rem;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    margin-bottom: 1.25rem;
     margin-left: 1.5rem;
-    transition: background-color 200ms ease-in-out;
+    transition: border-color 200ms ease, transform 200ms ease;
     width: 100%;
     position: relative;
+}
+
+.achievement-card:hover {
+    transform: translateY(-3px);
 }
 
 .achievecard-content {
@@ -60,7 +81,6 @@
     align-items: flex-start;
     justify-content: space-around;
     width: 65%;
-   
 }
 
 .achievecard-details2 {
@@ -68,15 +88,18 @@
     flex-direction: row;
     width: 50%;
     align-items: center;
-    font-family: var(--primaryFont);
-    font-size: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
     position: absolute;
-    bottom: 7px;
-    left: 25px;
+    bottom: 1rem;
+    left: 1.5rem;
+    opacity: 0.7;
 }
 
 .achievecard-details2 h5 {
    width: 50%;
+   font-weight: 500;
 }
 
 .achievecard-field {
@@ -91,27 +114,33 @@
 }
 
 .achievecard-details1 h2 {
-    font-family: var(--primaryFont);
-    font-weight: 500;
-    font-size: 1.225rem;
-    line-height: 110%;
-    margin-bottom: 6px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
 }
 
 .achievecard-details1 p {
-    font-size: 1.10rem;
-    font-family: Roboto;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
     font-weight: 400;
+    line-height: 1.5;
+    opacity: 0.8;
 }
 
 .achievecard-imgcontainer {
     width: 23%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
 }
 
 .achievecard-imgcontainer > img {
-    width: 150px;
-    height: 130px;
-    border-radius: 10px;
+    width: 120px;
+    height: 100px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
 }
 
 @media (min-width: 992px) and (max-width: 1380px) {
@@ -128,8 +157,7 @@
         width: 90%;
     }
     .achievement-body h1 {
-        font-family: var(--primaryFont);
-        font-size: 3.1rem;
+        font-size: 2.4rem;
     }
     
     .achievement-cards {
@@ -151,16 +179,15 @@
         align-items: center;
         justify-content: flex-start;
         width: 100%;
-        padding: 2rem;
+        padding: 3rem 2rem;
     }
-
 
     .achievement-body {
         width: 100%;
     }
 
     .achievement-body h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .achievement-cards {
@@ -184,18 +211,18 @@
     }
 
     .achievecard-details1 h2 {
-        font-size: 1.15rem;
+        font-size: 1.05rem;
     }
 
     .achievecard-details1 p {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .achievecard-details2 {
         width: 85%;
         position: absolute;
-        bottom: 7px;
-        left: 25px;
+        bottom: 0.75rem;
+        left: 1.5rem;
     }
 
     .achievecard-imgcontainer {
@@ -213,26 +240,19 @@
 
 @media screen and (max-width: 600px) {
     .achievement{
-        padding: 1rem;
+        padding: 3rem 1.25rem;
     }
     .achievement-cards {
         width: 100%;
     }
-}
-
-@media screen and (max-width: 600px) {
-
     .achievement-body h4 {
-        font-size: 1.5rem;
+        font-size: 1rem;
     }
-
     .achievecard-details1 p {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
     .achievecard-imgcontainer > img {
         width: 70px;
         height: 60px;
     }
-
 }
-

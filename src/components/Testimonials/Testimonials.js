@@ -43,19 +43,20 @@ function Testimonials() {
             {testimonialsData.length > 0 && (
                 <div
                     className='testimonials'
-                    style={{ backgroundColor: theme.primary }}
+                    id='testimonials'
+                    style={{ backgroundColor: theme.secondary }}
                 >
                     <div className='testimonials--header'>
-                        <h1 style={{ color: theme.secondary }}>Testimonials</h1>
+                        <span className='testimonials--eyebrow' style={{ color: theme.tertiary }}>{`// témoignages`}</span>
+                        <h1 style={{ color: theme.primary }}>Témoignages</h1>
                     </div>
                     <div className='testimonials--body'>
                         <FaQuoteLeft
                             className='quote'
-                            style={{ color: theme.secondary }}
+                            style={{ color: theme.primary }}
                         />
                         <div
                             className='testimonials--slider'
-                            style={{ backgroundColor: theme.primary }}
                         >
                             <Slider {...settings} ref={sliderRef}>
                                 {testimonialsData.map((test) => (
@@ -67,8 +68,8 @@ function Testimonials() {
                                             <div
                                                 className='review--img'
                                                 style={{
-                                                    backgroundColor:
-                                                        theme.secondary,
+                                                    backgroundColor: theme.secondary,
+                                                    borderColor: theme.primary30,
                                                 }}
                                             >
                                                 <img
@@ -79,14 +80,14 @@ function Testimonials() {
                                             <div
                                                 className='review--content'
                                                 style={{
-                                                    backgroundColor:
-                                                        theme.secondary,
+                                                    backgroundColor: theme.secondary70,
+                                                    borderColor: theme.primary30,
                                                     color: theme.tertiary,
                                                 }}
                                             >
                                                 <p>{test.text}</p>
-                                                <h1>{test.name}</h1>
-                                                <h4>{test.title}</h4>
+                                                <h1 style={{ color: theme.tertiary }}>{test.name}</h1>
+                                                <h4 style={{ color: theme.primary }}>{test.title}</h4>
                                             </div>
                                         </div>
                                     </div>
@@ -95,7 +96,10 @@ function Testimonials() {
                             <button
                                 className='prevBtn'
                                 onClick={gotoPrev}
-                                style={{ backgroundColor: theme.secondary }}
+                                style={{
+                                    backgroundColor: theme.secondary70,
+                                    borderColor: theme.primary30,
+                                }}
                             >
                                 <FaArrowLeft
                                     style={{ color: theme.primary }}
@@ -105,7 +109,10 @@ function Testimonials() {
                             <button
                                 className='nextBtn'
                                 onClick={gotoNext}
-                                style={{ backgroundColor: theme.secondary }}
+                                style={{
+                                    backgroundColor: theme.secondary70,
+                                    borderColor: theme.primary30,
+                                }}
                             >
                                 <FaArrowRight
                                     style={{ color: theme.primary }}

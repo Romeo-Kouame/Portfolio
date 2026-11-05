@@ -5,7 +5,7 @@ import { useSectionData } from '../hooks/useSectionData'
 
 export const ThemeContext = createContext()
 
-const defaultThemeConfig = { paletteName: 'orange' }
+const defaultThemeConfig = { paletteName: 'signal' }
 
 function ThemeContextProvider(props) {
     const [themeMode, setThemeMode] = useState(
