@@ -19,7 +19,7 @@ function SingleService({id, title, icon, iconUrl}) {
                 borderColor: theme.primary30,
                 color: theme.tertiary,
             }}
-            whileHover={{ borderColor: theme.primary50 }}
+            whileHover={{ y: -8, scale: 1.05, borderColor: theme.primary, boxShadow: `0 12px 32px ${theme.primary30}` }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}

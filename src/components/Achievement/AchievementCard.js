@@ -31,6 +31,7 @@ function AchievementCard({id, title, details, date, field, image}) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -6, boxShadow: `0 12px 32px ${theme.primary30}` }}
         >
             <div className="achievecard-content">
                 <div className="achievecard-details1">

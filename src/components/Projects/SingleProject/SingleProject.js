@@ -54,9 +54,9 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
                 borderColor: theme.primary30,
                 cursor: hasCaseStudy ? 'pointer' : 'default',
             }}
-            whileHover={{ boxShadow: `0 12px 40px ${theme.primary30}`, borderColor: theme.primary50 }}
+            whileHover={{ y: -8, boxShadow: `0 20px 48px ${theme.primary30}`, borderColor: theme.primary50 }}
             onClick={() => hasCaseStudy && setOpen(true)}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

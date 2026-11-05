@@ -24,9 +24,15 @@ function Navbar() {
 
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 60);
+        const handleScroll = () => {
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0;
+            setScrollProgress(progress);
+            setScrolled(window.scrollY > 40);
+        };
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -186,6 +192,14 @@ function Navbar() {
 
     return (
         <div className={`navbar${scrolled ? ' scrolled' : ''}`}>
+            <div
+                className='navbar--progress'
+                style={{
+                    width: `${scrollProgress}%`,
+                    backgroundColor: theme.primary,
+                    boxShadow: `0 0 10px ${theme.primary}`,
+                }}
+            />
             <div className='navbar--container'>
                 <h1 style={{ color: theme.tertiary }}>
                     <span
