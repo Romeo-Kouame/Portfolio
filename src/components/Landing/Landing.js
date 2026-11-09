@@ -94,7 +94,7 @@ function Landing() {
 
     return (
         <div className='landing'>
-            <div className='landing--container'>
+            <div className='landing--container' style={{ backgroundColor: theme.secondary }}>
                 <div
                     className='landing--container-left'
                     style={{ backgroundColor: theme.type === 'dark' ? '#111C2D' : '#E5F2F7' }}
