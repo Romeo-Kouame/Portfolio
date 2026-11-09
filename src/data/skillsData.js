@@ -21,6 +21,7 @@ export const skillsData = [
     { id: 20, name: 'CSS', description: { fr: 'Mise en forme des interfaces web', en: 'Web interface styling' }, category: 'frontend', iconUrl: '' },
     { id: 21, name: 'Bootstrap', description: { fr: 'Framework CSS responsive', en: 'Responsive CSS framework' }, category: 'frontend', iconUrl: '' },
     { id: 22, name: 'Bootstrap Studio', description: { fr: 'Conception visuelle de sites web', en: 'Visual website design tool' }, category: 'design', iconUrl: '' },
+    { id: 23, name: 'Vercel', description: { fr: 'Déploiement et hébergement web', en: 'Web hosting and deployment' }, category: 'devops', iconUrl: '' },
 ]
 
 // The additional technologies are confirmed by the projects and deployment

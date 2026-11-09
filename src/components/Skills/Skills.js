@@ -18,6 +18,7 @@ const skillDescriptions = {
     postgresql: { fr: 'Base relationnelle', en: 'Relational database' }, git: { fr: 'Gestion de versions', en: 'Version control' },
     'tailwind css': { fr: 'Styles utilitaires pour le web', en: 'Utility-first CSS framework' },
     render: { fr: 'Hébergement et déploiement', en: 'Hosting and deployment' },
+    vercel: { fr: 'Déploiement et hébergement web', en: 'Web hosting and deployment' },
     'node.js': { fr: 'Environnement JavaScript côté serveur', en: 'Server-side JavaScript runtime' },
     'next.js': { fr: 'Framework basé sur React', en: 'React framework' },
     flask: { fr: 'Micro-framework Python', en: 'Python microframework' },
@@ -42,6 +43,7 @@ const categoryBySkill = {
     git: 'devops',
     docker: 'devops',
     render: 'devops',
+    vercel: 'devops',
     bootstrapstudio: 'design',
 };
 
