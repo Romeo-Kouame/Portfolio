@@ -25,6 +25,7 @@ export const translations = {
                 database: 'Bases de données',
                 devops: 'DevOps',
                 design: 'Design & outils',
+                 other: 'Autres',
             },
         },
         experience: {
@@ -114,6 +115,7 @@ export const translations = {
                 database: 'Databases',
                 devops: 'DevOps',
                 design: 'Design & tools',
+                 other: 'Other',
             },
         },
         experience: {

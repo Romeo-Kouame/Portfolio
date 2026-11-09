@@ -7,9 +7,9 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 import { skillsData as skillsDataFallback } from '../../data/skillsData';
 import { useSectionData } from '../../hooks/useSectionData';
 
-const categories = ['frontend', 'backend', 'database', 'devops', 'design'];
-const categoryColors = { backend: '#059669', frontend: '#2563eb', database: '#4f46e5', devops: '#d97706', design: '#db2777' };
-const categoryForegrounds = { backend: '#062017', frontend: '#FFFFFF', database: '#FFFFFF', devops: '#1F2937', design: '#FFFFFF' };
+const categories = ['frontend', 'backend', 'database', 'devops', 'design', 'other'];
+const categoryColors = { backend: '#059669', frontend: '#2563eb', database: '#4f46e5', devops: '#d97706', design: '#db2777', other: '#64748b' };
+const categoryForegrounds = { backend: '#062017', frontend: '#FFFFFF', database: '#FFFFFF', devops: '#1F2937', design: '#FFFFFF', other: '#FFFFFF' };
 const skillDescriptions = {
     laravel: { fr: 'Framework PHP', en: 'PHP framework' }, php: { fr: 'Langage côté serveur', en: 'Server-side language' },
     django: { fr: 'Framework Python', en: 'Python framework' }, python: { fr: 'Langage polyvalent', en: 'General-purpose language' },
@@ -31,26 +31,29 @@ const skillDescriptions = {
 };
 
 const categoryBySkill = {
-    laravel: 'backend',
-    php: 'backend',
-    django: 'backend',
-    python: 'backend',
+    laravel: 'backend', php: 'backend', django: 'backend', python: 'backend',
+    nodejs: 'backend', flask: 'backend',
     react: 'frontend',
     angular: 'frontend',
     javascript: 'frontend',
-    mysql: 'database',
-    postgresql: 'database',
+    nextjs: 'frontend', html: 'frontend', css: 'frontend', bootstrap: 'frontend',
+    tailwindcss: 'frontend',
+    mysql: 'database', postgresql: 'database', sqlite: 'database', mongodb: 'database',
     git: 'devops',
-    'node.js': 'backend',
-    'next.js': 'frontend',
-    flask: 'backend',
-    sqlite: 'database',
-    mongodb: 'database',
     docker: 'devops',
-    html: 'frontend',
-    css: 'frontend',
-    bootstrap: 'frontend',
-    'bootstrap studio': 'design',
+    render: 'devops',
+    bootstrapstudio: 'design',
+};
+
+const normalizeSkillName = (name) => String(name || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
+const getSkillCategory = (skill) => {
+    const knownCategory = categoryBySkill[normalizeSkillName(skill.name)];
+    return knownCategory || (categories.includes(skill.category) ? skill.category : 'other');
 };
 
 function Skills() {
@@ -60,19 +63,18 @@ function Skills() {
     const [activeCategory, setActiveCategory] = useState('frontend');
     // Keep newly declared stacks visible when an older admin list is already
     // stored in the database; existing admin entries remain authoritative.
-    const savedSkillNames = new Set(skillsData.map((skill) => String(skill.name || '').trim().toLowerCase()));
-    const visibleSkills = [
-        ...skillsData,
-        ...skillsDataFallback.filter((skill) => !savedSkillNames.has(String(skill.name || '').trim().toLowerCase())),
-    ];
+    const seenSkillNames = new Set();
+    const visibleSkills = [...skillsData, ...skillsDataFallback].filter((skill) => {
+        const name = normalizeSkillName(skill.name);
+        if (!name || seenSkillNames.has(name)) return false;
+        seenSkillNames.add(name);
+        return true;
+    });
 
     const groupedSkills = categories.map((category) => ({
         category,
         skills: visibleSkills.filter((skill) => {
-            const skillCategory = categories.includes(skill.category)
-                ? skill.category
-                : categoryBySkill[String(skill.name || '').toLowerCase()] || 'devops';
-            return skillCategory === category;
+            return getSkillCategory(skill) === category;
         }),
     }));
     const activeGroup = groupedSkills.find(({ category }) => category === activeCategory) || groupedSkills[0];

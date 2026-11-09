@@ -123,6 +123,7 @@ export const sectionConfigs = {
                     { value: 'database', label: 'Bases de données' },
                     { value: 'devops', label: 'DevOps' },
                     { value: 'design', label: 'Design & outils' },
+                      { value: 'other', label: 'Autres' },
                 ],
             },
             { key: 'iconUrl', label: 'Icône', type: 'image' },
