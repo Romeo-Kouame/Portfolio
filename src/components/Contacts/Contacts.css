@@ -21,8 +21,10 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 2rem 6rem 3rem;
-    width: 80%;
+    box-sizing: border-box;
+    padding: 2rem clamp(1.25rem, 6vw, 6rem) 3rem;
+    width: 100%;
+    max-width: 1320px;
     height: 100%;
     margin-top: 2rem;
 }
@@ -49,6 +51,7 @@
     align-items: flex-start;
     justify-content: flex-start;
     width: 100%;
+    gap: clamp(1.5rem, 4vw, 4rem);
 }
 
 .contacts-form {
@@ -236,9 +239,7 @@
         font-size: 1.1rem;
         margin-bottom: 1.5rem;
     }
-    .contacts-details {
-        padding-left: 4rem;
-    }
+    .contacts-details { padding-left: 0; }
     .personal-details p {
         margin-left: 1rem;
         font-size: 1rem;
@@ -253,7 +254,7 @@
         margin-bottom: 30px;
     }
     .contacts--container {
-        padding: 2rem;
+        padding: 2rem 1.25rem;
         margin-top: 0rem;
         align-items: center;
     }
@@ -265,14 +266,14 @@
     .contacts-form {
         display: flex;
         flex: 1;
-        width: 80%;
+        width: 100%;
     }
     
     .form-input {
         margin-bottom: 0.45rem;
     }
     .contacts-form form {
-        align-items: flex-end;
+        align-items: stretch;
     }
     .contacts-details {
         padding-left: 0rem;

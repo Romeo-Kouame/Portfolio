@@ -269,3 +269,98 @@
     top: 20%;
   }
 }
+
+/* Keep the portrait and copy from competing for the same space on tablets
+   and phones. The hero can grow vertically when text wraps or buttons stack. */
+@media (max-width: 900px) {
+  .landing {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 5.5rem;
+    box-sizing: border-box;
+  }
+
+  .landing--container {
+    height: auto;
+    min-height: calc(100vh - 5.5rem);
+    min-height: calc(100svh - 5.5rem);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+    box-sizing: border-box;
+  }
+
+  .landing--img {
+    position: relative;
+    order: 1;
+    top: auto;
+    left: auto;
+    width: clamp(180px, 34vw, 260px);
+    height: clamp(180px, 34vw, 260px);
+    margin: 0 auto;
+    border: 0 !important;
+    transform: none;
+  }
+
+  .landing--container-left {
+    order: 2;
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lcl--content {
+    justify-content: center;
+    gap: .75rem;
+    margin: .5rem;
+  }
+
+  .landing--social { display: block; margin: 0 .5rem; }
+
+  .landing--container-right {
+    order: 3;
+    flex: none;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 clamp(1.25rem, 6vw, 3rem) 2rem;
+  }
+
+  .lcr--content {
+    width: 100%;
+    max-width: 680px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .availability-badge { margin: 0 auto 1rem; }
+  .lcr--content h6,
+  .lcr--content h1,
+  .lcr--content p { text-align: center; }
+  .lcr--content h1 { font-size: clamp(2.25rem, 7vw, 3rem); overflow-wrap: anywhere; }
+  .lcr--content p { width: 100%; max-width: 620px; margin: .75rem auto 0; }
+
+  .lcr-buttonContainer {
+    width: 100%;
+    justify-content: center;
+    gap: .75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing--container { gap: .9rem; }
+  .landing--container-right { padding-right: 1.25rem; padding-left: 1.25rem; }
+  .lcr-buttonContainer { flex-direction: column; max-width: 300px; }
+  .lcr-buttonContainer > a,
+  .lcr-buttonContainer button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing--social { transition: none; }
+}
