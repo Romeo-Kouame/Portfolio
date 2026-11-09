@@ -6,7 +6,7 @@ import { IoMenuSharp, IoHomeSharp } from 'react-icons/io5';
 import { HiDocumentText } from 'react-icons/hi';
 import { BsFillGearFill } from 'react-icons/bs';
 import { MdPhone } from 'react-icons/md';
-import { FaUser, FaSun, FaMoon } from 'react-icons/fa';
+import { FaUser, FaBriefcase, FaSun, FaMoon } from 'react-icons/fa';
 import { makeStyles } from '@material-ui/core/styles';
 import Drawer from '@material-ui/core/Drawer';
 import CloseIcon from '@material-ui/icons/Close';
@@ -180,7 +180,7 @@ function Navbar() {
     return (
         <div className='navbar'>
             <div className='navbar--container'>
-                <h1 style={{ color: theme.secondary }}>
+                <h1 style={{ color: theme.tertiary }}>
                     {shortname(headerData.name)}
                 </h1>
 
@@ -292,6 +292,20 @@ function Navbar() {
                                     <span className={classes.drawerLinks}>
                                         {t.nav.about}
                                     </span>
+                                </div>
+                            </NavLink>
+                        </Fade>
+
+                        <Fade left>
+                            <NavLink
+                                to='/#projects'
+                                smooth={true}
+                                spy='true'
+                                duration={1200}
+                            >
+                                <div className={classes.drawerItem}>
+                                    <FaBriefcase className={classes.drawerIcon} />
+                                    <span className={classes.drawerLinks}>{t.nav.projects}</span>
                                 </div>
                             </NavLink>
                         </Fade>

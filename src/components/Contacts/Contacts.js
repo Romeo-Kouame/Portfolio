@@ -29,6 +29,7 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 
 import { contactInfoData } from '../../data/contactInfoData';
 import { useSectionData } from '../../hooks/useSectionData';
+import { siteCopyFallback } from '../../data/siteCopyData';
 import './Contacts.css';
 
 function Contacts() {
@@ -46,6 +47,13 @@ function Contacts() {
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
     const contactInfo = useSectionData('contactInfo', contactInfoData);
+    const siteCopy = useSectionData('siteCopy', siteCopyFallback);
+    const glassStyles = {
+        '--glass-surface': theme.type === 'dark' ? 'rgba(255, 255, 255, .055)' : 'rgba(255, 255, 255, .58)',
+        '--glass-border': theme.type === 'dark' ? 'rgba(226, 232, 240, .16)' : 'rgba(30, 41, 59, .12)',
+        '--glass-field': theme.type === 'dark' ? 'rgba(8, 17, 32, .3)' : 'rgba(255, 255, 255, .42)',
+        '--glass-shadow': theme.type === 'dark' ? '0 25px 70px rgba(0, 0, 0, .24)' : '0 25px 70px rgba(24, 39, 75, .11)',
+    };
 
     const handleClose = (event, reason) => {
         if (reason === 'clickaway') {
@@ -57,29 +65,33 @@ function Contacts() {
 
     const useStyles = makeStyles((t) => ({
         input: {
-            border: `4px solid ${theme.primary80}`,
-            backgroundColor: `${theme.secondary}`,
+            border: '1px solid var(--glass-border)',
+            backgroundColor: 'var(--glass-field)',
             color: `${theme.tertiary}`,
             fontFamily: 'var(--primaryFont)',
             fontWeight: 500,
-            transition: 'border 0.2s ease-in-out',
+            backdropFilter: 'blur(14px)',
+            transition: 'border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out',
             '&:focus': {
-                border: `4px solid ${theme.primary600}`,
+                border: `1px solid ${theme.primary}`,
+                boxShadow: `0 0 0 3px ${theme.primary30}`,
             },
         },
         message: {
-            border: `4px solid ${theme.primary80}`,
-            backgroundColor: `${theme.secondary}`,
+            border: '1px solid var(--glass-border)',
+            backgroundColor: 'var(--glass-field)',
             color: `${theme.tertiary}`,
             fontFamily: 'var(--primaryFont)',
             fontWeight: 500,
-            transition: 'border 0.2s ease-in-out',
+            backdropFilter: 'blur(14px)',
+            transition: 'border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out',
             '&:focus': {
-                border: `4px solid ${theme.primary600}`,
+                border: `1px solid ${theme.primary}`,
+                boxShadow: `0 0 0 3px ${theme.primary30}`,
             },
         },
         label: {
-            backgroundColor: `${theme.secondary}`,
+            backgroundColor: 'transparent',
             color: `${theme.primary}`,
             fontFamily: 'var(--primaryFont)',
             fontWeight: 600,
@@ -182,13 +194,16 @@ function Contacts() {
         <div
             className='contacts'
             id='contacts'
-            style={{ backgroundColor: theme.secondary }}
+            style={{
+                backgroundColor: theme.secondary,
+                backgroundImage: `radial-gradient(circle at 10% 15%, ${theme.primary30}, transparent 36%), radial-gradient(circle at 82% 84%, ${theme.primary30}, transparent 34%)`,
+            }}
         >
             <div className='contacts--container'>
-                <h1 style={{ color: theme.primary }}>{t.contacts.title}</h1>
-                <p className='contacts--headline' style={{ color: theme.tertiary }}>{t.contacts.headline}</p>
+                <h1 className="section-title" style={{ color: theme.primary }}>{t.contacts.title}</h1>
+                <p className='contacts--headline' style={{ color: theme.tertiary }}>{siteCopy.contactHeadline?.[language] || t.contacts.headline}</p>
                 <div className='contacts-body'>
-                    <div className='contacts-form'>
+                    <div className='contacts-form' style={glassStyles}>
                         <form onSubmit={handleContactForm}>
                             <div className='input-container'>
                                 <label htmlFor='Name' className={classes.label}>

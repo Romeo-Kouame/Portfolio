@@ -1,16 +1,12 @@
 import React, { useContext } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Fade from 'react-reveal/Fade';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
 
-import eduImgWhite from '../../assets/svg/education/eduImgWhite.svg'
-import eduImgBlack from '../../assets/svg/education/eduImgBlack.svg'
 import { formatPeriodLabel } from '../../utils/formatPeriod'
 import './Education.css'
 
-function EducationCard({ id, institution, diploma, field, level, specialization, course, startYear, endYear }) {
+function EducationCard({ id, institution, diploma, field, level, specialization, course, startYear, endYear, index = 0 }) {
 
     const { theme } = useContext(ThemeContext);
     const { language } = useContext(LanguageContext);
@@ -22,30 +18,30 @@ function EducationCard({ id, institution, diploma, field, level, specialization,
     const title = diploma?.[language] || course?.[language] || '';
     const hasExtra = Boolean(level?.[language] || specialization?.[language]);
 
-    const useStyles = makeStyles((t) => ({
-        educationCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
-            },
-        },
-    }));
-
-    const classes = useStyles();
+    const isCurrent = ['present', 'current', 'en cours'].includes(String(endYear).toLowerCase());
+    const status = isCurrent
+        ? (language === 'fr' ? 'En cours' : 'In progress')
+        : (language === 'fr' ? 'Validé' : 'Completed');
+    const cardStyle = {
+        backgroundColor: theme.type === 'dark' ? '#111C2D' : '#FFFFFF',
+        color: theme.tertiary,
+        '--education-delay': `${index * 90}ms`,
+        '--education-rotation': `${index % 2 === 0 ? '-1.2deg' : '1deg'}`,
+        '--education-accent': theme.primary,
+    };
 
     return (
-        <Fade bottom>
-            <div key={id} className={`education-card ${classes.educationCard}`} >
-                <div className="educard-img" style={{backgroundColor: theme.primary}}>
-                    <img src={theme.type === 'light' ? eduImgBlack : eduImgWhite} alt="" />
-                </div>
+            <div key={id} className="education-card" style={cardStyle}>
                 <div className="education-details">
-                    <h6 style={{color: theme.primary}}>{displayStartYear}-{displayEndYear}</h6>
+                    <div className="education-card-topline">
+                        <h6 style={{color: theme.tertiary70}}>{displayStartYear} — {displayEndYear}</h6>
+                        <span className={`education-status ${isCurrent ? 'is-current' : ''}`}>{status}</span>
+                    </div>
                     <h4 style={{color: theme.tertiary}}>{title}</h4>
                     {field?.[language] && (
                         <h5 className="education-field" style={{color: theme.tertiary80}}>{field[language]}</h5>
                     )}
-                    <h5 style={{color: theme.tertiary80}}>{institution?.[language]}</h5>
+                    <h5 className="education-institution" style={{color: theme.tertiary80}}>{institution?.[language]}</h5>
                     {hasExtra && (
                         <p className="education-extra" style={{color: theme.tertiary70}}>
                             {[level?.[language], specialization?.[language]].filter(Boolean).join(' · ')}
@@ -53,7 +49,6 @@ function EducationCard({ id, institution, diploma, field, level, specialization,
                     )}
                 </div>
             </div>
-        </Fade>
     )
 }
 

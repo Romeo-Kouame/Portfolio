@@ -1,36 +1,55 @@
-// Parses both the new "YYYY-MM" period format and older free-text values
-// (plain years like "2022", "Present") so already-saved experience entries
-// keep working until they're re-edited via the admin.
-function parsePeriodDate(value, { isEnd } = {}) {
+// Supports exact month periods (YYYY-MM), year-only legacy entries (YYYY),
+// and ongoing roles. Year-only ranges span the calendar year shown.
+function monthIndex(value, { isEnd = false } = {}) {
     if (!value) return null;
-    if (value === 'Present') return new Date();
+    if (value === 'Present') {
+        const now = new Date();
+        return now.getFullYear() * 12 + now.getMonth();
+    }
+
     const monthMatch = String(value).match(/^(\d{4})-(\d{2})$/);
     if (monthMatch) {
-        return new Date(parseInt(monthMatch[1], 10), parseInt(monthMatch[2], 10) - 1, 1);
+        const month = parseInt(monthMatch[2], 10);
+        if (month < 1 || month > 12) return null;
+        return parseInt(monthMatch[1], 10) * 12 + month - 1;
     }
-    const yearMatch = String(value).match(/\d{4}/);
+
+    const yearMatch = String(value).match(/^(\d{4})$/);
     if (yearMatch) {
-        const year = parseInt(yearMatch[0], 10);
-        return new Date(year, isEnd ? 11 : 0, 1);
+        return parseInt(yearMatch[1], 10) * 12 + (isEnd ? 11 : 0);
     }
+
     return null;
 }
 
-function monthsBetween(start, end) {
-    if (!start || !end) return 0;
-    return Math.max(0, (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()) + 1);
-}
-
-// Sums the duration (in months) of every experience entry, then converts the
-// total to years + months — computed from the data, never entered by hand.
+// Counts distinct calendar months, merging overlapping jobs and internships
+// so concurrent roles never inflate the experience figure.
 export function computeYearsOfExperience(experiences) {
+    const ranges = (experiences || [])
+        .map((experience) => {
+            const start = monthIndex(experience.startYear);
+            const end = monthIndex(experience.endYear, { isEnd: true });
+            return start !== null && end !== null && end >= start ? [start, end] : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a[0] - b[0]);
+
+    if (ranges.length === 0) return null;
+
     let totalMonths = 0;
-    for (const exp of experiences || []) {
-        const start = parsePeriodDate(exp.startYear);
-        const end = exp.endYear === 'Present' ? new Date() : parsePeriodDate(exp.endYear, { isEnd: true });
-        totalMonths += monthsBetween(start, end);
+    let [rangeStart, rangeEnd] = ranges[0];
+
+    for (const [start, end] of ranges.slice(1)) {
+        if (start <= rangeEnd + 1) {
+            rangeEnd = Math.max(rangeEnd, end);
+        } else {
+            totalMonths += rangeEnd - rangeStart + 1;
+            rangeStart = start;
+            rangeEnd = end;
+        }
     }
-    if (totalMonths === 0) return null;
+    totalMonths += rangeEnd - rangeStart + 1;
+
     return {
         years: Math.floor(totalMonths / 12),
         months: totalMonths % 12,
@@ -38,15 +57,12 @@ export function computeYearsOfExperience(experiences) {
     };
 }
 
-// Renders a { years, months } duration as "2 ans et 7 mois" / "2 years 7 months".
-export function formatDuration({ years, months }, language) {
-    const parts = [];
+// Displays only whole years because some saved experience dates contain no month.
+export function formatDuration({ years }, language) {
     if (years > 0) {
-        parts.push(language === 'fr' ? `${years} an${years > 1 ? 's' : ''}` : `${years} year${years !== 1 ? 's' : ''}`);
+        return language === 'fr'
+            ? `${years} an${years > 1 ? 's' : ''}`
+            : `${years} year${years !== 1 ? 's' : ''}`;
     }
-    if (months > 0) {
-        parts.push(language === 'fr' ? `${months} mois` : `${months} month${months !== 1 ? 's' : ''}`);
-    }
-    if (parts.length === 0) return language === 'fr' ? '< 1 mois' : '< 1 month';
-    return parts.join(language === 'fr' ? ' et ' : ' ');
+    return language === 'fr' ? 'Moins d’un an' : 'Less than a year';
 }

@@ -11,7 +11,11 @@ import './SingleProject.css';
 function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem, architecture, solution, difficulties, result, t }) {
     const [open, setOpen] = useState(false);
 
-    const hasCaseStudy = Boolean(problem || architecture || solution || difficulties || result);
+    const hasProjectDetails = Boolean(desc || problem || architecture || solution || difficulties || result);
+    const projectTags = Array.isArray(tags) ? tags : [];
+    const isSpecificLink = (url) => Boolean(url && !/^https?:\/\/github\.com\/romeokouame\/?$/i.test(url.trim()));
+    const hasDemo = isSpecificLink(demo);
+    const hasCode = isSpecificLink(code);
 
     const useStyles = makeStyles((t) => ({
         iconBtn: {
@@ -47,85 +51,57 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
     return (
         <>
         <Fade bottom>
-            <div
+            <article
                 key={id}
                 className='singleProject'
-                style={{ backgroundColor: theme.primary400, cursor: hasCaseStudy ? 'pointer' : 'default' }}
-                onClick={() => hasCaseStudy && setOpen(true)}
+                style={{
+                    backgroundColor: theme.type === 'dark' ? '#24262a' : '#ffffff',
+                    borderColor: theme.primary30,
+                }}
             >
+                <div className='project-image-frame'>
+                    <img className='project-cover' src={image || placeholder} alt={`Aperçu du projet ${name}`} />
+                    <span className='project-image-overlay' aria-hidden='true' />
+                </div>
                 <div className='projectContent'>
-                    <h2
-                        id={name.replace(' ', '-').toLowerCase()}
-                        style={{ color: theme.tertiary }}
-                    >
-                        {name}
-                    </h2>
-                    <img src={image ? image : placeholder} alt={name} />
-                    <div className='project--showcaseBtn' onClick={(e) => e.stopPropagation()}>
-                        <a
-                            href={demo}
-                            target='_blank'
-                            rel='noreferrer'
-                            className={classes.iconBtn}
-                            aria-labelledby={`${name
-                                .replace(' ', '-')
-                                .toLowerCase()} ${name
-                                .replace(' ', '-')
-                                .toLowerCase()}-demo`}
-                        >
-                            <FaPlay
-                                id={`${name
-                                    .replace(' ', '-')
-                                    .toLowerCase()}-demo`}
-                                className={classes.icon}
-                                aria-label='Demo'
-                            />
-                        </a>
-                        <a
-                            href={code}
-                            target='_blank'
-                            rel='noreferrer'
-                            className={classes.iconBtn}
-                            aria-labelledby={`${name
-                                .replace(' ', '-')
-                                .toLowerCase()} ${name
-                                .replace(' ', '-')
-                                .toLowerCase()}-code`}
-                        >
-                            <FaCode
-                                id={`${name
-                                    .replace(' ', '-')
-                                    .toLowerCase()}-code`}
-                                className={classes.icon}
-                                aria-label='Code'
-                            />
-                        </a>
+                    <div className='project-card-heading'>
+                        <h2 style={{ color: theme.tertiary }}>{name}</h2>
+                        <div className='project--showcaseBtn'>
+                            {hasDemo && (
+                                <a href={demo} target='_blank' rel='noreferrer' className={classes.iconBtn} aria-label={`${t.projects.demo}: ${name}`}>
+                                    <FaPlay className={classes.icon} aria-hidden='true' />
+                                </a>
+                            )}
+                            {hasCode && (
+                                <a href={code} target='_blank' rel='noreferrer' className={classes.iconBtn} aria-label={`${t.projects.code}: ${name}`}>
+                                    <FaCode className={classes.icon} aria-hidden='true' />
+                                </a>
+                            )}
+                        </div>
                     </div>
+                    <p className='project--desc' style={{ color: theme.tertiary80 }}>{desc}</p>
+                    {projectTags.length > 0 && (
+                        <ul className='project--lang' aria-label={t.projects.technologies}>
+                            {projectTags.map((tag, tagIndex) => (
+                                <li key={`${tag}-${tagIndex}`} style={{ backgroundColor: theme.primary30, color: theme.tertiary }}>{tag}</li>
+                            ))}
+                        </ul>
+                    )}
+                    {hasProjectDetails && (
+                        <button
+                            type='button'
+                            className='project-details-btn'
+                            style={{ color: theme.primary }}
+                            onClick={() => setOpen(true)}
+                        >
+                            {t.projects.viewDetails}
+                        </button>
+                    )}
                 </div>
-                <p
-                    className='project--desc'
-                    style={{
-                        background: theme.secondary,
-                        color: theme.tertiary,
-                    }}
-                >
-                    {desc}
-                </p>
-                <div
-                    className='project--lang'
-                    style={{
-                        background: theme.secondary,
-                        color: theme.tertiary80,
-                    }}
-                >
-                    {tags.map((tag, id) => (
-                        <span key={id}>{tag}</span>
-                    ))}
-                </div>
-            </div>
+            </article>
         </Fade>
 
-            {hasCaseStudy && (
+            {hasProjectDetails && (
                 <Dialog
                     open={open}
                     onClose={() => setOpen(false)}
@@ -143,6 +119,7 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
                                     onClick={() => setOpen(false)}
                                 />
                             </div>
+                            {desc && <p style={{ color: theme.tertiary80 }}>{desc}</p>}
                             {problem && (
                                 <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.problem}: </strong>{problem}</p>
                             )}
@@ -152,8 +129,8 @@ function SingleProject({ id, name, desc, tags, code, demo, image, theme, problem
                             {solution && (
                                 <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.solution}: </strong>{solution}</p>
                             )}
-                            {tags && tags.length > 0 && (
-                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.technologies}: </strong>{tags.join(', ')}</p>
+                            {projectTags.length > 0 && (
+                                <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.technologies}: </strong>{projectTags.join(', ')}</p>
                             )}
                             {difficulties && (
                                 <p style={{ color: theme.tertiary80 }}><strong style={{ color: theme.tertiary }}>{t.projects.difficulties}: </strong>{difficulties}</p>

@@ -1,5 +1,269 @@
 .education {
-    min-height: 100vh;
+    min-height: 80vh;
+    padding: 5rem 2rem;
+    box-sizing: border-box;
+}
+
+.qualification-heading {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.qualification-heading > p {
+    margin: 0 0 .35rem;
+    font-family: var(--primaryFont);
+    font-size: .95rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.qualification-heading > h1 {
+    margin: 0 0 1.7rem;
+    font-family: var(--primaryFont);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.qualification-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.7rem;
+}
+
+.qualification-title-row > h1 { margin: 0; }
+
+.qualification-period {
+    flex: 0 0 auto;
+    padding: .6rem .9rem;
+    border-radius: .55rem;
+    background: #111C2D;
+    color: #F5F8FC;
+    font-family: var(--primaryFont);
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.qualification-tabs {
+    display: inline-flex;
+    padding: .35rem;
+    gap: .35rem;
+    border: 1px solid rgba(127, 146, 170, .25);
+    border-radius: 999px;
+}
+
+.qualification-tab {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: .7rem 1.35rem;
+    min-width: 145px;
+    font: 600 1rem var(--primaryFont);
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.qualification-content {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.qualification .education-description {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    flex: none;
+}
+
+.qualification .qualification-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.25rem;
+    max-width: none;
+    padding: 0;
+}
+
+.qualification .qualification-timeline .experience-timeline--line,
+.qualification .qualification-timeline .experience-timeline--dot { display: none; }
+
+.qualification .qualification-timeline .experience-timeline--item {
+    height: 100%;
+    margin: 0;
+}
+
+.qualification .experience-card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    min-height: 270px;
+    box-sizing: border-box;
+    border-top: 4px solid var(--education-accent);
+    border-radius: 8px;
+    transform: rotate(var(--education-rotation, 0deg));
+    animation: education-card-enter .7s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--education-delay, 0ms);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.qualification .experience-card:hover {
+    z-index: 1;
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 0 20px 36px rgba(8, 22, 41, .16);
+}
+
+.qualification .experience-details { width: 100%; margin: 0; }
+.qualification .experience-details > h4 { margin: .25rem 0 .4rem; font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.qualification .experience-details > h5 { font-size: .95rem; line-height: 1.45; }
+.qualification .experience-details > h6 {
+    display: inline-flex;
+    width: fit-content;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: rgba(8, 126, 155, .1);
+    font-size: .78rem;
+    font-weight: 700;
+}
+.qualification .experience-details--toggle { text-decoration: none; }
+
+.qualification .education-description > h1 { display: none; }
+.qualification .education-image { display: none; }
+.qualification .education-card,
+.qualification .experience-card {
+    width: 100%;
+    min-height: 0;
+    margin-bottom: 1rem;
+    padding: 1.35rem;
+    border: 1px solid rgba(127, 146, 170, .16);
+    border-radius: 8px;
+    box-shadow: 0 12px 26px rgba(8, 22, 41, .08);
+}
+
+.qualification .education-card,
+.qualification .experience-card { border-top: 4px solid var(--education-accent); }
+
+.qualification .education-description {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.25rem;
+}
+
+@media (max-width: 1000px) {
+    .qualification .education-description { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .qualification .qualification-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.qualification .education-card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    min-height: 270px;
+    box-sizing: border-box;
+    border-top: 4px solid var(--education-accent);
+    transform: rotate(var(--education-rotation, 0deg));
+    animation: education-card-enter .7s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--education-delay, 0ms);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.qualification .education-card:hover {
+    z-index: 1;
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 0 20px 36px rgba(8, 22, 41, .16);
+}
+
+.qualification .education-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+}
+
+.education-card-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: 1.2rem;
+}
+
+.education-card-topline h6 {
+    margin: 0;
+    padding: 0;
+    font-size: .78rem !important;
+    font-weight: 700 !important;
+}
+
+.education-status {
+    padding: .28rem .55rem;
+    border-radius: 999px;
+    background: rgba(8, 126, 155, .1);
+    color: var(--education-accent);
+    font-family: var(--primaryFont);
+    font-size: .68rem;
+    font-weight: 750;
+}
+
+.education-status.is-current { background: rgba(8, 126, 155, .18); }
+
+.qualification .education-details > h4 {
+    margin: 0 0 .5rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.qualification .education-field,
+.qualification .education-institution {
+    font-size: .92rem !important;
+    line-height: 1.5;
+}
+
+.qualification .education-institution { margin-top: auto; padding-top: 1rem; }
+
+.qualification .education-extra { margin-top: .5rem; }
+.qualification .certifications-block { grid-column: 1 / -1; }
+
+.qualification .educard-img,
+.qualification .expcard-img { display: none; }
+
+.qualification .education-card { position: relative; }
+.qualification .education-details { margin-left: 0; }
+.qualification .education-details > h6,
+.qualification .experience-details > h6 {
+    display: inline-flex;
+    padding: .25rem .65rem;
+    margin-bottom: .55rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, .12);
+    font-size: .8rem;
+}
+
+.qualification-timeline { max-width: none; }
+
+.qualification-content {
+    animation: qualification-panel-enter .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.qualification-timeline .experience-timeline--item {
+    animation: qualification-panel-enter .6s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--education-delay, 0ms);
+}
+
+@keyframes education-card-enter {
+    from { opacity: 0; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes qualification-panel-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .education-body {
@@ -167,6 +431,9 @@
 }
 
 @media screen and (max-width: 800px) {
+    .education { padding: 3.5rem 1rem; }
+    .qualification-heading { margin-bottom: 2rem; }
+    .qualification-tab { min-width: 0; padding: .65rem 1rem; font-size: .9rem; }
     .education-description > h1{
         font-size: 3rem;
         margin-bottom: 2rem;
@@ -206,9 +473,22 @@
 }
 
 @media screen and (max-width: 600px) {
+    .qualification .education-description { grid-template-columns: minmax(0, 1fr); }
+    .qualification .qualification-timeline { grid-template-columns: minmax(0, 1fr); }
+    .qualification-title-row { align-items: flex-start; flex-direction: column; }
+    .qualification-title-row > h1 { align-self: flex-start; }
     .education-description > h1{
         font-size: 2.5rem;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qualification-content,
+    .qualification .education-card,
+    .qualification .experience-card,
+    .qualification-timeline .experience-timeline--item { animation: none; }
+    .qualification .education-card,
+    .qualification .experience-card { transform: none; translate: none; transition: none; }
 }
 
 @media screen and (max-width: 400px) {

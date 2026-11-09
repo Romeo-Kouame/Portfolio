@@ -9,16 +9,26 @@ import { educationData } from '../../data/educationData';
 import { projectsData } from '../../data/projectsData';
 import { servicesData } from '../../data/servicesData';
 import { languagesData } from '../../data/languagesData';
-import { hobbiesData } from '../../data/hobbiesData';
 import { languageLevels } from '../../data/languageLevels';
 import { certificationsData } from '../../data/certificationsData';
+import { achievementData } from '../../data/achievementData';
+import { siteCopyFallback } from '../../data/siteCopyData';
 import { themePalettes } from '../../theme/theme';
 
 export const sectionConfigs = {
+    siteCopy: {
+        kind: 'object',
+        title: 'Textes du site',
+        fallback: siteCopyFallback,
+        fields: [
+            { key: 'servicesIntro', label: 'Introduction des services', type: 'bilingual-textarea' },
+            { key: 'contactHeadline', label: 'Accroche de contact', type: 'bilingual-textarea' },
+        ],
+    },
     theme: {
         kind: 'object',
         title: 'Couleurs du site',
-        fallback: { paletteName: 'orange' },
+        fallback: { paletteName: 'midnight' },
         fields: [
             {
                 key: 'paletteName',
@@ -65,13 +75,11 @@ export const sectionConfigs = {
             title: aboutData.title,
             description1: aboutData.description1,
             description2: aboutData.description2,
-            photoUrl: aboutData.photoUrl || '',
         },
         fields: [
             { key: 'title', label: 'Titre', type: 'bilingual-text' },
             { key: 'description1', label: 'Description (partie 1)', type: 'bilingual-textarea' },
             { key: 'description2', label: 'Description (partie 2)', type: 'bilingual-textarea' },
-            { key: 'photoUrl', label: 'Photo (optionnel)', type: 'image' },
         ],
     },
     contactInfo: {
@@ -100,10 +108,23 @@ export const sectionConfigs = {
     },
     skills: {
         kind: 'list',
-        title: 'Compétences',
+        title: 'Stacks techniques',
         fallback: skillsData,
         fields: [
             { key: 'name', label: 'Nom', type: 'text' },
+            { key: 'description', label: 'Description courte', type: 'bilingual-text' },
+            {
+                key: 'category',
+                label: 'Catégorie',
+                type: 'select',
+                options: [
+                    { value: 'backend', label: 'Backend' },
+                    { value: 'frontend', label: 'Frontend' },
+                    { value: 'database', label: 'Bases de données' },
+                    { value: 'devops', label: 'DevOps' },
+                    { value: 'design', label: 'Design & outils' },
+                ],
+            },
             { key: 'iconUrl', label: 'Icône', type: 'image' },
         ],
         summarize: (item) => item.name,
@@ -159,12 +180,26 @@ export const sectionConfigs = {
         ],
         summarize: (item) => item.projectName,
     },
+    achievements: {
+        kind: 'list',
+        title: 'R\u00e9alisations',
+        fallback: achievementData.achievements,
+        fields: [
+            { key: 'title', label: 'Titre', type: 'bilingual-text' },
+            { key: 'details', label: 'Description', type: 'bilingual-textarea' },
+            { key: 'date', label: 'Date', type: 'text' },
+            { key: 'field', label: 'Domaine', type: 'text' },
+            { key: 'image', label: 'Image', type: 'image' },
+        ],
+        summarize: (item) => item.title?.fr || item.title?.en || '',
+    },
     services: {
         kind: 'list',
         title: 'Services',
         fallback: servicesData,
         fields: [
             { key: 'title', label: 'Titre', type: 'bilingual-text' },
+            { key: 'description', label: 'Description', type: 'bilingual-textarea' },
             { key: 'iconUrl', label: 'Icône', type: 'image' },
         ],
         summarize: (item) => item.title?.fr || '',
@@ -184,15 +219,6 @@ export const sectionConfigs = {
         ],
         summarize: (item) => `${item.name?.fr || ''} — ${languageLevels.find((l) => l.value === item.level)?.fr || item.level || ''}`,
     },
-    hobbies: {
-        kind: 'list',
-        title: "Centres d'intérêt",
-        fallback: hobbiesData,
-        fields: [
-            { key: 'label', label: "Centre d'intérêt", type: 'bilingual-text' },
-        ],
-        summarize: (item) => item.label?.fr || '',
-    },
     certifications: {
         kind: 'list',
         title: 'Certifications',
@@ -209,6 +235,7 @@ export const sectionConfigs = {
 
 export const sectionOrder = [
     'theme',
+    'siteCopy',
     'header',
     'about',
     'contactInfo',
@@ -216,8 +243,8 @@ export const sectionOrder = [
     'experiences',
     'education',
     'languages',
-    'hobbies',
     'certifications',
     'projects',
+    'achievements',
     'services',
 ];

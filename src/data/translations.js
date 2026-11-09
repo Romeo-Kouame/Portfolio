@@ -3,9 +3,9 @@ export const translations = {
         nav: {
             home: 'Accueil',
             about: 'À propos',
+            projects: 'Projets',
             resume: 'CV',
             services: 'Services',
-            blog: 'Blog',
             contact: 'Contact',
         },
         landing: {
@@ -16,10 +16,16 @@ export const translations = {
             title: 'Qui je suis',
             yearsExperienceSuffix: "d'expérience",
             languagesTitle: 'Langues',
-            hobbiesTitle: "Centres d'intérêt",
         },
         skills: {
-            title: 'Compétences',
+            title: 'Stacks techniques',
+            groups: {
+                backend: 'Backend',
+                frontend: 'Frontend',
+                database: 'Bases de données',
+                devops: 'DevOps',
+                design: 'Design & outils',
+            },
         },
         experience: {
             title: 'Expérience',
@@ -37,6 +43,9 @@ export const translations = {
         projects: {
             title: 'Projets',
             viewAll: 'Voir tout',
+            viewDetails: 'Détails du projet',
+            demo: 'Démo',
+            code: 'Code source',
             problem: 'Problème',
             architecture: 'Architecture',
             solution: 'Solution',
@@ -50,9 +59,6 @@ export const translations = {
         },
         achievements: {
             title: 'Réalisations',
-        },
-        testimonials: {
-            title: 'Témoignages',
         },
         contacts: {
             title: 'Contact',
@@ -86,9 +92,9 @@ export const translations = {
         nav: {
             home: 'Home',
             about: 'About',
+            projects: 'Projects',
             resume: 'Resume',
             services: 'Services',
-            blog: 'Blog',
             contact: 'Contact',
         },
         landing: {
@@ -99,10 +105,16 @@ export const translations = {
             title: 'Who I am',
             yearsExperienceSuffix: 'of experience',
             languagesTitle: 'Languages',
-            hobbiesTitle: 'Hobbies',
         },
         skills: {
-            title: 'Skills',
+            title: 'Tech stack',
+            groups: {
+                backend: 'Backend',
+                frontend: 'Frontend',
+                database: 'Databases',
+                devops: 'DevOps',
+                design: 'Design & tools',
+            },
         },
         experience: {
             title: 'Experience',
@@ -120,6 +132,9 @@ export const translations = {
         projects: {
             title: 'Projects',
             viewAll: 'View All',
+            viewDetails: 'Project details',
+            demo: 'Live demo',
+            code: 'Source code',
             problem: 'Problem',
             architecture: 'Architecture',
             solution: 'Solution',
@@ -133,9 +148,6 @@ export const translations = {
         },
         achievements: {
             title: 'Achievements',
-        },
-        testimonials: {
-            title: 'Testimonials',
         },
         contacts: {
             title: 'Contacts',

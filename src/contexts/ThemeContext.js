@@ -5,7 +5,7 @@ import { useSectionData } from '../hooks/useSectionData'
 
 export const ThemeContext = createContext()
 
-const defaultThemeConfig = { paletteName: 'orange' }
+const defaultThemeConfig = { paletteName: 'midnight' }
 
 function ThemeContextProvider(props) {
     const [themeMode, setThemeMode] = useState(
@@ -14,7 +14,7 @@ function ThemeContextProvider(props) {
     const [drawerOpen, setDrawerOpen] = useState(false)
     const themeConfig = useSectionData('theme', defaultThemeConfig)
 
-    const palette = themePalettes[themeConfig?.paletteName] || themePalettes.orange
+    const palette = themePalettes[themeConfig?.paletteName] || themePalettes.midnight
     const theme = themeMode === 'light' ? palette.light : palette.dark
 
     const setHandleDrawer = () => {

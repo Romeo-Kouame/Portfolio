@@ -26,6 +26,7 @@ function Landing() {
     const { language, t } = useContext(LanguageContext);
     const headerData = useSectionData('header', headerDataFallback);
     const socialsData = useSectionData('contactInfo', contactInfoData);
+    const resumeUrl = headerData.resumeUrl || headerDataFallback.resumeUrl;
 
     const useStyles = makeStyles((t) => ({
         resumeBtn: {
@@ -83,7 +84,8 @@ function Landing() {
                 border: `3px solid ${theme.tertiary}`,
             },
             [t.breakpoints.down('sm')]: {
-                display: 'none',
+                display: 'flex',
+                minWidth: '180px',
             },
         },
     }));
@@ -95,7 +97,7 @@ function Landing() {
             <div className='landing--container'>
                 <div
                     className='landing--container-left'
-                    style={{ backgroundColor: theme.primary }}
+                    style={{ backgroundColor: theme.type === 'dark' ? '#111C2D' : '#E5F2F7' }}
                 >
                     <div className='lcl--content'>
                         {socialsData.linkedIn && (
@@ -109,7 +111,7 @@ function Landing() {
                             >
                                 <FaLinkedin
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='LinkedIn'
                                 />
                             </motion.a>
@@ -125,7 +127,7 @@ function Landing() {
                             >
                                 <FaGithub
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='GitHub'
                                 />
                             </motion.a>
@@ -141,7 +143,7 @@ function Landing() {
                             >
                                 <FaWhatsapp
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='WhatsApp'
                                 />
                             </motion.a>
@@ -157,7 +159,7 @@ function Landing() {
                             >
                                 <FaFacebookF
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='Facebook'
                                 />
                             </motion.a>
@@ -173,7 +175,7 @@ function Landing() {
                             >
                                 <FaTwitter
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='Twitter'
                                 />
                             </motion.a>
@@ -189,7 +191,7 @@ function Landing() {
                             >
                                 <FaYoutube
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='YouTube'
                                 />
                             </motion.a>
@@ -205,7 +207,7 @@ function Landing() {
                             >
                                 <FaBlogger
                                     className='landing--social'
-                                    style={{ color: theme.secondary }}
+                                    style={{ color: theme.primary }}
                                     aria-label='Blogger'
                                 />
                             </motion.a>
@@ -249,9 +251,9 @@ function Landing() {
                         <p>{headerData.description[language]}</p>
 
                         <div className='lcr-buttonContainer'>
-                            {headerData.resumeUrl && (
+                            {resumeUrl && (
                                 <a
-                                    href={headerData.resumeUrl}
+                                    href={resumeUrl}
                                     download='CV_Roméo_Kouamé__Dev_Full-Stack.pdf'
                                     target='_blank'
                                     rel='noreferrer'

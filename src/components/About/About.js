@@ -6,7 +6,6 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 import { aboutData as aboutDataFallback } from '../../data/aboutData'
 import { experienceData as experienceDataFallback } from '../../data/experienceData'
 import { languagesData as languagesDataFallback } from '../../data/languagesData'
-import { hobbiesData as hobbiesDataFallback } from '../../data/hobbiesData'
 import { useSectionData } from '../../hooks/useSectionData'
 import { computeYearsOfExperience, formatDuration } from '../../utils/experienceDuration'
 import { getLanguageLevelLabel } from '../../data/languageLevels'
@@ -18,7 +17,6 @@ function About() {
     const aboutData = useSectionData('about', aboutDataFallback);
     const experiences = useSectionData('experiences', experienceDataFallback);
     const languages = useSectionData('languages', languagesDataFallback);
-    const hobbies = useSectionData('hobbies', hobbiesDataFallback);
     const yearsOfExperience = computeYearsOfExperience(experiences);
     return (
         <div className="about" id="about" style={{backgroundColor: theme.secondary}}>
@@ -29,10 +27,10 @@ function About() {
             </div>
             <div className="about-body">
                 <div className="about-description">
-                    <h2 style={{color: theme.primary}}>{aboutData.title[language]}</h2>
+                    <h2 className="section-title" style={{color: theme.primary}}>{aboutData.title[language]}</h2>
                     <p style={{color:theme.tertiary80}}>{aboutData.description1[language]}<br/><br/>{aboutData.description2[language]}</p>
 
-                    {(yearsOfExperience || (languages && languages.length > 0) || (hobbies && hobbies.length > 0)) && (
+                    {(yearsOfExperience || (languages && languages.length > 0)) && (
                         <div className="about-extra">
                             {yearsOfExperience && (
                                 <div className="about-stat">
@@ -56,30 +54,9 @@ function About() {
                                 </div>
                             )}
 
-                            {hobbies && hobbies.length > 0 && (
-                                <div className="about-block">
-                                    <h4 style={{color: theme.primary}}>{t.about.hobbiesTitle}</h4>
-                                    <div className="about-tags">
-                                        {hobbies.map((hobby) => (
-                                            <span
-                                                className="about-tag"
-                                                key={hobby.id}
-                                                style={{borderColor: theme.primary, color: theme.tertiary80}}
-                                            >
-                                                {hobby.label?.[language]}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+
                         </div>
                     )}
-                </div>
-                <div className="about-img">
-                    <img
-                        src={aboutData.photoUrl ? aboutData.photoUrl : (aboutData.image === 1 ? theme.aboutimg1 : theme.aboutimg2)}
-                        alt=""
-                    />
                 </div>
             </div>
         </div>

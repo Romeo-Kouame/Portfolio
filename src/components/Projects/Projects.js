@@ -52,7 +52,7 @@ function Projects() {
             {projectsData.length > 0 && (
                 <div className="projects" id="projects" style={{backgroundColor: theme.secondary}}>
                     <div className="projects--header">
-                        <h1 style={{color: theme.primary}}>{t.projects.title}</h1>
+                        <h1 className="section-title" style={{color: theme.primary}}>{t.projects.title}</h1>
                     </div>
                     <div className="projects--body">
                         <div className="projects--bodyContainer">
@@ -63,7 +63,7 @@ function Projects() {
                                     key={project.id}
                                     id={project.id}
                                     name={project.projectName}
-                                    desc={project.projectDesc[language]}
+                                    desc={project.projectDesc?.[language] || project.projectDesc?.fr || project.projectDesc?.en || ''}
                                     tags={project.tags}
                                     code={project.code}
                                     demo={project.demo}

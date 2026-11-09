@@ -1,17 +1,14 @@
 import React, { useContext, useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
 import { IoChevronDown } from 'react-icons/io5';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
 
-import expImgWhite from '../../assets/svg/experience/expImgWhite.svg'
-import expImgBlack from '../../assets/svg/experience/expImgBlack.svg'
 import { formatPeriodLabel } from '../../utils/formatPeriod'
 
 import './Experience.css'
 
-function ExperienceCard({id, company, jobtitle, startYear, endYear, context, role, responsibilities, technologies, results}) {
+function ExperienceCard({id, company, jobtitle, startYear, endYear, context, role, responsibilities, technologies, results, index = 0}) {
 
     const { theme } = useContext(ThemeContext);
     const { language, t } = useContext(LanguageContext);
@@ -25,25 +22,17 @@ function ExperienceCard({id, company, jobtitle, startYear, endYear, context, rol
         (technologies && technologies.length > 0) || results?.[language]
     );
 
-    const useStyles = makeStyles((t) => ({
-        experienceCard : {
-            backgroundColor:theme.primary30,
-            "&:hover": {
-                backgroundColor:theme.primary50,
-            },
-        },
-    }));
-
-    const classes = useStyles();
-
+    const cardStyle = {
+        backgroundColor: theme.type === 'dark' ? '#111C2D' : '#FFFFFF',
+        '--education-delay': `${index * 90}ms`,
+        '--education-rotation': `${index % 2 === 0 ? '-1.2deg' : '1deg'}`,
+        '--education-accent': theme.primary,
+    };
 
     return (
-            <div key={id} className={`experience-card ${classes.experienceCard} ${hasDetails ? 'experience-card--expandable' : ''}`}>
-                <div className="expcard-img" style={{backgroundColor: theme.primary}}>
-                    <img src={theme.type === 'light' ? expImgBlack : expImgWhite} alt="" />
-                </div>
+            <div key={id} className={`experience-card ${hasDetails ? 'experience-card--expandable' : ''}`} style={cardStyle}>
                 <div className="experience-details">
-                    <h6 style={{color: theme.primary}}>{displayStartYear}-{displayEndYear}</h6>
+                    <h6 style={{color: theme.tertiary70}}>{displayStartYear} — {displayEndYear}</h6>
                     <h4 style={{color: theme.tertiary}}>{jobtitle[language]}</h4>
                     <h5 style={{color: theme.tertiary80}}>{company}</h5>
 

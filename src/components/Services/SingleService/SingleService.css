@@ -1,128 +1,87 @@
 .single-service {
-    box-shadow: 4px 4px 8px rgba(36, 3, 3, 0.2);
-    width: 180px;
-    height: 180px;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 3rem 3.5rem minmax(0, 1fr) 2rem;
     align-items: center;
-    justify-content: center;
-    padding: 1.4rem 1.4rem;
-    /* overflow: hidden; */
-    transition: transform 300ms ease-in-out;
+    gap: 1.25rem;
+    width: 100%;
+    padding: 1.4rem 1.1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--service-muted) 24%, transparent);
+    border-radius: .8rem;
+    color: var(--service-text);
+    transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .single-service:hover {
-    transform: scale(1.15) ;
+    transform: translateX(5px);
+    background: color-mix(in srgb, var(--service-accent) 6%, var(--service-card));
 }
 
-.service-content {
-    position: relative;
-    height: 150px;
+.service-index {
+    color: var(--service-muted);
+    font-family: monospace;
+    font-size: .8rem;
+}
+
+.service-icon-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid color-mix(in srgb, var(--service-accent) 25%, transparent);
+    border-radius: .9rem;
+    background: color-mix(in srgb, var(--service-accent) 10%, var(--service-card));
+    color: var(--service-accent);
 }
 
-.service-icon {
-    position: absolute;
-    top: 15%;
-    /* transform: translateY(-50%); */
-}
+.service-icon { display: flex; font-style: normal; }
+.service-icon > svg { font-size: 1.5rem; }
+.service-icon-img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
 
-.service-icon > svg {
-    font-size: 2.8rem;
-    /* color: #000000; */
-}
-
-.service-icon-img {
-    position: absolute;
-    top: 15%;
-    width: 2.8rem;
-    height: 2.8rem;
-    object-fit: contain;
-}
-
-.single-service:hover svg{
-    animation: magic 0.7s ease-in-out both;
-}
-
-@keyframes magic {
-    0%, 100%{
-        transform: translate(0,0);
-    }
-    25%{
-        transform: translate(0,-20px);
-    }
-    50%{
-        transform: translate(0,0px);
-    }
-    75%{
-        transform: translate(0,-10px);
-    }
-
-    /* slide-up-fade
-
-    0%, 100%{
-        transform: translate(0,0);
-        opacity: 1;
-    }
-    33%{
-        transform: translate(0,-50px);
-        opacity: 0;
-    }
-    67%{
-        transform: translate(0,50px);
-        opacity: 0;
-    } */
-    
-}
+.service-content { min-width: 0; }
 
 .service-content > h4 {
-    position: absolute;
-    top: 60%;
-    height: 60px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    margin: 0;
+    color: var(--service-text);
     font-family: var(--primaryFont);
-    font-style: normal;
-    font-weight: 600;
-    font-size: 16px;
-    text-align: center;
-    line-height: 110%;
+    font-size: 1.15rem;
+    font-weight: 750;
+    line-height: 1.25;
 }
 
-@media screen and (max-width: 800px) {
-    .single-service {
-        width: 160px;
-        height: 160px;
-        padding: 1.2rem 1.2rem;
-    }
-    .service-icon > svg {
-        font-size: 2.5rem;
-    }
-    
-    .service-content > h4 {
-        font-size: 15px;
-    }
+.service-content > p {
+    max-width: 720px;
+    margin: .4rem 0 0;
+    color: var(--service-muted);
+    font-family: var(--primaryFont);
+    font-size: .92rem;
+    line-height: 1.6;
 }
 
-@media screen and (max-width: 600px) {
+.service-arrow {
+    justify-self: end;
+    color: var(--service-muted);
+    font-size: 1.25rem;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.single-service:hover .service-arrow {
+    color: var(--service-accent);
+    transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
     .single-service {
-        width: 150px;
-        height: 150px;
-        padding: 1.2rem 1.2rem;
+        grid-template-columns: 2rem 2.8rem minmax(0, 1fr) 1.25rem;
+        gap: .75rem;
+        padding: 1rem .5rem;
     }
-    .service-icon > svg {
-        font-size: 2.2rem;
-    }
-    
-    .service-content > h4 {
-        font-size: 13px;
-        top: 50%;
-    }
+    .service-icon-wrap { width: 2.8rem; height: 2.8rem; }
+    .service-content > h4 { font-size: 1rem; }
+    .service-content > p { font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .single-service,
+    .service-arrow { transition: none; }
 }

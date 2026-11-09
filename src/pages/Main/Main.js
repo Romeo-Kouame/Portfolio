@@ -1,10 +1,12 @@
 import React from 'react'
 import { Helmet } from 'react-helmet'
 
-import { Navbar, Footer, Landing, About, Skills, Testimonials, Blog, Education, Experience, Contacts, Projects, Services, Achievement } from '../../components'
-import { headerData } from '../../data/headerData'
+import { Navbar, Footer, Landing, About, Skills, Education, Contacts, Projects, Services, Achievement } from '../../components'
+import { headerData as headerFallback } from '../../data/headerData'
+import { useSectionData } from '../../hooks/useSectionData'
 
 function Main() {
+    const headerData = useSectionData('header', headerFallback);
     return (
         <div>
             <Helmet>
@@ -14,14 +16,11 @@ function Main() {
             <Navbar />        
             <Landing />
             <About />
+            <Projects />
             <Education />
             <Skills />
-            <Experience />
-            <Projects />
             <Achievement />
             <Services />
-            <Testimonials />
-            <Blog />
             <Contacts />
             <Footer />
         </div>

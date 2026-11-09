@@ -22,6 +22,7 @@ import memsql from '../assets/svg/skills/memsql.svg'
 import mongoDB from '../assets/svg/skills/mongoDB.svg'
 import mysql from '../assets/svg/skills/mysql.svg'
 import postgresql from '../assets/svg/skills/postgresql.svg'
+import sqlite from '../assets/svg/skills/sqlite.svg'
 import tailwind from '../assets/svg/skills/tailwind.svg'
 import vitejs from '../assets/svg/skills/vitejs.svg'
 import vuetifyjs from '../assets/svg/skills/vuetifyjs.svg'
@@ -101,6 +102,8 @@ export const skillsImage = (skill) => {
             return javascript;
         case 'next js':
             return nextJS;
+        case 'next.js':
+            return nextJS;
         case 'nuxt js':
             return nuxtJS;
         case 'react':
@@ -127,7 +130,11 @@ export const skillsImage = (skill) => {
             return mysql;
         case 'postgresql':
             return postgresql;
+        case 'sqlite':
+            return sqlite;
         case 'tailwind':
+            return tailwind;
+        case 'tailwind css':
             return tailwind;
         case 'vitejs':
             return vitejs;

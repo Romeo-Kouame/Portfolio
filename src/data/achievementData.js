@@ -1,4 +1,1 @@
-export const achievementData = {
-    bio: '',
-    achievements: []
-}
+export const achievementData = { bio: '', achievements: [] }

@@ -1,125 +1,69 @@
 .services {
-    min-height: 100vh;
+    min-height: 80vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
-    padding: 3.7rem;
+    padding: clamp(4rem, 9vw, 7rem) max(1.25rem, calc((100vw - 1000px) / 2));
+    box-sizing: border-box;
 }
 
-.services-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.services-header,
+.services-body {
     width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .services-header > h1 {
-    margin-bottom: 20px;
-    font-size: 3.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--primaryFont);
-}
-
-.services-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 850;
+    letter-spacing: -.04em;
 }
 
 .services-body > p {
+    width: min(100%, 650px);
+    margin: 0 0 2rem;
     font-family: var(--primaryFont);
+    font-size: 1.1rem;
     font-weight: 400;
-    font-size: 1.5rem;
-    width: 60%;
-    text-align: center;
-    margin-bottom: 6rem;
+    line-height: 1.65;
+    text-align: left;
 }
 
 .services-bodycontainer {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
     width: 100%;
-    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
-
-@media (min-width: 992px) and (max-width: 1380px) {
-    .services {
-        padding: 2.7rem;
-    }
-    .services-body > p {
-        width: 70%;
-    }
+.services-bodycontainer::before {
+    position: absolute;
+    top: 2.6rem;
+    bottom: 2.6rem;
+    left: 5.95rem;
+    width: 1px;
+    background: rgba(127, 146, 170, .22);
+    content: '';
+    pointer-events: none;
 }
 
+.services-bodycontainer > .react-reveal { width: 100%; }
 
-@media screen and (max-width: 992px) {
-    .services {
-        padding: 1.7rem;
-    }
-
-    .services-body > p {
-        font-size: 1.25rem;
-        width: 85%;
-        text-align: center;
-        margin-bottom: 4rem;
-    }
-
-    .services-bodycontainer {
-        gap: 2.5rem;
-    }
+@media (max-width: 700px) {
+    .services { padding: 3.5rem 1rem; }
+    .services-body > p { font-size: 1rem; }
+    .services-bodycontainer::before { left: 4.13rem; }
 }
 
-@media screen and (max-width: 800px) {
-    .services {
-        padding: 1rem;
-    }
-    .services-header h1 {
-        font-size: 3rem;
-        margin-bottom: 30px;
-    }
-    .services-body > p {
-        font-size: 1.05rem;
-        width: 95%;
-        text-align: center;
-        margin-bottom: 3rem;
-    }
-
-    .services-bodycontainer {
-        gap: 2rem;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .services {
-        padding: 0.5rem;
-    }
-    .services-header h1 {
-        font-size: 2.5rem;
-        margin-bottom: 20px;
-    }
-    .services-body p{
-        width: 80%;
-    }
-    .services-bodycontainer {
-        gap: 1rem;
-    }
-}
-
-@media screen and (max-width: 400px) {
-
-}
-  
-@media only screen and (min-device-width: 320px) and (max-device-width: 
-  480px) and (-webkit-device-pixel-ratio: 2) and (device-aspect-ratio: 2/3) {
-
-}
-
-
-@media only screen and (device-width: 768px) {
-
+@media (prefers-reduced-motion: reduce) {
+    .services-bodycontainer::before { scroll-behavior: auto; }
 }

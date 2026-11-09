@@ -4,3 +4,17 @@
     /* --primaryFont: 'Raleway', sans-serif; */
 }
 
+.section-title {
+    font-family: var(--primaryFont) !important;
+    font-size: clamp(3.25rem, 8vw, 6rem) !important;
+    font-weight: 900 !important;
+    line-height: .95 !important;
+    letter-spacing: -.065em !important;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+    .section-title { font-size: clamp(2.65rem, 12vw, 3.25rem) !important; }
+}
+

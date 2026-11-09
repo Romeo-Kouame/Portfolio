@@ -9,8 +9,9 @@ const SECTIONS = {
     education: 'list',
     projects: 'list',
     services: 'list',
+    achievements: 'list',
+    siteCopy: 'object',
     languages: 'list',
-    hobbies: 'list',
     certifications: 'list',
     theme: 'object',
 };

@@ -1,7 +1,6 @@
 import { BsCodeSlash } from "react-icons/bs";
-import { FaServer, FaDatabase, FaMobileAlt, FaCut } from "react-icons/fa";
+import { FaServer, FaDatabase } from "react-icons/fa";
 import { AiOutlineApi } from "react-icons/ai";
-import { MdDescription } from "react-icons/md";
 
 // Local fallback icons (JSX) — used only until the "services" section is
 // fetched from the API, where each entry has an uploaded iconUrl instead
@@ -11,24 +10,11 @@ export const serviceIcons = {
     2: <FaServer />,
     3: <AiOutlineApi />,
     4: <FaDatabase />,
-    5: <FaMobileAlt />,
-    6: <MdDescription />,
-    7: <FaCut />,
 }
 
 export const servicesData = [
-    { id: 1, title: { fr: 'Développement Web', en: 'Web Development' }, iconUrl: '' },
-    { id: 2, title: { fr: 'Développement Backend', en: 'Backend Development' }, iconUrl: '' },
-    { id: 3, title: { fr: 'API REST', en: 'REST APIs' }, iconUrl: '' },
-    { id: 4, title: { fr: 'Conception de bases de données', en: 'Database Design' }, iconUrl: '' },
-    { id: 5, title: { fr: 'Applications mobiles', en: 'Mobile Apps' }, iconUrl: '' },
-    {
-        id: 6,
-        title: {
-            fr: 'Mise en forme de mémoire (BTS, Licence, Master, Doctorat...)',
-            en: 'Thesis & Dissertation Formatting (BTS, Bachelor, Master, PhD...)',
-        },
-        iconUrl: '',
-    },
-    { id: 7, title: { fr: 'Coiffure', en: 'Hairdressing' }, iconUrl: '' },
+    { id: 1, title: { fr: 'Développement Web', en: 'Web Development' }, description: { fr: 'Conception et réalisation de sites et applications web adaptés aux besoins du projet.', en: 'Design and development of websites and web applications tailored to project needs.' }, iconUrl: '' },
+    { id: 2, title: { fr: 'Développement Backend', en: 'Backend Development' }, description: { fr: 'Développement de la logique métier, des traitements et des fonctionnalités côté serveur.', en: 'Development of business logic, processing and server-side features.' }, iconUrl: '' },
+    { id: 3, title: { fr: 'API REST', en: 'REST APIs' }, description: { fr: 'Création d’API REST pour connecter les applications et exposer leurs fonctionnalités.', en: 'Creation of REST APIs to connect applications and expose their features.' }, iconUrl: '' },
+    { id: 4, title: { fr: 'Conception de bases de données', en: 'Database Design' }, description: { fr: 'Modélisation et structuration de bases de données fiables et adaptées aux usages.', en: 'Modeling and structuring reliable databases suited to their use cases.' }, iconUrl: '' },
 ]

@@ -356,6 +356,23 @@ export const yellowThemeDark = {
 // Named palettes for the admin's color picker — pairs an already-tuned
 // light/dark variant so a chosen palette always has legible text in both modes.
 export const themePalettes = {
+    midnight: {
+        light: {
+            ...blueThemeLight,
+            primary: '#087E9B', primary400: '#0A91B0', primary600: '#066B83',
+            primary80: '#087E9BCC', primary50: '#087E9B80', primary30: '#087E9B4D',
+            secondary: '#F5F8FC', secondary70: '#F5F8FCB3', secondary50: '#F5F8FC80',
+            tertiary: '#172337', tertiary80: '#172337CC', tertiary70: '#172337B3', tertiary50: '#17233780',
+        },
+        dark: {
+            ...blueThemeDark,
+            primary: '#38BDF8', primary400: '#63D0FF', primary600: '#159BCC',
+            primary80: '#38BDF8CC', primary50: '#38BDF880', primary30: '#38BDF84D',
+            secondary: '#0B1220', secondary70: '#0B1220B3', secondary50: '#0B122080',
+            tertiary: '#E8EEF7', tertiary80: '#E8EEF7CC', tertiary70: '#E8EEF7B3', tertiary50: '#E8EEF780',
+        },
+        label: 'Nuit & cyan',
+    },
     orange: { light: orangeThemeLight, dark: orangeThemeDark, label: 'Orange' },
     blue: { light: blueThemeLight, dark: blueThemeDark, label: 'Bleu' },
     green: { light: greenThemeLight, dark: greenThemeDark, label: 'Vert' },

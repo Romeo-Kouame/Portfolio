@@ -10,6 +10,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
+  width: 100%;
   position: relative;
 }
 
@@ -60,13 +61,14 @@
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  padding-top: 6.5rem;
+  padding-top: 3rem;
   box-sizing: border-box;
 }
 
 .lcr--content {
-  width: 45%;
-  margin-right: 10rem;
+  width: 62%;
+  max-width: 760px;
+  margin-right: clamp(2rem, 7vw, 8rem);
   font-family: var(--primaryFont);
   font-style: normal;
 }
@@ -95,27 +97,28 @@
 .lcr--content h6 {
   font-weight: 500;
   font-size: 1.25rem;
-  margin-bottom: -0.85rem;
+  margin-bottom: 0.4rem;
   opacity: 0.8;
 }
 
 .lcr--content h1 {
   font-weight: 600;
-  font-size: 3.25rem;
+  font-size: 3rem;
   line-height: 110%;
-  margin: 1rem 0;
+  margin: 0.6rem 0;
 }
 
 .lcr--content p {
-  margin-top: 1.45rem;
+  margin-top: 0.8rem;
+  line-height: 1.45;
   font-weight: 500;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   opacity: 0.7;
-  text-align: justify;
+  text-align: left;
 }
 
 .lcr-buttonContainer {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   width: auto;
   display: flex;
   align-items: center;
@@ -149,10 +152,12 @@
 
   .lcr-buttonContainer {
     margin-top: 1rem;
-    flex-direction: column;
-    width: 200px;
-    height: 120px;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    justify-content: flex-start;
   }
 }
 
@@ -165,20 +170,19 @@
     font-size: 30px;
   }
   .lcr--content {
-    width: 60%;
+    width: 68%;
     margin-top: 10%;
-    margin-right: 10%;
+    margin-right: 6%;
   }
 
   .lcr-buttonContainer {
     margin-top: 1rem;
-    flex-direction: column;
-    width: 200px;
-    height: 120px;
-    align-items: flex-start;
-  }
-  .lcr-buttonContainer button:nth-child(2) {
-    display: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    justify-content: flex-start;
   }
 }
 
@@ -214,7 +218,7 @@
     padding: 0 2rem;
   }
   .lcr--content {
-    margin-top: 20%;
+    margin-top: 4.5rem;
     margin-right: initial;
     width: 100%;
   }
@@ -236,24 +240,21 @@
     width: 90%;
   }
   .lcr-buttonContainer {
-    margin: 0 auto;
+    margin: 1.25rem auto 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: min(100%, 260px);
+    height: auto;
+    gap: 0.75rem;
+  }
+  .lcr-buttonContainer > a {
+    width: 100%;
   }
   .lcr-buttonContainer button {
-    margin-top: -20%;
-  }
-}
-
-@media (max-width: 500px) {
-  .lcr--content {
-    margin-top: 35%;
-  }
-}
-@media (max-width: 370px) {
-  .lcr--content {
-    margin-top: 60%;
+    width: 100%;
+    margin: 0;
   }
 }
 

@@ -26,7 +26,7 @@ function Experience() {
                         <FaBriefcase style={{ color: theme.primary, width: '100%', height: '100%' }} />
                     </div>
                 </Zoom>
-                <h1 style={{color:theme.primary}}>{t.experience.title}</h1>
+                <h1 className="section-title" style={{color:theme.primary}}>{t.experience.title}</h1>
             </div>
 
             <div className="experience-timeline">
