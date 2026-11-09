@@ -164,6 +164,19 @@
 }
 
 @media screen and (max-width: 800px){
+  /* The full-screen desktop section leaves a large empty tail on phones. */
+  .about {
+    min-height: 0;
+  }
+
+  .about-body {
+    padding: 2rem 1.25rem 2rem;
+  }
+
+  .about-description {
+    padding: 0;
+  }
+
   .about .line-styling .style-circle{
     width: 8px;
     height: 8px;
