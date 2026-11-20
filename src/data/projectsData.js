@@ -12,6 +12,38 @@ const githubProfile = 'https://github.com/RomeoKouame'
 
 export const projectsData = [
     {
+        id: 10,
+        projectName: 'Polo ESATIC — API de vente & paiement mobile money',
+        projectDesc: {
+            fr: 'API de vente pour les polos de l\'ESATIC : les étudiants commandent sans compte, paient par Wave, Orange, MTN ou Moov Money et joignent la capture du paiement, qu\'une trésorière vérifie avant de valider la commande. Lead back-end, projet d\'équipe livré en 3 jours (novembre 2026).',
+            en: 'A sales API for ESATIC polo shirts: students order without an account, pay with Wave, Orange, MTN or Moov Money and attach a screenshot of the payment, which a treasurer checks before approving the order. Back-end lead on a team project delivered in 3 days (November 2026).',
+        },
+        tags: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'OpenAPI', 'GitHub Actions'],
+        code: '',
+        demo: '',
+        imageUrl: '',
+        problem: {
+            fr: 'Le mobile money est le moyen de paiement des étudiants, mais il n\'existe pas d\'intégration simple et fiable pour un petit projet. Il fallait vendre en ligne sans compte client, tout en évitant les faux paiements et les commandes traitées deux fois.',
+            en: 'Mobile money is how students pay, but there is no simple, reliable integration for a small project. We had to sell online without customer accounts while preventing fake payments and orders being handled twice.',
+        },
+        architecture: {
+            fr: 'API Django REST découpée en apps, base PostgreSQL, authentification JWT pour les trésorières, contrat OpenAPI/Swagger partagé avec l\'équipe front React (qui a pu travailler en parallèle), un format d\'erreur unique et des droits vérifiés côté serveur, fermés par défaut. CI GitHub Actions avec ruff, servi par gunicorn.',
+            en: 'Django REST API split into apps, PostgreSQL, JWT authentication for treasurers, an OpenAPI/Swagger contract shared with the React front-end team (so they could work in parallel), a single error format and server-side permissions that deny by default. GitHub Actions CI with ruff, served by gunicorn.',
+        },
+        solution: {
+            fr: 'Cycle de vie des commandes en 7 statuts, piloté par une table des actions permises (depuis quel statut, par qui) et une fonction unique, appliquer_transition, qui verrouille la commande en base pour que deux trésorières ne décident pas en même temps ; chaque décision est historisée et aucune commande n\'est supprimée. Espace trésorière : fiche commande avec 3 alertes anti-fraude (capture déjà utilisée repérée par empreinte SHA-256, référence de transaction déjà utilisée, stock insuffisant), tableau de bord calculé en base, export CSV compatible Excel protégé contre l\'injection de formules, téléchargement des captures journalisé et clôture automatique des commandes sans réponse après 7 jours. Prix toujours recalculés par le serveur, stock réservé à la validation seulement.',
+            en: 'A 7-status order lifecycle, driven by a table of allowed actions (from which status, by whom) and a single function, appliquer_transition, which locks the order row so two treasurers can\'t decide at the same time; every decision is logged and no order is ever deleted. Treasurer area: order sheet with 3 fraud alerts (reused screenshot detected by SHA-256 fingerprint, reused transaction reference, insufficient stock), a dashboard computed in the database, an Excel-friendly CSV export protected against formula injection, logged access to payment screenshots, and automatic closing of orders left unanswered for 7 days. Prices are always recomputed server-side and stock is only reserved on approval.',
+        },
+        difficulties: {
+            fr: 'Choisir une vérification humaine des paiements plutôt qu\'une API de paiement, adaptée à l\'usage local du mobile money, et la rendre sûre : vérification du type réel des fichiers envoyés, limite du nombre d\'essais, aucune donnée personnelle dans les logs, verrouillage contre les décisions concurrentes. Travail en binôme avec Ange Samuel ABOU ABIALY, avec revue de code croisée.',
+            en: 'Choosing human payment verification over a payment API, to fit how mobile money is used locally, and making it safe: checking the real type of uploaded files, rate limiting, no personal data in logs, locking against concurrent decisions. Worked in pair with Ange Samuel ABOU ABIALY, with cross code review.',
+        },
+        result: {
+            fr: '138 tests automatisés au vert sur le projet, environ 6 300 lignes écrites de ma part, livraison en 3 jours (18–20 novembre 2026). Prêt pour la mise en production : HTTPS forcé, cookies sécurisés, check --deploy sans erreur et guide de déploiement. Organisation en kanban, une branche et une Pull Request par tâche.',
+            en: '138 passing automated tests across the project, about 6,300 lines written by me, delivered in 3 days (18–20 November 2026). Ready for deployment: forced HTTPS, secure cookies, a clean check --deploy and a deployment guide. Kanban workflow with one branch and one pull request per task.',
+        },
+    },
+    {
         id: 1,
         projectName: 'AUKAZ',
         projectDesc: {

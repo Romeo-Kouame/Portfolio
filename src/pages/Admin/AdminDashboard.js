@@ -3,6 +3,7 @@ import { fetchAllContent, fetchVisitCount, logout } from './adminApi';
 import { sectionConfigs, sectionOrder } from './sectionConfigs';
 import ObjectEditor from './ObjectEditor';
 import ListEditor from './ListEditor';
+import PasswordEditor from './PasswordEditor';
 import './admin.css';
 
 export default function AdminDashboard({ onLoggedOut }) {
@@ -39,10 +40,11 @@ export default function AdminDashboard({ onLoggedOut }) {
         );
     }
 
+    const PASSWORD_TAB = 'password';
     const config = sectionConfigs[activeSection];
-    const initialValue = content[activeSection] !== null && content[activeSection] !== undefined
+    const initialValue = config && content[activeSection] !== null && content[activeSection] !== undefined
         ? content[activeSection]
-        : config.fallback;
+        : config && config.fallback;
 
     return (
         <div className="admin-shell">
@@ -71,9 +73,18 @@ export default function AdminDashboard({ onLoggedOut }) {
                             {sectionConfigs[key].title}
                         </button>
                     ))}
+                    <button
+                        type="button"
+                        className={`admin-nav-item ${activeSection === PASSWORD_TAB ? 'admin-nav-item--active' : ''}`}
+                        onClick={() => setActiveSection(PASSWORD_TAB)}
+                    >
+                        Mot de passe
+                    </button>
                 </nav>
                 <main className="admin-main">
-                    {config.kind === 'object' ? (
+                    {activeSection === PASSWORD_TAB ? (
+                        <PasswordEditor />
+                    ) : config.kind === 'object' ? (
                         <ObjectEditor
                             key={activeSection}
                             section={activeSection}
@@ -89,6 +100,7 @@ export default function AdminDashboard({ onLoggedOut }) {
                             fields={config.fields}
                             initialValue={initialValue}
                             summarize={config.summarize}
+                            fallback={config.importDefaults ? config.fallback : undefined}
                         />
                     )}
                 </main>

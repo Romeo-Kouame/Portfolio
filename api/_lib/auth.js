@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { passwordVersion } = require('./password');
 
 const COOKIE_NAME = 'admin_session';
 const SESSION_MAX_AGE = 60 * 60 * 8; // 8 hours
@@ -39,8 +40,9 @@ function getSecret() {
     return secret;
 }
 
-function createSessionCookie() {
-    const token = jwt.sign({ role: 'admin' }, getSecret(), { expiresIn: SESSION_MAX_AGE });
+async function createSessionCookie() {
+    const pv = await passwordVersion();
+    const token = jwt.sign({ role: 'admin', pv }, getSecret(), { expiresIn: SESSION_MAX_AGE });
     return serializeCookie(COOKIE_NAME, token, { maxAge: SESSION_MAX_AGE });
 }
 
@@ -48,20 +50,21 @@ function clearSessionCookie() {
     return serializeCookie(COOKIE_NAME, '', { maxAge: 0 });
 }
 
-function isAuthenticated(req) {
+async function isAuthenticated(req) {
     const cookies = parseCookies(req.headers.cookie);
     const token = cookies[COOKIE_NAME];
     if (!token) return false;
     try {
-        jwt.verify(token, getSecret());
-        return true;
+        const payload = jwt.verify(token, getSecret());
+        // A token issued before the last password change is no longer valid.
+        return payload.pv === (await passwordVersion());
     } catch (err) {
         return false;
     }
 }
 
-function requireAuth(req, res) {
-    if (!isAuthenticated(req)) {
+async function requireAuth(req, res) {
+    if (!(await isAuthenticated(req))) {
         res.status(401).json({ error: 'Non authentifié.' });
         return false;
     }

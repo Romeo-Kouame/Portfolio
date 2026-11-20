@@ -25,6 +25,19 @@ export async function login(password) {
     return true;
 }
 
+export async function changePassword(currentPassword, newPassword) {
+    const res = await fetch('/api/auth/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    const json = await parseJsonSafe(res);
+    if (!res.ok) {
+        throw new Error((json && json.error) || 'Échec du changement de mot de passe.');
+    }
+    return true;
+}
+
 export async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' });
 }

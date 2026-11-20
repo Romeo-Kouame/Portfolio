@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === 'PUT') {
-        if (!requireAuth(req, res)) return;
+        if (!(await requireAuth(req, res))) return;
 
         const { data } = req.body || {};
         if (data === undefined) {

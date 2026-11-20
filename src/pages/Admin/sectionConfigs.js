@@ -166,6 +166,7 @@ export const sectionConfigs = {
         kind: 'list',
         title: 'Projets',
         fallback: projectsData,
+        importDefaults: true,
         fields: [
             { key: 'projectName', label: 'Nom du projet', type: 'text' },
             { key: 'projectDesc', label: 'Description', type: 'bilingual-textarea' },

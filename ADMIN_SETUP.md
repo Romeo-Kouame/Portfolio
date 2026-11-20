@@ -15,6 +15,8 @@
 - Dashboard Vercel → ton projet → **Settings** → **Environment Variables** :
   - `ADMIN_PASSWORD` = le mot de passe que tu veux utiliser pour te connecter à `/admin`
   - `SESSION_SECRET` = une longue chaîne aléatoire (ex: générée avec `openssl rand -hex 32`)
+- `ADMIN_PASSWORD` ne sert qu'au premier accès : ensuite, change le mot de passe depuis `/admin` → onglet **Mot de passe**. Le nouveau mot de passe est stocké haché (scrypt) dans la table `admin_settings` et remplace `ADMIN_PASSWORD`. Chaque changement déconnecte les autres sessions.
+- Mot de passe oublié : supprime la ligne `admin_password_hash` de la table `admin_settings` (console Neon) pour revenir à `ADMIN_PASSWORD`.
 
 ## 5. Redéployer
 - Après avoir ajouté les variables/intégrations, redéploie le projet (Vercel → Deployments → onglet "..." → Redeploy) pour qu'elles soient prises en compte.

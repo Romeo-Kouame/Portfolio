@@ -35,7 +35,7 @@ function EntryForm({ fields, entry, onChange }) {
     );
 }
 
-export default function ListEditor({ section, title, fields, initialValue, summarize }) {
+export default function ListEditor({ section, title, fields, initialValue, summarize, fallback }) {
     const [items, setItems] = useState(initialValue || []);
     const [editingId, setEditingId] = useState(null);
     const [draft, setDraft] = useState(null);
@@ -89,6 +89,21 @@ export default function ListEditor({ section, title, fields, initialValue, summa
         await persist(nextItems);
     };
 
+    // Entries added to the code defaults (src/data) after the database was
+    // filled don't show up on the site until imported here.
+    const labelOf = (item) => String(summarize ? summarize(item) : item.id).trim().toLowerCase();
+    const existingLabels = new Set(items.map(labelOf));
+    const missingDefaults = Array.isArray(fallback) && fallback !== initialValue
+        ? fallback.filter((item) => !existingLabels.has(labelOf(item)))
+        : [];
+
+    const importMissing = async () => {
+        let id = nextId(items);
+        const imported = missingDefaults.map((item) => ({ ...item, id: id++ }));
+        // Defaults are ordered newest first, so imported entries go on top.
+        await persist([...imported, ...items]);
+    };
+
     const addNew = async () => {
         const entry = { ...newEntry, id: nextId(items) };
         const nextItems = [...items, entry];
@@ -100,6 +115,20 @@ export default function ListEditor({ section, title, fields, initialValue, summa
     return (
         <div className="admin-editor">
             <h2>{title}</h2>
+
+            {missingDefaults.length > 0 && (
+                <div className="admin-list-item admin-list-item--new">
+                    <p className="admin-field--hint">
+                        {missingDefaults.length} entrée(s) présente(s) dans le code mais pas encore en ligne :{' '}
+                        <strong>{missingDefaults.map((item) => (summarize ? summarize(item) : item.id)).join(', ')}</strong>
+                    </p>
+                    <div className="admin-editor--actions">
+                        <button type="button" className="admin-btn" onClick={importMissing} disabled={status === 'saving'}>
+                            Importer
+                        </button>
+                    </div>
+                </div>
+            )}
 
             <div className="admin-list">
                 {items.map((item, index) => (

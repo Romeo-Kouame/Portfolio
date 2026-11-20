@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
         return;
     }
 
-    if (!requireAuth(req, res)) return;
+    if (!(await requireAuth(req, res))) return;
 
     const filename = req.headers['x-filename'];
     if (!filename) {

@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === 'GET') {
-        if (!requireAuth(req, res)) return;
+        if (!(await requireAuth(req, res))) return;
         try {
             const data = await getSection('stats');
             res.status(200).json({ visitCount: (data && data.visitCount) || 0 });
