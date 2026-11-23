@@ -8,12 +8,14 @@ import seven from '../assets/svg/projects/seven.svg'
 import eight from '../assets/svg/projects/eight.svg'
 import nine from '../assets/svg/projects/nine.svg'
 
-const githubProfile = 'https://github.com/RomeoKouame'
-
 export const projectsData = [
     {
         id: 10,
         projectName: 'Polo ESATIC — API de vente & paiement mobile money',
+        domain: { fr: 'Vente en ligne et paiement mobile money', en: 'Online sales and mobile money payments' },
+        featured: true,
+        status: 'delivered',
+        proof: { fr: '138 tests', en: '138 tests' },
         projectDesc: {
             fr: 'API de vente pour les polos de l\'ESATIC : les étudiants commandent sans compte, paient par Wave, Orange, MTN ou Moov Money et joignent la capture du paiement, qu\'une trésorière vérifie avant de valider la commande. Lead back-end, projet d\'équipe livré en 3 jours (novembre 2026).',
             en: 'A sales API for ESATIC polo shirts: students order without an account, pay with Wave, Orange, MTN or Moov Money and attach a screenshot of the payment, which a treasurer checks before approving the order. Back-end lead on a team project delivered in 3 days (November 2026).',
@@ -46,113 +48,139 @@ export const projectsData = [
     {
         id: 1,
         projectName: 'AUKAZ',
+        domain: { fr: 'Marketplace automobile', en: 'Car marketplace' },
+        featured: true,
+        status: '',
         projectDesc: {
             fr: 'Plateforme de petites annonces automobiles pour vendre, acheter, comparer et estimer un véhicule.',
             en: 'A classified-ads platform for selling, buying, comparing and estimating vehicles.',
         },
-        tags: ['Marketplace', 'Automobile'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:one
     },
     {
         id: 2,
         projectName: 'ERP / CRM Multi-tenant',
+        domain: { fr: 'SaaS multi-tenant', en: 'Multi-tenant SaaS' },
+        featured: true,
+        status: '',
         projectDesc: {
             fr: 'Plateforme de gestion d\'entreprise (clients, ventes, RH, finance, stock) pensée pour héberger plusieurs entreprises.',
             en: 'A business management platform (clients, sales, HR, finance, stock) designed to host multiple companies.',
         },
-        tags: ['SaaS', 'Multi-tenant'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:two
     },
     {
         id: 3,
         projectName: 'ELEPHANT Santé',
+        domain: { fr: 'Santé', en: 'Healthcare' },
+        featured: true,
+        status: '',
         projectDesc: {
             fr: 'Prise de rendez-vous, recherche de médecins, téléconsultation et rappels SMS pour l\'accès aux soins.',
             en: 'Appointment booking, doctor search, teleconsultation and SMS reminders for healthcare access.',
         },
-        tags: ['HealthTech'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:three
     },
     {
         id: 4,
         projectName: 'DocOnline',
+        domain: { fr: 'Téléconsultation médicale', en: 'Medical teleconsultation' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Plateforme de téléconsultation médicale : prise de rendez-vous, architecture MVC, API REST sécurisée par JWT et gestion multi-rôles (médecin/patient/admin).',
             en: 'Medical teleconsultation platform: appointment booking, MVC architecture, JWT-secured REST API and multi-role management (doctor/patient/admin).',
         },
         tags: ['Laravel', 'React JS', 'MySQL', 'JWT'],
-        code: githubProfile,
-        demo: githubProfile,
+        code: '',
+        demo: '',
         imageUrl:four
     },
     {
         id: 5,
         projectName: 'EDU-CI',
+        domain: { fr: 'Éducation', en: 'Education' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Plateforme d\'apprentissage en micro-learning pour la préparation au BEPC et au BAC.',
             en: 'Micro-learning platform to help students prepare for the BEPC and BAC exams.',
         },
-        tags: ['EdTech'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:five
     },
     {
         id: 6,
         projectName: 'CINEDROME',
+        domain: { fr: 'Streaming vidéo', en: 'Video streaming' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Plateforme de streaming vidéo adaptée au contexte africain.',
             en: 'A video streaming platform adapted to the African context.',
         },
-        tags: ['Streaming'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:six
     },
     {
         id: 7,
         projectName: 'SIRAWAY',
+        domain: { fr: 'Gestion documentaire', en: 'Document management' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Gestion électronique des documents et des courriers (GED/GEC).',
             en: 'Electronic document and mail management system (EDM/EMM).',
         },
-        tags: ['GED', 'GEC'],
-        code: githubProfile,
-        demo: githubProfile,
+        tags: [],
+        code: '',
+        demo: '',
         imageUrl:seven
     },
     {
         id: 8,
         projectName: 'Portfolio Full Stack v2',
+        domain: { fr: 'Site personnel', en: 'Personal website' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Backend Django avec API REST, formulaire de contact et notifications e-mail (Gmail SMTP). Mode clair/sombre, déploiement sur Render.com.',
             en: 'Django backend with a REST API, contact form and email notifications (Gmail SMTP). Light/dark mode, deployed on Render.com.',
         },
         tags: ['Django', 'Tailwind CSS', 'Render.com'],
-        code: githubProfile,
-        demo: githubProfile,
+        code: '',
+        demo: '',
         imageUrl:eight
     },
     {
         id: 9,
         projectName: 'Site Institutionnel — Mission Les Amis du Christ',
+        domain: { fr: 'Site institutionnel', en: 'Institutional website' },
+        featured: false,
+        status: '',
         projectDesc: {
             fr: 'Site vitrine pour actualités communautaires, événements et ressources spirituelles. Interface responsive et accessible.',
             en: 'Showcase site for community news, events and spiritual resources. Responsive, accessible interface.',
         },
         tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
-        code: githubProfile,
-        demo: githubProfile,
+        code: '',
+        demo: '',
         imageUrl:nine
     },
 ]
 
-// Real projects from Roméo Kouamé's CV and portfolio brief.
-// GitHub username is a placeholder ("à confirmer" in the source brief) —
-// update `githubProfile` above, and per-project `code`/`demo` links, with real repo/demo URLs.
+// Real projects from Roméo Kouamé's CV and portfolio brief. Code/demo links stay empty until a
+// real repository or demo exists; status stays empty unless confirmed.

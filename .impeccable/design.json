@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T00:00:00Z",
+  "title": "Design System: Adjoussou Roméo Kouamé — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Papier", "canonical": "#ffffff", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Encre", "canonical": "#16181b", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
+      "note": { "role": "neutral", "displayName": "Note de marge", "canonical": "#5c6067", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
+      "rule": { "role": "neutral", "displayName": "Filet", "canonical": "#d9dbde", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
+      "rule-strong": { "role": "neutral", "displayName": "Filet d'encre", "canonical": "#16181b", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
+      "correction-blue": { "role": "primary", "displayName": "Bleu de correction", "canonical": "#2347d6", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
+      "correction-blue-deep": { "role": "primary", "displayName": "Bleu de correction profond", "canonical": "#1a35a3", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
+      "correction-blue-wash": { "role": "primary", "displayName": "Lavis bleu", "canonical": "#e8edff", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
+      "on-blue": { "role": "neutral", "displayName": "Texte sur bleu", "canonical": "#ffffff" },
+      "error-red": { "role": "tertiary", "displayName": "Rouge d'erreur", "canonical": "#c8321f", "tonalRamp": ["#3a0f09", "#6e1c11", "#a02817", "#c8321f", "#e2604f", "#ff8f80", "#ffbdb4", "#fff0ee"] },
+      "paper-dark": { "role": "neutral", "displayName": "Papier (sombre)", "canonical": "#121315" },
+      "ink-dark": { "role": "neutral", "displayName": "Encre (sombre)", "canonical": "#ecedee" },
+      "note-dark": { "role": "neutral", "displayName": "Note de marge (sombre)", "canonical": "#a3a7ad" },
+      "rule-dark": { "role": "neutral", "displayName": "Filet (sombre)", "canonical": "#2d3034" },
+      "correction-blue-dark": { "role": "primary", "displayName": "Bleu de correction (sombre)", "canonical": "#93a8ff" },
+      "correction-blue-deep-dark": { "role": "primary", "displayName": "Bleu de correction survol (sombre)", "canonical": "#b6c4ff" },
+      "correction-blue-wash-dark": { "role": "primary", "displayName": "Lavis bleu (sombre)", "canonical": "#1d2647" },
+      "on-blue-dark": { "role": "neutral", "displayName": "Texte sur bleu (sombre)", "canonical": "#0d1020" },
+      "error-red-dark": { "role": "tertiary", "displayName": "Rouge d'erreur (sombre)", "canonical": "#ff8f80" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Le nom de l'auteur, une seule fois, dans le bloc de contrôle." },
+      "headline": { "displayName": "Headline", "purpose": "Titres de section §n, filet d'encre dessous, numéro en Public Sans bleue à 0.62em." },
+      "lede": { "displayName": "Lede", "purpose": "Résumé de la couverture et chapeau de projet." },
+      "title": { "displayName": "Title", "purpose": "Noms de projet dans le sommaire, intitulés de poste." },
+      "body": { "displayName": "Body", "purpose": "Prose de lecture, 68ch maximum ; 1.0625rem sous 640px." },
+      "label": { "displayName": "Label", "purpose": "Appareil du document : numéros, sous-titres n.m, tableaux, barre, boutons." },
+      "caption": { "displayName": "Caption", "purpose": "Légendes de figure, faits du sommaire, technologies, pied de document." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-document", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Courbe unique de toutes les transitions." },
+      { "name": "duration-state", "value": "160ms", "purpose": "Changements de couleur, bordure, fond et opacité au survol." },
+      { "name": "duration-chevron", "value": "220ms", "purpose": "Rotation du chevron du sélecteur de sections." },
+      { "name": "duration-marker", "value": "420ms", "purpose": "Glissement du repère bleu de l'index de marge vers la section lue." },
+      { "name": "reduced-motion", "value": "transition-duration: 0.01ms", "purpose": "Toutes les transitions sont neutralisées sous prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "index", "value": "1023px", "purpose": "En dessous : l'index de marge disparaît, sélecteur de sections dans la barre, contact sur une colonne." },
+      { "name": "phone", "value": "640px", "purpose": "En dessous : tableaux en fiches, référence masquée, CV de couverture avant le sommaire." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton CV (Annexe A)",
+      "kind": "button",
+      "refersTo": "button-cv",
+      "description": "Action principale : télécharger le CV. Rectangle bleu plein, icône de trait.",
+      "html": "<a class=\"ds-btn-cv\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>Annexe A · Télécharger le CV</a>",
+      "css": ".ds-btn-cv { display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.4rem; background: #2347d6; color: #ffffff; font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-cv:hover { background: #1a35a3; } .ds-btn-cv:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Bouton d'envoi",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "Envoi du formulaire de contact : rectangle d'encre pleine.",
+      "html": "<button class=\"ds-btn-submit\" type=\"button\">Envoyer le message</button>",
+      "css": ".ds-btn-submit { appearance: none; height: 3rem; padding: 0 1.4rem; border: 1px solid #16181b; background: #16181b; color: #ffffff; font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; border-radius: 0; cursor: pointer; transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-submit:hover { opacity: 0.86; } .ds-btn-submit:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; } .ds-btn-submit:disabled { opacity: 0.6; cursor: progress; }"
+    },
+    {
+      "name": "Bascule FR/EN",
+      "kind": "chip",
+      "refersTo": "toggle-pressed",
+      "description": "Groupe encadré ; l'état pressé est en encre pleine.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Langue\"><button type=\"button\" aria-pressed=\"true\">FR</button><button type=\"button\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang { display: inline-flex; border: 1px solid #d9dbde; } .ds-lang button { appearance: none; border: 0; background: transparent; color: #5c6067; font: 600 0.9375rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; min-width: 2.5rem; height: 2.25rem; padding: 0 0.6rem; cursor: pointer; transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-lang button[aria-pressed='true'] { background: #16181b; color: #ffffff; } .ds-lang button:hover:not([aria-pressed='true']) { color: #16181b; } .ds-lang button:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Champ de formulaire",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ à angles droits, filet gris et filet d'encre en bas.",
+      "html": "<label class=\"ds-field\">Votre e-mail<input type=\"email\" placeholder=\"nom@entreprise.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; font: 600 0.9375rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #16181b; } .ds-field input { appearance: none; width: 100%; border: 1px solid #d9dbde; border-bottom-color: #16181b; border-radius: 0; background: #ffffff; color: #16181b; font: 400 1rem/1.5 'Public Sans', 'Segoe UI', system-ui, sans-serif; padding: 0.7rem 0.8rem; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-field input::placeholder { color: #5c6067; } .ds-field input:hover { border-color: #5c6067; } .ds-field input:focus-visible { outline: 2px solid #2347d6; outline-offset: 0; border-color: #2347d6; } .ds-field input[aria-invalid='true'] { border-color: #c8321f; }"
+    },
+    {
+      "name": "Index de marge",
+      "kind": "nav",
+      "description": "Navigation du document : entrées §n sur un filet vertical, repère bleu sur l'entrée lue.",
+      "html": "<nav class=\"ds-index\" aria-label=\"Sections\"><ol><li><a href=\"#\" aria-current=\"true\"><span class=\"num\">§0</span><span>Résumé</span></a></li><li><a href=\"#\"><span class=\"num\">§1</span><span>Polo ESATIC</span></a></li><li><a href=\"#\"><span class=\"num\">§2</span><span>AUKAZ</span></a></li></ol></nav>",
+      "css": ".ds-index { font: 0.9375rem/1.35 'Public Sans', 'Segoe UI', system-ui, sans-serif; } .ds-index ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #d9dbde; } .ds-index a { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.4rem 0 0.4rem 0.9rem; margin-left: -1px; border-left: 2px solid transparent; color: #5c6067; text-decoration: none; transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-index .num { font-weight: 600; font-variant-numeric: tabular-nums; } .ds-index a:hover, .ds-index a[aria-current='true'] { color: #16181b; } .ds-index a[aria-current='true'] { border-left-color: #2347d6; } .ds-index a[aria-current='true'] .num { color: #2347d6; } .ds-index a:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tableau de spécification",
+      "kind": "card",
+      "description": "Faits d'un projet, compétences, formation : tableau à filets, libellés en gris de note.",
+      "html": "<table class=\"ds-spec\"><tbody><tr><th scope=\"row\">Domaine</th><td>Vente en ligne et paiement mobile money</td></tr><tr><th scope=\"row\">Statut</th><td><span class=\"ds-status\">Livré</span></td></tr><tr><th scope=\"row\">Stack</th><td>Laravel, PostgreSQL, Docker</td></tr></tbody></table>",
+      "css": ".ds-spec { width: 100%; border-collapse: collapse; font: 0.9375rem/1.5 'Public Sans', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #16181b; } .ds-spec th, .ds-spec td { text-align: left; vertical-align: top; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid #d9dbde; } .ds-spec th { width: 11rem; font-weight: 600; color: #5c6067; } .ds-spec tr:first-child th, .ds-spec tr:first-child td { border-top: 1px solid #16181b; } .ds-status { display: inline-flex; align-items: center; gap: 0.45rem; color: #2347d6; } .ds-status::before { content: ''; width: 0.5rem; height: 0.5rem; border: 1.5px solid currentColor; background: currentColor; }"
+    },
+    {
+      "name": "Ligne de sommaire",
+      "kind": "custom",
+      "description": "Une ligne du sommaire des projets phares : §n bleu, nom en serif, faits en légende à droite.",
+      "html": "<a class=\"ds-toc-row\" href=\"#\"><span class=\"num\">§1</span><span class=\"name\">Polo ESATIC — API de vente &amp; paiement mobile money</span><span class=\"facts\">Vente en ligne · <b>Livré · 138 tests</b></span></a>",
+      "css": ".ds-toc-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 15rem); align-items: baseline; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid #d9dbde; border-top: 1px solid #16181b; color: #16181b; text-decoration: none; } .ds-toc-row .num { font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #2347d6; font-variant-numeric: tabular-nums; } .ds-toc-row .name { font: 400 1.35rem/1.3 'Source Serif 4', Georgia, serif; } .ds-toc-row .facts { font: 0.875rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #5c6067; text-align: right; } .ds-toc-row .facts b { color: #2347d6; font-weight: 600; } .ds-toc-row:hover .name { color: #2347d6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-toc-row:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Titre de section",
+      "kind": "custom",
+      "description": "Titre §n en serif avec numéro en sans bleue et filet d'encre dessous.",
+      "html": "<h2 class=\"ds-section-title\"><span class=\"num\">§6</span><span>Parcours</span></h2>",
+      "css": ".ds-section-title { display: flex; align-items: baseline; gap: 0.9rem; margin: 0; font: 600 clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem)/1.2 'Source Serif 4', Georgia, serif; letter-spacing: -0.01em; color: #16181b; padding-bottom: 0.9rem; border-bottom: 1px solid #16181b; } .ds-section-title .num { flex: none; min-width: 2.2em; font: 600 0.62em 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #2347d6; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le dossier de spécification",
+    "overview": "Le site est un document technique bien tenu, pas une vitrine. Il se lit comme une spec : un bloc de contrôle (auteur, fonction, situation, date de mise à jour), un sommaire réglé, des sections numérotées §0 à §n, des tableaux de spécification à filets, des figures légendées « Figure n.m » et une Annexe A (le CV). La crédibilité vient de la tenue du document, de sa précision et de sa retenue, jamais de l'effet.\n\nLa densité est celle d'un document de travail : une colonne de lecture en serif à 68 caractères maximum, une colonne de marge qui tient l'index des sections, une barre de document fixe en haut. Tout est plat : papier blanc pur, encre presque noire, gris de note, filets fins. Un seul bleu, le bleu de correction, porte tout ce qui renvoie ailleurs (liens, numéros de section, action CV, repère de lecture). Le thème sombre est le même document inversé, pas un autre monde.\n\nLe mouvement est minimal et fonctionnel : le repère bleu de l'index de marge glisse vers la section lue, le chevron du sélecteur de sections pivote, les couleurs changent en 160 ms. Rien n'entre en scène.",
+    "keyCharacteristics": [
+      "Sections numérotées « §n » en sans bleu tabulaire, renvoyées par le sommaire, l'index de marge et la barre mobile.",
+      "Serif de lecture (Source Serif 4) pour le contenu, sans fonctionnelle (Public Sans) pour l'appareil du document : métadonnées, numéros, tableaux, légendes, contrôles.",
+      "Filets à deux forces : filet d'encre (1px `rule-strong`) pour ouvrir un bloc, filet gris (1px `rule`) entre les lignes.",
+      "Zéro arrondi, zéro ombre, zéro dégradé.",
+      "Clair par défaut ; sombre = mêmes rôles, valeurs inversées."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Le bleu de correction est la seule couleur chromatique du document hors erreur. Il marque ce qui renvoie ailleurs ou ce qui est actif ; s'il ne renvoie à rien, il n'est pas bleu.", "section": "colors" },
+      { "name": "The Same Document Rule", "body": "Le thème sombre redéfinit les valeurs des mêmes jetons ; il n'ajoute aucune couleur, aucun effet, aucune surface.", "section": "colors" },
+      { "name": "The Two Hands Rule", "body": "La serif écrit le contenu, la sans tient le document. Un tableau, une métadonnée, un numéro ou un bouton est en Public Sans ; une phrase à lire est en Source Serif 4.", "section": "typography" },
+      { "name": "The Numbered Reference Rule", "body": "Tout titre de section porte son « §n » et tout sous-titre son « n.m ». Les numéros sont dérivés du contenu réel et servent de renvois ; ils ne sont jamais décoratifs ni inventés.", "section": "typography" },
+      { "name": "The Margin Index Rule", "body": "La navigation du document vit dans la marge (ou dans la barre sur petit écran) et suit la section en cours de lecture ; chaque entrée y mène.", "section": "layout" },
+      { "name": "The Ruled Page Rule", "body": "Si un élément doit se distinguer, il reçoit un filet, pas une ombre, un fond teinté ou un arrondi.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** numéroter chaque section « §n » et chaque sous-partie « n.m », à partir du contenu réel, et les faire renvoyer depuis le sommaire et l'index.",
+      "**Do** réserver le bleu de correction (`correction-blue`) aux liens, numéros, action CV, état actif et statut atteint.",
+      "**Do** présenter les faits (domaine, statut, stack, liens, compétences, formation) dans un tableau de spécification à filets plutôt qu'en cartes ou en puces.",
+      "**Do** écrire le contenu en Source Serif 4 et l'appareil du document (numéros, tableaux, légendes, contrôles) en Public Sans.",
+      "**Do** séparer par des filets : encre (1px `rule-strong`) pour ouvrir, gris (1px `rule`) entre les lignes.",
+      "**Do** légender toute image de projet « Figure n.m » et n'afficher que de vraies captures.",
+      "**Do** garder le thème sombre comme le même document inversé, jeton par jeton."
+    ],
+    "donts": [
+      "**Don't** utiliser d'ombre, d'arrondi ou de dégradé, nulle part.",
+      "**Don't** introduire une seconde couleur d'accent ; le rouge n'existe que pour l'erreur de formulaire.",
+      "**Don't** revenir au schéma « grande photo + accroche + grille de cartes projets » : la photo reste petite, dans le bloc de contrôle.",
+      "**Don't** afficher de jauge ou de pourcentage de compétence ; les compétences sont une ligne de tableau.",
+      "**Don't** afficher un statut de projet qui n'a pas été saisi."
+    ]
+  }
+}

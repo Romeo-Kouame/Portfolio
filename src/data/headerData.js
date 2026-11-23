@@ -2,20 +2,20 @@ import resume from '../assets/pdf/resume.pdf'
 import profilImage from '../assets/images/profil.jpeg'
 
 export const headerData = {
-    name: 'Roméo Kouamé',
+    name: 'Adjoussou Roméo Kouamé',
     title: {
-        fr: 'Développeur Full Stack — Big Data & IA',
-        en: 'Full-Stack Developer — Big Data & AI',
+        fr: 'Développeur Full-Stack web et mobile — Big Data & IA',
+        en: 'Full-Stack Web & Mobile Developer — Big Data & AI',
     },
     description: {
-        fr: "Développeur Full Stack en fin de Master Big Data & IA, spécialisé dans la conception d'applications web scalables (Laravel, Django, React, Angular). Je transforme les besoins métier en solutions techniques performantes, avec rigueur technique et une forte capacité de collaboration.",
-        en: "Full-Stack Developer finishing a Master's in Big Data & AI, specialized in designing scalable web applications (Laravel, Django, React, Angular). I turn business needs into high-performing technical solutions, combining technical rigor with strong collaboration skills.",
+        fr: "Développeur Full-Stack web et mobile, spécialisé en Big Data et Intelligence Artificielle (Master 2, ESATIC). Je pars d'un besoin métier, je conçois l'architecture, puis je développe et déploie la solution.",
+        en: "Full-stack web and mobile developer specialising in Big Data and Artificial Intelligence (Master's, ESATIC). I start from a business need, design the architecture, then build and ship the solution.",
     },
     photoUrl: profilImage,
     resumeUrl: resume,
     availabilityStatus: 'available',
     availabilityLabel: {
-        fr: 'Disponible pour un stage / CDI',
-        en: 'Available for internship / full-time roles',
+        fr: 'En poste chez SAID, ouvert aux opportunités (CDI et missions freelance)',
+        en: 'Employed at SAID, open to opportunities (full-time roles and freelance work)',
     },
 }

@@ -206,8 +206,99 @@ function TagsField({ label, value, onChange }) {
     );
 }
 
+function CheckboxField({ label, value, onChange, hint }) {
+    return (
+        <div className="admin-field">
+            <label className="admin-field--checkbox">
+                <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
+                {label}
+            </label>
+            {hint && <p className="admin-field--hint">{hint}</p>}
+        </div>
+    );
+}
+
+// Ordered list of images, each with an optional bilingual caption.
+// Stored as [{ url, caption: { fr, en } }].
+function GalleryField({ label, value, onChange }) {
+    const items = Array.isArray(value) ? value : [];
+    const [uploading, setUploading] = useState(false);
+    const [error, setError] = useState('');
+
+    const handleFiles = async (e) => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (files.length === 0) return;
+        setUploading(true);
+        setError('');
+        try {
+            const added = [];
+            for (const file of files) {
+                const url = await uploadFile(file);
+                added.push({ url, caption: { fr: '', en: '' } });
+            }
+            onChange([...items, ...added]);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const update = (index, patch) => onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+    const remove = (index) => onChange(items.filter((_, i) => i !== index));
+    const move = (index, delta) => {
+        const target = index + delta;
+        if (target < 0 || target >= items.length) return;
+        const next = items.slice();
+        [next[index], next[target]] = [next[target], next[index]];
+        onChange(next);
+    };
+
+    return (
+        <div className="admin-field">
+            <span>{label}</span>
+            {items.map((item, index) => (
+                <div className="admin-field--image-row" key={`${item.url}-${index}`}>
+                    <img src={item.url} alt="" className="admin-field--preview" />
+                    <div className="admin-field--bilingual-row">
+                        <label>
+                            <span className="admin-field--lang-tag">FR</span>
+                            <input
+                                value={item.caption?.fr || ''}
+                                placeholder="Légende"
+                                onChange={(e) => update(index, { caption: { ...item.caption, fr: e.target.value } })}
+                            />
+                        </label>
+                        <label>
+                            <span className="admin-field--lang-tag">EN</span>
+                            <input
+                                value={item.caption?.en || ''}
+                                placeholder="Caption"
+                                onChange={(e) => update(index, { caption: { ...item.caption, en: e.target.value } })}
+                            />
+                        </label>
+                    </div>
+                    <div>
+                        <button type="button" className="admin-link-btn" onClick={() => move(index, -1)} disabled={index === 0}>Monter</button>
+                        <button type="button" className="admin-link-btn" onClick={() => move(index, 1)} disabled={index === items.length - 1}>Descendre</button>
+                        <button type="button" className="admin-link-btn" onClick={() => remove(index)}>Retirer</button>
+                    </div>
+                </div>
+            ))}
+            <input type="file" accept="image/*" multiple onChange={handleFiles} disabled={uploading} />
+            {uploading && <p className="admin-field--hint">Envoi en cours...</p>}
+            {error && <p className="admin-field--error">{error}</p>}
+        </div>
+    );
+}
+
 export default function AdminField({ field, value, onChange }) {
     switch (field.type) {
+        case 'checkbox':
+            return <CheckboxField label={field.label} value={value} onChange={onChange} hint={field.hint} />;
+        case 'gallery':
+            return <GalleryField label={field.label} value={value} onChange={onChange} />;
         case 'bilingual-text':
             return <BilingualField label={field.label} value={value} onChange={onChange} />;
         case 'bilingual-textarea':
