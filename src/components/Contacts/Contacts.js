@@ -29,6 +29,7 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 
 import { contactInfoData } from '../../data/contactInfoData';
 import { useSectionData } from '../../hooks/useSectionData';
+import { externalUrl } from '../../utils/externalUrl';
 import { siteCopyFallback } from '../../data/siteCopyData';
 import './Contacts.css';
 
@@ -378,7 +379,7 @@ function Contacts() {
                         <div className='socialmedia-icons'>
                             {contactInfo.twitter && (
                                 <motion.a
-                                    href={contactInfo.twitter}
+                                    href={externalUrl(contactInfo.twitter)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -391,7 +392,7 @@ function Contacts() {
                             )}
                             {contactInfo.github && (
                                 <motion.a
-                                    href={contactInfo.github}
+                                    href={externalUrl(contactInfo.github)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -404,7 +405,7 @@ function Contacts() {
                             )}
                             {contactInfo.linkedIn && (
                                 <motion.a
-                                    href={contactInfo.linkedIn}
+                                    href={externalUrl(contactInfo.linkedIn)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -417,7 +418,7 @@ function Contacts() {
                             )}
                             {contactInfo.whatsapp && (
                                 <motion.a
-                                    href={contactInfo.whatsapp}
+                                    href={externalUrl(contactInfo.whatsapp)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -430,7 +431,7 @@ function Contacts() {
                             )}
                             {contactInfo.facebook && (
                                 <motion.a
-                                    href={contactInfo.facebook}
+                                    href={externalUrl(contactInfo.facebook)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -443,7 +444,7 @@ function Contacts() {
                             )}
                             {contactInfo.instagram && (
                                 <motion.a
-                                    href={contactInfo.instagram}
+                                    href={externalUrl(contactInfo.instagram)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -456,7 +457,7 @@ function Contacts() {
                             )}
                             {contactInfo.medium && (
                                 <motion.a
-                                    href={contactInfo.medium}
+                                    href={externalUrl(contactInfo.medium)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -469,7 +470,7 @@ function Contacts() {
                             )}
                             {contactInfo.blogger && (
                                 <motion.a
-                                    href={contactInfo.blogger}
+                                    href={externalUrl(contactInfo.blogger)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -482,7 +483,7 @@ function Contacts() {
                             )}
                             {contactInfo.youtube && (
                                 <motion.a
-                                    href={contactInfo.youtube}
+                                    href={externalUrl(contactInfo.youtube)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -495,7 +496,7 @@ function Contacts() {
                             )}
                             {contactInfo.reddit && (
                                 <motion.a
-                                    href={contactInfo.reddit}
+                                    href={externalUrl(contactInfo.reddit)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -508,7 +509,7 @@ function Contacts() {
                             )}
                             {contactInfo.stackOverflow && (
                                 <motion.a
-                                    href={contactInfo.stackOverflow}
+                                    href={externalUrl(contactInfo.stackOverflow)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -521,7 +522,7 @@ function Contacts() {
                             )}
                             {contactInfo.codepen && (
                                 <motion.a
-                                    href={contactInfo.codepen}
+                                    href={externalUrl(contactInfo.codepen)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}
@@ -534,7 +535,7 @@ function Contacts() {
                             )}
                             {contactInfo.gitlab && (
                                 <motion.a
-                                    href={contactInfo.gitlab}
+                                    href={externalUrl(contactInfo.gitlab)}
                                     target='_blank'
                                     rel='noreferrer'
                                     className={classes.socialIcon}

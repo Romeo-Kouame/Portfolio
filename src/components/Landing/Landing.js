@@ -10,6 +10,7 @@ import { LanguageContext } from '../../contexts/LanguageContext';
 import { headerData as headerDataFallback } from '../../data/headerData';
 import { contactInfoData } from '../../data/contactInfoData';
 import { useSectionData } from '../../hooks/useSectionData';
+import { externalUrl } from '../../utils/externalUrl';
 
 import {
     FaTwitter,
@@ -102,7 +103,7 @@ function Landing() {
                     <div className='lcl--content'>
                         {socialsData.linkedIn && (
                             <motion.a
-                                href={socialsData.linkedIn}
+                                href={externalUrl(socialsData.linkedIn)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -118,7 +119,7 @@ function Landing() {
                         )}
                         {socialsData.github && (
                             <motion.a
-                                href={socialsData.github}
+                                href={externalUrl(socialsData.github)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -134,7 +135,7 @@ function Landing() {
                         )}
                         {socialsData.whatsapp && (
                             <motion.a
-                                href={socialsData.whatsapp}
+                                href={externalUrl(socialsData.whatsapp)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -150,7 +151,7 @@ function Landing() {
                         )}
                         {socialsData.facebook && (
                             <motion.a
-                                href={socialsData.facebook}
+                                href={externalUrl(socialsData.facebook)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -166,7 +167,7 @@ function Landing() {
                         )}
                         {socialsData.twitter && (
                             <motion.a
-                                href={socialsData.twitter}
+                                href={externalUrl(socialsData.twitter)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -182,7 +183,7 @@ function Landing() {
                         )}
                         {socialsData.youtube && (
                             <motion.a
-                                href={socialsData.youtube}
+                                href={externalUrl(socialsData.youtube)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
@@ -198,7 +199,7 @@ function Landing() {
                         )}
                         {socialsData.blogger && (
                             <motion.a
-                                href={socialsData.blogger}
+                                href={externalUrl(socialsData.blogger)}
                                 target='_blank'
                                 rel='noreferrer'
                                 whileHover={{ scale: 1.15, rotate: 6 }}
