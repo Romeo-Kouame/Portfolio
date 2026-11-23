@@ -1,3 +1,4 @@
+import '../../styles/legacyFonts.css';
 import React, { useContext, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link } from 'react-router-dom'
