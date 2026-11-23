@@ -1,7 +1,7 @@
 import React from 'react'
 import { Helmet } from 'react-helmet'
 
-import { Dossier } from '../../components'
+import Lagune from '../../components/Lagune/Lagune'
 import { headerData as headerFallback } from '../../data/headerData'
 import { useSectionData } from '../../hooks/useSectionData'
 
@@ -12,7 +12,7 @@ function Main() {
             <Helmet>
                 <title>{`${headerData.name} — Portfolio`}</title>
             </Helmet>
-            <Dossier />
+            <Lagune />
         </>
     )
 }

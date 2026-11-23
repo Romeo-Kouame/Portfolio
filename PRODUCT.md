@@ -49,6 +49,7 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Nom affiché : Adjoussou Roméo Kouamé.** Nom complet : Kouamé Adjoussou Wilfried Roméo.
 - **Ton** (partout, micro-textes et messages d'erreur compris) : professionnel, calme, sobre, confiant, authentique, humain. Le métier d'abord (pourquoi le produit existe, à qui il sert), la technique ensuite. Jamais arrogant, aucun buzzword creux, aucune exagération.
 - Ne jamais inventer de chiffres, d'utilisateurs, de clients, de résultats ou de témoignages.
+- **Animation ambitieuse (décision du 23/11/2026) :** le site doit être animé de façon marquante. Référence citée : motionsites.ai (sites cinématiques, fonds animés, 3D, défilement scénarisé). Cette référence fixe le niveau d'ambition visuelle, pas l'univers. Le ton des textes, lui, reste calme et factuel.
 - Ne jamais présenter les projets comme des exercices scolaires.
 - Pas de jauges ni de pourcentages de compétences.
 - Assets existants : photo de profil (`src/assets/images/profil.jpeg`, `Mes_infos/profil.jpeg`), CV (`src/assets/pdf/resume.pdf`, `Mes_infos/CV_Romeo_Kouame.pdf`), favicon (`public/favicon.svg`).
@@ -70,7 +71,7 @@ Le terme « Product Designer » est volontairement abandonné.
 2. **Le recruteur d'abord, en moins d'une minute.** Le rôle, la spécialisation IA / data, le poste actuel, les projets phares et le moyen de contact doivent se trouver sans effort.
 3. **Le métier avant la technique.** Chaque projet se raconte par le besoin, puis la solution, puis les choix techniques.
 4. **Tout reste éditable.** Le contenu ne vit pas dans le code : il passe par le back-office, en français et en anglais.
-5. **Sobre et sûr de lui.** Le site inspire confiance par sa retenue et sa précision, pas par l'effet.
+5. **Spectaculaire, mais au service de la preuve.** Le mouvement attire et retient le regard ; il ne remplace jamais l'information (rôle, projets, CV) ni ne la ralentit.
 
 ## Accessibility & Inclusion
 

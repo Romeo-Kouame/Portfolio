@@ -9,7 +9,7 @@ const defaultThemeConfig = { paletteName: 'midnight' }
 
 function ThemeContextProvider(props) {
     const [themeMode, setThemeMode] = useState(
-        localStorage.getItem('portfolio-theme-mode') === 'dark' ? 'dark' : 'light'
+        localStorage.getItem('portfolio-theme-mode') === 'light' ? 'light' : 'dark'
     )
     const [drawerOpen, setDrawerOpen] = useState(false)
     const themeConfig = useSectionData('theme', defaultThemeConfig)

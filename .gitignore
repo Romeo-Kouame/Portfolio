@@ -24,3 +24,6 @@ yarn-error.log*
 
 # Generated before start/build (scripts/build-info.js)
 /src/buildInfo.json
+
+# Impeccable catalog references downloaded during design (not ours to ship)
+/.impeccable/reference/

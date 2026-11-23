@@ -1,146 +1,153 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T00:00:00Z",
+  "generatedAt": "2026-11-23T12:00:00Z",
   "title": "Design System: Adjoussou Roméo Kouamé — Portfolio",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Papier", "canonical": "#ffffff", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#ffffff"] },
-      "ink": { "role": "neutral", "displayName": "Encre", "canonical": "#16181b", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
-      "note": { "role": "neutral", "displayName": "Note de marge", "canonical": "#5c6067", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
-      "rule": { "role": "neutral", "displayName": "Filet", "canonical": "#d9dbde", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
-      "rule-strong": { "role": "neutral", "displayName": "Filet d'encre", "canonical": "#16181b", "tonalRamp": ["#16181b", "#2d3034", "#4a4e54", "#5c6067", "#8a8e94", "#b9bcc0", "#d9dbde", "#f4f5f6"] },
-      "correction-blue": { "role": "primary", "displayName": "Bleu de correction", "canonical": "#2347d6", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
-      "correction-blue-deep": { "role": "primary", "displayName": "Bleu de correction profond", "canonical": "#1a35a3", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
-      "correction-blue-wash": { "role": "primary", "displayName": "Lavis bleu", "canonical": "#e8edff", "tonalRamp": ["#0d1020", "#1d2647", "#1a35a3", "#2347d6", "#5d78f0", "#93a8ff", "#b6c4ff", "#e8edff"] },
-      "on-blue": { "role": "neutral", "displayName": "Texte sur bleu", "canonical": "#ffffff" },
-      "error-red": { "role": "tertiary", "displayName": "Rouge d'erreur", "canonical": "#c8321f", "tonalRamp": ["#3a0f09", "#6e1c11", "#a02817", "#c8321f", "#e2604f", "#ff8f80", "#ffbdb4", "#fff0ee"] },
-      "paper-dark": { "role": "neutral", "displayName": "Papier (sombre)", "canonical": "#121315" },
-      "ink-dark": { "role": "neutral", "displayName": "Encre (sombre)", "canonical": "#ecedee" },
-      "note-dark": { "role": "neutral", "displayName": "Note de marge (sombre)", "canonical": "#a3a7ad" },
-      "rule-dark": { "role": "neutral", "displayName": "Filet (sombre)", "canonical": "#2d3034" },
-      "correction-blue-dark": { "role": "primary", "displayName": "Bleu de correction (sombre)", "canonical": "#93a8ff" },
-      "correction-blue-deep-dark": { "role": "primary", "displayName": "Bleu de correction survol (sombre)", "canonical": "#b6c4ff" },
-      "correction-blue-wash-dark": { "role": "primary", "displayName": "Lavis bleu (sombre)", "canonical": "#1d2647" },
-      "on-blue-dark": { "role": "neutral", "displayName": "Texte sur bleu (sombre)", "canonical": "#0d1020" },
-      "error-red-dark": { "role": "tertiary", "displayName": "Rouge d'erreur (sombre)", "canonical": "#ff8f80" }
+      "abyss": { "role": "neutral", "displayName": "Abysse", "canonical": "#03060b", "tonalRamp": ["#1c1f23", "#36383c", "#55575a", "#747578", "#939496", "#b2b3b4", "#d1d1d2", "#f0f0f0"] },
+      "trace": { "role": "neutral", "displayName": "Trace fantôme", "canonical": "#1a2b3f", "tonalRamp": ["#13202f", "#2a3a4d", "#4b5868", "#6c7784", "#8c959f", "#adb3ba", "#ced2d6", "#eff0f1"] },
+      "wake": { "role": "primary", "displayName": "Sillage électrique", "canonical": "#1fb8ff", "tonalRamp": ["#062432", "#0b425b", "#11668d", "#178abf", "#1daef1", "#51c8ff", "#97deff", "#dcf4ff"] },
+      "lume": { "role": "primary", "displayName": "Cyan luminescent", "canonical": "#66f6ff", "tonalRamp": ["#0e2324", "#1a4042", "#296366", "#37868a", "#46a8af", "#54cbd3", "#63eef7", "#c3fbff"] },
+      "foam": { "role": "neutral", "displayName": "Écume", "canonical": "#eaf6ff", "tonalRamp": ["#1d1f20", "#36393b", "#53575b", "#70767b", "#8e959b", "#abb4ba", "#c8d3da", "#e6f2fa"] },
+      "mist": { "role": "neutral", "displayName": "Brume", "canonical": "#93acc2", "tonalRamp": ["#1b1f23", "#313941", "#4c5964", "#667887", "#8197ab", "#a0b6c9", "#c6d3df", "#ecf0f4"] },
+      "veil": { "role": "neutral", "displayName": "Voile", "canonical": "rgba(3, 6, 11, 0.58)" },
+      "error": { "role": "error", "displayName": "Corail d'erreur", "canonical": "#ff8f80", "tonalRamp": ["#2f1a18", "#56302b", "#854b43", "#b4655b", "#e48072", "#ff9f92", "#ffc5be", "#ffece9"] },
+      "dawn-abyss": { "role": "neutral", "displayName": "Aube — ciel", "canonical": "#ecf4fa", "tonalRamp": ["#1e1f20", "#37383a", "#545759", "#727679", "#909598", "#aeb3b8", "#cbd2d7", "#e9f1f7"] },
+      "dawn-trace": { "role": "neutral", "displayName": "Aube — trace", "canonical": "#b4c7d6", "tonalRamp": ["#1c1f21", "#34393d", "#50585f", "#6c7780", "#8896a1", "#a4b5c3", "#c5d3df", "#ecf0f4"] },
+      "dawn-wake": { "role": "primary", "displayName": "Aube — sillage", "canonical": "#0068be", "tonalRamp": ["#002442", "#004279", "#0066bb", "#2d82c9", "#5b9ed5", "#8abae1", "#b9d5ed", "#e8f1f9"] },
+      "dawn-lume": { "role": "primary", "displayName": "Aube — encre lumineuse", "canonical": "#00519b", "tonalRamp": ["#002445", "#00427e", "#1861a4", "#427eb5", "#6c9bc5", "#96b7d6", "#c0d4e6", "#eaf1f7"] },
+      "dawn-foam": { "role": "neutral", "displayName": "Aube — encre marine", "canonical": "#06121f", "tonalRamp": ["#15202c", "#2f3944", "#4f5861", "#6f767e", "#8f959a", "#afb3b7", "#cfd1d4", "#eff0f1"] },
+      "dawn-mist": { "role": "neutral", "displayName": "Aube — brume", "canonical": "#3f5568", "tonalRamp": ["#182027", "#2b3a47", "#455a6c", "#667887", "#8896a2", "#aab4bc", "#ccd2d7", "#eef0f2"] },
+      "dawn-veil": { "role": "neutral", "displayName": "Aube — voile", "canonical": "rgba(236, 244, 250, 0.8)" },
+      "dawn-error": { "role": "error", "displayName": "Aube — erreur", "canonical": "#b3261e", "tonalRamp": ["#51110e", "#952019", "#bb3c35", "#c7605a", "#d4837f", "#e0a7a3", "#eccac8", "#f9eded"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Le nom de l'auteur, une seule fois, dans le bloc de contrôle." },
-      "headline": { "displayName": "Headline", "purpose": "Titres de section §n, filet d'encre dessous, numéro en Public Sans bleue à 0.62em." },
-      "lede": { "displayName": "Lede", "purpose": "Résumé de la couverture et chapeau de projet." },
-      "title": { "displayName": "Title", "purpose": "Noms de projet dans le sommaire, intitulés de poste." },
-      "body": { "displayName": "Body", "purpose": "Prose de lecture, 68ch maximum ; 1.0625rem sous 640px." },
-      "label": { "displayName": "Label", "purpose": "Appareil du document : numéros, sous-titres n.m, tableaux, barre, boutons." },
-      "caption": { "displayName": "Caption", "purpose": "Légendes de figure, faits du sommaire, technologies, pied de document." }
+      "display": { "displayName": "Display", "purpose": "Le nom dans le héros et la phrase de clôture du contact." },
+      "headline": { "displayName": "Headline", "purpose": "Titres de section ; s'allument à l'arrivée." },
+      "title": { "displayName": "Title", "purpose": "Titre d'étude de cas, suivi de son sillage SVG." },
+      "lede": { "displayName": "Lede", "purpose": "Chapeau d'étude de cas, 62ch, justifié." },
+      "body": { "displayName": "Body", "purpose": "Texte courant." },
+      "ui": { "displayName": "UI", "purpose": "Nom de la barre, boutons, intertitres de détail." },
+      "label": { "displayName": "Label", "purpose": "Dates, termes de fiche, légendes, bandeau défilant, en brume." }
     },
-    "shadows": [],
+    "shadows": [
+      { "name": "cta-glow", "value": "0 0 22px rgba(102, 246, 255, 0.55), 0 0 64px rgba(31, 184, 255, 0.35)", "purpose": "Lueur de lampe, bouton CV uniquement (nuit)." },
+      { "name": "cta-glow-dawn", "value": "0 6px 18px rgba(0, 81, 155, 0.28)", "purpose": "La lampe traduite dans la lumière du jour, bouton CV uniquement (aube)." },
+      { "name": "title-glow", "value": "0 0 18px rgba(102, 246, 255, 0.35)", "purpose": "Texte survolé ou courant (nuit) ; aucune à l'aube." },
+      { "name": "ignite-peak", "value": "0 0 24px #66f6ff, 0 0 60px #1fb8ff", "purpose": "Sommet du keyframe ignite ; jamais à l'état stable." },
+      { "name": "career-line", "value": "0 0 12px #1fb8ff", "purpose": "Portion remplie de la ligne de parcours." },
+      { "name": "field-focus", "value": "0 0 0 1px var(--lume)", "purpose": "Champ de formulaire au focus clavier ; anneau à la couleur du thème, sans halo." }
+    ],
     "motion": [
-      { "name": "ease-document", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Courbe unique de toutes les transitions." },
-      { "name": "duration-state", "value": "160ms", "purpose": "Changements de couleur, bordure, fond et opacité au survol." },
-      { "name": "duration-chevron", "value": "220ms", "purpose": "Rotation du chevron du sélecteur de sections." },
-      { "name": "duration-marker", "value": "420ms", "purpose": "Glissement du repère bleu de l'index de marge vers la section lue." },
-      { "name": "reduced-motion", "value": "transition-duration: 0.01ms", "purpose": "Toutes les transitions sont neutralisées sous prefers-reduced-motion." }
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "La seule courbe du système : la lumière monte vite puis s'apaise." },
+      { "name": "rise-light", "value": "1600ms; opacity .85→1, translateY 8px→0, sans flou; décalages 0 / 220 / 420 ms", "purpose": "Entrée du nom, du rôle et des actions du héros." },
+      { "name": "ignite", "value": "1800ms; text-shadow et couleur culminent à 35 % puis retombent", "purpose": "Titres de section et de projet à leur arrivée dans la vue, une fois." },
+      { "name": "wake-draw", "value": "1800ms; stroke-dashoffset 1→0", "purpose": "Le sillage SVG se trace sous un titre de projet." },
+      { "name": "draw-current", "value": "1400ms, départ 700ms + 160ms × index; scaleX 0→1 puis opacité 0.35", "purpose": "Le filet lume se trace sur chaque courant du héros." },
+      { "name": "tick", "value": "60s linear infinite; translateX 0→-50%", "purpose": "Bandeau bilingue ; pause au survol." },
+      { "name": "state", "value": "200–240ms", "purpose": "Transitions de couleur, lueur, bordure, montée de 2px du CV." },
+      { "name": "canvas-wake-life", "value": "5200ms", "purpose": "Durée de vie d'un point du sillage du pointeur." },
+      { "name": "canvas-ghost", "value": "traversée 3200ms, vie 9000ms, relance après 10s sans geste", "purpose": "Sillage fantôme d'arrivée et de repos." },
+      { "name": "reduced-motion", "value": "animations coupées, transitions 0.01ms, canvas en image fixe", "purpose": "Préférence « animations réduites »." }
     ],
     "breakpoints": [
-      { "name": "index", "value": "1023px", "purpose": "En dessous : l'index de marge disparaît, sélecteur de sections dans la barre, contact sur une colonne." },
-      { "name": "phone", "value": "640px", "purpose": "En dessous : tableaux en fiches, référence masquée, CV de couverture avant le sommaire." }
+      { "name": "tablet", "value": "1023px" },
+      { "name": "mobile", "value": "720px" },
+      { "name": "small", "value": "480px" }
     ]
   },
   "components": [
     {
-      "name": "Bouton CV (Annexe A)",
+      "name": "Lampe (bouton CV)",
       "kind": "button",
-      "refersTo": "button-cv",
-      "description": "Action principale : télécharger le CV. Rectangle bleu plein, icône de trait.",
-      "html": "<a class=\"ds-btn-cv\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>Annexe A · Télécharger le CV</a>",
-      "css": ".ds-btn-cv { display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.4rem; background: #2347d6; color: #ffffff; font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-cv:hover { background: #1a35a3; } .ds-btn-cv:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+      "refersTo": "button-lamp",
+      "description": "La seule lampe permanente : action principale, télécharger le CV.",
+      "html": "<a class=\"ds-lamp\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>Télécharger le CV</a>",
+      "css": ".ds-lamp { display: inline-flex; align-items: center; gap: 0.6rem; height: 3.25rem; padding: 0 1.6rem; border-radius: 6px; background: #eaf6ff; color: #03060b; font: 500 1.0625rem 'Jost', 'Segoe UI', system-ui, sans-serif; text-decoration: none; box-shadow: 0 0 22px rgba(102, 246, 255, 0.55), 0 0 64px rgba(31, 184, 255, 0.35); transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-lamp:hover { transform: translateY(-2px); } .ds-lamp:focus-visible { outline: 2px solid #66f6ff; outline-offset: 3px; }"
     },
     {
-      "name": "Bouton d'envoi",
+      "name": "Bouton contour",
       "kind": "button",
-      "refersTo": "button-submit",
-      "description": "Envoi du formulaire de contact : rectangle d'encre pleine.",
-      "html": "<button class=\"ds-btn-submit\" type=\"button\">Envoyer le message</button>",
-      "css": ".ds-btn-submit { appearance: none; height: 3rem; padding: 0 1.4rem; border: 1px solid #16181b; background: #16181b; color: #ffffff; font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; border-radius: 0; cursor: pointer; transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-submit:hover { opacity: 0.86; } .ds-btn-submit:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; } .ds-btn-submit:disabled { opacity: 0.6; cursor: progress; }"
+      "refersTo": "button-outline",
+      "description": "Actions secondaires à bord sillage : CV de la barre, envoi du formulaire.",
+      "html": "<button class=\"ds-outline\" type=\"button\">Envoyer</button>",
+      "css": ".ds-outline { appearance: none; height: 3rem; padding: 0 1.4rem; border: 1px solid #1fb8ff; border-radius: 6px; background: transparent; color: #eaf6ff; font: 500 1rem 'Jost', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-outline:hover { background: #1fb8ff; color: #03060b; } .ds-outline:focus-visible { outline: 2px solid #66f6ff; outline-offset: 3px; } .ds-outline:disabled { opacity: 0.6; cursor: progress; }"
     },
     {
-      "name": "Bascule FR/EN",
-      "kind": "chip",
-      "refersTo": "toggle-pressed",
-      "description": "Groupe encadré ; l'état pressé est en encre pleine.",
-      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Langue\"><button type=\"button\" aria-pressed=\"true\">FR</button><button type=\"button\" aria-pressed=\"false\">EN</button></div>",
-      "css": ".ds-lang { display: inline-flex; border: 1px solid #d9dbde; } .ds-lang button { appearance: none; border: 0; background: transparent; color: #5c6067; font: 600 0.9375rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; min-width: 2.5rem; height: 2.25rem; padding: 0 0.6rem; cursor: pointer; transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-lang button[aria-pressed='true'] { background: #16181b; color: #ffffff; } .ds-lang button:hover:not([aria-pressed='true']) { color: #16181b; } .ds-lang button:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+      "name": "Lien fantôme",
+      "kind": "button",
+      "refersTo": "link-ghost",
+      "description": "Action secondaire du héros : écrire un message.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">Écrire un message<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; gap: 0.45rem; color: #eaf6ff; font: 400 1.125rem 'Jost', 'Segoe UI', system-ui, sans-serif; text-decoration: none; border-bottom: 1px solid #1a2b3f; padding-bottom: 0.15rem; transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), gap 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ghost:hover { border-color: #66f6ff; gap: 0.75rem; } .ds-ghost:focus-visible { outline: 2px solid #66f6ff; outline-offset: 3px; }"
     },
     {
       "name": "Champ de formulaire",
       "kind": "input",
-      "refersTo": "input",
-      "description": "Champ à angles droits, filet gris et filet d'encre en bas.",
-      "html": "<label class=\"ds-field\">Votre e-mail<input type=\"email\" placeholder=\"nom@entreprise.com\"></label>",
-      "css": ".ds-field { display: grid; gap: 0.35rem; font: 600 0.9375rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #16181b; } .ds-field input { appearance: none; width: 100%; border: 1px solid #d9dbde; border-bottom-color: #16181b; border-radius: 0; background: #ffffff; color: #16181b; font: 400 1rem/1.5 'Public Sans', 'Segoe UI', system-ui, sans-serif; padding: 0.7rem 0.8rem; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-field input::placeholder { color: #5c6067; } .ds-field input:hover { border-color: #5c6067; } .ds-field input:focus-visible { outline: 2px solid #2347d6; outline-offset: 0; border-color: #2347d6; } .ds-field input[aria-invalid='true'] { border-color: #c8321f; }"
+      "refersTo": "input-field",
+      "description": "Champ sur voile, bordure trace, focus lumineux.",
+      "html": "<label class=\"ds-field\">Votre e-mail<input type=\"email\" placeholder=\"nom@exemple.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; color: #93acc2; font: 400 0.9375rem 'Jost', 'Segoe UI', system-ui, sans-serif; } .ds-field input { appearance: none; width: 100%; border: 1px solid #1a2b3f; border-radius: 6px; background: rgba(3, 6, 11, 0.58); color: #eaf6ff; font: 400 1rem/1.5 'Jost', 'Segoe UI', system-ui, sans-serif; padding: 0.75rem 0.9rem; transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-field input:hover { border-color: #93acc2; } .ds-field input:focus-visible { outline: none; border-color: #66f6ff; box-shadow: 0 0 0 1px #66f6ff; } .ds-field input[aria-invalid='true'] { border-color: #ff8f80; }"
     },
     {
-      "name": "Index de marge",
+      "name": "Barre de navigation",
       "kind": "nav",
-      "description": "Navigation du document : entrées §n sur un filet vertical, repère bleu sur l'entrée lue.",
-      "html": "<nav class=\"ds-index\" aria-label=\"Sections\"><ol><li><a href=\"#\" aria-current=\"true\"><span class=\"num\">§0</span><span>Résumé</span></a></li><li><a href=\"#\"><span class=\"num\">§1</span><span>Polo ESATIC</span></a></li><li><a href=\"#\"><span class=\"num\">§2</span><span>AUKAZ</span></a></li></ol></nav>",
-      "css": ".ds-index { font: 0.9375rem/1.35 'Public Sans', 'Segoe UI', system-ui, sans-serif; } .ds-index ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #d9dbde; } .ds-index a { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.4rem 0 0.4rem 0.9rem; margin-left: -1px; border-left: 2px solid transparent; color: #5c6067; text-decoration: none; transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-index .num { font-weight: 600; font-variant-numeric: tabular-nums; } .ds-index a:hover, .ds-index a[aria-current='true'] { color: #16181b; } .ds-index a[aria-current='true'] { border-left-color: #2347d6; } .ds-index a[aria-current='true'] .num { color: #2347d6; } .ds-index a:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
+      "refersTo": "segmented-toggle-on",
+      "description": "Barre fixe en dégradé : nom, liens en brume, FR/EN segmenté, CV en contour.",
+      "html": "<nav class=\"ds-bar\"><span class=\"ds-bar__name\">A. R. Kouamé</span><span class=\"ds-bar__links\"><a href=\"#\" aria-current=\"true\">Projets</a><a href=\"#\">Parcours</a><a href=\"#\">Contact</a></span><span class=\"ds-bar__lang\"><button aria-pressed=\"true\">FR</button><button aria-pressed=\"false\">EN</button></span></nav>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 2rem; height: 4rem; padding: 0 1.5rem; background: linear-gradient(to bottom, #03060b 0%, #03060b 62%, transparent); color: #eaf6ff; font: 400 0.9375rem 'Jost', 'Segoe UI', system-ui, sans-serif; } .ds-bar__name { font-weight: 500; letter-spacing: 0.02em; } .ds-bar__links { display: flex; gap: 1.75rem; margin-left: auto; } .ds-bar__links a { color: #93acc2; text-decoration: none; transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-bar__links a:hover, .ds-bar__links a[aria-current='true'] { color: #eaf6ff; text-shadow: 0 0 18px rgba(102, 246, 255, 0.35); } .ds-bar__lang { display: flex; border: 1px solid #1a2b3f; border-radius: 6px; overflow: hidden; } .ds-bar__lang button { appearance: none; border: 0; background: transparent; color: #93acc2; font: 500 0.875rem 'Jost', 'Segoe UI', system-ui, sans-serif; min-width: 2.4rem; height: 2.25rem; cursor: pointer; } .ds-bar__lang button[aria-pressed='true'] { background: #1a2b3f; color: #eaf6ff; } .ds-bar__lang button:hover { color: #eaf6ff; } .ds-bar a:focus-visible, .ds-bar button:focus-visible { outline: 2px solid #66f6ff; outline-offset: 3px; }"
     },
     {
-      "name": "Tableau de spécification",
+      "name": "Courant (projet phare)",
       "kind": "card",
-      "description": "Faits d'un projet, compétences, formation : tableau à filets, libellés en gris de note.",
-      "html": "<table class=\"ds-spec\"><tbody><tr><th scope=\"row\">Domaine</th><td>Vente en ligne et paiement mobile money</td></tr><tr><th scope=\"row\">Statut</th><td><span class=\"ds-status\">Livré</span></td></tr><tr><th scope=\"row\">Stack</th><td>Laravel, PostgreSQL, Docker</td></tr></tbody></table>",
-      "css": ".ds-spec { width: 100%; border-collapse: collapse; font: 0.9375rem/1.5 'Public Sans', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #16181b; } .ds-spec th, .ds-spec td { text-align: left; vertical-align: top; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid #d9dbde; } .ds-spec th { width: 11rem; font-weight: 600; color: #5c6067; } .ds-spec tr:first-child th, .ds-spec tr:first-child td { border-top: 1px solid #16181b; } .ds-status { display: inline-flex; align-items: center; gap: 0.45rem; color: #2347d6; } .ds-status::before { content: ''; width: 0.5rem; height: 0.5rem; border: 1.5px solid currentColor; background: currentColor; }"
+      "refersTo": "current-item",
+      "description": "Projet phare au pied du héros : filet qui se trace, nom qui s'allume au survol.",
+      "html": "<a class=\"ds-current\" href=\"#\"><span class=\"ds-current__name\">Polo ESATIC</span><span class=\"ds-current__facts\">Vente en ligne et paiement mobile money</span><span class=\"ds-current__evidence\">Livré · 138 tests</span></a>",
+      "css": ".ds-current { position: relative; display: grid; gap: 0.2rem; max-width: 20rem; padding: 1.1rem 0 1.4rem; border-top: 1px solid #1a2b3f; color: #eaf6ff; text-decoration: none; font-family: 'Jost', 'Segoe UI', system-ui, sans-serif; } .ds-current::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: #66f6ff; transform-origin: left; animation: ds-draw 1400ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; } @keyframes ds-draw { from { transform: scaleX(0); } 55% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0.35; } } .ds-current__name { font-size: 1.3rem; font-weight: 300; transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-current__facts { font-size: 0.875rem; color: #93acc2; } .ds-current__evidence { font-size: 0.875rem; color: #66f6ff; } .ds-current:hover .ds-current__name, .ds-current:focus-visible .ds-current__name { color: #66f6ff; text-shadow: 0 0 18px rgba(102, 246, 255, 0.35); } .ds-current:focus-visible { outline: 2px solid #66f6ff; outline-offset: 3px; }"
     },
     {
-      "name": "Ligne de sommaire",
+      "name": "Titre de projet et sillage",
       "kind": "custom",
-      "description": "Une ligne du sommaire des projets phares : §n bleu, nom en serif, faits en légende à droite.",
-      "html": "<a class=\"ds-toc-row\" href=\"#\"><span class=\"num\">§1</span><span class=\"name\">Polo ESATIC — API de vente &amp; paiement mobile money</span><span class=\"facts\">Vente en ligne · <b>Livré · 138 tests</b></span></a>",
-      "css": ".ds-toc-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 15rem); align-items: baseline; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid #d9dbde; border-top: 1px solid #16181b; color: #16181b; text-decoration: none; } .ds-toc-row .num { font: 600 1rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #2347d6; font-variant-numeric: tabular-nums; } .ds-toc-row .name { font: 400 1.35rem/1.3 'Source Serif 4', Georgia, serif; } .ds-toc-row .facts { font: 0.875rem 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #5c6067; text-align: right; } .ds-toc-row .facts b { color: #2347d6; font-weight: 600; } .ds-toc-row:hover .name { color: #2347d6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-toc-row:focus-visible { outline: 2px solid #2347d6; outline-offset: 3px; }"
-    },
-    {
-      "name": "Titre de section",
-      "kind": "custom",
-      "description": "Titre §n en serif avec numéro en sans bleue et filet d'encre dessous.",
-      "html": "<h2 class=\"ds-section-title\"><span class=\"num\">§6</span><span>Parcours</span></h2>",
-      "css": ".ds-section-title { display: flex; align-items: baseline; gap: 0.9rem; margin: 0; font: 600 clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem)/1.2 'Source Serif 4', Georgia, serif; letter-spacing: -0.01em; color: #16181b; padding-bottom: 0.9rem; border-bottom: 1px solid #16181b; } .ds-section-title .num { flex: none; min-width: 2.2em; font: 600 0.62em 'Public Sans', 'Segoe UI', system-ui, sans-serif; color: #2347d6; font-variant-numeric: tabular-nums; }"
+      "refersTo": "title",
+      "description": "Titre d'étude de cas fin, suivi de l'onde SVG qui se trace à son arrivée.",
+      "html": "<header class=\"ds-phead\"><h3 class=\"ds-phead__title\">Polo ESATIC — vente et paiement vérifié</h3><svg class=\"ds-wake\" viewBox=\"0 0 400 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M2 18 C 70 4, 120 4, 180 13 S 300 22, 398 6\" pathLength=\"1\"/></svg></header>",
+      "css": ".ds-phead__title { margin: 0; color: #eaf6ff; font: 300 clamp(1.8rem, 1.2rem + 2vw, 3rem)/1.12 'Jost', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.01em; max-width: 24ch; animation: ds-ignite 1800ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-wake { display: block; width: min(26rem, 70%); height: 1.5rem; margin-top: 0.75rem; overflow: visible; } .ds-wake path { fill: none; stroke: #1fb8ff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; animation: ds-wake 1800ms cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-wake { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @keyframes ds-ignite { 0% { color: #93acc2; text-shadow: 0 0 0 transparent; } 35% { color: #eaf6ff; text-shadow: 0 0 24px #66f6ff, 0 0 60px #1fb8ff; } 100% { color: #eaf6ff; text-shadow: 0 0 0 transparent; } }"
     }
   ],
   "narrative": {
-    "northStar": "Le dossier de spécification",
-    "overview": "Le site est un document technique bien tenu, pas une vitrine. Il se lit comme une spec : un bloc de contrôle (auteur, fonction, situation, date de mise à jour), un sommaire réglé, des sections numérotées §0 à §n, des tableaux de spécification à filets, des figures légendées « Figure n.m » et une Annexe A (le CV). La crédibilité vient de la tenue du document, de sa précision et de sa retenue, jamais de l'effet.\n\nLa densité est celle d'un document de travail : une colonne de lecture en serif à 68 caractères maximum, une colonne de marge qui tient l'index des sections, une barre de document fixe en haut. Tout est plat : papier blanc pur, encre presque noire, gris de note, filets fins. Un seul bleu, le bleu de correction, porte tout ce qui renvoie ailleurs (liens, numéros de section, action CV, repère de lecture). Le thème sombre est le même document inversé, pas un autre monde.\n\nLe mouvement est minimal et fonctionnel : le repère bleu de l'index de marge glisse vers la section lue, le chevron du sélecteur de sections pivote, les couleurs changent en 160 ms. Rien n'entre en scène.",
+    "northStar": "La lagune phosphorescente",
+    "overview": "Le site est une eau de nuit. Toute la page repose sur un champ de plancton peint sur un canvas fixe : des milliers de points émissifs, semés le long des lignes d'un courant, dérivent en filaments avec de l'eau noire entre eux. Le pointeur ou le doigt y laisse un sillage, un ruban de lumière à tête vive qui s'éteint en quelques secondes ; à l'arrivée, puis après un silence, un sillage fantôme traverse l'eau pour qu'un écran tactile ou une capture montre toujours le mécanisme. Le texte flotte au-dessus dans des zones calmes où le plancton s'efface.\n\nLa lumière n'est jamais décorative : elle est émise par ce qui est actif. Le sillage, l'élément survolé, le titre qui arrive (« s'allumer ») et le bouton CV, seule lampe permanente de l'écran. Tout le reste est fait de lettres fines couleur écume, de gris de brume et de filets d'un pixel en trace fantôme. Aucune carte pleine, aucune ombre d'élévation, aucune image d'ambiance : l'atmosphère est entièrement produite en code.\n\nLe monde a deux temps. La nuit est l'identité et le défaut ; l'aube en est la variante claire, où les lueurs deviennent une encre bleue et le plancton une poussière grise plus rare. Le mouvement est ambitieux mais jamais bloquant : l'information (nom, rôle, projets, CV) est lisible dès la première image, et « animations réduites » fige l'eau en une seule image fixe avec le sillage déjà tracé.",
     "keyCharacteristics": [
-      "Sections numérotées « §n » en sans bleu tabulaire, renvoyées par le sommaire, l'index de marge et la barre mobile.",
-      "Serif de lecture (Source Serif 4) pour le contenu, sans fonctionnelle (Public Sans) pour l'appareil du document : métadonnées, numéros, tableaux, légendes, contrôles.",
-      "Filets à deux forces : filet d'encre (1px `rule-strong`) pour ouvrir un bloc, filet gris (1px `rule`) entre les lignes.",
-      "Zéro arrondi, zéro ombre, zéro dégradé.",
-      "Clair par défaut ; sombre = mêmes rôles, valeurs inversées."
+      "Fond d'eau animé plein écran, plancton émissif sur courants, sillage au pointeur.",
+      "Une seule lampe permanente : le bouton CV.",
+      "Lettres fines (Jost 200 à 300) en titrage, 400 en texte, 500 pour l'interface.",
+      "Filets d'un pixel, aucune surface pleine ni ombre d'élévation.",
+      "Grammaire de mouvement unique : la lumière monte puis s'apaise, sur une seule courbe.",
+      "Nuit par défaut, aube en variante claire symétrique."
     ],
     "rules": [
-      { "name": "The One Blue Rule", "body": "Le bleu de correction est la seule couleur chromatique du document hors erreur. Il marque ce qui renvoie ailleurs ou ce qui est actif ; s'il ne renvoie à rien, il n'est pas bleu.", "section": "colors" },
-      { "name": "The Same Document Rule", "body": "Le thème sombre redéfinit les valeurs des mêmes jetons ; il n'ajoute aucune couleur, aucun effet, aucune surface.", "section": "colors" },
-      { "name": "The Two Hands Rule", "body": "La serif écrit le contenu, la sans tient le document. Un tableau, une métadonnée, un numéro ou un bouton est en Public Sans ; une phrase à lire est en Source Serif 4.", "section": "typography" },
-      { "name": "The Numbered Reference Rule", "body": "Tout titre de section porte son « §n » et tout sous-titre son « n.m ». Les numéros sont dérivés du contenu réel et servent de renvois ; ils ne sont jamais décoratifs ni inventés.", "section": "typography" },
-      { "name": "The Margin Index Rule", "body": "La navigation du document vit dans la marge (ou dans la barre sur petit écran) et suit la section en cours de lecture ; chaque entrée y mène.", "section": "layout" },
-      { "name": "The Ruled Page Rule", "body": "Si un élément doit se distinguer, il reçoit un filet, pas une ombre, un fond teinté ou un arrondi.", "section": "elevation" }
+      { "name": "The Emitted Light Rule", "body": "La couleur lumineuse (lume, wake, et toute lueur) n'apparaît que sur ce qui est actif, en mouvement ou survolé. Un élément au repos est écume, brume ou trace.", "section": "colors" },
+      { "name": "The One Lamp Rule", "body": "Le bouton CV est le seul élément à fond écume plein et le seul à briller en permanence (cta-glow). Aucune autre surface ne reçoit un fond clair ni une lueur au repos.", "section": "colors" },
+      { "name": "The Calm Water Rule", "body": "Tout bloc de lecture porte une zone calme : le plancton qui passe derrière tombe à 12 % d'opacité (5 % s'il est excité), le sillage à 4 %, sur une marge de 24 px. Les sections ajoutent un voile horizontal (transparent, voile à 12 %, voile à 88 %, transparent). Aucun texte ne se pose sur l'eau vive.", "section": "colors" },
+      { "name": "The Thin Light Rule", "body": "Quatre graisses seulement : 200 pour l'affichage, 300 pour les titres et chapeaux, 400 pour lire, 500 pour agir. Jamais de 600 ou plus.", "section": "typography" },
+      { "name": "The Justified Prose Rule", "body": "La prose longue (chapeau, détails, chapeau de contact, descriptions de projets) est justifiée avec césure automatique pilotée par la langue du document (hyphenate-limit-chars 7 3 3).", "section": "typography" },
+      { "name": "The No-Lift Rule", "body": "Rien ne se soulève par une ombre portée. Une lueur dit « actif », jamais « au-dessus ». La seule ombre décalée (aube, bouton CV) est la traduction de la lampe dans la lumière du jour.", "section": "elevation" }
     ],
     "dos": [
-      "**Do** numéroter chaque section « §n » et chaque sous-partie « n.m », à partir du contenu réel, et les faire renvoyer depuis le sommaire et l'index.",
-      "**Do** réserver le bleu de correction (`correction-blue`) aux liens, numéros, action CV, état actif et statut atteint.",
-      "**Do** présenter les faits (domaine, statut, stack, liens, compétences, formation) dans un tableau de spécification à filets plutôt qu'en cartes ou en puces.",
-      "**Do** écrire le contenu en Source Serif 4 et l'appareil du document (numéros, tableaux, légendes, contrôles) en Public Sans.",
-      "**Do** séparer par des filets : encre (1px `rule-strong`) pour ouvrir, gris (1px `rule`) entre les lignes.",
-      "**Do** légender toute image de projet « Figure n.m » et n'afficher que de vraies captures.",
-      "**Do** garder le thème sombre comme le même document inversé, jeton par jeton."
+      "Do réserver la lumière (lume, wake, lueurs) à ce qui est actif, survolé ou en train d'arriver.",
+      "Do garder le bouton CV comme seule lampe : fond écume, lueur de lampe, une fois par écran.",
+      "Do marquer chaque nouveau bloc de lecture comme zone calme pour que le plancton s'efface derrière.",
+      "Do structurer par filets d'un pixel couleur trace, jamais par des surfaces.",
+      "Do animer avec cubic-bezier(0.16, 1, 0.3, 1) et la grammaire « s'allumer » : la lumière monte puis s'apaise.",
+      "Do livrer chaque nouvel écran en nuit et en aube, et une version figée pour « animations réduites »."
     ],
     "donts": [
-      "**Don't** utiliser d'ombre, d'arrondi ou de dégradé, nulle part.",
-      "**Don't** introduire une seconde couleur d'accent ; le rouge n'existe que pour l'erreur de formulaire.",
-      "**Don't** revenir au schéma « grande photo + accroche + grille de cartes projets » : la photo reste petite, dans le bloc de contrôle.",
-      "**Don't** afficher de jauge ou de pourcentage de compétence ; les compétences sont une ligne de tableau.",
-      "**Don't** afficher un statut de projet qui n'a pas été saisi."
+      "Don't poser de cartes pleines, de panneaux ou d'ombres portées d'élévation.",
+      "Don't donner une lueur ou un fond clair à un deuxième bouton : une seule lampe.",
+      "Don't utiliser Jost à 600 ou plus, ni introduire une seconde famille.",
+      "Don't laisser du texte au-dessus de l'eau vive sans zone calme ni voile.",
+      "Don't afficher de jauges ou de pourcentages de compétences.",
+      "Don't laisser une animation retarder l'accès au nom, au rôle, aux projets ou au CV."
     ]
   }
 }

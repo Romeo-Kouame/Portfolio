@@ -1,254 +1,253 @@
 ---
 name: Adjoussou Roméo Kouamé — Portfolio
-description: Un dossier de spécification numéroté que l'on parcourt par son sommaire.
+description: Une lagune de nuit dont le plancton s'allume sous la main du visiteur.
 colors:
-  paper: "#ffffff"
-  ink: "#16181b"
-  note: "#5c6067"
-  rule: "#d9dbde"
-  rule-strong: "#16181b"
-  correction-blue: "#2347d6"
-  correction-blue-deep: "#1a35a3"
-  correction-blue-wash: "#e8edff"
-  on-blue: "#ffffff"
-  error-red: "#c8321f"
-  paper-dark: "#121315"
-  ink-dark: "#ecedee"
-  note-dark: "#a3a7ad"
-  rule-dark: "#2d3034"
-  correction-blue-dark: "#93a8ff"
-  correction-blue-deep-dark: "#b6c4ff"
-  correction-blue-wash-dark: "#1d2647"
-  on-blue-dark: "#0d1020"
-  error-red-dark: "#ff8f80"
+  abyss: "#03060b"
+  trace: "#1a2b3f"
+  wake: "#1fb8ff"
+  lume: "#66f6ff"
+  foam: "#eaf6ff"
+  mist: "#93acc2"
+  veil: "rgba(3, 6, 11, 0.58)"
+  error: "#ff8f80"
+  dawn-abyss: "#ecf4fa"
+  dawn-trace: "#b4c7d6"
+  dawn-wake: "#0068be"
+  dawn-lume: "#00519b"
+  dawn-foam: "#06121f"
+  dawn-mist: "#3f5568"
+  dawn-veil: "rgba(236, 244, 250, 0.8)"
+  dawn-error: "#b3261e"
 typography:
   display:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "clamp(2rem, 1.3rem + 2.6vw, 3.5rem)"
-    fontWeight: 500
-    lineHeight: 1.05
-    letterSpacing: "-0.025em"
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 1.2rem + 6vw, 6rem)"
+    fontWeight: 200
+    lineHeight: 1
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem)"
-    fontWeight: 600
-    lineHeight: 1.2
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 1.4rem + 3vw, 4rem)"
+    fontWeight: 200
+    lineHeight: 1.05
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.8rem, 1.2rem + 2vw, 3rem)"
+    fontWeight: 300
+    lineHeight: 1.12
     letterSpacing: "-0.01em"
   lede:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "1.3125rem"
-    fontWeight: 400
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 300
     lineHeight: 1.55
-  title:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "1.35rem"
-    fontWeight: 400
-    lineHeight: 1.3
   body:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "1.1875rem"
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.6
-    fontFeature: "'kern', 'liga'"
-  label:
-    fontFamily: "Public Sans, Segoe UI, system-ui, sans-serif"
+    lineHeight: 1.65
+  ui:
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1.45
-    fontFeature: "'tnum'"
-  caption:
-    fontFamily: "Public Sans, Segoe UI, system-ui, sans-serif"
+    fontWeight: 500
+    letterSpacing: "0.02em"
+  label:
+    fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.45
 rounded:
-  none: "0px"
+  hairline: "2px"
+  sm: "4px"
+  md: "6px"
 spacing:
-  step: "8px"
-  gutter: "clamp(1rem, 4vw, 3rem)"
-  bar: "3.5rem"
-  sub: "2.25rem"
-  section: "5.5rem"
-  section-mobile: "4rem"
+  gutter: "clamp(1rem, 4vw, 3.5rem)"
+  bar: "4rem"
+  row: "1.5rem"
+  stack: "2.5rem"
+  section: "3.5rem"
+  band: "7rem"
 components:
-  button-cv:
-    backgroundColor: "{colors.correction-blue}"
-    textColor: "{colors.on-blue}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
+  button-lamp:
+    backgroundColor: "{colors.foam}"
+    textColor: "{colors.abyss}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.md}"
+    padding: "0 1.6rem"
+    height: "3.25rem"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.foam}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.md}"
     padding: "0 1.4rem"
     height: "3rem"
-  button-cv-hover:
-    backgroundColor: "{colors.correction-blue-deep}"
-  button-cv-bar:
-    backgroundColor: "{colors.correction-blue}"
-    textColor: "{colors.on-blue}"
-    rounded: "{rounded.none}"
-    padding: "0 1rem"
+  button-outline-hover:
+    backgroundColor: "{colors.wake}"
+    textColor: "{colors.abyss}"
+  link-ghost:
+    textColor: "{colors.foam}"
+    padding: "0 0 0.15rem"
+  input-field:
+    backgroundColor: "{colors.veil}"
+    textColor: "{colors.foam}"
+    rounded: "{rounded.md}"
+    padding: "0.75rem 0.9rem"
+  segmented-toggle-on:
+    backgroundColor: "{colors.trace}"
+    textColor: "{colors.foam}"
+    rounded: "{rounded.md}"
     height: "2.25rem"
-  button-submit:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    padding: "0 1.4rem"
-    height: "3rem"
-  toggle-pressed:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    height: "2.25rem"
-  toggle-idle:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.note}"
-    rounded: "{rounded.none}"
-    height: "2.25rem"
-  input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.7rem 0.8rem"
+  current-item:
+    textColor: "{colors.foam}"
+    padding: "1.1rem 0 1.4rem"
 ---
 
 # Design System: Adjoussou Roméo Kouamé — Portfolio
 
 ## Overview
 
-**Creative North Star: "Le dossier de spécification"**
+**Creative North Star: "La lagune phosphorescente"**
 
-Le site est un document technique bien tenu, pas une vitrine. Il se lit comme une spec : un bloc de contrôle (auteur, fonction, situation, date de mise à jour), un sommaire réglé, des sections numérotées §0 à §n, des tableaux de spécification à filets, des figures légendées « Figure n.m » et une Annexe A (le CV). La crédibilité vient de la tenue du document, de sa précision et de sa retenue, jamais de l'effet.
+Le site est une eau de nuit. Toute la page repose sur un champ de plancton peint sur un canvas fixe : des milliers de points émissifs, semés le long des lignes d'un courant, dérivent en filaments avec de l'eau noire entre eux. Le pointeur ou le doigt y laisse un sillage, un ruban de lumière à tête vive qui s'éteint en quelques secondes ; à l'arrivée, puis après un silence, un sillage fantôme traverse l'eau pour qu'un écran tactile ou une capture montre toujours le mécanisme. Le texte flotte au-dessus dans des zones calmes où le plancton s'efface.
 
-La densité est celle d'un document de travail : une colonne de lecture en serif à 68 caractères maximum, une colonne de marge qui tient l'index des sections, une barre de document fixe en haut. Tout est plat : papier blanc pur, encre presque noire, gris de note, filets fins. Un seul bleu, le bleu de correction, porte tout ce qui renvoie ailleurs (liens, numéros de section, action CV, repère de lecture). Le thème sombre est le même document inversé, pas un autre monde.
+La lumière n'est jamais décorative : elle est émise par ce qui est actif. Le sillage, l'élément survolé, le titre qui arrive (« s'allumer ») et le bouton CV, seule lampe permanente de l'écran. Tout le reste est fait de lettres fines couleur écume, de gris de brume et de filets d'un pixel en trace fantôme. Aucune carte pleine, aucune ombre d'élévation, aucune image d'ambiance : l'atmosphère est entièrement produite en code.
 
-Le mouvement est minimal et fonctionnel : le repère bleu de l'index de marge glisse vers la section lue, le chevron du sélecteur de sections pivote, les couleurs changent en 160 ms. Rien n'entre en scène.
+Le monde a deux temps. La nuit est l'identité et le défaut ; l'aube en est la variante claire, où les lueurs deviennent une encre bleue et le plancton une poussière grise plus rare. Le mouvement est ambitieux mais jamais bloquant : l'information (nom, rôle, projets, CV) est lisible dès la première image, et « animations réduites » fige l'eau en une seule image fixe avec le sillage déjà tracé.
 
 **Key Characteristics:**
-- Sections numérotées « §n » en sans bleu tabulaire, renvoyées par le sommaire, l'index de marge et la barre mobile.
-- Serif de lecture (Source Serif 4) pour le contenu, sans fonctionnelle (Public Sans) pour l'appareil du document : métadonnées, numéros, tableaux, légendes, contrôles.
-- Filets à deux forces : filet d'encre (1px `rule-strong`) pour ouvrir un bloc, filet gris (1px `rule`) entre les lignes.
-- Zéro arrondi, zéro ombre, zéro dégradé.
-- Clair par défaut ; sombre = mêmes rôles, valeurs inversées.
+- Fond d'eau animé plein écran, plancton émissif sur courants, sillage au pointeur.
+- Une seule lampe permanente : le bouton CV.
+- Lettres fines (Jost 200 à 300) en titrage, 400 en texte, 500 pour l'interface.
+- Filets d'un pixel, aucune surface pleine ni ombre d'élévation.
+- Grammaire de mouvement unique : la lumière monte puis s'apaise, sur une seule courbe.
+- Nuit par défaut, aube en variante claire symétrique.
 
 ## Colors
 
-Une encre, un papier, un gris de marge et un seul bleu de correction ; la couleur signale un renvoi, jamais une décoration.
+Une nuit presque noire tirée vers le bleu, deux cyans électriques réservés à la lumière émise, une écume pâle pour lire.
 
 ### Primary
-- **Bleu de correction** (`correction-blue`): liens soulignés, numéros §n, bouton CV, repère actif de l'index de marge, statut « Livré », puce de l'expérience en cours, couleur du caret, du focus et des contrôles natifs (`accent-color`). Au survol, il fonce en **Bleu de correction profond** (`correction-blue-deep`). Le **Lavis bleu** (`correction-blue-wash`) ne sert qu'à la sélection de texte.
+- **Cyan luminescent** (lume): la lumière active. Nom de projet survolé, preuve livrée (« Livré · 138 tests »), intertitres de détail, liens de projet, filet du courant qui se trace, contour de focus, cœur du plancton excité.
+- **Sillage électrique** (wake): la lumière en mouvement. Trait SVG sous chaque titre de projet, bordure des boutons contour, fond de leur survol, séparateurs du bandeau, départ du dégradé de la ligne de parcours, plancton au repos sur le canvas.
 
 ### Neutral
-- **Papier** (`paper`): fond du document, de la barre, des champs. Blanc pur, sans teinte.
-- **Encre** (`ink`): texte courant, titres, bouton d'envoi, état pressé de la bascule FR/EN, et filet fort (`rule-strong`, même valeur) sous la barre, sous chaque titre de section et en tête de chaque tableau.
-- **Note de marge** (`note`): libellés de tableau (`th`), métadonnées, légendes, entrées inactives de l'index, dates du parcours, placeholders.
-- **Filet** (`rule`): séparateurs entre lignes de tableau et de sommaire, bordure des champs et des figures.
+- **Abysse** (abyss): le fond, l'eau, la barre du haut (en dégradé vers la transparence) et l'encre du bouton CV.
+- **Écume** (foam): texte principal, titres, et fond plein du bouton CV, la seule surface claire de la nuit.
+- **Brume** (mist): texte secondaire, étiquettes, dates, domaine, liens de navigation au repos.
+- **Trace fantôme** (trace): tous les filets d'un pixel, bordures de champs, état actif du sélecteur de langue, barre de défilement.
+- **Voile** (veil): le voile translucide posé sous la colonne de lecture des sections et sous les champs, pour que l'eau reste visible sur les bords.
+- **Corail d'erreur** (error): bordure de champ invalide et message d'échec du formulaire, rien d'autre.
 
-### Tertiary
-- **Rouge d'erreur** (`error-red`, sombre `error-red-dark`): uniquement l'état d'erreur du formulaire (bordure du champ invalide, message). Aucun autre usage.
-
-### Thème sombre
-Les mêmes rôles sous `[data-theme='dark']` : papier `paper-dark`, encre `ink-dark` (qui devient aussi le filet fort), note `note-dark`, filet `rule-dark`, bleu éclairci `correction-blue-dark` avec texte `on-blue-dark` sur le bouton CV. Le survol éclaircit au lieu de foncer (`correction-blue-deep-dark`).
+### Aube (variante claire)
+Les mêmes rôles, inversés : abysse devient un ciel pâle (dawn-abyss), écume devient une encre marine (dawn-foam), sillage et lumière deviennent deux bleus d'encre (dawn-wake, dawn-lume), la brume s'assombrit (dawn-mist) pour garder le contraste AA. Le plancton passe en gris bleuté, densité 0,45, sans mélange additif.
 
 ### Named Rules
-**The One Blue Rule.** Le bleu de correction est la seule couleur chromatique du document hors erreur. Il marque ce qui renvoie ailleurs ou ce qui est actif ; s'il ne renvoie à rien, il n'est pas bleu.
+**The Emitted Light Rule.** La couleur lumineuse (lume, wake, et toute lueur) n'apparaît que sur ce qui est actif, en mouvement ou survolé. Un élément au repos est écume, brume ou trace.
 
-**The Same Document Rule.** Le thème sombre redéfinit les valeurs des mêmes jetons ; il n'ajoute aucune couleur, aucun effet, aucune surface.
+**The One Lamp Rule.** Le bouton CV est le seul élément à fond écume plein et le seul à briller en permanence (cta-glow). Aucune autre surface ne reçoit un fond clair ni une lueur au repos.
+
+**The Calm Water Rule.** Tout bloc de lecture porte une zone calme : le plancton qui passe derrière tombe à 12 % d'opacité (5 % s'il est excité), le sillage à 4 %, sur une marge de 24 px. Les sections ajoutent un voile horizontal (transparent, voile à 12 %, voile à 88 %, transparent). Aucun texte ne se pose sur l'eau vive.
 
 ## Typography
 
-**Display Font:** Source Serif 4 (avec Georgia, Times New Roman), variable, auto-hébergée.
-**Body Font:** Source Serif 4.
-**Label/Mono Font:** Public Sans (avec Segoe UI, system-ui), variable, auto-hébergée ; chiffres tabulaires pour numéros et dates.
+**Display Font:** Jost variable 100–900, auto-hébergée (avec Segoe UI, system-ui)
+**Body Font:** Jost (même famille)
 
-**Character:** Une serif de lecture sobre pour ce qui se lit, une sans administrative pour ce qui structure. Le contraste est celui d'un rapport technique : texte en serif, appareil du document en sans.
+**Character:** Une seule géométrique, utilisée comme de la lumière : très fine et grande pour les titres, qui semblent tracés au néon éteint, plus pleine pour le texte courant. Toute la hiérarchie se fait par la graisse et la taille, jamais par une seconde famille.
 
 ### Hierarchy
-- **Display** (500, `display`, 1.05, -0.025em): le nom de l'auteur, une seule fois, dans le bloc de contrôle. 2rem fixe sous 640px.
-- **Headline** (600, `headline`, 1.2): titres de section §n, avec filet d'encre dessous ; le numéro y est en Public Sans bleue à 0.62em.
-- **Lede** (400, `lede`): résumé de la couverture (60ch) et chapeau de projet (1.25rem, 68ch).
-- **Title** (400, `title`): nom de projet dans le sommaire, intitulé de poste dans le parcours (1.25rem).
-- **Body** (400, 1.1875rem / 1.6, 1.0625rem sous 640px): prose à 68ch maximum, `text-wrap: pretty`.
-- **Label** (600, 0.9375rem, Public Sans): numéros, sous-titres numérotés « n.m » (1rem), libellés de tableau, barre de document, boutons.
-- **Caption** (400, 0.875rem, Public Sans, `note`): légendes de figure (« **Figure n.m**. … »), faits du sommaire, technologies, pied de document.
+- **Display** (200, clamp 2.6–6rem, 1): le nom dans le héros et la phrase de clôture du contact (largeur 14ch). Équilibré (text-wrap: balance).
+- **Headline** (200, clamp 2.2–4rem, 1.05): titres de section (Projets, Parcours, Compétences). Ils « s'allument » à l'arrivée.
+- **Title** (300, clamp 1.8–3rem, 1.12): titre d'étude de cas, 24ch au plus, suivi de son sillage SVG.
+- **Lede** (300, 1.3rem, 1.55): chapeau d'étude de cas, 62ch. Passe à 400 et 1.0625rem sous 480 px.
+- **Body** (400, 1.125rem, 1.65): texte courant ; paragraphes de détail à 1.0625rem, 66ch.
+- **UI** (500, 0.9375rem): nom dans la barre, boutons, intertitres de détail (1rem, couleur lume).
+- **Label** (400, 0.875rem): dates, termes de fiche, légendes, bandeau défilant, couleur brume.
 
 ### Named Rules
-**The Two Hands Rule.** La serif écrit le contenu, la sans tient le document. Un tableau, une métadonnée, un numéro ou un bouton est en Public Sans ; une phrase à lire est en Source Serif 4.
+**The Thin Light Rule.** Quatre graisses seulement : 200 pour l'affichage, 300 pour les titres et chapeaux, 400 pour lire, 500 pour agir. Jamais de 600 ou plus.
 
-**The Numbered Reference Rule.** Tout titre de section porte son « §n » et tout sous-titre son « n.m ». Les numéros sont dérivés du contenu réel et servent de renvois ; ils ne sont jamais décoratifs ni inventés.
+**The Justified Prose Rule.** La prose longue (chapeau, détails, chapeau de contact, descriptions de projets) est justifiée avec césure automatique pilotée par la langue du document (hyphenate-limit-chars 7 3 3).
 
 ## Layout
 
-Deux colonnes sur grand écran : index de marge (13.5rem) et colonne principale, écart `clamp(2rem, 5vw, 5rem)`, conteneur de 78rem centré avec la gouttière `gutter`. La barre de document (`bar`, 3.5rem) est collante en haut ; l'index de marge est collant juste en dessous. Les sections s'espacent de `section` (5.5rem, 4rem sous 640px) avec un `scroll-margin` égal à la barre plus 1rem ; les sous-parties de `sub` (2.25rem). La prose est plafonnée à 68ch.
+Le héros occupe un écran plein (100svh) en trois rangs : la zone calme centrée (60rem au plus) avec photo et statut, nom, rôle, actions ; puis les quatre courants (projets phares) en grille de quatre colonnes au pied ; puis le bandeau bilingue qui court bord à bord. La barre du haut est fixe, haute de 4rem, en dégradé de l'abysse vers la transparence.
 
-Sous 1024px, l'index de marge disparaît : la barre affiche un sélecteur « §n Section » qui déplie la liste des sections et l'Annexe A ; le contact passe sur une colonne. Sous 640px, la référence du document quitte la barre (restent sélecteur, FR/EN, thème, CV), les tableaux de spécification deviennent des fiches empilées, le sommaire passe à deux colonnes (numéro, nom + faits), le bouton CV de la couverture remonte avant le sommaire.
+Sous le héros, chaque section est une bande de 82rem au plus, padding haut de 7rem, gouttière fluide (clamp(1rem, 4vw, 3.5rem)), décalage d'ancre égal à la barre. Une étude de cas met le récit (fraction libre) à côté de sa fiche en marge (17rem, collante sous la barre, filet gauche), écart 3.5rem. Le parcours est un registre en tableau, chiffres tabulaires, avec une ligne de lumière verticale à gauche. Les compétences sont des lignes à deux colonnes (14rem pour la catégorie). Le contact met coordonnées et formulaire côte à côte (1.2fr / 1fr).
 
-**The Margin Index Rule.** La navigation du document vit dans la marge (ou dans la barre sur petit écran) et suit la section en cours de lecture ; chaque entrée y mène.
+Rythme vertical : 1.5rem entre éléments d'une rangée, 2.5rem entre blocs, 3.5rem entre titre de section et contenu, 7rem entre sections.
+
+Responsive : sous 1023 px, les liens de la barre passent dans un menu déroulant, la fiche de projet remonte au-dessus du récit en grille auto-fit (10rem), le contact s'empile. Sous 720 px, les courants passent à deux colonnes, les autres projets et compétences s'empilent, le registre devient une liste. Sous 480 px, le corps passe à 1.0625rem, le bouton CV de la barre ne garde que son icône, l'invite « Bougez la souris » disparaît.
 
 ## Elevation & Depth
 
-Aucune ombre. La profondeur est remplacée par des filets : un filet d'encre ouvre un bloc (barre, titre de section, tableau, sommaire, annexe), un filet gris sépare les lignes. Les éléments collants (barre, index) se détachent par leur fond papier opaque et leur filet, jamais par une ombre.
+Aucune ombre d'élévation. La profondeur vient de la lumière et de l'eau : le canvas en fond fixe (plancton plus gros et plus vif quand il est proche, z de 0,35 à 1), le voile sous la colonne de lecture, le dégradé de la barre. Les seules ombres du système sont des émissions de lumière, et elles suivent la règle de la lumière émise.
 
-**The Ruled Page Rule.** Si un élément doit se distinguer, il reçoit un filet, pas une ombre, un fond teinté ou un arrondi.
+### Shadow Vocabulary
+- **Lueur de lampe** (cta-glow, nuit `0 0 22px rgba(102,246,255,.55), 0 0 64px rgba(31,184,255,.35)` ; aube `0 6px 18px rgba(0,81,155,.28)`): le bouton CV uniquement.
+- **Lueur de titre** (title-glow, `0 0 18px rgba(102,246,255,.35)`, aucune à l'aube): texte survolé ou courant (lien de navigation, nom de projet, compétence).
+- **Pic d'allumage** (`0 0 24px lume, 0 0 60px wake`): sommet du keyframe « ignite », jamais à l'état stable.
+- **Ligne de parcours** (`0 0 12px wake`): la portion remplie de la ligne de lumière du parcours.
+- **Focus de champ** (`0 0 0 1px lume`, couleur du thème courant, sans halo): champ de formulaire au focus clavier.
+
+### Named Rules
+**The No-Lift Rule.** Rien ne se soulève par une ombre portée. Une lueur dit « actif », jamais « au-dessus ». La seule ombre décalée (aube, bouton CV) est la traduction de la lampe dans la lumière du jour.
 
 ## Shapes
 
-Angles droits partout (`rounded.none`) : boutons, champs, photo, figures, bascule FR/EN, carrés de statut et puces du parcours. Les seules formes graphiques sont des carrés de 0.5 à 0.65rem au trait de 1.5px (plein quand l'état est atteint : « Livré », poste actuel) et des lignes de 1 à 2px. La photo de l'auteur est petite (6.5rem, 4.75rem sur mobile), au format 4:5, cerclée d'un filet d'encre.
+Formes nettes, presque sans rayon. Les commandes (boutons, sélecteur de langue, icônes, champs) ont des coins à peine adoucis (6px), la photo et les captures 4px, l'anneau de focus 2px. La structure ne se dessine qu'en filets d'un pixel couleur trace : au-dessus de chaque courant, entre les projets, sous chaque ligne de registre, de compétence et de coordonnée, à gauche de la fiche. La seule courbe libre est le sillage, une onde SVG tracée sous chaque titre de projet (trait 1.5, extrémités rondes, non mis à l'échelle).
 
 ## Components
 
 ### Buttons
-Directs et documentaires : un rectangle plein, une icône de trait, un libellé en sans.
-- **Shape:** angles droits (0px).
-- **Primary (CV / Annexe A):** fond bleu de correction, texte `on-blue`, Public Sans 600, 3rem de haut et 0 1.4rem dans le contenu ; 2.25rem et 0 1rem dans la barre. Icône de téléchargement en trait. Survol : bleu profond en 160 ms.
-- **Secondaire (envoyer le formulaire):** fond encre, texte papier, mêmes dimensions ; survol à 86 % d'opacité, désactivé à 60 % avec curseur `progress`.
-- **Action tertiaire:** un lien souligné (« Écrire un message ») à côté du bouton, pas un second bouton.
-- **Focus:** contour bleu de 2px décalé de 3px, partout.
-
-### Toggles (FR/EN, thème)
-- **Style:** groupe encadré d'un filet gris, boutons de 2.25rem de haut ; l'état pressé est en encre pleine sur papier, l'état inactif en gris de note ; survol vers l'encre. Le thème est un bouton icône (lune / soleil) en trait.
-
-### Spec table
-Composant central du monde : faits de projet, autres projets, formation, compétences, coordonnées.
-- **Style:** Public Sans 0.9375rem, chiffres tabulaires, filet d'encre au-dessus de la première ligne (ou sous l'en-tête), filet gris entre les lignes, `th` de 11rem en gris de note 600.
-- **Mobile:** chaque ligne devient une fiche empilée (libellé puis valeur), séparée par un filet gris.
+Doux, nets, et un seul qui brille.
+- **Lampe (CV)** (button-lamp): fond écume, encre abysse, 6px, hauteur 3.25rem, icône de téléchargement Feather, lueur de lampe. Survol : monte de 2px (240 ms).
+- **Contour** (button-outline): transparent, bordure 1px sillage, texte écume ; survol : fond sillage, texte abysse. Sert au CV de la barre (2.25rem) et à l'envoi du formulaire (3rem). Désactivé : opacité 0.6, curseur « progress ».
+- **Lien fantôme** (link-ghost): texte écume souligné d'un filet trace, flèche Feather ; survol : filet lume, l'écart entre texte et flèche s'ouvre (0.45 à 0.75rem). C'est l'action secondaire « Écrire un message ».
 
 ### Inputs / Fields
-- **Style:** fond papier, filet gris sur trois côtés et filet d'encre en bas, angles droits, Public Sans 1rem, 0.7rem 0.8rem ; libellé en sans 600 au-dessus, mention optionnelle en gris de note.
-- **Focus:** contour bleu de 2px sans décalage et bordure bleue. Survol : bordure gris de note.
-- **Error:** bordure et message en rouge d'erreur (rouge éclairci en sombre).
+- **Style:** bordure 1px trace, fond voile, 6px, Jost 400 1rem/1.5, étiquette au-dessus en brume.
+- **Hover:** bordure brume.
+- **Focus:** contour natif retiré, bordure lume plus focus de champ (anneau 1px et halo 18px).
+- **Error:** bordure corail, message corail ; succès en lume.
 
 ### Navigation
-- **Barre de document:** collante, fond papier, filet d'encre dessous ; référence « Nom — Portfolio » en sans 600, outils à droite (FR/EN, thème, CV).
-- **Index de marge:** liste « §n Titre » en sans 0.9375rem, filet gris vertical ; entrées inactives en gris de note, entrée active en encre avec numéro bleu et un repère bleu de 2px qui glisse sur le filet (420 ms, `cubic-bezier(0.16, 1, 0.3, 1)`). L'Annexe A ferme la liste en bleu.
-- **Mobile:** sélecteur encadré « §n Section » avec chevron qui pivote ; la liste se déplie sous la barre, fermée par Échap ou clic extérieur.
+- Barre fixe 4rem : nom en UI 500, liens en brume (survol ou section active : écume avec lueur de titre), sélecteur FR/EN segmenté (actif : fond trace), bouton nuit/aube en icône soleil/lune, CV en contour. Sous 1023 px, un bouton menu ouvre un panneau plein largeur, liens à 1.125rem séparés par des filets, lien actif en lume.
 
-### Sommaire (signature)
-Tableau réglé ouvert par un filet d'encre et une tête « Sommaire des projets phares » en sans 600 ; chaque ligne : numéro §n bleu, nom de projet en serif `title`, faits en légende alignés à droite (preuve et statut livré en bleu). Survol : le nom passe en bleu souligné.
+### Courants (projets phares)
+Le pied du héros : quatre liens côte à côte, chacun sous un filet trace. Nom en 300 1.3rem, domaine en brume, statut et preuve en lume. À l'arrivée, un filet lume se trace sur le filet de chacun (1400 ms, décalé de 160 ms par courant) puis retombe à 35 % ; au survol, le nom s'allume.
 
-### Bloc de contrôle (signature)
-Photo 4:5 encadrée, nom en display, puis une liste de définitions en sans (Fonction, Lieu, Situation, Contact, Mise à jour) avec libellés en gris de note. La date de mise à jour est réelle (dernière sauvegarde du contenu, sinon date de build).
+### Sillage de titre
+Sous chaque titre d'étude de cas, l'onde SVG se dessine (wake-draw, 1800 ms) quand l'en-tête entre dans la vue, en même temps que le titre s'allume.
 
-### Parcours
-Ligne verticale d'encre de 1px avec un carré par poste ; le poste actuel a le carré plein bleu et la mention « Maintenant » en bleu. Date en sans tabulaire gris à gauche (10.5rem), intitulé en serif `title`, organisation en gris.
+### Ligne de parcours
+Une ligne verticale d'un pixel à gauche du registre : trace au repos, remplie de haut en bas par le défilement d'un dégradé sillage vers lume avec sa lueur. L'emploi en cours est marqué « aujourd'hui » en lume 500.
 
-### Figure
-Image pleine largeur au filet gris, légende en sans `caption` commençant par « **Figure n.m** ». Une figure n'apparaît que si une vraie capture est fournie.
+### Bandeau bilingue
+Bandeau bord à bord sous les courants, Label en brume, items séparés par un point médian couleur sillage, défilement linéaire de 60 s en boucle, en pause au survol.
 
-### Annexe
-Bandeau entre deux filets d'encre : titre en serif 1.5rem, phrase en gris, bouton CV à droite.
+### L'eau (canvas)
+Fond fixe derrière toute la page. Plancton : 600 à 2600 points selon la surface, 82 % semés le long des lignes de courant, sprites radiaux pré-rendus en mélange additif (nuit). Sillage : vie 5200 ms, ruban en deux passes (halo large puis cœur fin), tête vive ; les gestes séparés ne se relient jamais. Sillage fantôme : à 300 ms puis après 10 s sans geste, traverse l'écran en 3200 ms, vie 9000 ms. Au-delà du héros, l'eau baisse jusqu'à 55 %. Onglet caché : boucle en pause. Mouvement réduit : une image fixe, sillage tracé.
+
+### Mouvement
+Une seule courbe pour tout : cubic-bezier(0.16, 1, 0.3, 1). Héros : « rise-light » 1600 ms (part déjà lisible : opacité 0,85, 8px de montée, aucun flou), nom, rôle puis actions à 0, 220 et 420 ms. Titres : « ignite » 1800 ms, la lumière culmine à 35 % puis s'apaise. Transitions d'état : 200 à 240 ms. Mouvement réduit : toutes les animations coupées, transitions instantanées.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** numéroter chaque section « §n » et chaque sous-partie « n.m », à partir du contenu réel, et les faire renvoyer depuis le sommaire et l'index.
-- **Do** réserver le bleu de correction (`correction-blue`) aux liens, numéros, action CV, état actif et statut atteint.
-- **Do** présenter les faits (domaine, statut, stack, liens, compétences, formation) dans un tableau de spécification à filets plutôt qu'en cartes ou en puces.
-- **Do** écrire le contenu en Source Serif 4 et l'appareil du document (numéros, tableaux, légendes, contrôles) en Public Sans.
-- **Do** séparer par des filets : encre (1px `rule-strong`) pour ouvrir, gris (1px `rule`) entre les lignes.
-- **Do** légender toute image de projet « Figure n.m » et n'afficher que de vraies captures.
-- **Do** garder le thème sombre comme le même document inversé, jeton par jeton.
+- **Do** réserver la lumière (lume, wake, lueurs) à ce qui est actif, survolé ou en train d'arriver.
+- **Do** garder le bouton CV comme seule lampe : fond écume, lueur de lampe, une fois par écran.
+- **Do** marquer chaque nouveau bloc de lecture comme zone calme pour que le plancton s'efface derrière.
+- **Do** structurer par filets d'un pixel couleur trace, jamais par des surfaces.
+- **Do** animer avec cubic-bezier(0.16, 1, 0.3, 1) et la grammaire « s'allumer » : la lumière monte puis s'apaise.
+- **Do** livrer chaque nouvel écran en nuit et en aube, et une version figée pour « animations réduites ».
 
 ### Don't:
-- **Don't** utiliser d'ombre, d'arrondi ou de dégradé, nulle part.
-- **Don't** introduire une seconde couleur d'accent ; le rouge n'existe que pour l'erreur de formulaire.
-- **Don't** revenir au schéma « grande photo + accroche + grille de cartes projets » : la photo reste petite, dans le bloc de contrôle.
-- **Don't** afficher de jauge ou de pourcentage de compétence ; les compétences sont une ligne de tableau.
-- **Don't** afficher un statut de projet qui n'a pas été saisi.
+- **Don't** poser de cartes pleines, de panneaux ou d'ombres portées d'élévation.
+- **Don't** donner une lueur ou un fond clair à un deuxième bouton : une seule lampe.
+- **Don't** utiliser Jost à 600 ou plus, ni introduire une seconde famille.
+- **Don't** laisser du texte au-dessus de l'eau vive sans zone calme ni voile.
+- **Don't** afficher de jauges ou de pourcentages de compétences.
+- **Don't** laisser une animation retarder l'accès au nom, au rôle, aux projets ou au CV.
