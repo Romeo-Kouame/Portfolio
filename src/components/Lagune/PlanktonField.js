@@ -51,7 +51,7 @@ function wakePoint(x, y, t, life) {
     const j = [];
     for (let k = 0; k < 3; k++) {
         const a = Math.random() * Math.PI * 2;
-        const r = Math.sqrt(Math.random());
+        const r = 0.45 + Math.random() * 0.55;
         j.push(Math.cos(a) * r, Math.sin(a) * r);
     }
     j.push(Math.random());
@@ -266,33 +266,45 @@ export default function PlanktonField({ theme = 'night' }) {
             // carries a thin bright core, drawn as one continuous path so the
             // joints never stack light.
             if (wake.length > 1) {
+                const fromHead = new Array(wake.length);
+                fromHead[wake.length - 1] = 0;
+                for (let w = wake.length - 2; w >= 0; w--) {
+                    const a = wake[w];
+                    const b = wake[w + 1];
+                    const gap = b.t - a.t > 220 || Math.abs(b.x - a.x) + Math.abs(b.y - a.y) > 90;
+                    fromHead[w] = gap ? 0 : fromHead[w + 1] + Math.hypot(b.x - a.x, b.y - a.y);
+                }
+
                 for (let w = 0; w < wake.length; w += 2) {
                     const q = wake[w];
                     const life = 1 - (now - q.t) / q.life;
                     if (life <= 0 || inCalm(calm, q.x, q.y)) continue;
+                    // The freshest stretch near the head is the bright core alone.
+                    if (fromHead[w] < 60) continue;
                     // Older stretches thin out irregularly, so the trail never strings into beads.
                     if (q.j[6] > life + 0.35) continue;
                     const age = 1 - life;
-                    const spread = 4 + age * 26;
+                    // Always at least 10px off the path, spreading further with age.
+                    const spread = 10 + age * 24;
                     const count = life > 0.5 ? 3 : life > 0.2 ? 2 : 1;
                     for (let k = 0; k < count; k++) {
                         const jx = q.j[k * 2] * spread;
                         const jy = q.j[k * 2 + 1] * spread;
                         const size = 4 + q.j[6] * 5 + life * 4;
-                        ctx.globalAlpha = Math.min(1, Math.pow(life, 1.4) * 0.75 * globalAlpha);
+                        ctx.globalAlpha = Math.min(1, Math.pow(life, 1.4) * 0.6 * globalAlpha);
                         ctx.drawImage(sprites.lit, q.x + jx - size / 2, q.y + jy - size / 2, size, size);
                     }
                 }
                 ctx.globalAlpha = 1;
 
-                // Core in life bands: the tail is faint wake-blue and thin,
-                // the head bright foam; each band is one continuous path.
+                // Core banded by distance from the head: foam on the last 40px,
+                // lume to 160px, faint wake-blue beyond; each band one path.
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
                 const bands = [
-                    { lo: 0.7, hi: 0.8, color: th.idle, alpha: 0.25, width: 0.8 },
-                    { lo: 0.8, hi: 0.9, color: th.lit, alpha: 0.5, width: 1.1 },
-                    { lo: 0.9, hi: 1.01, color: th.core, alpha: 0.85, width: 1.5 },
+                    { lo: 160, hi: 1e9, color: th.idle, alpha: 0.2, width: 0.7 },
+                    { lo: 40, hi: 160, color: th.lit, alpha: 0.45, width: 1 },
+                    { lo: 0, hi: 40, color: th.core, alpha: 0.85, width: 1.4 },
                 ];
                 for (let b = 0; b < bands.length; b++) {
                     const band = bands[b];
@@ -304,9 +316,11 @@ export default function PlanktonField({ theme = 'night' }) {
                         const q0 = wake[w - 1];
                         const q1 = wake[w];
                         const life = 1 - (now - q1.t) / q1.life;
+                        const d = fromHead[w];
                         const joins =
-                            life >= band.lo &&
-                            life < band.hi &&
+                            life > 0.7 &&
+                            d >= band.lo &&
+                            d < band.hi &&
                             q1.t - q0.t <= 220 &&
                             Math.abs(q1.x - q0.x) + Math.abs(q1.y - q0.y) <= 90 &&
                             !inCalm(calm, q1.x, q1.y) &&

@@ -520,7 +520,7 @@
     display: block;
     width: min(26rem, 70%);
     height: 1.5rem;
-    margin-top: 0.75rem;
+    margin-top: 1.4rem;
     overflow: visible;
 }
 .wake path {
@@ -625,9 +625,13 @@
 }
 
 /* Justified running prose, with hyphenation driven by <html lang>. */
-.project__lede,
+/* Measured in em: Jost's "0" is narrow, so ch overshoots the 65–75
+   characters a justified line needs. */
+.project__lede {
+    max-width: 34em;
+}
 .detail p {
-    max-width: 68ch;
+    max-width: 36em;
 }
 .project__lede,
 .detail p,
