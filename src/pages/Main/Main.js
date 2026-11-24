@@ -11,7 +11,7 @@ import { useLastUpdate } from '../../components/Lagune/content'
 import { useSiteContent } from '../../components/Lagune/site/useSiteContent'
 import { SiteContext } from '../../components/Lagune/site/SiteContext'
 import { TopBar, SiteFooter } from '../../components/Lagune/site/parts'
-import { Cursor, prefersReducedMotion, useMagnetic, useParallax, useSmoothWheel } from '../../components/Lagune/site/motion'
+import { prefersReducedMotion, useMagnetic, useParallax, useSmoothWheel } from '../../components/Lagune/site/motion'
 import Home from '../Site/Home'
 import Projects from '../Site/Projects'
 import ProjectDetail from '../Site/ProjectDetail'
@@ -94,7 +94,6 @@ function Main() {
                     {copy.skip}
                 </a>
                 <PlanktonField theme={theme} />
-                <Cursor />
                 <TopBar copy={copy} name={content.header.name || ''} resumeUrl={content.header.resumeUrl} />
 
                 <main id="contenu" key={shown.pathname} className={`page page--${phase}`}>

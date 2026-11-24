@@ -252,22 +252,20 @@
     padding: 1rem 0 2rem;
 }
 .hero__id {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin-bottom: 1.75rem;
-    text-align: left;
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
 }
 .hero__photo {
-    width: 3.5rem;
-    height: 4.375rem;
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid var(--trace);
-    flex: none;
+    border-radius: 6px;
 }
 .hero__status {
-    max-width: 30ch;
+    max-width: 36ch;
     font-size: 0.9375rem;
     line-height: 1.45;
     color: var(--mist);
@@ -634,51 +632,11 @@
     max-width: 36em;
 }
 .project__lede,
-.detail p,
-.other__desc {
+.detail p {
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
     hyphenate-limit-chars: 7 3 3;
-}
-
-/* ---------- Other projects ---------- */
-.others {
-    margin-top: 2rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--trace);
-    scroll-margin-top: calc(var(--bar-h) + 1rem);
-}
-.others__title {
-    font-size: 1.6rem;
-    font-weight: 300;
-    margin-bottom: 1.5rem;
-}
-.other {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.6fr);
-    gap: 1.5rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--trace);
-}
-.other:hover .other__name {
-    color: var(--lume);
-    text-shadow: var(--title-glow);
-}
-.other__name {
-    font-size: 1.15rem;
-    font-weight: 400;
-    transition: color 240ms var(--ease), text-shadow 240ms var(--ease);
-}
-.other__domain {
-    color: var(--mist);
-    font-size: 0.9375rem;
-    padding-top: 0.15rem;
-}
-.other__desc {
-    font-size: 0.9375rem;
-    color: var(--foam);
-    opacity: 0.88;
 }
 
 /* ---------- Career: ledger tables with a line of light ---------- */
@@ -734,32 +692,6 @@
     display: block;
     color: var(--lume);
     font-weight: 500;
-}
-
-/* ---------- Skills ---------- */
-.skills__row {
-    display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--trace);
-}
-.skills dt {
-    color: var(--mist);
-}
-.skills dd {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-    font-size: 1.125rem;
-    font-weight: 300;
-}
-.skills dd span {
-    transition: color 200ms var(--ease), text-shadow 200ms var(--ease);
-}
-.skills dd span:hover {
-    color: var(--lume);
-    text-shadow: var(--title-glow);
 }
 
 /* ---------- Contact ---------- */
@@ -952,14 +884,6 @@
     }
     .current__name {
         font-size: 1.1rem;
-    }
-    .other {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.2rem;
-    }
-    .skills__row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.35rem;
     }
     .ledger thead {
         display: none;

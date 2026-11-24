@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Multi-page lagoon site: pages, tide transition, cursor, reveals.
+   Multi-page lagoon site: pages, tide transition, reveals.
    Tokens come from Lagune.css (.lagune / [data-theme='dawn']).
    ========================================================================== */
 
@@ -68,66 +68,59 @@
     }
 }
 
-/* ---------- Luminous cursor (fine pointers only, set by JS) ---------- */
-.has-lagune-cursor .lagune,
-.has-lagune-cursor .lagune a,
-.has-lagune-cursor .lagune button,
-.has-lagune-cursor .lagune label {
-    cursor: none;
+/* Short screens: the featured projects stay in the first view. */
+@media (max-height: 960px) and (min-width: 721px) {
+    .hero__hint {
+        display: none;
+    }
+    .hero__id {
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+    .hero__actions {
+        margin-top: 1.75rem;
+    }
 }
-.has-lagune-cursor .lagune input,
-.has-lagune-cursor .lagune textarea {
-    cursor: text;
+
+/* Laptop-height screens: the portrait sits beside its links and status,
+   so the CV and the featured projects still fit in the first view. */
+@media (max-height: 920px) and (min-width: 721px) {
+    /* The room comes from the top padding, never from the band or projects. */
+    .hero {
+        padding-top: calc(var(--bar-h) + 0.75rem);
+    }
+    .hero__calm {
+        padding-top: 0;
+    }
+    .hero__id {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-items: center;
+        column-gap: 1.6rem;
+        row-gap: 0.5rem;
+        justify-items: start;
+        text-align: left;
+        margin-bottom: clamp(1.5rem, 3.6vh, 2.25rem);
+    }
+    .hero__id .hero__portrait {
+        grid-row: span 2;
+        width: clamp(5rem, 13vh - 1rem, 7rem);
+        margin: 0;
+    }
+    .hero__id .social-icons {
+        align-self: end;
+    }
+    .hero__id .hero__status {
+        align-self: start;
+    }
 }
-.cursor-dot,
-.cursor-ring {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 60;
-    pointer-events: none;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 200ms var(--ease);
-}
-.cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    background: var(--lume);
-    box-shadow: 0 0 10px var(--wake);
-}
-.cursor-ring {
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
-    border: 1px solid var(--wake);
-    transition: opacity 200ms var(--ease), width 260ms var(--ease), height 260ms var(--ease), margin 260ms var(--ease),
-        background-color 260ms var(--ease), border-color 260ms var(--ease);
-}
-.cursor-dot.is-on,
-.cursor-ring.is-on {
-    opacity: 1;
-}
-.cursor-ring.is-hot {
-    width: 64px;
-    height: 64px;
-    margin: -32px 0 0 -32px;
-    border-color: var(--lume);
-    background: rgba(102, 246, 255, 0.08);
-}
-.cursor-ring.is-down {
-    width: 22px;
-    height: 22px;
-    margin: -11px 0 0 -11px;
-}
-.cursor-ring.is-text,
-.cursor-dot.is-text {
-    opacity: 0;
-}
-.lagune[data-theme='dawn'] ~ .cursor-ring,
-.lagune[data-theme='dawn'] .cursor-ring.is-hot {
-    background: rgba(0, 104, 190, 0.08);
+
+/* Narrow screens: the measure is too short for justified prose. */
+@media (max-width: 720px) {
+    .project__lede,
+    .detail p {
+        text-align: start;
+    }
 }
 
 /* Open mobile menu: the page underneath stays put. */
@@ -161,11 +154,41 @@ html.is-scroll-locked body {
 }
 
 /* ---------- Home: portrait with social icons ---------- */
+/* The portrait floats on the water: a hairline frame of light set off
+   from the photo breathes slowly, and the photo drifts a little with depth. */
 .hero__portrait {
-    display: grid;
-    justify-items: center;
-    gap: 0.6rem;
-    flex: none;
+    position: relative;
+    width: clamp(6rem, 4.4rem + 4.4vw, 8rem);
+    aspect-ratio: 4 / 5;
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--trace);
+    border-radius: 6px;
+}
+/* At rest the frame is water-coloured and only breathes faintly; it takes
+   the light when the visitor reaches for the portrait or its links. */
+.hero__portrait::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border: 1px solid var(--trace);
+    border-radius: 10px;
+    animation: frame-breathe 5.5s ease-in-out infinite alternate;
+    transition: border-color 300ms var(--ease);
+    pointer-events: none;
+}
+.hero__id:hover .hero__portrait::before,
+.hero__id:focus-within .hero__portrait::before {
+    border-color: var(--lume);
+}
+@keyframes frame-breathe {
+    from {
+        inset: -6px;
+        opacity: 0.6;
+    }
+    to {
+        inset: -8px;
+        opacity: 1;
+    }
 }
 .social-icons {
     display: flex;
@@ -270,81 +293,167 @@ html.is-scroll-locked body {
     padding-top: 1rem;
 }
 
-/* ---------- Projects index ---------- */
-.project-index {
-    border-top: 1px solid var(--trace);
+/* ---------- Project cards ---------- */
+.cards-title {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--mist);
+    margin-bottom: 1.25rem;
 }
-.project-row {
-    position: relative;
+.pcards {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
-    align-items: baseline;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
-    padding: 1.6rem 0;
-    border-bottom: 1px solid var(--trace);
+    margin-bottom: 4rem;
 }
-.project-row::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 100%;
-    height: 1px;
-    background: var(--lume);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 700ms var(--ease);
+.pcards--featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.project-row:hover::after,
-.project-row:focus-visible::after {
-    transform: scaleX(1);
+.pcards > li {
+    display: flex;
 }
-.project-row__name {
-    font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem);
-    font-weight: 200;
-    line-height: 1.1;
-    transition: transform 500ms var(--ease), color 300ms var(--ease);
-}
-.project-row:hover .project-row__name {
-    transform: translateX(0.75rem);
-    color: var(--lume);
-}
-.project-row__domain {
-    color: var(--mist);
-}
-.project-row__evidence {
-    color: var(--lume);
-    font-size: 0.9375rem;
-}
-.project-row__arrow {
-    font-size: 1.5rem;
-    color: var(--mist);
-    transition: transform 500ms var(--ease), color 300ms var(--ease);
-}
-.project-row:hover .project-row__arrow {
-    transform: translate(4px, -4px);
-    color: var(--lume);
-}
-.hover-preview {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 15;
-    width: 22rem;
-    pointer-events: none;
-    opacity: 0;
-    scale: 0.92;
-    transition: opacity 300ms var(--ease), scale 400ms var(--ease);
-}
-.hover-preview.is-on {
-    opacity: 1;
-    scale: 1;
-}
-.hover-preview img {
-    display: block;
+.pcard {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     border: 1px solid var(--trace);
     border-radius: 6px;
+    background: var(--veil);
+    overflow: hidden;
+    transition: border-color 300ms var(--ease), transform 500ms var(--ease);
+}
+.pcard:hover,
+.pcard:focus-visible {
+    border-color: var(--lume);
+    transform: translateY(-4px);
+}
+.pcard__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--trace);
+    background: var(--abyss);
+}
+.pcard__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+}
+.pcard:hover .pcard__media img {
+    transform: scale(1.04);
+}
+.pcard__body {
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+    flex: 1;
+    padding: 1.4rem 1.5rem 1.5rem;
+}
+.pcard__name {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.15;
+    transition: color 300ms var(--ease);
+}
+.pcard--large .pcard__name {
+    font-size: clamp(1.8rem, 1.3rem + 1.2vw, 2.4rem);
+    font-weight: 200;
+}
+.pcard:hover .pcard__name,
+.pcard:focus-visible .pcard__name {
+    color: var(--lume);
+}
+.pcard__domain {
+    color: var(--mist);
+    font-size: 0.9375rem;
+}
+.pcard__evidence {
+    color: var(--lume);
+    font-size: 0.9375rem;
+}
+.pcard__desc {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    opacity: 0.9;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pcard__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+.pcard__tags li {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--trace);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    color: var(--mist);
+}
+.pcard__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--foam);
+    transition: gap 300ms var(--ease), color 300ms var(--ease);
+}
+.pcard:hover .pcard__more,
+.pcard:focus-visible .pcard__more {
+    gap: 0.75rem;
+    color: var(--lume);
+}
+
+/* The project's own patch of water, until a screenshot exists. */
+.signature {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.signature__line {
+    fill: none;
+    stroke: var(--trace);
+    stroke-width: 1;
+    opacity: 0.6;
+}
+.signature__lit {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+.signature__stop-tail {
+    stop-color: var(--wake);
+    stop-opacity: 0;
+}
+.signature__stop-mid {
+    stop-color: var(--wake);
+    stop-opacity: 0.7;
+}
+.signature__stop-head {
+    stop-color: var(--lume);
+    stop-opacity: 1;
+}
+.signature__stop-core {
+    stop-color: var(--foam);
+    stop-opacity: 1;
+}
+.pcard:hover .signature__lit,
+.pcard:focus-visible .signature__lit {
+    stroke: var(--lume);
+    animation: wake-draw 1400ms var(--ease) both;
+}
+.signature__dot {
+    fill: var(--lume);
 }
 
 /* ---------- Project page ---------- */
@@ -415,7 +524,7 @@ html.is-scroll-locked body {
     color: var(--lume);
 }
 
-/* ---------- Stack ---------- */
+/* ---------- Stack: a current of light per category ---------- */
 .stack-group {
     padding-bottom: 3rem;
 }
@@ -425,7 +534,6 @@ html.is-scroll-locked body {
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--trace);
     margin-bottom: 0.5rem;
 }
 .stack-group__title {
@@ -438,29 +546,158 @@ html.is-scroll-locked body {
     font-size: 0.9375rem;
     white-space: nowrap;
 }
-.stack-grid {
+.stack-current {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
 }
 .tech {
+    position: relative;
     display: grid;
     align-content: start;
     gap: 0.2rem;
-    padding: 1.25rem 1rem 1.25rem 0;
+    padding: 1.6rem 1.25rem 1.5rem 0;
+}
+/* the current: one hairline segment per technology, drawn left to right */
+.tech::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.3rem;
+    height: 1px;
+    background: var(--trace);
+}
+.tech::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.3rem;
+    height: 1px;
+    background: linear-gradient(to right, var(--wake), var(--lume));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 110ms);
+}
+.tech__node {
+    position: absolute;
+    left: 0;
+    top: calc(0.3rem - 4px);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--mist);
+    border-radius: 50%;
+    background: var(--abyss);
+    z-index: 1;
+    transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 110ms + 250ms);
+}
+/* Lists light node by node; the title glow of [data-ignite] is not theirs. */
+.stack-current.is-lit,
+.flow__steps.is-lit {
+    animation: none;
+}
+.stack-current.is-lit .tech::after {
+    transform: scaleX(1);
+}
+.stack-current.is-lit .tech__node {
+    background: var(--lume);
+    border-color: var(--lume);
 }
 .tech__name {
     font-size: 1.35rem;
     font-weight: 300;
-    transition: color 250ms var(--ease), text-shadow 250ms var(--ease);
+    transition: color 250ms var(--ease);
+}
+.tech:hover .tech__name {
+    color: var(--lume);
 }
 .tech__desc {
     font-size: 0.875rem;
     color: var(--mist);
 }
-.tech:hover .tech__name {
+.tech__used {
+    font-size: 0.8125rem;
     color: var(--lume);
-    text-shadow: var(--title-glow);
+}
+
+/* ---------- Case-study flow: steps lit along a current ---------- */
+.flow {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--trace);
+}
+.flow__title {
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
+    font-weight: 200;
+    margin-bottom: 2rem;
+}
+.flow__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr));
+    row-gap: 1.5rem;
+}
+.flow__step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.8rem 1.25rem 0 0;
+}
+.flow__step::before,
+.flow__step::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.35rem;
+    height: 1px;
+}
+.flow__step::before {
+    background: var(--trace);
+}
+.flow__step::after {
+    background: linear-gradient(to right, var(--wake), var(--lume));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 800ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 260ms);
+}
+.flow__step:last-child::before,
+.flow__step:last-child::after {
+    right: auto;
+    width: 2rem;
+}
+.flow__node {
+    position: absolute;
+    left: 0;
+    top: calc(0.35rem - 5px);
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--mist);
+    border-radius: 50%;
+    background: var(--abyss);
+    z-index: 1;
+    transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 260ms + 300ms);
+}
+.flow__steps.is-lit .flow__step::after {
+    transform: scaleX(1);
+}
+.flow__steps.is-lit .flow__node {
+    background: var(--lume);
+    border-color: var(--lume);
+}
+.flow__num {
+    font-size: 0.875rem;
+    color: var(--lume);
+    font-variant-numeric: tabular-nums;
+}
+.flow__text {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    max-width: 22ch;
 }
 
 /* ---------- Socials ---------- */
@@ -555,18 +792,9 @@ html.is-scroll-locked body {
         grid-column: 2;
         align-self: center;
     }
-    .project-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0.3rem 1rem;
-    }
-    .project-row__domain,
-    .project-row__evidence {
-        grid-column: 1;
-    }
-    .project-row__arrow {
-        grid-row: 1 / span 3;
-        grid-column: 2;
-        align-self: center;
+    .pcards,
+    .pcards--featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .social {
         grid-template-columns: auto minmax(0, 1fr) auto;
@@ -599,11 +827,46 @@ html.is-scroll-locked body {
     .page-head {
         padding-top: calc(var(--bar-h) + 4rem);
     }
-    .stack-grid {
+    .stack-current {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .tech {
-        padding: 0.9rem 0.75rem 0.9rem 0;
+        padding: 1.4rem 0.75rem 1.1rem 0;
+    }
+    .pcards,
+    .pcards--featured {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .flow__steps {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+    }
+    /* phones: the current runs down the left edge instead of across */
+    .flow__step {
+        padding: 0 0 1.6rem 1.75rem;
+    }
+    .flow__step::before,
+    .flow__step::after {
+        left: 5px;
+        right: auto;
+        top: 0.35rem;
+        bottom: 0;
+        width: 1px;
+        height: auto;
+    }
+    .flow__step::after {
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+    .flow__steps.is-lit .flow__step::after {
+        transform: scaleY(1);
+    }
+    .flow__step:last-child::before,
+    .flow__step:last-child::after {
+        display: none;
+    }
+    .flow__text {
+        max-width: none;
     }
     .tech__name {
         font-size: 1.15rem;

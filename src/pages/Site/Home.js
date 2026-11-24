@@ -28,11 +28,11 @@ export default function Home() {
                 <div className="hero__calm">
                     <div className="hero__id" data-calm>
                         {header.photoUrl && (
-                            <div className="hero__portrait">
-                                <img className="hero__photo" src={header.photoUrl} alt="" width="56" height="70" />
-                                <SocialIcons contact={contact} label={copy.socialsLabel} />
-                            </div>
+                            <figure className="hero__portrait" data-speed="-0.05">
+                                <img className="hero__photo" src={header.photoUrl} alt={header.name} width="152" height="190" />
+                            </figure>
                         )}
+                        <SocialIcons contact={contact} label={copy.socialsLabel} />
                         {pick(header.availabilityLabel, lang) && <p className="hero__status">{pick(header.availabilityLabel, lang)}</p>}
                     </div>
                     <RevealText as="h1" id="hero-name" className="hero__name" text={header.name} data-calm data-speed="0.06" />

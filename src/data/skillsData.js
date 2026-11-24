@@ -5,7 +5,7 @@ export const skillsData = [
     { id: 4, name: 'Python', description: { fr: 'Langage polyvalent', en: 'General-purpose language' }, category: 'backend', iconUrl: '' },
     { id: 5, name: 'React', description: { fr: 'Interfaces dynamiques', en: 'Dynamic interfaces' }, category: 'frontend', iconUrl: '' },
     { id: 6, name: 'Angular', description: { fr: 'Framework frontend', en: 'Frontend framework' }, category: 'frontend', iconUrl: '' },
-    { id: 7, name: 'Javascript', description: { fr: 'Langage du web', en: 'Web programming language' }, category: 'frontend', iconUrl: '' },
+    { id: 7, name: 'JavaScript', description: { fr: 'Langage du web', en: 'Web programming language' }, category: 'frontend', iconUrl: '' },
     { id: 8, name: 'MySQL', description: { fr: 'Base de données relationnelle', en: 'Relational database' }, category: 'database', iconUrl: '' },
     { id: 9, name: 'PostgreSQL', description: { fr: 'Base de données relationnelle', en: 'Relational database' }, category: 'database', iconUrl: '' },
     { id: 10, name: 'Git', description: { fr: 'Gestion de versions', en: 'Version control' }, category: 'devops', iconUrl: '' },

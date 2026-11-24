@@ -310,6 +310,11 @@ const DETAIL_KEYS = ['problem', 'architecture', 'solution', 'difficulties', 'res
 // The case study: story with margin notes (the project sheet), then figures.
 export function ProjectBody({ project, copy, lang }) {
     const figures = projectFigures(project);
+    // The flow is typed in the admin as one step per line.
+    const flow = pick(project.flow, lang)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
     const details = DETAIL_KEYS.map((key) => ({ key, text: pick(project[key], lang) })).filter((part) => part.text);
     const tags = Array.isArray(project.tags) ? project.tags : [];
     const status = project.status && copy.statuses[project.status];
@@ -378,6 +383,23 @@ export function ProjectBody({ project, copy, lang }) {
                     </dl>
                 </aside>
             </div>
+
+            {flow.length > 1 && (
+                <section className="flow" aria-labelledby={`flow-${project.slug || project.id}`} data-calm>
+                    <h2 className="flow__title" id={`flow-${project.slug || project.id}`}>
+                        {pick(project.flowTitle, lang) || copy.project.flow}
+                    </h2>
+                    <ol className="flow__steps" data-ignite>
+                        {flow.map((step, index) => (
+                            <li className="flow__step" key={index} style={{ '--i': index }}>
+                                <span className="flow__node" aria-hidden="true" />
+                                <span className="flow__num">{String(index + 1).padStart(2, '0')}</span>
+                                <span className="flow__text">{step}</span>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+            )}
 
             {figures.length > 0 && (
                 <div className="project__figures">

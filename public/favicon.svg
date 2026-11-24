@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Adjoussou Roméo Kouamé</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14243B" />
-      <stop offset="1" stop-color="#07111F" />
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#67E8F9" />
-      <stop offset="1" stop-color="#38BDF8" />
-    </linearGradient>
+    <radialGradient id="head" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#EAF6FF" />
+      <stop offset="0.35" stop-color="#66F6FF" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#1FB8FF" stop-opacity="0" />
+    </radialGradient>
   </defs>
-  <rect x="10" y="10" width="492" height="492" rx="138" fill="url(#bg)" />
-  <rect x="18" y="18" width="476" height="476" rx="130" fill="none" stroke="url(#accent)" stroke-width="14" />
-  <text x="256" y="319" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="205" font-weight="800" letter-spacing="-14" fill="#F8FAFC">RK</text>
-  <path d="M188 373h136" stroke="url(#accent)" stroke-width="12" stroke-linecap="round" />
+  <!-- Night water -->
+  <rect width="512" height="512" rx="112" fill="#03060B" />
+  <!-- Monogram K, thin luminous strokes -->
+  <g fill="none" stroke="#EAF6FF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 112 V320" />
+    <path d="M344 112 L192 240" />
+    <path d="M232 208 L344 320" />
+  </g>
+  <!-- The wake: a current of light with a bright head -->
+  <path d="M84 404 C 170 344, 250 440, 330 392 S 420 352, 436 352" fill="none" stroke="#1FB8FF" stroke-width="22" stroke-linecap="round" />
+  <circle cx="436" cy="352" r="58" fill="url(#head)" />
 </svg>

@@ -16,6 +16,11 @@ export const projectsData = [
         featured: true,
         status: 'delivered',
         proof: { fr: '138 tests', en: '138 tests' },
+        flowTitle: { fr: 'Le parcours d’une commande', en: 'An order’s journey' },
+        flow: {
+            fr: 'Commande sans compte\nPaiement Wave, Orange, MTN ou Moov Money\nCapture du paiement jointe à la commande\nVérification par une trésorière, avec 3 alertes anti-fraude\nValidation : le stock n’est réservé qu’à ce moment\nChaque décision est historisée, aucune commande supprimée\nClôture automatique après 7 jours sans réponse',
+            en: 'Order without an account\nPayment with Wave, Orange, MTN or Moov Money\nPayment screenshot attached to the order\nCheck by a treasurer, with 3 fraud alerts\nApproval: stock is reserved only at this point\nEvery decision is logged, no order is ever deleted\nAutomatic closing after 7 days without an answer',
+        },
         projectDesc: {
             fr: 'API de vente pour les polos de l\'ESATIC : les étudiants commandent sans compte, paient par Wave, Orange, MTN ou Moov Money et joignent la capture du paiement, qu\'une trésorière vérifie avant de valider la commande. Lead back-end, projet d\'équipe livré en 3 jours (novembre 2026).',
             en: 'A sales API for ESATIC polo shirts: students order without an account, pay with Wave, Orange, MTN or Moov Money and attach a screenshot of the payment, which a treasurer checks before approving the order. Back-end lead on a team project delivered in 3 days (November 2026).',

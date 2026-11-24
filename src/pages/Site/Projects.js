@@ -1,49 +1,58 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 
 import { useSite } from '../../components/Lagune/site/SiteContext';
-import { RevealText, prefersReducedMotion } from '../../components/Lagune/site/motion';
+import { RevealText } from '../../components/Lagune/site/motion';
 import { shortName } from '../../components/Lagune/site/useSiteContent';
+import ProjectSignature from '../../components/Lagune/site/ProjectSignature';
 import { pick, projectFigures } from '../../components/Lagune/content';
 
-// Hovering a project that has screenshots floats its first image beside
-// the cursor (desktop only); projects without images simply light up.
-function usePreview() {
-    const ref = useRef(null);
-    const [src, setSrc] = useState('');
-    useEffect(() => {
-        if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return undefined;
-        let x = 0;
-        let y = 0;
-        let cx = 0;
-        let cy = 0;
-        let raf = 0;
-        const loop = () => {
-            cx += (x - cx) * 0.14;
-            cy += (y - cy) * 0.14;
-            if (ref.current) ref.current.style.transform = `translate3d(${cx + 24}px, ${cy - 90}px, 0)`;
-            raf = requestAnimationFrame(loop);
-        };
-        const onMove = (e) => {
-            x = e.clientX;
-            y = e.clientY;
-        };
-        document.addEventListener('pointermove', onMove, { passive: true });
-        raf = requestAnimationFrame(loop);
-        return () => {
-            cancelAnimationFrame(raf);
-            document.removeEventListener('pointermove', onMove);
-        };
-    }, []);
-    return { ref, src, setSrc };
+// One card per project: its screenshot (or its own patch of water until the
+// owner adds one), name, domain, proof and stack; the whole card opens the
+// detailed case study.
+function ProjectCard({ project, copy, lang, large }) {
+    const figure = projectFigures(project)[0];
+    const status = project.status && copy.statuses[project.status];
+    const proof = pick(project.proof, lang);
+    const evidence = [status, proof].filter(Boolean).join(' · ');
+    const tags = (Array.isArray(project.tags) ? project.tags : []).slice(0, 4);
+    const name = shortName(project);
+
+    return (
+        <Link className={`pcard${large ? ' pcard--large' : ''}`} to={`/projets/${project.slug}`}>
+            <div className="pcard__media">
+                {figure ? (
+                    <img src={figure.url} alt="" loading="lazy" />
+                ) : (
+                    <ProjectSignature seed={project.slug} />
+                )}
+            </div>
+            <div className="pcard__body">
+                <h3 className="pcard__name">{name}</h3>
+                {pick(project.domain, lang) && <p className="pcard__domain">{pick(project.domain, lang)}</p>}
+                {evidence && <p className="pcard__evidence">{evidence}</p>}
+                {pick(project.projectDesc, lang) && <p className="pcard__desc">{pick(project.projectDesc, lang)}</p>}
+                {tags.length > 0 && (
+                    <ul className="pcard__tags" aria-label={copy.project.stack}>
+                        {tags.map((tag) => (
+                            <li key={tag}>{tag}</li>
+                        ))}
+                    </ul>
+                )}
+                <span className="pcard__more">
+                    {copy.readCase}
+                    <FiArrowRight aria-hidden="true" />
+                </span>
+            </div>
+        </Link>
+    );
 }
 
 export default function Projects() {
     const { content, copy, lang } = useSite();
     const { projects } = content;
-    const preview = usePreview();
     const page = copy.pages.projects;
 
     return (
@@ -58,34 +67,33 @@ export default function Projects() {
                 </p>
             </section>
 
-            <section className="band band--flush" aria-label={page.title}>
-                <ol className="project-index" data-calm>
-                    {projects.all.map((project) => {
-                        const status = project.status && copy.statuses[project.status];
-                        const proof = pick(project.proof, lang);
-                        const figure = projectFigures(project)[0];
-                        return (
-                            <li key={project.id}>
-                                <Link
-                                    className="project-row"
-                                    to={`/projets/${project.slug}`}
-                                    onPointerEnter={() => preview.setSrc(figure ? figure.url : '')}
-                                    onPointerLeave={() => preview.setSrc('')}
-                                >
-                                    <span className="project-row__name">{shortName(project)}</span>
-                                    <span className="project-row__domain">{pick(project.domain, lang)}</span>
-                                    <span className="project-row__evidence">{[status, proof].filter(Boolean).join(' · ')}</span>
-                                    <FiArrowUpRight className="project-row__arrow" aria-hidden="true" />
-                                </Link>
-                            </li>
-                        );
-                    })}
-                </ol>
+            <section className="band band--flush" aria-labelledby="featured-title">
+                <h2 className="cards-title" id="featured-title" data-calm>
+                    {copy.featuredProjects}
+                </h2>
+                <ul className="pcards pcards--featured" data-calm>
+                    {projects.featured.map((project) => (
+                        <li key={project.id}>
+                            <ProjectCard project={project} copy={copy} lang={lang} large />
+                        </li>
+                    ))}
+                </ul>
             </section>
 
-            <div ref={preview.ref} className={`hover-preview${preview.src ? ' is-on' : ''}`} aria-hidden="true">
-                {preview.src && <img src={preview.src} alt="" />}
-            </div>
+            {projects.others.length > 0 && (
+                <section className="band band--flush" aria-labelledby="others-title">
+                    <h2 className="cards-title" id="others-title" data-calm>
+                        {copy.otherProjects}
+                    </h2>
+                    <ul className="pcards" data-calm>
+                        {projects.others.map((project) => (
+                            <li key={project.id}>
+                                <ProjectCard project={project} copy={copy} lang={lang} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
         </>
     );
 }

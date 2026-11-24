@@ -200,6 +200,8 @@ export const sectionConfigs = {
             { key: 'solution', label: 'Solution (optionnel)', type: 'bilingual-textarea' },
             { key: 'difficulties', label: 'Difficultés (optionnel)', type: 'bilingual-textarea' },
             { key: 'result', label: 'Résultat (optionnel)', type: 'bilingual-textarea' },
+            { key: 'flowTitle', label: 'Titre du schéma (optionnel, ex: Le parcours d’une commande)', type: 'bilingual-text' },
+            { key: 'flow', label: 'Schéma animé (optionnel) : une étape par ligne', type: 'bilingual-textarea' },
         ],
         summarize: (item) => item.projectName,
     },

@@ -7,7 +7,7 @@ import { useSite } from '../../components/Lagune/site/SiteContext';
 import { ProjectBody, Wake } from '../../components/Lagune/site/parts';
 import { RevealText } from '../../components/Lagune/site/motion';
 import { shortName } from '../../components/Lagune/site/useSiteContent';
-import { pick } from '../../components/Lagune/content';
+import { pick, useIgnite } from '../../components/Lagune/content';
 
 export default function ProjectDetail() {
     const { slug } = useParams();
@@ -15,6 +15,7 @@ export default function ProjectDetail() {
     const list = content.projects.all;
     const index = list.findIndex((p) => p.slug === slug);
     const project = index >= 0 ? list[index] : null;
+    useIgnite([slug, lang, Boolean(project)]);
 
     if (!project) {
         return (
