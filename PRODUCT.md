@@ -41,7 +41,7 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Le contenu vient de la base :** le site public lit chaque section via `/api/content/:section`. Les fichiers de `src/data/` servent de secours quand la base est vide ou injoignable. Toute nouvelle structure de contenu doit rester éditable depuis `/admin`.
 - Sections éditables aujourd'hui : en-tête, à propos, compétences, expériences, formations, projets, services, réalisations / certifications, coordonnées.
 - Formulaire de contact avec envoi réel d'e-mail (`api/contact.js`, nodemailer) et compteur de visites.
-- Hébergement Vercel. Le site public est actuellement servi sur `portfolio-romeo-kouame.vercel.app` (pas encore de nom de domaine propre).
+- Hébergement Vercel. Le site public est actuellement servi sur `romeo-kouame.vercel.app` (pas encore de nom de domaine propre).
 - Points non décidés : nom de domaine définitif ; ordre et regroupement des sections ; affichage ou non d'une section Expérience distincte (le composant existe mais n'est pas monté).
 
 ## Brand Commitments
