@@ -19,7 +19,7 @@ const THEMES = {
         idle: [31, 184, 255],
         lit: [102, 246, 255],
         core: [234, 246, 255],
-        idleAlpha: 0.32,
+        idleAlpha: 0.5,
         density: 1,
     },
     dawn: {
@@ -151,7 +151,7 @@ export default function PlanktonField({ theme = 'night' }) {
             canvas.style.height = `${height}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             traceSeeds(performance.now());
-            const count = Math.round(Math.min(2600, Math.max(900, (width * height) / 700)));
+            const count = Math.round(Math.min(4200, Math.max(900, (width * height) / 520)));
             particles = Array.from({ length: count }, () => place({}));
             ctx.fillStyle = THEMES[themeRef.current].clear;
             ctx.fillRect(0, 0, width, height);
@@ -246,7 +246,7 @@ export default function PlanktonField({ theme = 'night' }) {
             ctx.globalCompositeOperation = th.blend;
 
             const visible = Math.round(particles.length * th.density);
-            const narrowBoost = width < 720 ? 1.7 : 1;
+            const narrowBoost = width < 720 ? 1.2 : 1;
             for (let i = 0; i < visible; i++) {
                 const p = particles[i];
                 const twinkle = 0.75 + Math.sin(now * 0.002 + p.tw) * 0.25;
@@ -376,6 +376,12 @@ export default function PlanktonField({ theme = 'night' }) {
             return () => window.removeEventListener('resize', resize);
         }
 
+        // A page change sends a wake across the water (dispatched by the router shell).
+        const onSurge = () => {
+            ghost.start = performance.now();
+            ghost.lastG = -1;
+        };
+        window.addEventListener('lagune:surge', onSurge);
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerdown', onMove, { passive: true });
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -388,6 +394,7 @@ export default function PlanktonField({ theme = 'night' }) {
             cancelAnimationFrame(raf);
             clearInterval(reseed);
             window.removeEventListener('resize', resize);
+            window.removeEventListener('lagune:surge', onSurge);
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerdown', onMove);
             window.removeEventListener('scroll', onScroll);

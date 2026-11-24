@@ -2,15 +2,11 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 
 import Main from './pages/Main/Main'
-import ScrollToTop from './utils/ScrollToTop'
 
 import './App.css'
 
-// The home page ships alone; the old projects list and the admin (with their
-// template fonts and Material-UI) load only when someone opens them.
-const ProjectPage = lazy(() => import('./pages/Project/ProjectPage'))
+// The admin (with its template fonts and Material-UI) loads only when opened.
 const AdminPage = lazy(() => import('./pages/Admin/AdminPage'))
-const BackToTop = lazy(() => import('./components/BackToTop/BackToTop'))
 
 function App() {
 
@@ -27,17 +23,13 @@ function App() {
   return (
     <div className="app">
       <Router>
-        <ScrollToTop/>
         <Suspense fallback={null}>
           <Switch>
-            <Route path="/" exact component={Main} />
-            <Route path="/projects" exact component={ProjectPage} />
             <Route path="/admin" component={AdminPage} />
-
-            <Redirect to="/" />
+            {/* The old projects list moved to /projets. */}
+            <Redirect exact from="/projects" to="/projets" />
+            <Route path="/" component={Main} />
           </Switch>
-          {/* The home page has its own section index; the button stays on the projects list. */}
-          <Route path="/projects" exact component={BackToTop} />
         </Suspense>
       </Router>
     </div>

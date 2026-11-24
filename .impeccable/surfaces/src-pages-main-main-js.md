@@ -2,14 +2,16 @@
 version: 1
 slug: "src-pages-main-main-js"
 primary_target: "src/pages/Main/Main.js"
-related_targets: []
+related_targets: ["src/pages/Site/Home.js","src/pages/Site/Projects.js","src/pages/Site/ProjectDetail.js","src/pages/Site/Stack.js","src/pages/Site/Career.js","src/pages/Site/Contact.js","src/pages/Site/Socials.js"]
 ---
 
-# Page d'accueil (/)
+# Site portfolio multi-pages (/, /projets, /projets/:slug, /stack, /parcours, /contact, /reseaux)
 
 Mode: Persuade. Visiteur : recruteur / CTO arrivé depuis LinkedIn ou un CV, 30 à 60 s, ordinateur ou mobile. Action principale : télécharger le CV (PDF). Secondaires : lire l'étude de cas d'un projet phare, puis contacter.
 
 Contenu : projets phares (max 4, case « projet phare ») ; autres projets ; parcours en tableau (SAID = aujourd'hui) et formation ; compétences sans jauges ; contact (formulaire /api/contact). Retirés : Services, Réalisations. Gardés : FR/EN, nuit (défaut, l'identité du monde) et « aube » (variante claire). Statuts et preuves affichés seulement quand saisis. Captures de projet : figures quand l'admin en fournit. Notes de marge : la fiche de chaque projet (domaine, statut, preuve, technologies) vit en marge de son récit. Image d'aperçu LinkedIn dans le même monde. Animation ambitieuse demandée (référence motionsites.ai, décision du 23/11/2026) ; remplace le monde « dossier de spécification ».
+
+Structure (décision du 24/11/2026) : barre de navigation vers des pages séparées — Projets (liste) et une page détaillée par projet, Stack par catégorie (Backend, Frontend, Bases de données, DevOps, Design et outils, Langues), Parcours, Contact, Réseaux (page dédiée) ; les liens de réseaux figurent aussi en icônes sous la photo de l'accueil. Effets demandés, inspirés de motionsites.ai : transitions entre pages (la « marée » qui monte et se retire, avec un sillage), défilement fluide à la molette et parallaxe, curseur lumineux et éléments magnétiques, titres révélés mot par mot. L'accueil garde le premier écran décrit ci-dessous ; les autres pages ouvrent sur un grand titre fin révélé, puis leur contenu sur la même eau.
 
 ## Direction contract
 
