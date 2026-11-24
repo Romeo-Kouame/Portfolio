@@ -52,7 +52,7 @@ export default function Projects() {
                 <title>{`${page.title} — ${content.header.name}`}</title>
             </Helmet>
             <section className="page-head">
-                <RevealText as="h1" className="page-head__title" text={page.title} />
+                <RevealText as="h1" className="page-head__title" text={page.title} data-calm />
                 <p className="page-head__intro" data-calm>
                     {page.intro}
                 </p>

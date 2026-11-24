@@ -30,6 +30,24 @@ export function TopBar({ copy, name, resumeUrl }) {
     const { language, toggleLanguage } = useContext(LanguageContext);
     const [open, setOpen] = useState(false);
     const barRef = useRef(null);
+    const toggleRef = useRef(null);
+    const wasOpen = useRef(false);
+
+    // While the menu covers the screen the page underneath does not scroll;
+    // on close, keyboard focus returns to the toggle that opened it.
+    useEffect(() => {
+        const root = document.documentElement;
+        if (open) {
+            root.classList.add('is-scroll-locked');
+        } else {
+            root.classList.remove('is-scroll-locked');
+            if (wasOpen.current && toggleRef.current && barRef.current && barRef.current.contains(document.activeElement)) {
+                toggleRef.current.focus();
+            }
+        }
+        wasOpen.current = open;
+        return () => root.classList.remove('is-scroll-locked');
+    }, [open]);
 
     useEffect(() => {
         if (!open) return undefined;
@@ -83,6 +101,7 @@ export function TopBar({ copy, name, resumeUrl }) {
                     </a>
                 )}
                 <button
+                    ref={toggleRef}
                     type="button"
                     className="topbar__icon topbar__menu"
                     aria-expanded={open}

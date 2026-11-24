@@ -28,7 +28,7 @@ export default function Stack() {
                 <title>{`${page.title} — ${content.header.name}`}</title>
             </Helmet>
             <section className="page-head">
-                <RevealText as="h1" className="page-head__title" text={page.title} />
+                <RevealText as="h1" className="page-head__title" text={page.title} data-calm />
                 <p className="page-head__intro" data-calm>
                     {page.intro}
                 </p>
@@ -36,7 +36,7 @@ export default function Stack() {
 
             {groups.map((group) => (
                 <section className="band band--flush stack-group" key={group.category} aria-labelledby={`stack-${group.category}`}>
-                    <div className="stack-group__head">
+                    <div className="stack-group__head" data-calm>
                         <RevealText as="h2" id={`stack-${group.category}`} className="stack-group__title" text={copy.skillGroups[group.category]} />
                         <span className="stack-group__count">{copy.techCount(group.items.length)}</span>
                     </div>
@@ -53,7 +53,7 @@ export default function Stack() {
 
             {spoken.length > 0 && (
                 <section className="band band--flush stack-group" aria-labelledby="stack-languages">
-                    <div className="stack-group__head">
+                    <div className="stack-group__head" data-calm>
                         <RevealText as="h2" id="stack-languages" className="stack-group__title" text={copy.skillGroups.languages} />
                     </div>
                     <ul className="stack-grid" data-calm>

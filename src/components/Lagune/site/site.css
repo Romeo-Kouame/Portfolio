@@ -130,6 +130,12 @@
     background: rgba(0, 104, 190, 0.08);
 }
 
+/* Open mobile menu: the page underneath stays put. */
+html.is-scroll-locked,
+html.is-scroll-locked body {
+    overflow: hidden;
+}
+
 /* Magnetic elements spring back when released. */
 [data-magnetic] {
     transition: translate 420ms var(--ease);
@@ -137,12 +143,13 @@
 
 /* ---------- Text reveal: words rise out of a mask ---------- */
 .reveal__mask {
-    /* room above for accents (É) and below for descenders (j, g) */
+    /* Clips only below the descenders: words rise from under that line,
+       while accents and the title's glow spread freely above and aside. */
     display: inline-block;
-    overflow: hidden;
     vertical-align: bottom;
-    padding: 0.12em 0.04em 0.2em;
-    margin: -0.12em -0.04em -0.2em;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+    clip-path: inset(-0.8em -0.8em 0 -0.8em);
 }
 .reveal__word {
     display: inline-block;
@@ -438,17 +445,9 @@
 }
 .tech {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.75rem;
-    align-items: center;
+    align-content: start;
+    gap: 0.2rem;
     padding: 1.25rem 1rem 1.25rem 0;
-    border-bottom: 1px solid var(--trace);
-}
-.tech__icon {
-    grid-row: span 2;
-    width: 1.75rem;
-    height: 1.75rem;
-    object-fit: contain;
 }
 .tech__name {
     font-size: 1.35rem;
@@ -456,12 +455,8 @@
     transition: color 250ms var(--ease), text-shadow 250ms var(--ease);
 }
 .tech__desc {
-    grid-column: 1 / -1;
     font-size: 0.875rem;
     color: var(--mist);
-}
-.tech__icon + .tech__name + .tech__desc {
-    grid-column: 2;
 }
 .tech:hover .tech__name {
     color: var(--lume);
@@ -603,6 +598,15 @@
 @media (max-width: 480px) {
     .page-head {
         padding-top: calc(var(--bar-h) + 4rem);
+    }
+    .stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tech {
+        padding: 0.9rem 0.75rem 0.9rem 0;
+    }
+    .tech__name {
+        font-size: 1.15rem;
     }
     .social__icon {
         width: 2.75rem;

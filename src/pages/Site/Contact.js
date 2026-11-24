@@ -19,7 +19,7 @@ export default function Contact() {
                 <title>{`${copy.pages.contact.title} — ${header.name}`}</title>
             </Helmet>
             <section className="page-head band--contact">
-                <RevealText as="h1" className="closing" text={copy.closing} />
+                <RevealText as="h1" className="closing" text={copy.closing} data-calm />
                 <p className="contact__lede" data-calm>
                     {copy.contactLede}
                 </p>

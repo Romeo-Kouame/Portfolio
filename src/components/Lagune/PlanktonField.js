@@ -285,33 +285,44 @@ export default function PlanktonField({ theme = 'night' }) {
                 }
                 ctx.globalAlpha = 1;
 
-                const core = th.core;
+                // Core in life bands: the tail is faint wake-blue and thin,
+                // the head bright foam; each band is one continuous path.
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
-                ctx.lineWidth = 1.3;
-                ctx.strokeStyle = `rgba(${core[0]},${core[1]},${core[2]},${(0.75 * globalAlpha).toFixed(3)})`;
-                ctx.beginPath();
-                let open = false;
-                for (let w = 1; w < wake.length; w++) {
-                    const q0 = wake[w - 1];
-                    const q1 = wake[w];
-                    const life = 1 - (now - q1.t) / q1.life;
-                    const joins =
-                        life > 0.7 &&
-                        q1.t - q0.t <= 220 &&
-                        Math.abs(q1.x - q0.x) + Math.abs(q1.y - q0.y) <= 90 &&
-                        !inCalm(calm, q1.x, q1.y);
-                    if (!joins) {
-                        open = false;
-                        continue;
+                const bands = [
+                    { lo: 0.7, hi: 0.8, color: th.idle, alpha: 0.25, width: 0.8 },
+                    { lo: 0.8, hi: 0.9, color: th.lit, alpha: 0.5, width: 1.1 },
+                    { lo: 0.9, hi: 1.01, color: th.core, alpha: 0.85, width: 1.5 },
+                ];
+                for (let b = 0; b < bands.length; b++) {
+                    const band = bands[b];
+                    ctx.strokeStyle = `rgba(${band.color[0]},${band.color[1]},${band.color[2]},${(band.alpha * globalAlpha).toFixed(3)})`;
+                    ctx.lineWidth = band.width;
+                    ctx.beginPath();
+                    let open = false;
+                    for (let w = 1; w < wake.length; w++) {
+                        const q0 = wake[w - 1];
+                        const q1 = wake[w];
+                        const life = 1 - (now - q1.t) / q1.life;
+                        const joins =
+                            life >= band.lo &&
+                            life < band.hi &&
+                            q1.t - q0.t <= 220 &&
+                            Math.abs(q1.x - q0.x) + Math.abs(q1.y - q0.y) <= 90 &&
+                            !inCalm(calm, q1.x, q1.y) &&
+                            !inCalm(calm, q0.x, q0.y);
+                        if (!joins) {
+                            open = false;
+                            continue;
+                        }
+                        if (!open) {
+                            ctx.moveTo(q0.x, q0.y);
+                            open = true;
+                        }
+                        ctx.lineTo(q1.x, q1.y);
                     }
-                    if (!open) {
-                        ctx.moveTo(q0.x, q0.y);
-                        open = true;
-                    }
-                    ctx.lineTo(q1.x, q1.y);
+                    ctx.stroke();
                 }
-                ctx.stroke();
                 const head = wake[wake.length - 1];
                 const headLife = 1 - (now - head.t) / head.life;
                 if (headLife > 0.6 && !inCalm(calm, head.x, head.y)) {

@@ -214,6 +214,10 @@
     top: 100%;
     left: 0;
     right: 0;
+    height: calc(100vh - var(--bar-h));
+    height: calc(100dvh - var(--bar-h));
+    overflow-y: auto;
+    align-content: start;
     display: grid;
     padding: 0.5rem var(--gutter) 1.25rem;
     background: var(--abyss);
@@ -622,8 +626,11 @@
 
 /* Justified running prose, with hyphenation driven by <html lang>. */
 .project__lede,
+.detail p {
+    max-width: 68ch;
+}
+.project__lede,
 .detail p,
-.contact__lede,
 .other__desc {
     text-align: justify;
     hyphens: auto;
@@ -827,7 +834,7 @@
 }
 .form textarea {
     min-height: 9rem;
-    resize: vertical;
+    resize: none;
 }
 .form input:hover,
 .form textarea:hover {
@@ -916,6 +923,9 @@
         position: static;
         order: -1;
         display: block;
+        padding: 1rem 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--trace);
     }
     .project__notes dl {
         display: grid;

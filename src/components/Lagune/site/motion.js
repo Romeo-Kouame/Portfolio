@@ -42,6 +42,7 @@ export function useSmoothWheel() {
 
         const onWheel = (e) => {
             if (e.ctrlKey || e.defaultPrevented || ownsScroll(e.target)) return;
+            if (document.documentElement.classList.contains('is-scroll-locked')) return;
             e.preventDefault();
             if (!animating) {
                 current = window.scrollY;

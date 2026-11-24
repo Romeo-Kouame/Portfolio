@@ -46,8 +46,8 @@ export default function Home() {
                                 {copy.cv}
                             </a>
                         )}
-                        <Link className="ghost-link" to="/projets" data-magnetic="0.25">
-                            {copy.seeProjects}
+                        <Link className="ghost-link" to="/contact" data-magnetic="0.25">
+                            {copy.writeMe}
                             <FiArrowRight aria-hidden="true" />
                         </Link>
                     </div>
@@ -80,7 +80,7 @@ export default function Home() {
             </section>
 
             <section className="band doors" aria-labelledby="doors-title">
-                <RevealText as="h2" id="doors-title" className="band__title" text={copy.doors} />
+                <RevealText as="h2" id="doors-title" className="band__title" text={copy.doors} data-calm />
                 <ul className="doors__list" data-calm>
                     {NAV.map((item) => (
                         <li key={item.to}>

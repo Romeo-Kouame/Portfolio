@@ -40,11 +40,11 @@ export default function ProjectDetail() {
             </Helmet>
 
             <article className="project project--page" aria-labelledby="project-title">
-                <Link className="back-link" to="/projets" data-magnetic="0.2">
+                <Link className="back-link" to="/projets" data-magnetic="0.2" data-calm>
                     <FiArrowLeft aria-hidden="true" />
                     {copy.allProjects}
                 </Link>
-                <header className="project__head is-lit" data-ignite>
+                <header className="project__head is-lit" data-ignite data-calm>
                     <RevealText as="h1" id="project-title" className="project__title project__title--page" text={project.projectName} />
                     <Wake />
                 </header>
@@ -52,7 +52,7 @@ export default function ProjectDetail() {
             </article>
 
             {list.length > 1 && (
-                <nav className="pager" aria-label={copy.allProjects}>
+                <nav className="pager" aria-label={copy.allProjects} data-calm>
                     <Link className="pager__link" to={`/projets/${prev.slug}`} data-magnetic="0.15">
                         <span className="pager__label">
                             <FiArrowLeft aria-hidden="true" /> {copy.prevProject}
