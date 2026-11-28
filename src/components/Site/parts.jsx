@@ -97,7 +97,7 @@ export function Rail({ copy, header, lang }) {
 
             <div className="rail__drawer" id="rail-drawer">
                 {header.photoUrl && (
-                    // the portrait sits on a red block set off the grid, like a poster's photo fragment
+                    // the portrait stands on a red rule, flush with the grid
                     <span className="rail__portrait">
                         <img className="rail__photo" src={header.photoUrl} alt={header.name} width="240" height="300" />
                     </span>
@@ -206,14 +206,17 @@ export function socialChannels(contact) {
 }
 
 // The footer is the last call, on the grid: who, where to go, how to write, what's new.
-export function SiteFooter({ copy, lang, header, contact, updated, lastProject }) {
+export function SiteFooter({ copy, lang, header, contact, updated, lastProject, hideContact }) {
     return (
-        <footer className="foot">
-            <div className="foot__cell">
-                <p className="label">{copy.contact}</p>
-                <CopyEmail email={contact.email} copy={copy} />
-                {pick(contact.address, lang) && <p className="foot__muted">{pick(contact.address, lang)}</p>}
-            </div>
+        <footer className={`foot${hideContact ? ' foot--short' : ''}`}>
+            {/* On the contact page the channels are already on screen. */}
+            {!hideContact && (
+                <div className="foot__cell">
+                    <p className="label">{copy.contact}</p>
+                    <CopyEmail email={contact.email} copy={copy} />
+                    {pick(contact.address, lang) && <p className="foot__muted">{pick(contact.address, lang)}</p>}
+                </div>
+            )}
             <nav className="foot__cell" aria-label={copy.menu}>
                 <p className="label">{copy.menu}</p>
                 <ul className="foot__nav">
@@ -275,7 +278,6 @@ export function CareerLedgers({ experiences, education, copy, lang }) {
         <div className="career">
             {current && (
                 <div className="career-now">
-                    <p className="label label--red">{copy.now}</p>
                     <p className="career-now__role">{pick(current.jobtitle, lang)}</p>
                     <p className="career-now__org">
                         {current.company} · {copy.since} {formatPeriodLabel(current.startYear, lang)}
@@ -368,7 +370,7 @@ export function FlowSchema({ project, copy, lang, limit }) {
             <h2 className="section-title" id={id}>
                 {pick(project.flowTitle, lang) || copy.project.flow}
             </h2>
-            <ol className="flow__steps">
+            <ol className="flow__steps" style={{ '--n': Math.min(flow.length, 7) }}>
                 {flow.map((step, index) => (
                     <li className="flow__step" key={index} style={{ '--i': index }}>
                         <span className="flow__num">{String(index + 1).padStart(2, '0')}</span>

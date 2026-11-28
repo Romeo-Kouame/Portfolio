@@ -128,7 +128,7 @@ function Main() {
                             <Route component={NotFound} />
                         </Switch>
                     </main>
-                    <SiteFooter copy={copy} lang={lang} header={content.header} contact={content.contact} updated={updated} lastProject={lastProject} />
+                    <SiteFooter copy={copy} lang={lang} header={content.header} contact={content.contact} updated={updated} lastProject={lastProject} hideContact={shown.pathname === '/contact'} />
                 </div>
                 <Tabs copy={copy} />
             </div>

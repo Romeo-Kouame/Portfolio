@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight, FiDownload, FiEdit3 } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
-import { CopyEmail, ProofText, posterDate } from '../../components/Site/parts';
+import { ProofText, posterDate } from '../../components/Site/parts';
 import Mark from '../../components/Site/Mark';
 import { shortName } from '../../components/Site/useSiteContent';
 import { track } from '../../components/Site/track';
@@ -91,17 +91,19 @@ export default function Home() {
 
                 {lead && (
                     <article className="poster cell" aria-labelledby="lead-title">
-                        <p className="poster__meta">
-                            <span>{posterDate(lead.date) || pick(lead.domain, lang)}</span>
-                            {lead.status && <span>{copy.statuses[lead.status]}</span>}
-                        </p>
+                        {(lead.date || lead.status) && (
+                            <p className="poster__meta">
+                                {lead.date && <span>{posterDate(lead.date)}</span>}
+                                {lead.status && <span>{copy.statuses[lead.status]}</span>}
+                            </p>
+                        )}
                         <h2 className="poster__title" id="lead-title">
                             {shortName(lead)}
                         </h2>
                         {subtitleOf(lead) && <p className="poster__sub">{subtitleOf(lead)}</p>}
                         <Mark project={lead} className="poster__mark" />
                         <Evidence project={lead} copy={copy} lang={lang} />
-                        <Link className="arrow-link arrow-link--red" to={`/projets/${lead.slug}`}>
+                        <Link className="arrow-link" to={`/projets/${lead.slug}`}>
                             {copy.readCase}
                             <FiArrowRight aria-hidden="true" />
                         </Link>
@@ -132,6 +134,18 @@ export default function Home() {
                                 </li>
                             ))}
                         </ol>
+                        {projects.others.length > 0 && (
+                            <div className="series__also">
+                                <p className="label">{copy.otherProjects}</p>
+                                <ul>
+                                    {projects.others.map((project) => (
+                                        <li key={project.id}>
+                                            <Link to={`/projets/${project.slug}`}>{shortName(project)}</Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                     </nav>
                 )}
             </section>
@@ -168,15 +182,6 @@ export default function Home() {
                         </p>
                     </div>
                 )}
-                <div className="cell">
-                    <h2 className="label">{copy.reachMe}</h2>
-                    <CopyEmail email={contact.email} copy={copy} />
-                    {contact.phone && (
-                        <p className="facts-row__muted">
-                            <a href={`tel:${String(contact.phone).replace(/\s+/g, '')}`}>{contact.phone}</a>
-                        </p>
-                    )}
-                </div>
             </section>
 
             {quotes.length > 0 && (

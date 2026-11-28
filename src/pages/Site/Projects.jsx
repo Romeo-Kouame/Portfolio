@@ -29,21 +29,23 @@ function Evidence({ project, copy, lang, className = 'evidence' }) {
 
 // A featured project as one poster of the series: same format for all, its
 // own geometry (or its screenshot when the admin has one).
-function Poster({ project, copy, lang }) {
+function Poster({ project, copy, lang, lead }) {
     const figure = projectFigures(project)[0];
     return (
-        <Link className="poster poster--card" to={`/projets/${project.slug}`}>
-            <p className="poster__meta">
-                <span>{posterDate(project.date) || pick(project.domain, lang)}</span>
-                {project.status && <span>{copy.statuses[project.status]}</span>}
-            </p>
+        <Link className={`poster poster--card${lead ? ' poster--lead' : ''}`} to={`/projets/${project.slug}`}>
+            {(project.date || project.status) && (
+                <p className="poster__meta">
+                    {project.date && <span>{posterDate(project.date)}</span>}
+                    {project.status && <span>{copy.statuses[project.status]}</span>}
+                </p>
+            )}
             <h3 className="poster__title" style={{ viewTransitionName: `project-${project.slug}` }}>
                 {shortName(project)}
             </h3>
             {figure ? <img className="poster__shot" src={figure.url} alt="" loading="lazy" /> : <Mark project={project} className="poster__mark" />}
             <p className="poster__sub">{pick(project.domain, lang)}</p>
             <Evidence project={project} copy={copy} lang={lang} />
-            <span className="arrow-link arrow-link--red">
+            <span className="arrow-link">
                 {copy.readCase}
                 <FiArrowRight aria-hidden="true" />
             </span>
@@ -142,9 +144,10 @@ export default function Projects() {
                         {copy.featuredProjects}
                     </h2>
                     <ul className="wall">
-                        {featured.map((project) => (
+                        {/* The lead poster takes the wall's large cell; the others stand beside it, smaller. */}
+                        {featured.map((project, index) => (
                             <li key={project.id} style={{ viewTransitionName: `card-${project.slug}` }}>
-                                <Poster project={project} copy={copy} lang={lang} />
+                                <Poster project={project} copy={copy} lang={lang} lead={index === 0 && featured.length > 1} />
                             </li>
                         ))}
                     </ul>

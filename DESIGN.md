@@ -22,13 +22,13 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 12.5cqi, 6.5rem)"
+    fontSize: "clamp(2.75rem, 15cqi, 8rem)"
     fontWeight: 800
     lineHeight: 0.9
     letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 12cqi, 8rem)"
+    fontSize: "clamp(2.75rem, 14cqi, 8.5rem)"
     fontWeight: 800
     lineHeight: 0.88
     letterSpacing: "-0.03em"
@@ -43,6 +43,11 @@ typography:
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "-0.02em"
+  poster-lead:
+    fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.5rem, 14cqi, 5.5rem)"
+    fontWeight: 800
+    lineHeight: 0.92
   poster:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.75rem, 14cqi, 3rem)"
@@ -55,7 +60,7 @@ typography:
     lineHeight: 1.25
   lede:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem)"
     fontWeight: 400
     lineHeight: 1.4
   figure:
@@ -79,7 +84,8 @@ typography:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 800
-    lineHeight: 1.2
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
   name:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.375rem"
@@ -158,21 +164,21 @@ Trois couleurs portent la page ; les gris servent la lecture.
 - **Vert de validation** (#1A7F37) : réservé à l'admin (projet aux preuves complètes, enregistrement réussi) ; jamais sur le site public.
 - **Filet léger** (encre à 22 %) : séparateurs à l'intérieur d'un tableau ou d'une liste ; les filets de structure restent en encre pleine.
 
-Variante **encre** (thème sombre, ou appareil en mode sombre à la première visite) : papier #0A0A0A, encre #F2F2F0, rouge encre #FF3B30, doux #A8A8A8. Le rouge d'aplat ne change pas.
+Variante **encre** (thème sombre, seulement quand le visiteur le choisit ; toute première visite s'ouvre sur le papier, l'identité) : papier #0A0A0A, encre #F2F2F0, rouge encre #FF3B30, doux #A8A8A8. Le rouge d'aplat ne change pas.
 
 ### Named Rules
 
 **The One Red Rule.** Le rouge marque ce qui est choisi, ce qui agit, ce qui est livré. Jamais de décor rouge, jamais deux rouges différents dans un même composant.
 
-**The One Red Action Rule.** Un seul aplat rouge d'action par écran : le CV du héros sur l'accueil, celui des coordonnées sur Contact, l'invitation sur une étude de cas. Le CV de la colonne et celui de la barre mobile sont en contour.
+**The One Red Action Rule.** Un seul aplat rouge d'action par écran : le CV du héros sur l'accueil, celui des coordonnées sur Contact, l'invitation sur une étude de cas. Le CV de la colonne et celui de la barre mobile sont en contour ; les liens « Lire l'étude de cas » des affiches sont en encre (flèche rouge) ; les chiffres-affiches et la date du poste actuel sont en encre.
 
-**The Facts Geometry Rule.** La composition d'un projet (Mark) n'invente rien : la grande forme est rouge seulement si le projet est livré (rayures rouges : en cours ; trame de points : prototype ou concept ; encre : statut non saisi), le nombre de barres est le nombre de technologies (1 à 5), la disposition vient de l'adresse du projet et ne change jamais.
+**The Facts Geometry Rule.** La composition d'un projet (Mark) n'invente rien : la grande forme est rouge seulement si le projet est livré (rayures rouges : en cours ; trame de points à 50 % : prototype ou concept ; trame à 20 % : statut non saisi, pour ne rien affirmer), le nombre de barres est le nombre de technologies (1 à 5), la disposition vient de l'adresse du projet et ne change jamais.
 
 ## Typography
 
-Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergée, variable de 100 à 900), avec un repli Arial calibré à ses métriques.
+Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergée, variable en graisse 100 à 900 et en largeur 62 à 125 %), avec un repli Arial calibré à ses métriques.
 
-- Titres et noms en **capitales grasses** (800), interlignage serré (0,88 à 0,95), approche négative ; leur taille suit la largeur de leur cellule (unités `cqi`) pour qu'un mot ne se coupe jamais.
+- Titres et noms en **capitales grasses condensées** (800 ; largeur 82 % pour l'accroche et les titres de page, 85 % pour les titres d'affiche, de bande et d'invitation), interlignage serré (0,88 à 0,95), approche négative ; leur taille suit la largeur de leur cellule (unités `cqi`) pour qu'un mot ne se coupe jamais.
 - Étiquettes en **petites capitales espacées** (600, +0,08em) : intitulés de colonne, de fiche, de tableau.
 - Texte courant fer à gauche, 400, 1rem à 1,0625rem ; récit d'étude de cas sur 42rem au plus.
 - Chiffres tabulaires partout où ils s'alignent (dates, compteurs, étapes).
@@ -180,13 +186,13 @@ Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergé
 
 ## Layout
 
-- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) avec le nom, le portrait en noir et blanc posé sur un aplat rouge décalé de 10px (fragment photographique d'affiche), la navigation verticale (active en rouge encre), langue et thème (icône et mot), la boîte « Statut », le bouton CV en contour. Le contenu à droite.
+- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) avec le nom, le portrait en noir et blanc posé sur un filet rouge de 6px, à fleur de la grille, la navigation verticale (active en rouge encre), langue et thème (icône et mot), la boîte « Statut », le bouton CV en contour. Le contenu à droite.
 - **Grille visible** : la touche G superpose la grille de 12 colonnes en bandes rouges très claires (jamais pendant la saisie) ; le pied de page le signale sur les appareils à clavier.
-- **Accueil** : premier écran (78 % de la hauteur, composé depuis le haut comme une affiche) en trois cellules séparées par des filets (accroche et actions ; affiche du projet phare ; liste des autres projets phares avec leurs petites affiches), puis une rangée de faits en quatre cellules (aujourd'hui, stack principale, formation, me joindre). Sous 1280 px, la liste passe sous l'accroche et les rangées passent à deux colonnes.
-- **Projets** : en-tête (titre géant, introduction, filtres) ; le mur des projets phares en affiches de même format ; les autres projets en registre (nom, domaine, technologies, preuve, petite affiche, flèche).
-- **Étude de cas** : en-tête en deux cellules (titre et sous-titre ; grande composition), puis une rangée de chiffres-affiches (saisis dans l'admin, « valeur | libellé », le premier en rouge), puis fiche de faits et sommaire collants à gauche, récit à droite (un paragraphe de plus de 70 mots et de trois phrases ou plus se lit en liste de ses phrases, puces carrées rouges) ; le schéma en étapes numérotées sous un trait épais (le premier en rouge) ; la bande rouge d'invitation ; les projets voisins.
+- **Accueil** : premier écran (78 % de la hauteur, composé depuis le haut comme une affiche) en trois cellules séparées par des filets (accroche et actions ; affiche du projet phare ; liste des autres projets phares avec leurs petites affiches), puis une rangée de faits en trois cellules (aujourd'hui, stack principale, formation ; le contact est dans le pied de page juste dessous). Sous la liste des phares, les noms des autres projets en liens (masqués sur téléphone). Sous 1280 px, la liste passe sous l'accroche.
+- **Projets** : en-tête (titre géant, introduction, filtres) ; le mur des projets phares à échelle inégale (le premier en grande affiche sur trois rangées, les autres plus petits à côté ; une seule colonne sous 900 px) ; les autres projets en registre (nom, domaine, technologies, preuve, petite affiche, flèche).
+- **Étude de cas** : en-tête en deux cellules (titre et sous-titre ; grande composition), puis une rangée de chiffres-affiches (saisis dans l'admin, « valeur | libellé », en encre), puis fiche de faits et sommaire collants à gauche, récit à droite (un paragraphe de plus de 70 mots et de trois phrases ou plus se lit en liste de ses phrases, puces carrées rouges) ; le schéma en étapes numérotées sous un trait épais (le premier en rouge), sur une seule ligne jusqu'à sept étapes au-delà de 75rem, quatre par ligne en dessous, deux sur téléphone ; la bande rouge d'invitation ; les projets voisins.
 - **Parcours** : poste actuel encadré, registres de l'expérience et de la formation, puis la stack en colonnes par domaine avec, pour chaque technologie, des barres qui comptent les projets qui l'utilisent (lien vers ces projets).
-- **Contact** : en-tête, formulaire et coordonnées côte à côte, bouton CV.
+- **Contact** : en-tête, formulaire et coordonnées côte à côte, bouton CV ; le pied de page y perd sa cellule contact (trois cellules).
 - **Pied de page** : quatre cellules (contact, menu, dernier projet, copyright).
 - **Moins de 1100 px** : le rail devient une barre (nom, CV, menu) et un tiroir. **Moins de 720 px** : une colonne, filets horizontaux entre cellules, onglets fixes en bas (le courant marqué d'un carré rouge).
 
@@ -225,7 +231,7 @@ Peu de mouvement, toujours sur la grille : les barres des affiches montent une f
 
 ### Don't:
 
-- **Don't** ajouter d'ombre, de rayon, de dégradé ou de flou.
+- **Don't** ajouter d'ombre (y compris un aplat décalé qui en joue le rôle), de rayon, de dégradé ou de flou. Seule exception : la grille de la touche G, un outil superposé, dessinée en bandes répétées.
 - **Don't** introduire une seconde famille de caractères ni une seconde couleur d'accent.
 - **Don't** mettre du texte en gris clair (#B2B2B2, #E0E0E0).
 - **Don't** couper un titre au milieu d'un mot : sa taille suit sa cellule.

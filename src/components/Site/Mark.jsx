@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 // The geometry carries facts, never decoration:
 // - the large shape is signal red only when the project is delivered
 //   (in progress: red stripes; prototype or concept: a 50 % dot screen;
-//   status not given: ink);
+//   status not given: a 20 % dot screen, so nothing is claimed);
 // - the number of bars is the number of technologies (1 to 5);
 // - the arrangement comes from the project's address, so it never changes.
 
@@ -33,7 +33,7 @@ export default function Mark({ project, className = '' }) {
     const { bars, status, layout, flip } = useMemo(() => markFacts(project), [project]);
     const id = `m-${String(project.slug || project.id).replace(/[^a-z0-9-]/gi, '')}`;
     // The shape that carries the status.
-    const fill = status === 'delivered' ? 'var(--red)' : status === 'in-progress' ? `url(#${id}-stripes)` : status ? `url(#${id}-dots)` : 'var(--ink)';
+    const fill = status === 'delivered' ? 'var(--red)' : status === 'in-progress' ? `url(#${id}-stripes)` : status ? `url(#${id}-dots)` : `url(#${id}-screen)`;
 
     // Bars share the right half of the poster, evenly spaced on the grid.
     // Few technologies make wide bars; many make a dense row.
@@ -90,6 +90,9 @@ export default function Mark({ project, className = '' }) {
             <defs>
                 <pattern id={`${id}-dots`} width="5" height="5" patternUnits="userSpaceOnUse">
                     <circle cx="2.5" cy="2.5" r="1.4" fill="var(--ink)" />
+                </pattern>
+                <pattern id={`${id}-screen`} width="4" height="4" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.9" fill="var(--ink)" />
                 </pattern>
                 <pattern id={`${id}-stripes`} width="8" height="8" patternUnits="userSpaceOnUse">
                     <rect width="8" height="4" fill="var(--red)" />
