@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import isEmail from 'validator/lib/isEmail';
 
-import { track } from './site/track';
+import { track } from './track';
 
 const EMPTY = { name: '', email: '', phone: '', message: '', website: '' };
 const FIELDS = ['name', 'email', 'message'];

@@ -23,6 +23,24 @@
         ],
         "createdAt": "2026-11-27T19:35:11.899Z",
         "reason": "Claude: left rule marks the quoted visitor message in the notification email, a standard email-client convention, not site UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jost fallback",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-11-28T04:58:19.780Z",
+        "reason": "Claude: local Arial face with Jost metrics, only a loading fallback for Jost (documented in DESIGN.md second pass)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "poppins",
+        "files": [
+          "src/pages/Admin/admin.css"
+        ],
+        "createdAt": "2026-11-28T04:58:19.951Z",
+        "reason": "Claude: private /admin back-office keeps its own template font; DESIGN.md covers the public site only"
       }
     ]
   }

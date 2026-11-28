@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { withTransition } from '../components/Lagune/site/transition';
+import { withTransition } from '../components/Site/transition';
 
 // Loads a content section from the admin-editable API, falling back to the
 // bundled default (from src/data) if the API is unreachable or the section

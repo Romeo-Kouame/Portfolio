@@ -5,11 +5,11 @@ import { FiArrowLeft, FiPrinter } from 'react-icons/fi';
 
 import './cv.css';
 import { LanguageContext } from '../../contexts/LanguageContext';
-import { laguneCopy } from '../../components/Lagune/laguneCopy';
-import { pick, period } from '../../components/Lagune/content';
+import { siteCopy } from '../../components/Site/copy';
+import { pick, period } from '../../components/Site/content';
 import { formatPeriodLabel } from '../../utils/formatPeriod';
-import { displayUrl } from '../../components/Lagune/content';
-import { shortName, useSiteContent } from '../../components/Lagune/site/useSiteContent';
+import { displayUrl } from '../../components/Site/content';
+import { shortName, useSiteContent } from '../../components/Site/useSiteContent';
 import { getLanguageLevelLabel } from '../../data/languageLevels';
 
 const ORDER = ['backend', 'frontend', 'database', 'devops', 'design', 'other'];
@@ -19,7 +19,7 @@ const ORDER = ['backend', 'frontend', 'database', 'devops', 'design', 'other'];
 export default function CvPage() {
     const { language } = useContext(LanguageContext);
     const lang = language === 'en' ? 'en' : 'fr';
-    const copy = laguneCopy[lang];
+    const copy = siteCopy[lang];
     const { header, experiences, education, skills, languages, contact, projects } = useSiteContent();
 
     useEffect(() => {

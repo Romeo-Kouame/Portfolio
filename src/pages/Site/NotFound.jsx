@@ -1,11 +1,10 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 
-import { useSite } from '../../components/Lagune/site/SiteContext';
-import { NAV } from '../../components/Lagune/site/parts';
-import { RevealText } from '../../components/Lagune/site/motion';
+import { useSite } from '../../components/Site/SiteContext';
+import { NAV } from '../../components/Site/parts';
 
 // A lost visitor still finds the three doors and the way home.
 export default function NotFound() {
@@ -13,30 +12,32 @@ export default function NotFound() {
     return (
         <>
             <Helmet>
-                <title>{`${copy.notFound.title} — ${content.header.name}`}</title>
+                <title>{`404 — ${content.header.name}`}</title>
                 <meta name="robots" content="noindex" />
             </Helmet>
-            <section className="page-head" data-calm>
-                <RevealText as="h1" className="page-head__title" text={copy.notFound.title} />
-                <p className="page-head__intro">{copy.notFound.text}</p>
-                <Link className="ghost-link not-found__home" to="/">
-                    <FiArrowLeft aria-hidden="true" />
-                    {copy.notFound.home}
-                </Link>
-            </section>
-            <section className="band band--flush" aria-label={copy.menu}>
-                <ul className="doors__list" data-calm>
-                    {NAV.map((item) => (
-                        <li key={item.to}>
-                            <Link className="door" to={item.to}>
-                                <span className="door__name">{copy.nav[item.key]}</span>
-                                <span className="door__desc">{copy.pages[item.key].door}</span>
-                                <FiArrowUpRight className="door__arrow" aria-hidden="true" />
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </section>
+            <header className="page-head grid-row">
+                <div className="cell">
+                    <p className="page-title page-title--number" aria-hidden="true">
+                        404
+                    </p>
+                </div>
+                <div className="cell page-head__aside">
+                    <h1 className="section-title section-title--big">{copy.notFound.title}</h1>
+                    <p className="page-intro">{copy.notFound.text}</p>
+                    <Link className="btn btn--line" to="/">
+                        {copy.notFound.home}
+                    </Link>
+                </div>
+            </header>
+            <nav className="doors" aria-label={copy.menu}>
+                {NAV.map((item) => (
+                    <Link className="door" to={item.to} key={item.to}>
+                        <span className="door__name">{copy.nav[item.key]}</span>
+                        <span className="door__desc">{copy.pages[item.key].door}</span>
+                        <FiArrowRight className="door__arrow" aria-hidden="true" />
+                    </Link>
+                ))}
+            </nav>
         </>
     );
 }

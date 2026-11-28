@@ -1,16 +1,16 @@
-/* The résumé on paper: the dawn palette, Jost, no water and no motion. */
+/* The résumé on paper: the site's paper, ink and signal red, Archivo, no motion. */
 .cv {
-    --paper: #f4f0e8;
-    --sheet: #fffdf8;
-    --ink: #0b1a2a;
-    --mist: #4a5866;
-    --rule: #d9d1c2;
-    --blue: #00519b;
+    --paper: #f2f2f0;
+    --sheet: #ffffff;
+    --ink: #0a0a0a;
+    --mist: #5a5a5a;
+    --rule: #0a0a0a;
+    --blue: #c8050f;
     min-height: 100vh;
     padding: 1.5rem 1rem 4rem;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Jost', 'Jost Fallback', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.55;
 }
@@ -42,10 +42,10 @@
     min-height: 2.75rem;
     padding: 0 1rem;
     border: 1px solid var(--rule);
-    border-radius: 6px;
+    border-radius: 0;
     background: transparent;
     color: var(--ink);
-    font: 500 0.9375rem 'Jost', system-ui, sans-serif;
+    font: 600 0.875rem 'Archivo', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
     text-decoration: none;
     cursor: pointer;
 }
@@ -60,11 +60,11 @@
     padding: clamp(1.5rem, 5vw, 3.5rem);
     background: var(--sheet);
     border: 1px solid var(--rule);
-    border-radius: 4px;
+    border-radius: 0;
 }
 .cv h1 {
     margin: 0;
-    font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
     font-weight: 300;
     line-height: 1.1;
     letter-spacing: -0.015em;

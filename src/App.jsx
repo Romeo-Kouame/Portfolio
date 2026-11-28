@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-d
 
 import Main from './pages/Main/Main'
 
-import './App.css'
 
 // The admin (with its template fonts and Material-UI) loads only when opened.
 const AdminPage = lazy(() => import('./pages/Admin/AdminPage'))

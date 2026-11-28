@@ -2,14 +2,14 @@ import { useMemo } from 'react';
 
 import { withSlugs } from './slug';
 
-import { useSectionData } from '../../../hooks/useSectionData';
-import { headerData as headerFallback } from '../../../data/headerData';
-import { projectsData as projectsFallback } from '../../../data/projectsData';
-import { experienceData as experienceFallback } from '../../../data/experienceData';
-import { educationData as educationFallback } from '../../../data/educationData';
-import { skillsData as skillsFallback } from '../../../data/skillsData';
-import { languagesData as languagesFallback } from '../../../data/languagesData';
-import { contactInfoData as contactFallback } from '../../../data/contactInfoData';
+import { useSectionData } from '../../hooks/useSectionData';
+import { headerData as headerFallback } from '../../data/headerData';
+import { projectsData as projectsFallback } from '../../data/projectsData';
+import { experienceData as experienceFallback } from '../../data/experienceData';
+import { educationData as educationFallback } from '../../data/educationData';
+import { skillsData as skillsFallback } from '../../data/skillsData';
+import { languagesData as languagesFallback } from '../../data/languagesData';
+import { contactInfoData as contactFallback } from '../../data/contactInfoData';
 
 const MAX_FEATURED = 4;
 

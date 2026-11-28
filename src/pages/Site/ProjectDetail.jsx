@@ -3,61 +3,50 @@ import { Helmet } from 'react-helmet';
 import { Link, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight, FiEdit3 } from 'react-icons/fi';
 
-import { useSite } from '../../components/Lagune/site/SiteContext';
-import { ProjectBody, ProjectProof, Wake, flowSteps } from '../../components/Lagune/site/parts';
-import { RevealText } from '../../components/Lagune/site/motion';
-import { shortName } from '../../components/Lagune/site/useSiteContent';
-import { track } from '../../components/Lagune/site/track';
-import ProjectSignature from '../../components/Lagune/site/ProjectSignature';
-import { pick, projectFigures, useActiveSection, useIgnite } from '../../components/Lagune/content';
+import { useSite } from '../../components/Site/SiteContext';
+import { FlowSchema, ProjectFacts, ProjectStory, flowSteps, posterDate } from '../../components/Site/parts';
+import { shortName } from '../../components/Site/useSiteContent';
+import { track } from '../../components/Site/track';
+import Mark from '../../components/Site/Mark';
+import { pick, useActiveSection } from '../../components/Site/content';
 
 const DETAIL_KEYS = ['problem', 'architecture', 'solution', 'difficulties', 'result'];
 
-// Sticky contents of a long case study; the part being read is lit.
+// Contents of a long case study; the part being read is marked in red.
 function Contents({ project, copy, lang }) {
     const parts = DETAIL_KEYS.filter((key) => pick(project[key], lang));
-    const ids = parts.map((key) => `etude-${key}`);
+    const flowId = `flow-${project.slug || project.id}`;
     const hasFlow = flowSteps(project, lang).length > 1;
-    if (hasFlow) ids.push(`flow-${project.slug || project.id}`);
+    const ids = [...parts.map((key) => `etude-${key}`), ...(hasFlow ? [flowId] : [])];
     const active = useActiveSection(ids.length ? ids : ['none']);
     if (parts.length < 3) return null;
+    const entries = [...parts.map((key) => [`etude-${key}`, copy.project[key]]), ...(hasFlow ? [[flowId, pick(project.flowTitle, lang) || copy.project.flow]] : [])];
     return (
         <nav className="toc" aria-label={copy.toc}>
-            <p className="toc__title">{copy.toc}</p>
+            <p className="label">{copy.toc}</p>
             <ol>
-                {parts.map((key) => (
-                    <li key={key}>
-                        <a href={`#etude-${key}`} aria-current={active === `etude-${key}` ? 'true' : undefined}>
-                            {copy.project[key]}
+                {entries.map(([id, label]) => (
+                    <li key={id}>
+                        <a href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
+                            {label}
                         </a>
                     </li>
                 ))}
-                {hasFlow && (
-                    <li>
-                        <a href={`#flow-${project.slug || project.id}`} aria-current={active === `flow-${project.slug || project.id}` ? 'true' : undefined}>
-                            {pick(project.flowTitle, lang) || copy.project.flow}
-                        </a>
-                    </li>
-                )}
             </ol>
         </nav>
     );
 }
 
-// Previous / next with a glimpse of the project: its screenshot or its water.
-function PagerLink({ project, label, next, dir }) {
-    const figure = projectFigures(project)[0];
+function Neighbour({ project, label, next }) {
     return (
-        <Link className={`pager__link${next ? ' pager__link--next' : ''}`} to={`/projets/${project.slug}`}>
-            <span className="pager__glimpse" aria-hidden="true">
-                {figure ? <img src={figure.url} alt="" loading="lazy" /> : <ProjectSignature seed={project.slug} />}
-            </span>
-            <span className="pager__label">
-                {!next && dir}
+        <Link className={`neighbour${next ? ' neighbour--next' : ''}`} to={`/projets/${project.slug}`}>
+            <span className="label">
+                {!next && <FiArrowLeft aria-hidden="true" />}
                 {label}
-                {next && dir}
+                {next && <FiArrowRight aria-hidden="true" />}
             </span>
-            <span className="pager__name">{shortName(project)}</span>
+            <span className="neighbour__name">{shortName(project)}</span>
+            <Mark project={project} className="neighbour__mark" />
         </Link>
     );
 }
@@ -68,18 +57,19 @@ export default function ProjectDetail() {
     const list = content.projects.all;
     const index = list.findIndex((p) => p.slug === slug);
     const project = index >= 0 ? list[index] : null;
-    useIgnite([slug, lang, Boolean(project)]);
 
     if (!project) {
         return (
-            <section className="page-head">
-                <h1 className="page-head__title">{copy.pages.projects.title}</h1>
-                <p className="page-head__intro">{copy.projectMissing}</p>
-                <Link className="ghost-link" to="/projets">
-                    <FiArrowLeft aria-hidden="true" />
-                    {copy.allProjects}
-                </Link>
-            </section>
+            <header className="page-head grid-row">
+                <div className="cell">
+                    <h1 className="page-title">{copy.pages.projects.title}</h1>
+                    <p className="page-intro">{copy.projectMissing}</p>
+                    <Link className="arrow-link" to="/projets">
+                        <FiArrowLeft aria-hidden="true" />
+                        {copy.allProjects}
+                    </Link>
+                </div>
+            </header>
         );
     }
 
@@ -95,36 +85,61 @@ export default function ProjectDetail() {
                 {pick(project.projectDesc, lang) && <meta name="description" content={pick(project.projectDesc, lang)} />}
             </Helmet>
 
-            <article className="project project--page" aria-labelledby="project-title">
-                <Link className="back-link" to="/projets" data-calm>
-                    <FiArrowLeft aria-hidden="true" />
-                    {copy.allProjects}
-                </Link>
-                <header className="project__head is-lit" data-ignite data-calm>
-                    <h1 id="project-title" className="project__title project__title--page" style={{ viewTransitionName: `project-${project.slug}` }}>
-                        <RevealText as="span" className="project__title-text" text={shortName(project)} />
-                    </h1>
-                    {subtitle && <p className="project__subtitle">{subtitle}</p>}
-                    <Wake />
+            <article aria-labelledby="project-title">
+                <header className="case-head grid-row">
+                    <div className="cell">
+                        <Link className="arrow-link arrow-link--small" to="/projets">
+                            <FiArrowLeft aria-hidden="true" />
+                            {copy.allProjects}
+                        </Link>
+                        <p className="poster__meta case-head__meta">
+                            <span>{posterDate(project.date) || pick(project.domain, lang)}</span>
+                            {project.status && <span>{copy.statuses[project.status]}</span>}
+                        </p>
+                        <h1 className="page-title case-head__title" id="project-title" style={{ viewTransitionName: `project-${project.slug}` }}>
+                            {shortName(project)}
+                        </h1>
+                        {subtitle && <p className="case-head__sub">{subtitle}</p>}
+                    </div>
+                    <div className="cell case-head__poster">
+                        <Mark project={project} className="case-head__mark" />
+                    </div>
                 </header>
-                <ProjectProof project={project} copy={copy} lang={lang} />
-                <ProjectBody project={project} copy={copy} lang={lang} aside={<Contents project={project} copy={copy} lang={lang} />} />
+
+                <div className="case-body grid-row">
+                    <div className="cell case-body__side">
+                        <ProjectFacts project={project} copy={copy} lang={lang}>
+                            <Contents project={project} copy={copy} lang={lang} />
+                        </ProjectFacts>
+                    </div>
+                    <div className="cell case-body__main">
+                        <ProjectStory project={project} copy={copy} lang={lang} />
+                    </div>
+                </div>
+
+                <div className="block">
+                    <FlowSchema project={project} copy={copy} lang={lang} />
+                </div>
 
                 {/* The case study ends on an invitation, before the way to the next one. */}
-                <aside className="case-cta" data-calm>
-                    <h2 className="case-cta__title">{copy.caseCta.title}</h2>
-                    <p className="case-cta__text">{copy.caseCta.text}</p>
-                    <Link className="ghost-link" to={`/contact?projet=${encodeURIComponent(project.slug)}`} onClick={() => track('case_study_cta', { project: project.slug })}>
-                        <FiEdit3 aria-hidden="true" />
-                        {copy.caseCta.button}
-                    </Link>
+                <aside className="invite grid-row">
+                    <div className="cell">
+                        <h2 className="invite__title">{copy.caseCta.title}</h2>
+                        <p className="invite__text">{copy.caseCta.text}</p>
+                    </div>
+                    <div className="cell invite__action">
+                        <Link className="btn btn--red btn--big" to={`/contact?projet=${encodeURIComponent(project.slug)}`} onClick={() => track('case_study_cta', { project: project.slug })}>
+                            <FiEdit3 aria-hidden="true" />
+                            {copy.caseCta.button}
+                        </Link>
+                    </div>
                 </aside>
             </article>
 
             {list.length > 1 && (
-                <nav className="pager" aria-label={copy.allProjects} data-calm>
-                    <PagerLink project={prev} label={copy.prevProject} dir={<FiArrowLeft aria-hidden="true" />} />
-                    <PagerLink project={next} label={copy.nextProject} dir={<FiArrowRight aria-hidden="true" />} next />
+                <nav className="neighbours grid-row" aria-label={copy.allProjects}>
+                    <Neighbour project={prev} label={copy.prevProject} />
+                    <Neighbour project={next} label={copy.nextProject} next />
                 </nav>
             )}
         </>

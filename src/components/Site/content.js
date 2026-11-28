@@ -97,29 +97,3 @@ export function useActiveSection(ids) {
 
     return active;
 }
-
-// Adds "is-lit" to elements carrying [data-ignite] the first time they enter
-// the viewport. Content is visible by default; the class only plays the light.
-export function useIgnite(deps) {
-    useEffect(() => {
-        const targets = Array.from(document.querySelectorAll('[data-ignite]:not(.is-lit)'));
-        if (typeof IntersectionObserver === 'undefined') {
-            targets.forEach((el) => el.classList.add('is-lit'));
-            return undefined;
-        }
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-lit');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { rootMargin: '0px 0px -12% 0px' }
-        );
-        targets.forEach((el) => observer.observe(el));
-        return () => observer.disconnect();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, deps);
-}

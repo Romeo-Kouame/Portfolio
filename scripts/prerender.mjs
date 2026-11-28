@@ -13,7 +13,7 @@ import { Resvg } from '@resvg/resvg-js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'build');
 const SITE = 'https://romeo-kouame.vercel.app';
-const FONTS = [path.join(root, 'scripts/og/Jost-300.ttf'), path.join(root, 'scripts/og/Jost-500.ttf')];
+const FONTS = [path.join(root, 'scripts/og/Archivo-400.ttf'), path.join(root, 'scripts/og/Archivo-800.ttf')];
 
 // Data modules are plain ESM; asset imports (PDF, photo) are stubbed out.
 async function loadPlain(file, stubs = '') {
@@ -57,7 +57,7 @@ const esc = (text) =>
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-// Greedy wrap by character count: Jost is narrow, ~0.5em per character.
+// Greedy wrap by character count (grotesque capitals, about 0.62em each).
 function wrap(text, max) {
     const lines = [];
     let line = '';
@@ -76,46 +76,45 @@ function wrap(text, max) {
     return lines;
 }
 
-// The share image: night water, one wake of light, the words in Jost.
+// The share image, as a poster of the series: paper, ink, one signal red,
+// the name in heavy grotesque capitals, a geometry of arc and bars.
 function shareSvg({ title, subtitle, proof, name }) {
-    const titleLines = wrap(title, 28).slice(0, 2);
-    const subLines = wrap(subtitle, 52).slice(0, 2);
-    const titleSize = titleLines.length > 1 ? 76 : 92;
-    let y = 210;
+    const titleLines = wrap(String(title).toUpperCase(), 16).slice(0, 3);
+    const subLines = wrap(subtitle, 40).slice(0, 2);
+    // Sized so the longest line stays left of the rule (660 px, ~0.66em per capital).
+    const longest = Math.max(...titleLines.map((line) => line.length));
+    const titleSize = Math.min(titleLines.length > 2 ? 72 : titleLines.length > 1 ? 86 : 104, Math.floor(660 / (longest * 0.66)));
+    let y = 120 + titleSize * 0.82;
     const text = [];
     titleLines.forEach((line) => {
-        text.push(`<text x="80" y="${y}" font-family="Jost" font-weight="300" font-size="${titleSize}" fill="#eaf6ff">${esc(line)}</text>`);
-        y += titleSize * 1.05;
+        text.push(`<text x="64" y="${y}" font-family="Archivo" font-weight="800" font-size="${titleSize}" letter-spacing="-2" fill="#0a0a0a">${esc(line)}</text>`);
+        y += titleSize * 0.92;
     });
-    y += 18;
+    y += 22;
     subLines.forEach((line) => {
-        text.push(`<text x="80" y="${y}" font-family="Jost" font-weight="300" font-size="36" fill="#93acc2">${esc(line)}</text>`);
-        y += 46;
+        text.push(`<text x="64" y="${y}" font-family="Archivo" font-weight="400" font-size="32" fill="#5a5a5a">${esc(line)}</text>`);
+        y += 42;
     });
-    if (proof) text.push(`<text x="80" y="${y + 26}" font-family="Jost" font-weight="500" font-size="32" fill="#8c9bff">${esc(proof)}</text>`);
+    if (proof) text.push(`<text x="64" y="${y + 22}" font-family="Archivo" font-weight="800" font-size="30" letter-spacing="1" fill="#c8050f">${esc(String(proof).toUpperCase())}</text>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a1422"/><stop offset="1" stop-color="#03060b"/>
-    </linearGradient>
-    <linearGradient id="wake" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1fb8ff" stop-opacity="0"/><stop offset="0.7" stop-color="#1fb8ff"/><stop offset="1" stop-color="#eaf6ff"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
-  </defs>
-  <rect width="1200" height="630" fill="url(#surface)"/>
-  <path d="M40 560 C 300 500, 520 520, 760 548 S 1060 560, 1150 506" fill="none" stroke="url(#wake)" stroke-width="5" filter="url(#glow)" opacity="0.8"/>
-  <path d="M40 560 C 300 500, 520 520, 760 548 S 1060 560, 1150 506" fill="none" stroke="url(#wake)" stroke-width="1.6"/>
-  <circle cx="1150" cy="506" r="7" fill="#eaf6ff"/>
+  <rect width="1200" height="630" fill="#f2f2f0"/>
+  <line x1="760" y1="40" x2="760" y2="530" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M800 300 A160 160 0 0 1 1120 300 Z" fill="#e30613"/>
+  <rect x="800" y="330" width="320" height="22" fill="#0a0a0a"/>
+  <rect x="800" y="370" width="320" height="22" fill="#0a0a0a"/>
+  <rect x="800" y="410" width="320" height="22" fill="#0a0a0a"/>
+  <rect x="800" y="450" width="320" height="22" fill="#0a0a0a"/>
+  <text x="64" y="76" font-family="Archivo" font-weight="800" font-size="22" letter-spacing="3" fill="#0a0a0a">PORTFOLIO</text>
   ${text.join('\n  ')}
-  <text x="80" y="600" font-family="Jost" font-weight="500" font-size="26" fill="#eaf6ff">${esc(name)}</text>
-  <text x="1120" y="600" text-anchor="end" font-family="Jost" font-weight="300" font-size="24" fill="#93acc2">romeo-kouame.vercel.app</text>
+  <line x1="40" y1="550" x2="1160" y2="550" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="64" y="598" font-family="Archivo" font-weight="800" font-size="26" letter-spacing="1" fill="#0a0a0a">${esc(String(name).toUpperCase())}</text>
+  <text x="1136" y="598" text-anchor="end" font-family="Archivo" font-weight="400" font-size="24" fill="#5a5a5a">romeo-kouame.vercel.app</text>
 </svg>`;
 }
 
 async function writeShareImage(file, data) {
     const png = new Resvg(shareSvg(data), {
-        font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Jost' },
+        font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Archivo' },
     })
         .render()
         .asPng();
@@ -147,7 +146,7 @@ function setMeta(html, { title, description, url, image, jsonLd }) {
 async function main() {
     const template = await fs.readFile(path.join(out, 'index.html'), 'utf8');
     // Same slugs as the site: the module is shared.
-    const { withSlugs, shortName } = await loadPlain('src/components/Lagune/site/slug.js');
+    const { withSlugs, shortName } = await loadPlain('src/components/Site/slug.js');
     const { header, projects, contact } = await loadContent();
     const name = header.name || 'Adjoussou Roméo Kouamé';
     const role = fr(header.title);

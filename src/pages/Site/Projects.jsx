@@ -1,126 +1,75 @@
 import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useHistory, useLocation } from 'react-router-dom';
-import { FiArrowRight, FiArrowUpRight, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiX } from 'react-icons/fi';
 
-import { useSite } from '../../components/Lagune/site/SiteContext';
-import { RevealText } from '../../components/Lagune/site/motion';
-import { shortName } from '../../components/Lagune/site/useSiteContent';
-import { ProofText, flowSteps } from '../../components/Lagune/site/parts';
-import { techCategory, usesSkill } from '../../components/Lagune/site/tech';
-import ProjectSignature from '../../components/Lagune/site/ProjectSignature';
-import { pick, projectFigures } from '../../components/Lagune/content';
+import { useSite } from '../../components/Site/SiteContext';
+import { shortName } from '../../components/Site/useSiteContent';
+import { ProofText, posterDate } from '../../components/Site/parts';
+import { usesSkill } from '../../components/Site/tech';
+import Mark from '../../components/Site/Mark';
+import { pick, projectFigures } from '../../components/Site/content';
 
-const PREVIEW_STEPS = 4;
-
-// No screenshot yet but a flow: the card shows how the system works, the
-// first steps on a line of light, instead of a decorative picture.
-function FlowPreview({ project, copy, lang }) {
-    const steps = flowSteps(project, lang);
-    const shown = steps.slice(0, PREVIEW_STEPS);
-    const more = steps.length - shown.length;
-    return (
-        <div className="flow-preview">
-            <p className="flow-preview__title">{pick(project.flowTitle, lang) || copy.project.flow}</p>
-            <ol className="flow-preview__steps">
-                {shown.map((step, index) => (
-                    <li key={index} style={{ '--i': index }}>
-                        <span className="flow-preview__num">{String(index + 1).padStart(2, '0')}</span>
-                        <span className="flow-preview__text">{step}</span>
-                    </li>
-                ))}
-            </ol>
-            {more > 0 && <p className="flow-preview__more">{copy.moreSteps(more)}</p>}
-        </div>
-    );
-}
-
-export function mediaKind(project, lang) {
-    if (projectFigures(project).length > 0) return 'shot';
-    if (flowSteps(project, lang).length > 1) return 'flow';
-    return 'strip';
-}
-
-function Evidence({ project, copy, lang, className }) {
+function Evidence({ project, copy, lang, className = 'evidence' }) {
     const status = project.status && copy.statuses[project.status];
     const proof = pick(project.proof, lang);
     if (!status && !proof) return null;
     return (
         <p className={className}>
-            {status}
-            {status && proof ? ' · ' : ''}
-            {proof && <ProofText text={proof} />}
+            {status && <span className={project.status === 'delivered' ? 'is-delivered' : undefined}>{status}</span>}
+            {proof && (
+                <span>
+                    <ProofText text={proof} />
+                </span>
+            )}
         </p>
     );
 }
 
-// Tags take one of three intensities of the same blue, by stack family.
-function Tags({ tags, skills, label }) {
-    if (tags.length === 0) return null;
-    return (
-        <ul className="pcard__tags" aria-label={label}>
-            {tags.map((tag) => (
-                <li key={tag} className={`tag tag--${techCategory(tag, skills)}`}>
-                    {tag}
-                </li>
-            ))}
-        </ul>
-    );
-}
-
-// A featured project as a card: its screenshot, else the flow of its case
-// study, else a thin strip of its own water. The whole card opens the case.
-function ProjectCard({ project, copy, lang, skills, wide }) {
+// A featured project as one poster of the series: same format for all, its
+// own geometry (or its screenshot when the admin has one).
+function Poster({ project, copy, lang }) {
     const figure = projectFigures(project)[0];
-    const kind = mediaKind(project, lang);
-    const tags = (Array.isArray(project.tags) ? project.tags : []).slice(0, 4);
-    const name = shortName(project);
-
     return (
-        <Link className={`pcard pcard--large${wide ? ' pcard--wide' : ''}`} to={`/projets/${project.slug}`} data-glow>
-            <div className={`pcard__media pcard__media--${kind}`}>
-                {kind === 'shot' && <img src={figure.url} alt="" loading="lazy" />}
-                {kind === 'flow' && <FlowPreview project={project} copy={copy} lang={lang} />}
-                {kind === 'strip' && <ProjectSignature seed={project.slug} />}
-            </div>
-            <div className="pcard__body">
-                <h3 className="pcard__name" style={{ viewTransitionName: `project-${project.slug}` }}>
-                    {name}
-                </h3>
-                {pick(project.domain, lang) && <p className="pcard__domain">{pick(project.domain, lang)}</p>}
-                <Evidence project={project} copy={copy} lang={lang} className="pcard__evidence" />
-                {pick(project.projectDesc, lang) && <p className="pcard__desc">{pick(project.projectDesc, lang)}</p>}
-                <Tags tags={tags} skills={skills} label={copy.project.stack} />
-                <span className="pcard__more">
-                    {copy.readCase}
-                    <FiArrowRight aria-hidden="true" />
-                </span>
-            </div>
+        <Link className="poster poster--card" to={`/projets/${project.slug}`}>
+            <p className="poster__meta">
+                <span>{posterDate(project.date) || pick(project.domain, lang)}</span>
+                {project.status && <span>{copy.statuses[project.status]}</span>}
+            </p>
+            <h3 className="poster__title" style={{ viewTransitionName: `project-${project.slug}` }}>
+                {shortName(project)}
+            </h3>
+            {figure ? <img className="poster__shot" src={figure.url} alt="" loading="lazy" /> : <Mark project={project} className="poster__mark" />}
+            <p className="poster__sub">{pick(project.domain, lang)}</p>
+            <Evidence project={project} copy={copy} lang={lang} />
+            <span className="arrow-link arrow-link--red">
+                {copy.readCase}
+                <FiArrowRight aria-hidden="true" />
+            </span>
         </Link>
     );
 }
 
-// The other projects as a dense list: name, domain, proof, stack, arrow.
-function ProjectRow({ project, copy, lang, skills }) {
+// The other projects as a ruled register: name, domain, stack, small poster.
+function Row({ project, copy, lang }) {
     const tags = (Array.isArray(project.tags) ? project.tags : []).slice(0, 4);
     return (
-        <Link className="prow" to={`/projets/${project.slug}`} data-glow>
-            <span className="prow__name" style={{ viewTransitionName: `project-${project.slug}` }}>
+        <Link className="register__row" to={`/projets/${project.slug}`}>
+            <span className="register__name" style={{ viewTransitionName: `project-${project.slug}` }}>
                 {shortName(project)}
             </span>
-            <span className="prow__domain">{pick(project.domain, lang)}</span>
-            <span className="prow__meta">
-                <Evidence project={project} copy={copy} lang={lang} className="prow__evidence" />
-                <Tags tags={tags} skills={skills} label={copy.project.stack} />
-            </span>
-            <FiArrowUpRight className="prow__arrow" aria-hidden="true" />
+            <span className="register__domain">{pick(project.domain, lang)}</span>
+            <span className="register__stack">{tags.join(' · ')}</span>
+            <Evidence project={project} copy={copy} lang={lang} className="register__evidence" />
+            <Mark project={project} className="register__mark" />
+            <FiArrowRight className="register__arrow" aria-hidden="true" />
         </Link>
     );
 }
 
 export default function Projects() {
     const { content, copy, lang } = useSite();
-    const { projects, skills } = content;
+    const { projects } = content;
     const page = copy.pages.projects;
     const location = useLocation();
     const history = useHistory();
@@ -129,7 +78,7 @@ export default function Projects() {
     const domain = params.get('domaine') || '';
 
     // Domains shared by at least two projects become filters; a lone domain
-    // would only ever show one card.
+    // would only ever show one project.
     const domains = useMemo(() => {
         const counts = new Map();
         projects.all.forEach((p) => {
@@ -157,59 +106,57 @@ export default function Projects() {
             <Helmet>
                 <title>{`${page.title} — ${content.header.name}`}</title>
             </Helmet>
-            <section className="page-head">
-                <RevealText as="h1" className="page-head__title" text={page.title} data-calm />
-                <p className="page-head__intro" data-calm>
-                    {page.intro}
-                </p>
-                {(domains.length > 0 || tech) && (
-                    <div className="filters" role="group" aria-label={copy.filters.label} data-calm>
-                        <button type="button" className="chip" aria-pressed={!filtering} onClick={() => history.replace({ pathname: location.pathname })}>
-                            {copy.filters.all}
-                        </button>
-                        {domains.map((d) => (
-                            <button type="button" key={d} className="chip" aria-pressed={domain === d} onClick={() => setFilter('domaine', domain === d ? '' : d)}>
-                                {d}
+            <header className="page-head grid-row">
+                <div className="cell">
+                    <h1 className="page-title">{page.title}</h1>
+                </div>
+                <div className="cell page-head__aside">
+                    <p className="page-intro">{page.intro}</p>
+                    {(domains.length > 0 || tech) && (
+                        <div className="filters" role="group" aria-label={copy.filters.label}>
+                            <button type="button" className="filter" aria-pressed={!filtering} onClick={() => history.replace({ pathname: location.pathname })}>
+                                {copy.filters.all}
                             </button>
-                        ))}
-                        {tech && (
-                            <button type="button" className="chip chip--active" aria-label={`${copy.filters.clear} : ${tech}`} onClick={() => setFilter('tech', '')}>
-                                {copy.filters.tech(tech)}
-                                <FiX aria-hidden="true" />
-                            </button>
-                        )}
-                    </div>
-                )}
-            </section>
+                            {domains.map((d) => (
+                                <button type="button" key={d} className="filter" aria-pressed={domain === d} onClick={() => setFilter('domaine', domain === d ? '' : d)}>
+                                    {d}
+                                </button>
+                            ))}
+                            {tech && (
+                                <button type="button" className="filter" aria-pressed="true" aria-label={`${copy.filters.clear} : ${tech}`} onClick={() => setFilter('tech', '')}>
+                                    {copy.filters.tech(tech)}
+                                    <FiX aria-hidden="true" />
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </header>
 
             {featured.length > 0 && (
-                <section className="band band--flush" aria-labelledby="featured-title">
-                    <h2 className="cards-title" id="featured-title" data-calm>
+                <section className="block" aria-labelledby="featured-title">
+                    <h2 className="section-title" id="featured-title">
                         {copy.featuredProjects}
                     </h2>
-                    <ul className="pcards pcards--featured" data-calm>
-                        {featured.map((project, index) => {
-                            // The lead project spreads across the row when it has something to show.
-                            const wide = index === 0 && mediaKind(project, lang) !== 'strip';
-                            return (
-                                <li key={project.id} className={wide ? 'is-wide' : undefined}>
-                                    <ProjectCard project={project} copy={copy} lang={lang} skills={skills} wide={wide} />
-                                </li>
-                            );
-                        })}
+                    <ul className="wall">
+                        {featured.map((project) => (
+                            <li key={project.id}>
+                                <Poster project={project} copy={copy} lang={lang} />
+                            </li>
+                        ))}
                     </ul>
                 </section>
             )}
 
             {others.length > 0 && (
-                <section className="band band--flush" aria-labelledby="others-title">
-                    <h2 className="cards-title" id="others-title" data-calm>
+                <section className="block" aria-labelledby="others-title">
+                    <h2 className="section-title" id="others-title">
                         {copy.otherProjects}
                     </h2>
-                    <ul className="prows" data-calm>
+                    <ul className="register">
                         {others.map((project) => (
                             <li key={project.id}>
-                                <ProjectRow project={project} copy={copy} lang={lang} skills={skills} />
+                                <Row project={project} copy={copy} lang={lang} />
                             </li>
                         ))}
                     </ul>
@@ -217,8 +164,8 @@ export default function Projects() {
             )}
 
             {filtering && featured.length + others.length === 0 && (
-                <section className="band band--flush" data-calm>
-                    <p className="page-head__intro">{copy.filters.empty}</p>
+                <section className="block">
+                    <p className="page-intro">{copy.filters.empty}</p>
                 </section>
             )}
         </>
