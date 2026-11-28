@@ -170,7 +170,10 @@ export function CopyEmail({ email, copy, className = '' }) {
     };
     return (
         <span className={`copy-email ${className}`}>
-            <a href={`mailto:${email}`}>{email}</a>
+            <a href={`mailto:${email}`}>
+                {String(email).split('@')[0]}@<wbr />
+                {String(email).split('@').slice(1).join('@')}
+            </a>
             <button type="button" className="copy-email__btn" onClick={onCopy} aria-label={copy.copyEmail} title={copy.copyEmail}>
                 {done ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
             </button>

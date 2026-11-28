@@ -44,6 +44,8 @@ function Poster({ project, copy, lang, lead }) {
             </h3>
             {figure ? <img className="poster__shot" src={figure.url} alt="" loading="lazy" /> : <Mark project={project} className="poster__mark" />}
             <p className="poster__sub">{pick(project.domain, lang)}</p>
+            {/* The large poster has room to say what the project is. */}
+            {lead && pick(project.projectDesc, lang) && <p className="poster__desc">{pick(project.projectDesc, lang)}</p>}
             <Evidence project={project} copy={copy} lang={lang} />
             <span className="arrow-link">
                 {copy.readCase}

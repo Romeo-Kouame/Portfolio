@@ -108,6 +108,7 @@ html:has(.site[data-theme='ink']) {
     color: var(--red-ink);
 }
 .page-title {
+    word-spacing: 0.12em;
     font-size: clamp(2.75rem, 14cqi, 8.5rem);
     line-height: 0.88;
     font-weight: 800;
@@ -130,6 +131,7 @@ html:has(.site[data-theme='ink']) {
     text-transform: uppercase;
 }
 .section-title--big {
+    word-spacing: 0.12em;
     font-stretch: 85%;
     font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
     line-height: 0.95;
@@ -454,6 +456,7 @@ html:has(.site[data-theme='ink']) {
     gap: 1.75rem;
 }
 .hero__title {
+    word-spacing: 0.12em;
     font-size: clamp(2.75rem, 15cqi, 8rem);
     line-height: 0.88;
     font-weight: 800;
@@ -490,6 +493,7 @@ html:has(.site[data-theme='ink']) {
     font-variant-numeric: tabular-nums;
 }
 .poster__title {
+    word-spacing: 0.12em;
     font-stretch: 85%;
     font-size: clamp(1.75rem, 14cqi, 3rem);
     line-height: 0.92;
@@ -700,7 +704,12 @@ html:has(.site[data-theme='ink']) {
     font-size: clamp(2.5rem, 14cqi, 5.5rem);
 }
 .poster--lead .poster__mark {
-    max-width: 28rem;
+    max-width: 34rem;
+}
+.poster__desc {
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
 }
 .poster--card:not(.poster--lead) .poster__mark {
     max-width: 8rem;
@@ -732,7 +741,7 @@ html:has(.site[data-theme='ink']) {
 .poster--card .poster__mark {
     max-width: none;
 }
-.poster--card .arrow-link {
+.poster--card .poster__sub {
     margin-top: auto;
 }
 .register {
@@ -1015,6 +1024,7 @@ html:has(.site[data-theme='ink']) {
     border-left-color: var(--on-red);
 }
 .invite__title {
+    word-spacing: 0.12em;
     font-stretch: 85%;
     font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
     line-height: 0.92;
@@ -1279,6 +1289,11 @@ html:has(.site[data-theme='ink']) {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
     overflow-wrap: anywhere;
+}
+/* An e-mail address breaks only after its @ (a <wbr> marks the spot). */
+.copy-email a {
+    overflow-wrap: normal;
+    word-break: keep-all;
 }
 .channels a:hover,
 .copy-email a:hover {
@@ -1606,9 +1621,13 @@ html:has(.site[data-theme='ink']) {
     .form__pair {
         grid-template-columns: minmax(0, 1fr);
     }
+    .foot:not(.foot--short) {
+        grid-template-columns: minmax(0, 1fr);
+    }
     .grid-row > .cell + .cell,
     .neighbour + .neighbour,
-    .foot__cell + .foot__cell {
+    .foot__cell + .foot__cell,
+    .foot:not(.foot--short) > .foot__cell:nth-child(3) {
         border-left: 0 !important;
         border-top: 1px solid var(--ink);
     }
