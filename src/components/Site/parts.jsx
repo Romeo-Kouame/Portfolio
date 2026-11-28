@@ -51,6 +51,13 @@ export function Rail({ copy, header, lang, pageLabel }) {
     const railRef = useRef(null);
     const toggleRef = useRef(null);
 
+    // While the menu covers the screen, the page underneath does not scroll.
+    useEffect(() => {
+        const root = document.documentElement;
+        root.classList.toggle('is-scroll-locked', open);
+        return () => root.classList.remove('is-scroll-locked');
+    }, [open]);
+
     useEffect(() => {
         if (!open) return undefined;
         const onKey = (e) => {

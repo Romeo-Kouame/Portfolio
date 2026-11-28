@@ -136,11 +136,21 @@ export default function Home() {
                                 <li key={project.id}>
                                     <Link className="series__item" to={`/projets/${project.slug}`}>
                                         <span className="series__text">
-                                            <span className="series__name">{shortName(project)}</span>
+                                            <span className="series__name">
+                                                {/* each word unbreakable: "Multi-tenant" never splits at its hyphen */}
+                                                {shortName(project)
+                                                    .split(' ')
+                                                    .map((word, i) => (
+                                                        <React.Fragment key={i}>
+                                                            {i > 0 && ' '}
+                                                            <span className="nowrap">{word}</span>
+                                                        </React.Fragment>
+                                                    ))}
+                                                <FiArrowRight className="series__arrow" aria-hidden="true" />
+                                            </span>
                                             <span className="series__domain">{pick(project.domain, lang)}</span>
                                         </span>
                                         <Mark project={project} className="series__mark" />
-                                        <FiArrowUpRight className="series__arrow" aria-hidden="true" />
                                     </Link>
                                 </li>
                             ))}

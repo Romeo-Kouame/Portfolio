@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useHistory, useLocation } from 'react-router-dom';
-import { FiArrowRight, FiArrowUpRight, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiX } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { shortName } from '../../components/Site/useSiteContent';
@@ -40,7 +40,7 @@ function Poster({ project, copy, lang, lead }) {
                 </p>
             )}
             {/* The whole card is the link: the corner arrow says so before the hover does. */}
-            <FiArrowUpRight className="poster__corner" aria-hidden="true" />
+            <FiArrowRight className="poster__corner" aria-hidden="true" />
             <h3 className="poster__title" style={{ viewTransitionName: `project-${project.slug}` }}>
                 {project.logoUrl && <img className="poster__logo" src={project.logoUrl} alt="" width="48" height="48" />}
                 {shortName(project)}

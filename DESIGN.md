@@ -172,7 +172,7 @@ Variante **encre** (thème sombre, seulement quand le visiteur le choisit ; tout
 
 **The One Red Action Rule.** Un seul aplat rouge d'action par écran : le CV du héros sur l'accueil, celui des coordonnées sur Contact, l'invitation sur une étude de cas. Le CV de la colonne et celui de la barre mobile sont en contour ; les liens « Lire l'étude de cas » des affiches sont en encre (flèche rouge) ; les chiffres-affiches et la date du poste actuel sont en encre.
 
-**The Visible Link Rule.** Ce qui agit le montre, ce qui nomme ne le montre pas. Tout lien porte un soulignement ou une flèche (une carte entière porte une flèche ↗ dans son coin) ; tout bouton dit ce qu'il fait (« English », « Mode sombre », « Copier », « Menu ») ; les étiquettes non cliquables sont en gris doux, jamais soulignées ni encadrées. Aucun petit texte en capitales sous 13 px.
+**The Visible Link Rule.** Ce qui agit le montre, ce qui nomme ne le montre pas. Tout lien porte un soulignement ou une flèche : → pour une page du site (une carte entière porte une flèche → dans son coin), ↗ seulement pour un lien qui quitte le site (« Voir le site en ligne », « Code source ») ; tout bouton dit ce qu'il fait (« English », « Mode sombre », « Copier », « Menu ») ; les étiquettes non cliquables sont en gris doux, jamais soulignées ni encadrées. Aucun petit texte en capitales sous 13 px.
 
 **The Facts Geometry Rule.** La composition d'un projet (Mark) n'invente rien : la grande forme est rouge seulement si le projet est livré (rayures rouges : en cours ; trame de points à 50 % : prototype ou concept ; trame à 20 % : statut non saisi, pour ne rien affirmer), le nombre de barres est le nombre de technologies (1 à 5), la disposition vient de l'adresse du projet et ne change jamais.
 
@@ -188,7 +188,7 @@ Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergé
 
 ## Layout
 
-- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) : le nom, puis le menu en premier (quatre rangées de 3rem entre filets épais, carré vide devant chaque page et carré rouge devant la page active, flèche à droite, rangée inversée en encre au survol), puis le portrait (9,5rem) posé sur un filet rouge de 6px, les préférences nommées (« English » / « Français », « Mode sombre » / « Mode clair »), le statut sans cadre, le bouton CV en contour. Le contenu à droite.
+- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) : le nom, puis le menu en premier (quatre rangées de 3rem entre filets épais, carré vide devant chaque page et carré rouge devant la page active, flèche à droite, rangée inversée en encre au survol), puis le portrait cadré au carré sur toute la largeur du rail, posé sur un filet rouge de 6px, les préférences nommées (« English » / « Français », « Mode sombre » / « Mode clair »), le statut sans cadre, le bouton CV en contour. Le contenu à droite.
 - **Grille visible** : la touche G superpose la grille de 12 colonnes en bandes rouges très claires (jamais pendant la saisie) ; le pied de page le signale sur les appareils à clavier.
 - **Accueil** : premier écran (78 % de la hauteur, composé depuis le haut comme une affiche) en trois cellules séparées par des filets (accroche et actions ; affiche du projet phare ; liste des autres projets phares avec leurs petites affiches), puis une rangée de faits en trois cellules (aujourd'hui, stack principale, formation ; le contact est dans le pied de page juste dessous). Sous la liste des phares, les noms des autres projets en liens (masqués sur téléphone). Sous 1280 px, la liste passe sous l'accroche.
 - **Projets** : en-tête (titre géant, introduction, filtres) ; à droite de « Projets phares », la légende des affiches (livré, en cours, statut à venir, une barre par technologie) ; le mur des projets phares à échelle inégale (le premier en grande affiche sur trois rangées, les autres plus petits à côté ; une seule colonne sous 900 px) ; les autres projets en registre (nom, domaine, technologies, preuve, petite affiche, flèche).
@@ -196,7 +196,7 @@ Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergé
 - **Parcours** : poste actuel encadré, registres de l'expérience et de la formation, puis la stack en colonnes par domaine avec, pour chaque technologie, des barres qui comptent les projets qui l'utilisent (lien vers ces projets).
 - **Contact** : en-tête, formulaire et coordonnées côte à côte, bouton CV ; le pied de page y perd sa cellule contact (trois cellules).
 - **Pied de page** : quatre cellules (contact, menu, dernier projet, copyright).
-- **Moins de 1100 px** : le rail devient une barre (nom avec la page courante en rouge encre dessous, CV, bouton « Menu » / « Fermer ») et un tiroir qui reprend le menu en rangées. **Moins de 720 px** : une colonne, filets horizontaux entre cellules, onglets fixes en bas (le courant marqué d'un carré rouge).
+- **Moins de 1100 px** : le rail devient une barre (nom avec la page courante en rouge encre dessous, CV, bouton « Menu » / « Fermer ») et un tiroir plein écran (page dessous verrouillée) qui reprend le menu en rangées ; le bouton garde la même largeur pour « Menu » et « Fermer ». **Moins de 720 px** : une colonne, filets horizontaux entre cellules, onglets fixes en bas (le courant marqué d'un carré rouge).
 
 ## Elevation & Depth
 
@@ -238,3 +238,9 @@ Peu de mouvement, toujours sur la grille : les barres des affiches montent une f
 - **Don't** mettre du texte en gris clair (#B2B2B2, #E0E0E0).
 - **Don't** couper un titre au milieu d'un mot : sa taille suit sa cellule.
 - **Don't** afficher de jauges ou de pourcentages de compétences.
+
+## Provenance des images
+
+- **Portrait** : photo fournie par le propriétaire (src/assets/images/profil.jpeg ou l'admin), affichée en noir et blanc.
+- **Logo d'AUKAZ** : icône officielle du site du projet, https://aukaz.ci/favicon-512.png, récupérée le 28/11/2026 à la demande du propriétaire (src/assets/projects/aukaz-logo.png). Affichée en encre (niveaux de gris), comme tout logo de projet, pour ne faire entrer aucune autre couleur que le rouge.
+- **Images de partage** : générées au build par scripts/prerender.mjs (Archivo, papier, encre, rouge), aucune image externe.
