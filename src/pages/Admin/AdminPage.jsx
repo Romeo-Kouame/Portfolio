@@ -1,4 +1,3 @@
-import '../../styles/legacyFonts.css';
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { checkAuth } from './adminApi';

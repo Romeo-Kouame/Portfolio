@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FiArrowRight, FiCheck, FiCopy, FiDownload, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiCopy, FiDownload, FiMenu, FiMoon, FiPrinter, FiSun, FiX } from 'react-icons/fi';
 import { FaEnvelope, FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 
 import { ThemeContext } from '../../contexts/ThemeContext';
@@ -96,7 +96,12 @@ export function Rail({ copy, header, lang }) {
             </div>
 
             <div className="rail__drawer" id="rail-drawer">
-                {header.photoUrl && <img className="rail__photo" src={header.photoUrl} alt={header.name} width="240" height="300" />}
+                {header.photoUrl && (
+                    // the portrait sits on a red block set off the grid, like a poster's photo fragment
+                    <span className="rail__portrait">
+                        <img className="rail__photo" src={header.photoUrl} alt={header.name} width="240" height="300" />
+                    </span>
+                )}
                 <nav className="rail__nav" aria-label={copy.menu}>
                     <NavLink exact to="/" activeClassName="is-active" onClick={close}>
                         {copy.nav.home}
@@ -112,12 +117,13 @@ export function Rail({ copy, header, lang }) {
                         {copy.langSwitch.short}
                     </button>
                     <button type="button" aria-label={themeLabel} title={themeLabel} onClick={() => withTransition('theme', toggleThemeMode)}>
+                        {ink ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
                         {ink ? copy.themePaper : copy.themeInk}
                     </button>
                 </div>
                 <Status header={header} lang={lang} label={copy.statusLabel} />
                 {header.resumeUrl && (
-                    <a className="btn btn--red rail__cv" href={header.resumeUrl} target="_blank" rel="noreferrer" download={copy.cvFile} onClick={() => track('cv_download', { from: 'rail' })}>
+                    <a className="btn btn--line rail__cv" href={header.resumeUrl} target="_blank" rel="noreferrer" download={copy.cvFile} onClick={() => track('cv_download', { from: 'rail' })}>
                         <FiDownload aria-hidden="true" />
                         {copy.cv}
                     </a>
@@ -244,9 +250,20 @@ export function SiteFooter({ copy, lang, header, contact, updated, lastProject }
                 )}
             </div>
             <div className="foot__cell">
+                <Link className="arrow-link arrow-link--small" to="/cv">
+                    <FiPrinter aria-hidden="true" />
+                    {copy.printCv}
+                </Link>
+                {contact.linkedIn && (
+                    <a className="arrow-link arrow-link--small" href={externalUrl(contact.linkedIn)} target="_blank" rel="noreferrer">
+                        LinkedIn
+                        <FiArrowRight aria-hidden="true" />
+                    </a>
+                )}
                 <p className="foot__muted">
                     © {new Date().getFullYear()} {header.name}
                 </p>
+                <p className="foot__hint">{copy.gridHint}</p>
             </div>
         </footer>
     );
@@ -413,6 +430,26 @@ export function ProjectFacts({ project, copy, lang, children }) {
 
 const DETAIL_KEYS = ['problem', 'architecture', 'solution', 'difficulties', 'result'];
 
+// A long paragraph (more than 70 words, at least three sentences) reads as a
+// list of its sentences: the same words, in shorter units.
+function sentences(text) {
+    const words = text.split(/\s+/).length;
+    const parts = text.split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Ý])/u).filter(Boolean);
+    return words > 70 && parts.length >= 3 ? parts : null;
+}
+
+function Paragraph({ text }) {
+    const parts = sentences(text);
+    if (!parts) return <p>{text}</p>;
+    return (
+        <ul className="story__list">
+            {parts.map((part, i) => (
+                <li key={i}>{part}</li>
+            ))}
+        </ul>
+    );
+}
+
 // The case study: the story in parts, then the figures.
 export function ProjectStory({ project, copy, lang }) {
     const figures = projectFigures(project);
@@ -424,7 +461,7 @@ export function ProjectStory({ project, copy, lang }) {
             {details.map((part) => (
                 <section key={part.key} className="story__part" id={`etude-${part.key}`}>
                     <h2 className="label">{copy.project[part.key]}</h2>
-                    <p>{part.text}</p>
+                    <Paragraph text={part.text} />
                 </section>
             ))}
             {figures.length > 0 && (

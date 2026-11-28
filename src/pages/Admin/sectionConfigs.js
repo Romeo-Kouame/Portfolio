@@ -163,6 +163,7 @@ export const sectionConfigs = {
                     { value: 'concept', label: 'Concept' },
                 ],
             },
+            { key: 'figures', label: "Chiffres-affiches (facultatif) : un par ligne, « valeur | libellé », ex. « 138 | tests automatisés ». Uniquement des faits vérifiables.", type: 'bilingual-textarea' },
             { key: 'proof', label: 'Preuve courte, affichée au sommaire (ex: 138 tests). Uniquement un fait vérifiable.', type: 'bilingual-text' },
             { key: 'projectDesc', label: 'Description', type: 'bilingual-textarea' },
             { key: 'tags', label: 'Technologies', type: 'tags' },

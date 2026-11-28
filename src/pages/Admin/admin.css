@@ -1,19 +1,20 @@
 :root {
-    --admin-primary: #f56539;
-    --admin-primary-hover: #ff764d;
-    --admin-bg: #17181b;
-    --admin-panel: #212121;
-    --admin-panel-alt: #262626;
-    --admin-border: #3a3a3a;
-    --admin-text: #eaeaea;
-    --admin-text-dim: #a8a8a8;
-    --admin-danger: #ff5c5c;
-    --admin-success: #4caf6d;
+    /* The back-office in the site's own world: paper, ink, one signal red. */
+    --admin-primary: #e30613;
+    --admin-primary-hover: #c8050f;
+    --admin-bg: #f2f2f0;
+    --admin-panel: #ffffff;
+    --admin-panel-alt: #ebebe9;
+    --admin-border: #0a0a0a;
+    --admin-text: #0a0a0a;
+    --admin-text-dim: #5a5a5a;
+    --admin-danger: #c8050f;
+    --admin-success: #1a7f37;
 }
 
 .admin-login,
 .admin-shell {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
 }
 
 .admin-login {
@@ -21,22 +22,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at top, #262626, var(--admin-bg) 70%);
+    background: var(--admin-bg);
 }
 
 .admin-login-form {
     background: var(--admin-panel);
     border: 1px solid var(--admin-border);
-    border-radius: 16px;
+    border-radius: 0;
     padding: 2.75rem;
     width: 100%;
     max-width: 380px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: none;
 }
 
 .admin-login-form h1 {
     margin: 0 0 0.5rem;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--admin-text);
 }
@@ -74,7 +75,7 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--admin-primary);
     margin-right: 0.6rem;
 }
@@ -119,12 +120,12 @@
 }
 
 .admin-nav-item:hover {
-    background: rgba(245, 101, 57, 0.08);
+    background: rgba(227, 6, 19, 0.08);
     color: var(--admin-text);
 }
 
 .admin-nav-item--active {
-    background: rgba(245, 101, 57, 0.14);
+    background: rgba(227, 6, 19, 0.14);
     color: var(--admin-primary);
     font-weight: 600;
     border-left-color: var(--admin-primary);
@@ -139,7 +140,7 @@
 .admin-editor {
     background: var(--admin-panel);
     border: 1px solid var(--admin-border);
-    border-radius: 14px;
+    border-radius: 0;
     padding: 1.75rem 2rem 2.1rem;
     margin-bottom: 1.5rem;
 }
@@ -148,7 +149,7 @@
     margin-top: 0;
     color: var(--admin-text);
     font-weight: 700;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
 }
 
 .admin-field {
@@ -175,7 +176,7 @@
     padding: 0.65rem 0.85rem;
     background: var(--admin-panel-alt);
     border: 1px solid var(--admin-border);
-    border-radius: 8px;
+    border-radius: 0;
     font-size: 0.95rem;
     font-family: inherit;
     color: var(--admin-text);
@@ -217,7 +218,7 @@
     width: 64px;
     height: 64px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px solid var(--admin-border);
 }
 
@@ -269,7 +270,7 @@
     background: var(--admin-primary);
     color: #fff;
     border: none;
-    border-radius: 30px;
+    border-radius: 0;
     padding: 0.7rem 1.6rem;
     font-size: 0.9rem;
     font-weight: 600;
@@ -296,7 +297,7 @@
 }
 
 .admin-btn--add:hover:not(:disabled) {
-    background: rgba(245, 101, 57, 0.1);
+    background: rgba(227, 6, 19, 0.1);
     transform: none;
 }
 
@@ -321,7 +322,7 @@
 .admin-icon-btn {
     background: var(--admin-panel-alt);
     border: 1px solid var(--admin-border);
-    border-radius: 6px;
+    border-radius: 0;
     color: var(--admin-text);
     width: 30px;
     height: 30px;
@@ -359,7 +360,7 @@
 .admin-list-item {
     border: 1px solid var(--admin-border);
     background: var(--admin-panel-alt);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 1.1rem 1.2rem;
 }
 
@@ -376,7 +377,7 @@
 }
 
 .admin-list-item--new {
-    background: rgba(245, 101, 57, 0.05);
+    background: rgba(227, 6, 19, 0.05);
     border-style: dashed;
     border-color: var(--admin-primary);
 }
@@ -413,8 +414,8 @@
 .admin-proof {
     margin-bottom: 1.5rem;
     padding: 1rem 1.25rem;
-    border: 1px solid #d0d7de;
-    border-radius: 8px;
+    border: 1px solid var(--admin-border);
+    border-radius: 0;
 }
 .admin-proof h2 {
     margin: 0 0 0.75rem;
@@ -432,11 +433,11 @@
     display: inline-flex;
     gap: 0.5rem;
     padding: 0.3rem 0.7rem;
-    border: 1px solid #d0d7de;
-    border-radius: 999px;
+    border: 1px solid var(--admin-border);
+    border-radius: 0;
     font-size: 0.875rem;
 }
 .admin-proof li.is-complete {
-    border-color: #1a7f37;
-    color: #1a7f37;
+    border-color: var(--admin-success);
+    color: var(--admin-success);
 }

@@ -11,6 +11,7 @@ colors:
   gray: "#b2b2b2"
   light: "#e0e0e0"
   rule: "rgba(10, 10, 10, 0.22)"
+  success: "#1a7f37"
   ink-paper: "#0a0a0a"
   ink-ink: "#f2f2f0"
   ink-red-ink: "#ff3b30"
@@ -68,10 +69,16 @@ typography:
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.02em"
+  numeral:
+    fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.5rem, 22cqi, 5rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.03em"
   title-s:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 700
+    fontWeight: 800
     lineHeight: 1.2
   name:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
@@ -148,6 +155,7 @@ Trois couleurs portent la page ; les gris servent la lecture.
 - **Rouge signal** (#E30613) : la sélection, l'action et le livré. Aplats seulement (bouton CV, carré de statut, arc d'un projet livré, onglet actif, bande d'invitation) ou très grand texte (le dernier mot de l'accroche). Texte blanc dessus à 4,9:1.
 - **Rouge encre** (#C8050F) : le rouge des petits textes (lien actif, « Livré », erreurs), 5,4:1 sur le papier.
 - **Doux** (#5A5A5A) : le texte secondaire, 6,2:1. Les gris #B2B2B2 et #E0E0E0 ne portent jamais de texte.
+- **Vert de validation** (#1A7F37) : réservé à l'admin (projet aux preuves complètes, enregistrement réussi) ; jamais sur le site public.
 - **Filet léger** (encre à 22 %) : séparateurs à l'intérieur d'un tableau ou d'une liste ; les filets de structure restent en encre pleine.
 
 Variante **encre** (thème sombre, ou appareil en mode sombre à la première visite) : papier #0A0A0A, encre #F2F2F0, rouge encre #FF3B30, doux #A8A8A8. Le rouge d'aplat ne change pas.
@@ -155,6 +163,8 @@ Variante **encre** (thème sombre, ou appareil en mode sombre à la première vi
 ### Named Rules
 
 **The One Red Rule.** Le rouge marque ce qui est choisi, ce qui agit, ce qui est livré. Jamais de décor rouge, jamais deux rouges différents dans un même composant.
+
+**The One Red Action Rule.** Un seul aplat rouge d'action par écran : le CV du héros sur l'accueil, celui des coordonnées sur Contact, l'invitation sur une étude de cas. Le CV de la colonne et celui de la barre mobile sont en contour.
 
 **The Facts Geometry Rule.** La composition d'un projet (Mark) n'invente rien : la grande forme est rouge seulement si le projet est livré (rayures rouges : en cours ; trame de points : prototype ou concept ; encre : statut non saisi), le nombre de barres est le nombre de technologies (1 à 5), la disposition vient de l'adresse du projet et ne change jamais.
 
@@ -170,10 +180,11 @@ Une seule famille, **Archivo** (grotesque de la lignée Akzidenz, auto-hébergé
 
 ## Layout
 
-- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) avec le nom, le portrait en noir et blanc, la navigation verticale (active en rouge encre), langue et thème, la boîte « Statut », le bouton CV. Le contenu à droite.
-- **Accueil** : premier écran en trois cellules séparées par des filets (accroche et actions ; affiche du projet phare ; liste des autres projets phares avec leurs petites affiches), puis une rangée de faits en quatre cellules (aujourd'hui, stack principale, formation, me joindre). Sous 1280 px, la liste passe sous l'accroche et les rangées passent à deux colonnes.
+- **Ordinateur (1100 px et plus)** : une colonne de navigation (rail, 17rem, collante) avec le nom, le portrait en noir et blanc posé sur un aplat rouge décalé de 10px (fragment photographique d'affiche), la navigation verticale (active en rouge encre), langue et thème (icône et mot), la boîte « Statut », le bouton CV en contour. Le contenu à droite.
+- **Grille visible** : la touche G superpose la grille de 12 colonnes en bandes rouges très claires (jamais pendant la saisie) ; le pied de page le signale sur les appareils à clavier.
+- **Accueil** : premier écran (78 % de la hauteur, composé depuis le haut comme une affiche) en trois cellules séparées par des filets (accroche et actions ; affiche du projet phare ; liste des autres projets phares avec leurs petites affiches), puis une rangée de faits en quatre cellules (aujourd'hui, stack principale, formation, me joindre). Sous 1280 px, la liste passe sous l'accroche et les rangées passent à deux colonnes.
 - **Projets** : en-tête (titre géant, introduction, filtres) ; le mur des projets phares en affiches de même format ; les autres projets en registre (nom, domaine, technologies, preuve, petite affiche, flèche).
-- **Étude de cas** : en-tête en deux cellules (titre et sous-titre ; grande composition), puis fiche de faits et sommaire collants à gauche, récit à droite ; le schéma en étapes numérotées sous un trait épais (le premier en rouge) ; la bande rouge d'invitation ; les projets voisins.
+- **Étude de cas** : en-tête en deux cellules (titre et sous-titre ; grande composition), puis une rangée de chiffres-affiches (saisis dans l'admin, « valeur | libellé », le premier en rouge), puis fiche de faits et sommaire collants à gauche, récit à droite (un paragraphe de plus de 70 mots et de trois phrases ou plus se lit en liste de ses phrases, puces carrées rouges) ; le schéma en étapes numérotées sous un trait épais (le premier en rouge) ; la bande rouge d'invitation ; les projets voisins.
 - **Parcours** : poste actuel encadré, registres de l'expérience et de la formation, puis la stack en colonnes par domaine avec, pour chaque technologie, des barres qui comptent les projets qui l'utilisent (lien vers ces projets).
 - **Contact** : en-tête, formulaire et coordonnées côte à côte, bouton CV.
 - **Pied de page** : quatre cellules (contact, menu, dernier projet, copyright).
@@ -202,7 +213,7 @@ Rayon nul partout. Les seules courbes sont celles des affiches : quarts et demi-
 
 ## Motion
 
-Peu de mouvement, toujours sur la grille : les barres des affiches montent une fois ; un changement de page balaie la grille de gauche à droite (View Transitions, 380 ms) ; papier et encre s'échangent de haut en bas ; la langue en fondu court. Le titre d'un projet glisse de son affiche à son étude de cas. Avec « animations réduites », tout est immédiat.
+Peu de mouvement, toujours sur la grille : les barres des affiches montent une fois ; un changement de page balaie la grille de gauche à droite (View Transitions, 380 ms) ; papier et encre s'échangent de haut en bas ; la langue en fondu court. Le titre d'un projet glisse de son affiche à son étude de cas ; quand on filtre, chaque affiche glisse vers sa nouvelle cellule (420 ms). Avec « animations réduites », tout est immédiat.
 
 ## Do's and Don'ts
 

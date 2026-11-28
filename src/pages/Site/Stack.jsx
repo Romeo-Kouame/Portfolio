@@ -6,7 +6,9 @@ import { usesSkill } from '../../components/Site/tech';
 import { pick } from '../../components/Site/content';
 import { getLanguageLevelLabel } from '../../data/languageLevels';
 
-const ORDER = ['backend', 'frontend', 'database', 'devops', 'design', 'other'];
+const ORDER = ['backend', 'frontend', 'database', 'devops', 'design'];
+// Design tools and the rest share one column: a lone tool never gets a column of its own.
+const BUCKET = { other: 'design' };
 
 // The number of projects as a row of bars: the count is read, not decorated.
 function Count({ n, label, to }) {
@@ -39,7 +41,7 @@ export default function StackSection() {
 
     const groups = ORDER.map((category) => ({
         category,
-        items: skills.filter((s) => (s.category || 'other') === category),
+        items: skills.filter((s) => (BUCKET[s.category || 'other'] || s.category) === category),
     })).filter((g) => g.items.length > 0);
 
     const spoken = languages

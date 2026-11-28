@@ -9,6 +9,7 @@ import { ProofText, posterDate } from '../../components/Site/parts';
 import { usesSkill } from '../../components/Site/tech';
 import Mark from '../../components/Site/Mark';
 import { pick, projectFigures } from '../../components/Site/content';
+import { withTransition } from '../../components/Site/transition';
 
 function Evidence({ project, copy, lang, className = 'evidence' }) {
     const status = project.status && copy.statuses[project.status];
@@ -98,8 +99,10 @@ export default function Projects() {
         if (value) next.set(key, value);
         else next.delete(key);
         if (key === 'domaine') next.delete('tech');
-        history.replace({ pathname: location.pathname, search: next.toString() ? `?${next}` : '' });
+        // The series re-sorts in place: each poster glides to its new cell.
+        withTransition('filter', () => history.replace({ pathname: location.pathname, search: next.toString() ? `?${next}` : '' }));
     };
+    const clearFilters = () => withTransition('filter', () => history.replace({ pathname: location.pathname }));
 
     return (
         <>
@@ -114,7 +117,7 @@ export default function Projects() {
                     <p className="page-intro">{page.intro}</p>
                     {(domains.length > 0 || tech) && (
                         <div className="filters" role="group" aria-label={copy.filters.label}>
-                            <button type="button" className="filter" aria-pressed={!filtering} onClick={() => history.replace({ pathname: location.pathname })}>
+                            <button type="button" className="filter" aria-pressed={!filtering} onClick={clearFilters}>
                                 {copy.filters.all}
                             </button>
                             {domains.map((d) => (
@@ -140,7 +143,7 @@ export default function Projects() {
                     </h2>
                     <ul className="wall">
                         {featured.map((project) => (
-                            <li key={project.id}>
+                            <li key={project.id} style={{ viewTransitionName: `card-${project.slug}` }}>
                                 <Poster project={project} copy={copy} lang={lang} />
                             </li>
                         ))}
@@ -155,7 +158,7 @@ export default function Projects() {
                     </h2>
                     <ul className="register">
                         {others.map((project) => (
-                            <li key={project.id}>
+                            <li key={project.id} style={{ viewTransitionName: `card-${project.slug}` }}>
                                 <Row project={project} copy={copy} lang={lang} />
                             </li>
                         ))}

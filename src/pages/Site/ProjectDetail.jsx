@@ -37,6 +37,26 @@ function Contents({ project, copy, lang }) {
     );
 }
 
+// The proof as poster numerals: "138" over "tests automatisés". Typed in the
+// admin as one "value | label" per line; facts only.
+function Figures({ project, copy, lang }) {
+    const rows = pick(project.figures, lang)
+        .split(/\r?\n/)
+        .map((line) => line.split('|').map((part) => part.trim()))
+        .filter(([value, label]) => value && label);
+    if (rows.length === 0) return null;
+    return (
+        <section className="figures grid-row" aria-label={copy.figuresTitle}>
+            {rows.map(([value, label]) => (
+                <div className="cell" key={value + label}>
+                    <p className="figures__value">{value}</p>
+                    <p className="figures__label">{label}</p>
+                </div>
+            ))}
+        </section>
+    );
+}
+
 function Neighbour({ project, label, next }) {
     return (
         <Link className={`neighbour${next ? ' neighbour--next' : ''}`} to={`/projets/${project.slug}`}>
@@ -105,6 +125,8 @@ export default function ProjectDetail() {
                         <Mark project={project} className="case-head__mark" />
                     </div>
                 </header>
+
+                <Figures project={project} copy={copy} lang={lang} />
 
                 <div className="case-body grid-row">
                     <div className="cell case-body__side">

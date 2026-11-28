@@ -82,6 +82,18 @@ function Main() {
         document.documentElement.lang = lang
     }, [lang])
 
+    // G shows the modular grid the pages are built on (never while typing).
+    const [grid, setGrid] = useState(false)
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key.toLowerCase() !== 'g' || e.ctrlKey || e.metaKey || e.altKey) return
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return
+            setGrid((v) => !v)
+        }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+    }, [])
+
     // Paper by day, ink by night; the browser's own bar follows.
     const theme = themeMode === 'light' ? 'paper' : 'ink'
     useEffect(() => {
@@ -100,7 +112,7 @@ function Main() {
 
     return (
         <SiteContext.Provider value={site}>
-            <div className="site" data-theme={theme}>
+            <div className={`site${grid ? ' show-grid' : ''}`} data-theme={theme}>
                 <a className="skip" href="#contenu">
                     {copy.skip}
                 </a>
