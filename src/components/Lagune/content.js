@@ -3,10 +3,20 @@ import { formatPeriodLabel } from '../../utils/formatPeriod';
 import buildInfo from '../../buildInfo.json';
 
 // Bilingual values are stored as { fr, en }; older entries may be plain strings.
+const NNBSP = '\u202f';
+
+// French typography for text typed in the admin: a narrow no-break space
+// before : ; ! ? » and after «, so a line never starts with the sign.
+export function frenchSpacing(text) {
+    return String(text)
+        .replace(/[ \u00a0]([:;!?»])/g, `${NNBSP}$1`)
+        .replace(/«[ \u00a0]/g, `«${NNBSP}`);
+}
+
 export function pick(value, lang) {
     if (!value) return '';
-    if (typeof value === 'string') return value;
-    return value[lang] || value.fr || value.en || '';
+    const text = typeof value === 'string' ? value : value[lang] || value.fr || value.en || '';
+    return lang === 'fr' ? frenchSpacing(text) : text;
 }
 
 // Images bundled with the original template are generic illustrations, not

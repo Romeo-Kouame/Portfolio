@@ -3,12 +3,15 @@ import React, { createContext, useState } from 'react'
 // Night (dark) or dawn (light). The visitor's choice is remembered.
 export const ThemeContext = createContext()
 
+// A saved choice wins; on a first visit, a device set to light opens on dawn.
 function readMode() {
     try {
-        return localStorage.getItem('portfolio-theme-mode') === 'light' ? 'light' : 'dark'
+        const saved = localStorage.getItem('portfolio-theme-mode')
+        if (saved === 'light' || saved === 'dark') return saved
     } catch (err) {
-        return 'dark'
+        // storage blocked: fall through to the system preference
     }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
 function ThemeContextProvider(props) {

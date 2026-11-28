@@ -14,6 +14,7 @@ const SECTIONS = {
     languages: 'list',
     certifications: 'list',
     theme: 'object',
+    testimonials: 'list',
 };
 
 function isValidSection(key) {

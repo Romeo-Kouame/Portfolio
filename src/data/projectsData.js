@@ -2,6 +2,7 @@ export const projectsData = [
     {
         id: 10,
         projectName: 'Polo ESATIC — API de vente & paiement mobile money',
+        date: '2026-11',
         domain: { fr: 'Vente en ligne et paiement mobile money', en: 'Online sales and mobile money payments' },
         featured: true,
         status: 'delivered',

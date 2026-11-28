@@ -9,6 +9,20 @@ import { projectsData } from '../../data/projectsData';
 import { languagesData } from '../../data/languagesData';
 import { languageLevels } from '../../data/languageLevels';
 
+const filled = (value) => Boolean(value && (typeof value === 'string' ? value.trim() : value.fr || value.en));
+
+// What a recruiter looks for in a project and may not find: a screenshot,
+// a link to check, a result, the technologies.
+export const PROOF_CHECKS = 4;
+export function projectGaps(item) {
+    const missing = [];
+    if (!(Array.isArray(item.images) && item.images.some((img) => img && img.url))) missing.push('capture');
+    if (!item.code && !item.demo) missing.push('lien code ou démo');
+    if (!filled(item.proof) && !filled(item.result)) missing.push('résultat');
+    if (!(Array.isArray(item.tags) && item.tags.length > 0)) missing.push('technologies');
+    return missing;
+}
+
 export const sectionConfigs = {
     header: {
         kind: 'object',
@@ -129,6 +143,7 @@ export const sectionConfigs = {
         importDefaults: true,
         fields: [
             { key: 'projectName', label: 'Nom du projet', type: 'text' },
+            { key: 'date', label: 'Date de livraison ou de dernière mise à jour (affiche « Dernier projet » dans le pied de page)', type: 'month' },
             {
                 key: 'featured',
                 label: 'Projet phare',
@@ -165,13 +180,7 @@ export const sectionConfigs = {
         ],
         // Flags what a recruiter will look for and not find.
         summarize: (item) => {
-            const missing = [];
-            if (!(Array.isArray(item.images) && item.images.some((img) => img && img.url))) missing.push('capture');
-            if (!item.code && !item.demo) missing.push('lien code ou démo');
-            const proof = item.proof && (item.proof.fr || item.proof.en || (typeof item.proof === 'string' && item.proof));
-            const result = item.result && (item.result.fr || item.result.en || (typeof item.result === 'string' && item.result));
-            if (!proof && !result) missing.push('résultat');
-            if (!(Array.isArray(item.tags) && item.tags.length > 0)) missing.push('technologies');
+            const missing = projectGaps(item);
             return missing.length ? `${item.projectName} · à compléter : ${missing.join(', ')}` : item.projectName;
         },
     },
@@ -192,6 +201,19 @@ export const sectionConfigs = {
     },
 };
 
+// Quotes from real people only, with their agreement: never invented.
+sectionConfigs.testimonials = {
+    kind: 'list',
+    title: 'Témoignages',
+    fallback: [],
+    fields: [
+        { key: 'quote', label: 'Citation (avec l’accord de la personne)', type: 'bilingual-textarea' },
+        { key: 'name', label: 'Nom', type: 'text' },
+        { key: 'role', label: 'Poste et entreprise', type: 'bilingual-text' },
+    ],
+    summarize: (item) => item.name || 'Témoignage',
+};
+
 export const sectionOrder = [
     'header',
     'contactInfo',
@@ -200,4 +222,5 @@ export const sectionOrder = [
     'education',
     'languages',
     'projects',
+    'testimonials',
 ];

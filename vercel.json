@@ -2,7 +2,11 @@
     "framework": "vite",
     "buildCommand": "npm run build",
     "outputDirectory": "build",
+    "cleanUrls": true,
     "rewrites": [
-        { "source": "/((?!api/).*)", "destination": "/index.html" }
+        {
+            "source": "/((?!api/).*)",
+            "destination": "/index.html"
+        }
     ]
 }

@@ -1,10 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { fetchAllContent, fetchVisitCount, logout } from './adminApi';
-import { sectionConfigs, sectionOrder } from './sectionConfigs';
+import { PROOF_CHECKS, projectGaps, sectionConfigs, sectionOrder } from './sectionConfigs';
 import ObjectEditor from './ObjectEditor';
 import ListEditor from './ListEditor';
 import PasswordEditor from './PasswordEditor';
 import './admin.css';
+
+// How much proof each project carries, at a glance: 4/4 is a complete case.
+function ProofSummary({ projects }) {
+    const list = Array.isArray(projects) ? projects : [];
+    if (list.length === 0) return null;
+    return (
+        <section className="admin-proof" aria-label="Preuves des projets">
+            <h2>Preuves des projets</h2>
+            <ul>
+                {list.map((item) => {
+                    const gaps = projectGaps(item);
+                    const score = PROOF_CHECKS - gaps.length;
+                    return (
+                        <li key={item.id} className={score === PROOF_CHECKS ? 'is-complete' : undefined} title={gaps.length ? `Manque : ${gaps.join(', ')}` : 'Complet'}>
+                            <span>{String(item.projectName || '').split(' — ')[0]}</span>
+                            <strong>
+                                {score}/{PROOF_CHECKS}
+                            </strong>
+                        </li>
+                    );
+                })}
+            </ul>
+        </section>
+    );
+}
 
 export default function AdminDashboard({ onLoggedOut }) {
     const [content, setContent] = useState(null);
@@ -82,6 +107,7 @@ export default function AdminDashboard({ onLoggedOut }) {
                     </button>
                 </nav>
                 <main className="admin-main">
+                    {activeSection === 'projects' && <ProofSummary projects={content.projects || sectionConfigs.projects.fallback} />}
                     {activeSection === PASSWORD_TAB ? (
                         <PasswordEditor />
                     ) : config.kind === 'object' ? (

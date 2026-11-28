@@ -23,10 +23,12 @@ npm run dev        # site sur http://localhost:5173
 Le site seul utilise le contenu de secours de `src/data/`. Pour avoir l'API (admin, contenu en base, formulaire), lancez aussi `vercel dev` (port 3000) : Vite lui transmet les appels `/api`. Configuration de l'admin et variables d'environnement : voir [ADMIN_SETUP.md](ADMIN_SETUP.md).
 
 ```bash
-npm run build      # build de production dans build/
+npm run build      # build de production dans build/, puis une page HTML et une image de partage par projet (scripts/prerender.mjs)
 npm run preview    # sert ce build en local
 npm run seed       # copie le contenu de src/data/ dans la base
 ```
+
+Mesure d'audience : Vercel Web Analytics (sans cookie), à activer dans le projet Vercel. Événements suivis : `cv_download`, `contact_sent`, `email_copied`, `case_study_cta`.
 
 ## Organisation
 

@@ -90,6 +90,34 @@ export function useMagnetic() {
 }
 
 // ---------------------------------------------------------------------------
+// Cards light where the pointer is: --mx / --my follow it on [data-glow].
+// ---------------------------------------------------------------------------
+export function usePointerGlow() {
+    useEffect(() => {
+        if (prefersReducedMotion() || !finePointer()) return undefined;
+        let frame = 0;
+        let last = null;
+        const onMove = (e) => {
+            last = e;
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const el = last.target.closest && last.target.closest('[data-glow]');
+                if (!el) return;
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', `${(last.clientX - r.left).toFixed(0)}px`);
+                el.style.setProperty('--my', `${(last.clientY - r.top).toFixed(0)}px`);
+            });
+        };
+        document.addEventListener('pointermove', onMove, { passive: true });
+        return () => {
+            cancelAnimationFrame(frame);
+            document.removeEventListener('pointermove', onMove);
+        };
+    }, []);
+}
+
+// ---------------------------------------------------------------------------
 // Words that rise out of a mask, staggered, when the heading arrives.
 // The full sentence stays in aria-label; the split words are presentational.
 // ---------------------------------------------------------------------------
@@ -126,7 +154,7 @@ export function RevealText({ as: Tag = 'h2', text, className = '', delay = 0, ..
             {words.map((word, i) => (
                 <React.Fragment key={`${word}-${i}`}>
                     <span className="reveal__mask" aria-hidden="true">
-                        <span className="reveal__word" style={{ transitionDelay: `${delay + i * 55}ms` }}>
+                        <span className="reveal__word" style={{ transitionDelay: `${delay + i * 35}ms` }}>
                             {word}
                         </span>
                     </span>

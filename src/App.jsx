@@ -7,6 +7,8 @@ import './App.css'
 
 // The admin (with its template fonts and Material-UI) loads only when opened.
 const AdminPage = lazy(() => import('./pages/Admin/AdminPage'))
+// The printable résumé, on paper: no water, no motion.
+const CvPage = lazy(() => import('./pages/Cv/CvPage'))
 
 function App() {
 
@@ -26,6 +28,7 @@ function App() {
         <Suspense fallback={null}>
           <Switch>
             <Route path="/admin" component={AdminPage} />
+            <Route path="/cv" exact component={CvPage} />
             {/* Old addresses still shared in CVs and messages. */}
             <Redirect exact from="/projects" to="/projets" />
             <Redirect exact from="/stack" to="/parcours#competences" />

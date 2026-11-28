@@ -8,17 +8,23 @@ colors:
   wake: "#1fb8ff"
   lume: "#66f6ff"
   foam: "#eaf6ff"
+  ink: "#cfe0ec"
+  deep: "#0a1422"
+  datum: "#8c9bff"
   mist: "#93acc2"
   veil: "rgba(3, 6, 11, 0.58)"
   error: "#ff8f80"
-  dawn-abyss: "#ecf4fa"
-  dawn-trace: "#b4c7d6"
-  dawn-edge: "#6f879c"
-  dawn-wake: "#0068be"
+  dawn-abyss: "#f4f0e8"
+  dawn-trace: "#d9d1c2"
+  dawn-edge: "#8a8170"
+  dawn-wake: "#0062b0"
   dawn-lume: "#00519b"
-  dawn-foam: "#06121f"
-  dawn-mist: "#3f5568"
-  dawn-veil: "rgba(236, 244, 250, 0.8)"
+  dawn-foam: "#0b1a2a"
+  dawn-ink: "#1c2a38"
+  dawn-deep: "#ebe5d9"
+  dawn-datum: "#3a3fb0"
+  dawn-mist: "#4a5866"
+  dawn-veil: "rgba(244, 240, 232, 0.82)"
   dawn-error: "#b3261e"
 typography:
   page-title:
@@ -211,9 +217,9 @@ Une nuit presque noire tirée vers le bleu, deux cyans électriques réservés �
 Les mêmes rôles, inversés : abysse devient un ciel pâle (dawn-abyss), écume devient une encre marine (dawn-foam), sillage et lumière deviennent deux bleus d'encre (dawn-wake, dawn-lume), la brume s'assombrit (dawn-mist) pour garder le contraste AA. Le plancton passe en gris bleuté, densité 0,45, sans mélange additif. La marée de l'aube est une nappe de ciel pâle à lisière d'encre.
 
 ### Named Rules
-**The Emitted Light Rule.** La couleur lumineuse (lume, wake, et toute lueur) n'apparaît que sur ce qui est actif, en mouvement, allumé ou survolé. Un élément au repos est écume, brume ou trace. Seules exceptions : les preuves chiffrées (preuve livrée, « N projets », numéros d'étape), écrites en lume comme une lumière déjà allumée par le travail, et le sillage dessiné de la signature de projet.
+**The Emitted Light Rule.** La couleur lumineuse (lume, wake, et toute lueur) n'apparaît que sur ce qui est actif, en mouvement, allumé ou survolé. Un élément au repos est écume, brume ou trace. Seules exceptions : le dernier mot de l'accroche, allumé par le sillage d'arrivée et qui reste lume ; le sillage dessiné de la signature de projet. Les preuves chiffrées (« 138 tests », « N projets », numéros d'étape) ne sont plus en lume mais en datum (#8C9BFF la nuit, #3A3FB0 à l'aube) : de la donnée, pas de l'action.
 
-**The One Lamp Rule.** Le bouton CV est le seul élément à fond écume plein et le seul à briller en permanence (cta-glow), une fois par écran. Aucune autre surface ne reçoit un fond clair ni une lueur au repos.
+**The One Lamp Rule.** Le bouton CV est le seul élément à fond écume plein, une fois par écran. Il s'allume une fois à l'arrivée (cta-glow, 1,6 s) puis garde une lueur de repos réduite (cta-glow-rest), et retrouve sa pleine lueur au survol ou au focus. Aucune autre surface ne reçoit un fond clair ni une lueur au repos.
 
 **The Calm Water Rule.** Tout bloc de lecture porte une zone calme (data-calm) : le plancton qui passe derrière tombe à 12 % d'opacité (5 % s'il est excité), et le sillage s'interrompt (gerbe, cœur et tête), sur une marge de 24 px. Les bandes de lecture ajoutent un voile horizontal (transparent, voile à 12 %, voile à 88 %, transparent). Aucun texte ne se pose sur l'eau vive.
 
@@ -377,3 +383,21 @@ Une seule courbe pour tout ce qui arrive ou s'apaise : cubic-bezier(0.16, 1, 0.3
 - **Don't** laisser une animation retarder l'accès au nom, au rôle, aux projets ou au CV.
 - **Don't** amortir ou détourner le défilement, molette comprise.
 - **Don't** justifier la prose, étude de cas comprise.
+
+## Seconde passe (28/11/2026)
+
+Appliquée sur demande du propriétaire ; le détail des valeurs vit dans `src/components/Lagune/site/finish.css`.
+
+- **Cadre unique** : barre, héros, en-têtes, bandes et pied de page partagent le même bord gauche (cadre de 82rem plus la gouttière).
+- **Couleurs** : texte courant en ink (un cran sous l'écume des titres) ; surface des cartes en deep ; preuves chiffrées en datum ; la surface est plus claire en haut de page. L'aube devient chaude (papier #F4F0E8, encre bleue) et son plancton des grains d'encre plus rares et plus gros. Sélection, barre de défilement et anneau de focus (2px lume, bande d'eau de 2px) sont thémés.
+- **Typographie** : titres de page plafonnés à 6rem ; espaces fines insécables avant « : ; ! ? » et dans « », y compris pour le contenu de l'admin ; chiffres tabulaires partout où ils s'alignent ; liens soulignés (1px, décalage 0,3em, trace puis lume) au lieu de bordures.
+- **Barre** : nom complet ; trois liens dont Contact en bouton contour (edge) ; un seul bouton de langue ; le soulignement des liens est un sillage dessiné. Sous 720 px : nom, CV et menu seulement, langue et thème dans le menu.
+- **Accueil** : lien « Voir l'étude de cas … » sous les actions ; la bande de portes est remplacée par l'extrait du projet phare (titre, sous-titre, preuves, schéma) quand il a un schéma ; une bande de témoignages apparaît quand l'admin en contient (jamais inventés).
+- **Projets** : filtres en pastilles (domaines partagés par au moins deux projets, technologie venue de la stack) ; cartes sur fond deep, bordure qui s'allume sous le pointeur, étiquettes en trois intensités selon la famille ; les autres projets en liste dense (nom, domaine, preuve, technologies, flèche).
+- **Étude de cas** : sommaire dans la fiche de marge collante, partie lue en lume ; invitation « Un projet comparable ? » qui pré-remplit le message ; liens précédent/suivant avec un aperçu.
+- **Parcours** : poste actuel mis en avant au-dessus du registre ; chaque date s'allume quand la ligne de lumière l'atteint ; stack en deux colonnes à partir de 1100 px, « N projets » mène aux projets filtrés.
+- **Contact** : en-tête compact ; formulaire d'abord (nom et e-mail côte à côte), erreurs sous chaque champ, indicateur d'envoi, adresse de secours si le serveur ne répond pas, sillage à l'envoi ; adresse copiable ; la lampe CV passe dans la colonne des coordonnées.
+- **Pied de page** : statut, e-mail copiable et CV, puis la navigation, puis le dernier projet daté.
+- **Mobile** : barre d'action fixe (CV et Écrire) qui apparaît après le héros, masquée sur Contact.
+- **Mouvement** : View Transitions quand le navigateur les a (la page monte comme une marée, le titre glisse de la carte à l'étude de cas, l'aube s'ouvre en cercle depuis le bouton, la langue et le contenu arrivent en fondu), la marée CSS sinon ; magnétisme réservé au CV (0,15), parallaxe au portrait ; révélation des mots à 35 ms d'écart et 650 ms ; le plancton s'étire au défilement, converge vers le CV survolé, passe à 30 images par seconde hors du héros et à moitié moins de particules sur mobile ou en économie de données. Le focus va au titre après chaque changement de page.
+- **Hors du monde de la lagune** : `/cv`, le CV en page HTML sur papier, imprimable ; une page 404 avec les trois portes.

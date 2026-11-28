@@ -21,16 +21,19 @@ const THEMES = {
         core: [234, 246, 255],
         idleAlpha: 0.5,
         density: 1,
+        sizeScale: 1,
     },
+    // Dawn: grains of blue ink on warm paper, rarer and larger than night's plankton.
     dawn: {
-        clear: 'rgb(236, 244, 250)',
-        fade: 'rgba(236, 244, 250, 0.5)',
+        clear: 'rgb(244, 240, 232)',
+        fade: 'rgba(244, 240, 232, 0.5)',
         blend: 'source-over',
-        idle: [120, 150, 176],
-        lit: [0, 104, 190],
+        idle: [70, 92, 122],
+        lit: [0, 98, 176],
         core: [0, 81, 155],
-        idleAlpha: 0.22,
-        density: 0.45,
+        idleAlpha: 0.26,
+        density: 0.3,
+        sizeScale: 1.5,
     },
 };
 
@@ -97,6 +100,7 @@ export default function PlanktonField({ theme = 'night' }) {
         let spriteTheme = '';
 
         const pointer = { x: 0, y: 0, lastMove: -1e9 };
+        let attract = null;
         const wake = []; // { x, y, t, life }
         const ghost = { start: performance.now() + 300, duration: 3200, lastG: -1 };
 
@@ -151,7 +155,10 @@ export default function PlanktonField({ theme = 'night' }) {
             canvas.style.height = `${height}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             traceSeeds(performance.now());
-            const count = Math.round(Math.min(4200, Math.max(900, (width * height) / 520)));
+            // Phones, data saver or a small device: half the plankton, same water.
+            const conn = navigator.connection || {};
+            const light = width < 720 || conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+            const count = Math.round(Math.min(4200, Math.max(900, (width * height) / 520)) * (light ? 0.5 : 1));
             particles = Array.from({ length: count }, () => place({}));
             ctx.fillStyle = THEMES[themeRef.current].clear;
             ctx.fillRect(0, 0, width, height);
@@ -217,6 +224,7 @@ export default function PlanktonField({ theme = 'night' }) {
             if (wake.length > 900) wake.splice(0, wake.length - 900);
 
             scrollPush *= 0.9;
+            const stretch = 1 + Math.min(1.6, Math.abs(scrollPush) * 0.3);
 
             // Plankton drift with the current; recent wake points excite them.
             for (let i = 0; i < particles.length; i++) {
@@ -225,6 +233,17 @@ export default function PlanktonField({ theme = 'night' }) {
                 p.x += Math.cos(a) * p.speed * (1 + p.e * 1.5);
                 p.y += Math.sin(a) * p.speed * (1 + p.e * 1.5) + scrollPush * p.z;
 
+                // The CV under the pointer draws the nearby plankton to it.
+                if (attract) {
+                    const ax = attract.x - p.x;
+                    const ay = attract.y - p.y;
+                    const ad = ax * ax + ay * ay;
+                    if (ad < 57600) {
+                        p.x += ax * 0.014;
+                        p.y += ay * 0.014;
+                        p.e = Math.min(1, p.e + 0.03);
+                    }
+                }
                 for (let w = Math.max(0, wake.length - 24); w < wake.length; w += 2) {
                     const q = wake[w];
                     const dx = p.x - q.x;
@@ -255,9 +274,11 @@ export default function PlanktonField({ theme = 'night' }) {
                 if (alpha < 0.02) continue;
                 const lit = p.e > 0.25;
                 const sprite = lit ? sprites.lit : sprites.idle;
-                const size = lit ? 9 + p.e * 10 : 3 + p.z * 4;
+                const size = (lit ? 9 + p.e * 10 : 3 + p.z * 4) * th.sizeScale;
+                // A fast scroll stretches the plankton along the water's motion.
+                const tall = size * stretch;
                 ctx.globalAlpha = Math.min(1, alpha);
-                ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+                ctx.drawImage(sprite, p.x - size / 2, p.y - tall / 2, size, tall);
             }
             ctx.globalAlpha = 1;
 
@@ -347,14 +368,25 @@ export default function PlanktonField({ theme = 'night' }) {
             }
         };
 
+        // Past the hero the water is a backdrop: 30 frames a second are enough.
+        let odd = false;
         const loop = (now) => {
             if (!running) return;
-            frame(now, true);
+            odd = !odd;
+            const backdrop = window.scrollY > height * 1.2;
+            if (!backdrop || odd) frame(now, true);
             raf = requestAnimationFrame(loop);
         };
 
         const onMove = (e) => {
             const now = performance.now();
+            const target = e.target && e.target.closest ? e.target.closest('[data-attract]') : null;
+            if (target) {
+                const r = target.getBoundingClientRect();
+                attract = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            } else {
+                attract = null;
+            }
             const moved = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
             pointer.x = e.clientX;
             pointer.y = e.clientY;

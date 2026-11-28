@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FiArrowUpRight, FiDownload, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { FaEnvelope, FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 
 import { ThemeContext } from '../../../contexts/ThemeContext';
@@ -8,6 +8,8 @@ import { LanguageContext } from '../../../contexts/LanguageContext';
 import { externalUrl } from '../../../utils/externalUrl';
 import { formatPeriodLabel } from '../../../utils/formatPeriod';
 import { pick, projectFigures, displayUrl, period } from '../content';
+import { withTransition } from './transition';
+import { track } from './track';
 
 // Three doors only: what he built, where he comes from (with his stack),
 // how to reach him (with every channel).
@@ -17,17 +19,9 @@ export const NAV = [
     { to: '/contact', key: 'contact' },
 ];
 
-function initials(name) {
-    return String(name || '')
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((part, index, parts) => (index === parts.length - 1 ? part : `${part[0]}.`))
-        .join(' ');
-}
-
 export function TopBar({ copy, name, resumeUrl }) {
     const { themeMode, toggleThemeMode } = useContext(ThemeContext);
-    const { language, toggleLanguage } = useContext(LanguageContext);
+    const { toggleLanguage } = useContext(LanguageContext);
     const [open, setOpen] = useState(false);
     const barRef = useRef(null);
     const toggleRef = useRef(null);
@@ -62,40 +56,51 @@ export function TopBar({ copy, name, resumeUrl }) {
     }, [open]);
 
     const night = themeMode !== 'light';
-    const links = NAV.map((item) => (
-        <NavLink key={item.to} to={item.to} activeClassName="is-active" onClick={() => setOpen(false)}>
-            {copy.nav[item.key]}
-        </NavLink>
-    ));
+    const themeLabel = night ? copy.themeToDawn : copy.themeToNight;
+    // Dawn rises (or night falls) as a circle opening from the toggle itself.
+    const onTheme = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        withTransition('theme', toggleThemeMode, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    };
+    const onLanguage = () => withTransition('fade', toggleLanguage);
+
+    // Preferences: one button for the other language, one for the theme.
+    const prefs = (
+        <>
+            <button type="button" className="topbar__icon topbar__lang" lang={copy.langSwitch.lang} aria-label={copy.langSwitch.label} title={copy.langSwitch.label} onClick={onLanguage}>
+                {copy.langSwitch.short}
+            </button>
+            <button type="button" className="topbar__icon" onClick={onTheme} aria-label={themeLabel} title={themeLabel}>
+                {night ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+            </button>
+        </>
+    );
 
     return (
         <header className="topbar" ref={barRef}>
-            <Link className="topbar__name" to="/" data-magnetic="0.2">
-                {initials(name)}
+            <Link className="topbar__name" to="/">
+                {name}
             </Link>
             <nav className="topbar__links" aria-label={copy.menu}>
-                {links}
+                {NAV.map((item) => (
+                    <NavLink key={item.to} to={item.to} activeClassName="is-active" className={item.key === 'contact' ? 'topbar__contact' : undefined}>
+                        {copy.nav[item.key]}
+                    </NavLink>
+                ))}
             </nav>
             <div className="topbar__tools">
-                <div className="topbar__lang" role="group" aria-label={copy.langLabel}>
-                    <button type="button" aria-pressed={language === 'fr'} onClick={() => language !== 'fr' && toggleLanguage()} lang="fr">
-                        FR
-                    </button>
-                    <button type="button" aria-pressed={language === 'en'} onClick={() => language !== 'en' && toggleLanguage()} lang="en">
-                        EN
-                    </button>
-                </div>
-                <button
-                    type="button"
-                    className="topbar__icon"
-                    onClick={toggleThemeMode}
-                    aria-label={night ? copy.themeToDawn : copy.themeToNight}
-                    title={night ? copy.themeToDawn : copy.themeToNight}
-                >
-                    {night ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
-                </button>
+                <div className="topbar__prefs">{prefs}</div>
                 {resumeUrl && (
-                    <a className="topbar__cv" href={resumeUrl} target="_blank" rel="noreferrer" download aria-label={copy.cv} data-magnetic="0.25">
+                    <a
+                        className="topbar__cv"
+                        href={resumeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        download={copy.cvFile}
+                        aria-label={copy.cv}
+                        data-attract
+                        onClick={() => track('cv_download', { from: 'topbar' })}
+                    >
                         <FiDownload aria-hidden="true" />
                         <span>{copy.cvShort}</span>
                     </a>
@@ -116,9 +121,57 @@ export function TopBar({ copy, name, resumeUrl }) {
                 <NavLink exact to="/" activeClassName="is-active" onClick={() => setOpen(false)}>
                     {copy.nav.home}
                 </NavLink>
-                {links}
+                {NAV.map((item) => (
+                    <NavLink key={item.to} to={item.to} activeClassName="is-active" onClick={() => setOpen(false)}>
+                        {copy.nav[item.key]}
+                    </NavLink>
+                ))}
+                <div className="topbar__panel-prefs">{prefs}</div>
             </nav>
         </header>
+    );
+}
+
+// The address with a button that copies it: many recruiters write from
+// their own mail tool rather than follow a mailto link.
+export function CopyEmail({ email, copy, className = '' }) {
+    const [done, setDone] = useState(false);
+    useEffect(() => {
+        if (!done) return undefined;
+        const t = setTimeout(() => setDone(false), 2200);
+        return () => clearTimeout(t);
+    }, [done]);
+    if (!email) return null;
+    const onCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            setDone(true);
+            track('email_copied');
+        } catch (err) {
+            window.location.href = `mailto:${email}`;
+        }
+    };
+    return (
+        <span className={`copy-email ${className}`}>
+            <a href={`mailto:${email}`}>{email}</a>
+            <button type="button" className="copy-email__btn" onClick={onCopy} aria-label={copy.copyEmail} title={copy.copyEmail}>
+                {done ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+            </button>
+            <span className="copy-email__status" role="status" aria-live="polite">
+                {done ? copy.copied : ''}
+            </span>
+        </span>
+    );
+}
+
+// A proof that starts with a number puts the number forward: "138" then "tests".
+export function ProofText({ text }) {
+    const m = String(text || '').match(/^(\d[\d\s., ]*)(.*)$/);
+    if (!m) return text;
+    return (
+        <>
+            <strong className="proof__num">{m[1].trim()}</strong> {m[2].trim()}
+        </>
     );
 }
 
@@ -142,7 +195,7 @@ export function SocialIcons({ contact, label }) {
         <ul className="social-icons" aria-label={label}>
             {channels.map(({ key, label: name, href, Icon, external }) => (
                 <li key={key}>
-                    <a href={href} aria-label={name} title={name} data-magnetic="0.35" {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                    <a href={href} aria-label={name} title={name} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
                         <Icon aria-hidden="true" />
                     </a>
                 </li>
@@ -175,9 +228,26 @@ export function Wake() {
     );
 }
 
-export function SiteFooter({ copy, name, updated }) {
+// The footer is the last call: status, address, CV, then the way around.
+export function SiteFooter({ copy, lang, header, contact, updated, lastProject }) {
+    const status = pick(header.availabilityLabel, lang);
     return (
         <footer className="lagune-foot">
+            <div className="lagune-foot__call">
+                {status && (
+                    <p className={`hero__status lagune-foot__status${header.availabilityStatus === 'busy' ? ' is-busy' : ''}`}>
+                        <span className="hero__status-dot" aria-hidden="true" />
+                        {status}
+                    </p>
+                )}
+                <CopyEmail email={contact.email} copy={copy} className="lagune-foot__email" />
+                {header.resumeUrl && (
+                    <a className="ghost-link" href={header.resumeUrl} target="_blank" rel="noreferrer" download={copy.cvFile} onClick={() => track('cv_download', { from: 'footer' })}>
+                        <FiDownload aria-hidden="true" />
+                        {copy.cv}
+                    </a>
+                )}
+            </div>
             <nav className="lagune-foot__nav" aria-label={copy.menu}>
                 <Link to="/">{copy.nav.home}</Link>
                 {NAV.map((item) => (
@@ -187,18 +257,26 @@ export function SiteFooter({ copy, name, updated }) {
                 ))}
             </nav>
             <span>
-                © {new Date().getFullYear()} {name}
+                © {new Date().getFullYear()} {header.name}
             </span>
-            {updated && (
+            {lastProject ? (
                 <span>
-                    {copy.updated} <time dateTime={updated.iso}>{updated.label}</time>
+                    {copy.lastProject} <Link to={`/projets/${lastProject.slug}`}>{lastProject.name}</Link>
+                    {lastProject.label ? `, ${lastProject.label}` : ''}
                 </span>
+            ) : (
+                updated && (
+                    <span>
+                        {copy.updated} <time dateTime={updated.iso}>{updated.label}</time>
+                    </span>
+                )
             )}
         </footer>
     );
 }
 
-// Line of light down the career column, filled as the section scrolls past.
+// Line of light down the career column, filled as the section scrolls past;
+// each row lights when the line reaches it.
 export function CareerLine({ children }) {
     const ref = useRef(null);
     useEffect(() => {
@@ -207,9 +285,13 @@ export function CareerLine({ children }) {
         let frame = 0;
         const update = () => {
             frame = 0;
+            const reach = window.innerHeight * 0.75;
             const rect = el.getBoundingClientRect();
-            const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.75 - rect.top) / Math.max(1, rect.height)));
+            const rows = Array.from(el.querySelectorAll('tbody tr'));
+            const tops = rows.map((row) => row.getBoundingClientRect().top);
+            const progress = Math.min(1, Math.max(0, (reach - rect.top) / Math.max(1, rect.height)));
             el.style.setProperty('--fill', progress.toFixed(3));
+            rows.forEach((row, i) => row.classList.toggle('is-reached', tops[i] < reach));
         };
         const onScroll = () => {
             if (!frame) frame = requestAnimationFrame(update);
@@ -231,8 +313,18 @@ export function CareerLine({ children }) {
 }
 
 export function CareerLedgers({ experiences, education, copy, lang }) {
+    const current = experiences.find((item) => item.endYear === 'Present');
     return (
         <CareerLine>
+            {current && (
+                <div className="career-now">
+                    <span className="now">{copy.now}</span>
+                    <p className="career-now__role">{pick(current.jobtitle, lang)}</p>
+                    <p className="career-now__org">
+                        {current.company} · {copy.since} {formatPeriodLabel(current.startYear, lang)}
+                    </p>
+                </div>
+            )}
             {experiences.length > 0 && (
                 <>
                     <h2 className="band__sub">{copy.experience}</h2>
@@ -305,6 +397,37 @@ export function CareerLedgers({ experiences, education, copy, lang }) {
     );
 }
 
+// Steps of a case study, typed in the admin as one step per line.
+export function flowSteps(project, lang) {
+    return pick(project.flow, lang)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+}
+
+// The animated schema of a case study: numbered steps along a current.
+export function FlowSchema({ project, copy, lang }) {
+    const flow = flowSteps(project, lang);
+    if (flow.length < 2) return null;
+    const id = `flow-${project.slug || project.id}`;
+    return (
+        <section className="flow" aria-labelledby={id} data-calm>
+            <h2 className="flow__title" id={id}>
+                {pick(project.flowTitle, lang) || copy.project.flow}
+            </h2>
+            <ol className="flow__steps" data-ignite>
+                {flow.map((step, index) => (
+                    <li className="flow__step" key={index} style={{ '--i': index }}>
+                        <span className="flow__node" aria-hidden="true" />
+                        <span className="flow__num">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="flow__text">{step}</span>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    );
+}
+
 const DETAIL_KEYS = ['problem', 'architecture', 'solution', 'difficulties', 'result'];
 
 export function projectLinks(project, copy) {
@@ -326,7 +449,11 @@ export function ProjectProof({ project, copy, lang }) {
             {(status || proof) && (
                 <p className="project__evidence">
                     {status && <span className={project.status === 'delivered' ? 'is-delivered' : undefined}>{status}</span>}
-                    {proof && <span>{proof}</span>}
+                    {proof && (
+                        <span className="proof">
+                            <ProofText text={proof} />
+                        </span>
+                    )}
                 </p>
             )}
             {links.length > 0 && (
@@ -344,13 +471,8 @@ export function ProjectProof({ project, copy, lang }) {
 }
 
 // The case study: story with margin notes (the project sheet), then figures.
-export function ProjectBody({ project, copy, lang }) {
+export function ProjectBody({ project, copy, lang, aside = null }) {
     const figures = projectFigures(project);
-    // The flow is typed in the admin as one step per line.
-    const flow = pick(project.flow, lang)
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean);
     const details = DETAIL_KEYS.map((key) => ({ key, text: pick(project[key], lang) })).filter((part) => part.text);
     const tags = Array.isArray(project.tags) ? project.tags : [];
 
@@ -363,7 +485,7 @@ export function ProjectBody({ project, copy, lang }) {
                     {details.length > 0 && (
                         <div className="project__details">
                             {details.map((part) => (
-                                <section key={part.key} className="detail">
+                                <section key={part.key} className="detail" id={`etude-${part.key}`}>
                                     <h2>{copy.project[part.key]}</h2>
                                     <p>{part.text}</p>
                                 </section>
@@ -372,7 +494,7 @@ export function ProjectBody({ project, copy, lang }) {
                     )}
                 </div>
 
-                {(pick(project.domain, lang) || tags.length > 0) && (
+                {(pick(project.domain, lang) || tags.length > 0 || aside) && (
                 <aside className="project__notes" aria-label={copy.project.facts} data-calm>
                     <dl>
                         {pick(project.domain, lang) && (
@@ -388,31 +510,17 @@ export function ProjectBody({ project, copy, lang }) {
                             </>
                         )}
                     </dl>
+                    {aside}
                 </aside>
                 )}
             </div>
 
-            {flow.length > 1 && (
-                <section className="flow" aria-labelledby={`flow-${project.slug || project.id}`} data-calm>
-                    <h2 className="flow__title" id={`flow-${project.slug || project.id}`}>
-                        {pick(project.flowTitle, lang) || copy.project.flow}
-                    </h2>
-                    <ol className="flow__steps" data-ignite>
-                        {flow.map((step, index) => (
-                            <li className="flow__step" key={index} style={{ '--i': index }}>
-                                <span className="flow__node" aria-hidden="true" />
-                                <span className="flow__num">{String(index + 1).padStart(2, '0')}</span>
-                                <span className="flow__text">{step}</span>
-                            </li>
-                        ))}
-                    </ol>
-                </section>
-            )}
+            <FlowSchema project={project} copy={copy} lang={lang} />
 
             {figures.length > 0 && (
                 <div className="project__figures">
                     {figures.map((figure, index) => (
-                        <figure className="figure" key={`${figure.url}-${index}`} data-speed="-0.04">
+                        <figure className="figure" key={`${figure.url}-${index}`}>
                             <img src={figure.url} alt={pick(figure.caption, lang) || project.projectName} loading="lazy" />
                             {pick(figure.caption, lang) && <figcaption>{pick(figure.caption, lang)}</figcaption>}
                         </figure>
