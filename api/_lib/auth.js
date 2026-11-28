@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { passwordVersion } = require('./password');
+const { passwordVersion, getSessionSecret } = require('./password');
 
 const COOKIE_NAME = 'admin_session';
 const SESSION_MAX_AGE = 60 * 60 * 8; // 8 hours
@@ -32,17 +32,9 @@ function parseCookies(header) {
     return result;
 }
 
-function getSecret() {
-    const secret = process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD;
-    if (!secret) {
-        throw new Error('SESSION_SECRET (or ADMIN_PASSWORD) env var is not set.');
-    }
-    return secret;
-}
-
 async function createSessionCookie() {
     const pv = await passwordVersion();
-    const token = jwt.sign({ role: 'admin', pv }, getSecret(), { expiresIn: SESSION_MAX_AGE });
+    const token = jwt.sign({ role: 'admin', pv }, await getSessionSecret(), { algorithm: 'HS256', expiresIn: SESSION_MAX_AGE });
     return serializeCookie(COOKIE_NAME, token, { maxAge: SESSION_MAX_AGE });
 }
 
@@ -55,7 +47,7 @@ async function isAuthenticated(req) {
     const token = cookies[COOKIE_NAME];
     if (!token) return false;
     try {
-        const payload = jwt.verify(token, getSecret());
+        const payload = jwt.verify(token, await getSessionSecret(), { algorithms: ['HS256'] });
         // A token issued before the last password change is no longer valid.
         return payload.pv === (await passwordVersion());
     } catch (err) {

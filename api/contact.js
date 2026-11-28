@@ -1,4 +1,10 @@
 const nodemailer = require('nodemailer');
+const { hit, tooMany } = require('./_lib/rateLimit');
+
+// 5 messages per address per hour keeps the Gmail account from becoming a relay.
+const MAX_MESSAGES = 5;
+const WINDOW_SEC = 60 * 60;
+const LIMITS = { name: 120, email: 254, phone: 40, message: 5000 };
 
 function escapeHtml(str) {
     return String(str)
@@ -22,7 +28,12 @@ module.exports = async (req, res) => {
         return;
     }
 
-    const { name, email, phone, message } = req.body || {};
+    const { name, email, phone, message, website } = req.body || {};
+    // Honeypot: only bots fill the hidden field. Answer as if sent.
+    if (website) {
+        res.status(200).json({ ok: true });
+        return;
+    }
     const senderName = typeof name === 'string' ? name.trim() : '';
     const senderEmail = typeof email === 'string' ? email.trim() : '';
     const senderPhone = typeof phone === 'string' ? phone.trim() : '';
@@ -34,6 +45,27 @@ module.exports = async (req, res) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
         res.status(400).json({ error: 'Email invalide.' });
         return;
+    }
+    if (
+        senderName.length > LIMITS.name ||
+        senderEmail.length > LIMITS.email ||
+        senderPhone.length > LIMITS.phone ||
+        senderMessage.length > LIMITS.message
+    ) {
+        res.status(400).json({ error: 'Message trop long.' });
+        return;
+    }
+
+    // Counted only once the message is valid, so typos don't use up the quota.
+    // If the counter itself is unreachable, the message still goes through.
+    try {
+        const sent = await hit(req, 'contact', MAX_MESSAGES, WINDOW_SEC);
+        if (sent.limited) {
+            tooMany(res, sent.retryAfter, 'Trop de messages envoyés. Réessayez plus tard.');
+            return;
+        }
+    } catch (err) {
+        // fail open
     }
 
     try {

@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
             const data = await getSection(section);
             res.status(200).json({ data });
         } catch (err) {
-            res.status(500).json({ error: err.message || 'Erreur serveur.' });
+            res.status(500).json({ error: 'Erreur serveur.' });
         }
         return;
     }
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
             await setSection(section, data);
             res.status(200).json({ ok: true });
         } catch (err) {
-            res.status(500).json({ error: err.message || 'Erreur serveur.' });
+            res.status(500).json({ error: 'Erreur serveur.' });
         }
         return;
     }

@@ -8,15 +8,47 @@ const SETTING_KEY = 'admin_password_hash';
 const MIN_LENGTH = 8;
 const SCRYPT_KEYLEN = 64;
 
-async function ensureSettingsTable() {
+const SESSION_SECRET_KEY = 'session_secret';
+
+// Once per warm instance, not on every request.
+let settingsReady = null;
+function ensureSettingsTable() {
+    if (!settingsReady) {
+        const sql = getSql();
+        settingsReady = sql`
+            CREATE TABLE IF NOT EXISTS admin_settings (
+                setting_key TEXT PRIMARY KEY,
+                value TEXT NOT NULL,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+            )
+        `.catch((err) => {
+            settingsReady = null;
+            throw err;
+        });
+    }
+    return settingsReady;
+}
+
+// Key that signs admin sessions. SESSION_SECRET wins when it is set; else a
+// random key is created once and kept in the database. It is never derived
+// from the password: a leaked token must not let anyone guess the password
+// offline, and changing the password must not depend on it.
+let sessionSecret = null;
+async function getSessionSecret() {
+    const fromEnv = process.env.SESSION_SECRET;
+    if (fromEnv && fromEnv.length >= 32) return fromEnv;
+    if (sessionSecret) return sessionSecret;
+    await ensureSettingsTable();
     const sql = getSql();
+    const fresh = crypto.randomBytes(48).toString('hex');
     await sql`
-        CREATE TABLE IF NOT EXISTS admin_settings (
-            setting_key TEXT PRIMARY KEY,
-            value TEXT NOT NULL,
-            updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        )
+        INSERT INTO admin_settings (setting_key, value)
+        VALUES (${SESSION_SECRET_KEY}, ${fresh})
+        ON CONFLICT (setting_key) DO NOTHING
     `;
+    const rows = await sql`SELECT value FROM admin_settings WHERE setting_key = ${SESSION_SECRET_KEY}`;
+    sessionSecret = rows[0].value;
+    return sessionSecret;
 }
 
 function scrypt(password, salt) {
@@ -84,4 +116,4 @@ async function passwordVersion() {
     return crypto.createHash('sha256').update(source).digest('hex').slice(0, 16);
 }
 
-module.exports = { MIN_LENGTH, verifyAdminPassword, setAdminPassword, passwordVersion };
+module.exports = { MIN_LENGTH, verifyAdminPassword, setAdminPassword, passwordVersion, getSessionSecret };
