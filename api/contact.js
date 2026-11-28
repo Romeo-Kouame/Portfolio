@@ -5,6 +5,11 @@ const { hit, tooMany } = require('./_lib/rateLimit');
 const MAX_MESSAGES = 5;
 const WINDOW_SEC = 60 * 60;
 const LIMITS = { name: 120, email: 254, phone: 40, message: 5000 };
+const SITE_URL = 'https://romeo-kouame.vercel.app';
+
+// The site's Swiss palette, written out for email clients (no CSS variables there).
+const C = { paper: '#f2f2f0', white: '#ffffff', ink: '#0a0a0a', soft: '#5a5a5a', rule: '#d6d6d2', red: '#e30613' };
+const FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
 
 function escapeHtml(str) {
     return String(str)
@@ -13,6 +18,131 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+}
+
+function receivedAt() {
+    try {
+        return new Date().toLocaleString('fr-FR', {
+            timeZone: 'Africa/Abidjan',
+            dateStyle: 'full',
+            timeStyle: 'short',
+        });
+    } catch (err) {
+        return new Date().toISOString();
+    }
+}
+
+// One labelled row of the details table, separated by a hairline like the site's grid.
+function row(label, valueHtml) {
+    return `<tr>
+              <td style="padding:14px 0;border-top:1px solid ${C.rule};width:96px;vertical-align:top;font-family:${FONT};font-size:12px;line-height:1.5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${C.soft};">${label}</td>
+              <td style="padding:14px 0;border-top:1px solid ${C.rule};vertical-align:top;font-family:${FONT};font-size:16px;line-height:1.5;color:${C.ink};word-break:break-word;">${valueHtml}</td>
+            </tr>`;
+}
+
+function button(href, label, primary) {
+    const bg = primary ? C.red : C.white;
+    const fg = primary ? C.white : C.ink;
+    const border = primary ? C.red : C.ink;
+    return `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 22px;background:${bg};border:2px solid ${border};color:${fg};font-family:${FONT};font-size:15px;line-height:1;font-weight:700;text-decoration:none;">${label}</a>`;
+}
+
+function buildEmail({ name, email, phone, message }) {
+    const firstName = name.split(/\s+/)[0];
+    const safeName = escapeHtml(name);
+    const safeFirst = escapeHtml(firstName);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(phone);
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br>');
+    const date = receivedAt();
+    const replyHref = escapeHtml(
+        `mailto:${email}?subject=${encodeURIComponent('Re : votre message sur mon portfolio')}`
+    );
+    const digits = phone.replace(/[^\d+]/g, '');
+    const waDigits = digits.replace(/^\+/, '').replace(/^00/, '');
+
+    const rows = [
+        row('Nom', safeName),
+        row('E-mail', `<a href="mailto:${safeEmail}" style="color:${C.ink};text-decoration:underline;">${safeEmail}</a>`),
+        phone ? row('Téléphone', `<a href="tel:${escapeHtml(digits)}" style="color:${C.ink};text-decoration:underline;">${safePhone}</a>`) : '',
+        row('Reçu le', escapeHtml(date)),
+    ].join('');
+
+    const buttons = [
+        button(replyHref, `Répondre à ${safeFirst}`, true),
+        phone && waDigits.length >= 8 ? button(escapeHtml(`https://wa.me/${waDigits}`), 'WhatsApp', false) : '',
+        phone ? button(`tel:${escapeHtml(digits)}`, 'Appeler', false) : '',
+    ].join('');
+
+    const html = `<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light only">
+    <title>Nouveau message de ${safeName}</title>
+  </head>
+  <body style="margin:0;padding:0;background:${C.paper};">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${safeName} vous a écrit depuis votre portfolio : ${escapeHtml(message.slice(0, 120))}</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.paper};">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:${C.white};border:2px solid ${C.ink};">
+            <tr><td style="height:8px;line-height:8px;font-size:0;background:${C.red};">&nbsp;</td></tr>
+            <tr>
+              <td style="padding:28px 32px 8px;">
+                <p style="margin:0 0 14px;font-family:${FONT};font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${C.soft};">Portfolio — formulaire de contact</p>
+                <h1 style="margin:0;font-family:${FONT};font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:${C.ink};">Nouveau message<br>de ${safeName}</h1>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:22px 32px 6px;">
+                <div style="font-family:${FONT};font-size:17px;line-height:1.65;color:${C.ink};overflow-wrap:anywhere;">${safeMessage}</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:22px 32px 6px;">
+                ${buttons}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:14px 32px 28px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-bottom:1px solid ${C.rule};">
+                  ${rows}
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px;background:${C.ink};font-family:${FONT};font-size:12px;line-height:1.5;color:#bdbdb8;">
+                Répondre à cet e-mail écrit directement à ${safeFirst}.
+                · <a href="${SITE_URL}" style="color:${C.white};text-decoration:underline;">romeo-kouame.vercel.app</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
+    const text = [
+        `NOUVEAU MESSAGE DE ${name.toUpperCase()}`,
+        'Portfolio — formulaire de contact',
+        '',
+        message,
+        '',
+        '————————————————',
+        `Nom : ${name}`,
+        `E-mail : ${email}`,
+        phone ? `Téléphone : ${phone}` : null,
+        `Reçu le : ${date}`,
+        '',
+        `Répondez à cet e-mail pour écrire directement à ${firstName}.`,
+    ]
+        .filter((line) => line !== null)
+        .join('\n');
+
+    return { html, text };
 }
 
 module.exports = async (req, res) => {
@@ -75,77 +205,23 @@ module.exports = async (req, res) => {
         });
 
         const recipient = process.env.CONTACT_EMAIL || gmailUser;
-        const safeName = escapeHtml(senderName);
-        const safeEmail = escapeHtml(senderEmail);
-        const safePhone = escapeHtml(senderPhone);
-        const safeMessage = escapeHtml(senderMessage).replace(/\r?\n/g, '<br>');
         const subjectName = senderName.replace(/[\r\n]+/g, ' ').trim();
-        const phoneRow = senderPhone
-            ? `<tr>
-                <td style="padding:12px 16px;color:#64748b;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:top;">Téléphone</td>
-                <td style="padding:12px 16px;color:#172033;font-size:14px;line-height:1.5;">${safePhone}</td>
-              </tr>`
-            : '';
+        const { html, text } = buildEmail({
+            name: subjectName,
+            email: senderEmail,
+            phone: senderPhone,
+            message: senderMessage,
+        });
 
         await transporter.sendMail({
             from: { name: 'Portfolio de Roméo Kouamé', address: gmailUser },
             to: recipient,
-            replyTo: senderEmail,
-            subject: `Nouveau message portfolio — ${subjectName}`,
-            text: [
-                'NOUVEAU MESSAGE — PORTFOLIO DE ROMÉO KOUAMÉ',
-                '',
-                `Nom : ${senderName}`,
-                `Email : ${senderEmail}`,
-                senderPhone ? `Téléphone : ${senderPhone}` : null,
-                '',
-                'MESSAGE',
-                senderMessage,
-                '',
-                'Répondez directement à cet email pour contacter la personne.',
-            ].filter((line) => line !== null).join('\n'),
-            html: `
-                <!doctype html>
-                <html lang="fr">
-                  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-                  <body style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#172033;">
-                    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Nouveau message de ${safeName} via le formulaire de contact.</div>
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
-                      <tr>
-                        <td style="padding:28px 32px;background:#0b1728;border-bottom:4px solid #07809b;">
-                          <p style="margin:0 0 8px;color:#67d4e7;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">Portfolio · Nouveau contact</p>
-                          <h1 style="margin:0;color:#ffffff;font-size:23px;line-height:1.3;font-weight:700;">Vous avez reçu un message</h1>
-                          <p style="margin:8px 0 0;color:#cbd5e1;font-size:14px;line-height:1.5;">Envoyé par ${safeName} depuis le formulaire du portfolio.</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:26px 32px 12px;">
-                          <h2 style="margin:0 0 12px;color:#64748b;font-size:12px;letter-spacing:.08em;text-transform:uppercase;">Coordonnées</h2>
-                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e2e8f0;border-radius:10px;border-collapse:separate;">
-                            <tr>
-                              <td style="width:110px;padding:12px 16px;color:#64748b;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:top;">Nom</td>
-                              <td style="padding:12px 16px;color:#172033;font-size:14px;line-height:1.5;">${safeName}</td>
-                            </tr>
-                            <tr style="background:#f8fafc;">
-                              <td style="padding:12px 16px;color:#64748b;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:top;">Email</td>
-                              <td style="padding:12px 16px;font-size:14px;line-height:1.5;word-break:break-word;"><a href="mailto:${safeEmail}" style="color:#087e9b;text-decoration:none;">${safeEmail}</a></td>
-                            </tr>
-                            ${phoneRow}
-                          </table>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:16px 32px 30px;">
-                          <h2 style="margin:0 0 12px;color:#64748b;font-size:12px;letter-spacing:.08em;text-transform:uppercase;">Message</h2>
-                          <div style="padding:18px 20px;border-left:3px solid #07809b;border-radius:0 10px 10px 0;background:#f8fafc;color:#263449;font-size:15px;line-height:1.7;overflow-wrap:anywhere;">${safeMessage}</div>
-                          <p style="margin:20px 0 0;font-size:13px;line-height:1.6;color:#64748b;">Vous pouvez répondre directement à cet email pour contacter ${safeName}.</p>
-                        </td>
-                      </tr>
-                    </table>
-                    <p style="margin:16px auto 0;max-width:640px;text-align:center;color:#94a3b8;font-size:11px;line-height:1.5;">Notification automatique du formulaire de contact de votre portfolio.</p>
-                  </body>
-                </html>
-            `,
+            replyTo: { name: subjectName, address: senderEmail },
+            subject: `Nouveau message de ${subjectName}`,
+            // UTF-8 (nodemailer's charset) sent as base64: accents survive every mail client.
+            textEncoding: 'base64',
+            text,
+            html,
         });
 
         res.status(200).json({ ok: true });
