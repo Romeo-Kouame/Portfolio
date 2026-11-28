@@ -27,3 +27,9 @@ yarn-error.log*
 
 # Impeccable catalog references downloaded during design (not ours to ship)
 /.impeccable/reference/
+
+# Vercel CLI link (local only)
+/.vercel
+
+.vercel
+.env*
