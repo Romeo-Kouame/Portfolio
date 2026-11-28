@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCode, FiEdit3 } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
-import { FlowSchema, ProjectFacts, ProjectStory, flowSteps, posterDate } from '../../components/Site/parts';
+import { FlowSchema, KeepWords, ProjectFacts, ProjectStory, flowSteps, posterDate } from '../../components/Site/parts';
 import { externalUrl } from '../../utils/externalUrl';
 import { shortName } from '../../components/Site/useSiteContent';
 import { track } from '../../components/Site/track';
@@ -66,7 +66,9 @@ function Neighbour({ project, label, next }) {
                 {label}
                 {next && <FiArrowRight aria-hidden="true" />}
             </span>
-            <span className="neighbour__name">{shortName(project)}</span>
+            <span className="neighbour__name">
+                <KeepWords text={shortName(project)} />
+            </span>
             <Mark project={project} className="neighbour__mark" />
         </Link>
     );
@@ -123,7 +125,7 @@ export default function ProjectDetail() {
                         </p>
                         <h1 className="page-title case-head__title" id="project-title" style={{ viewTransitionName: `project-${project.slug}` }}>
                             {project.logoUrl && <img className="case-head__logo" src={project.logoUrl} alt="" width="72" height="72" />}
-                            {shortName(project)}
+                            <KeepWords text={shortName(project)} />
                         </h1>
                         {subtitle && <p className="case-head__sub">{subtitle}</p>}
                         {(project.demo || project.code) && (

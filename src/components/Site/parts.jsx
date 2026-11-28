@@ -185,6 +185,19 @@ export function CopyEmail({ email, copy, className = '' }) {
     );
 }
 
+// A name whose words never split at a hyphen: "Multi-tenant" stays whole,
+// lines break only between words.
+export function KeepWords({ text }) {
+    return String(text || '')
+        .split(' ')
+        .map((word, i) => (
+            <React.Fragment key={i}>
+                {i > 0 && ' '}
+                <span className="nowrap">{word}</span>
+            </React.Fragment>
+        ));
+}
+
 // A proof that starts with a number puts the number forward: "138" then "tests".
 export function ProofText({ text }) {
     const m = String(text || '').match(/^(\d[\d\s., ]*)(.*)$/);

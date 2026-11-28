@@ -5,7 +5,7 @@ import { FiArrowRight, FiX } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { shortName } from '../../components/Site/useSiteContent';
-import { ProofText, posterDate } from '../../components/Site/parts';
+import { KeepWords, ProofText, posterDate } from '../../components/Site/parts';
 import { usesSkill } from '../../components/Site/tech';
 import Mark from '../../components/Site/Mark';
 import { pick, projectFigures } from '../../components/Site/content';
@@ -43,7 +43,7 @@ function Poster({ project, copy, lang, lead }) {
             <FiArrowRight className="poster__corner" aria-hidden="true" />
             <h3 className="poster__title" style={{ viewTransitionName: `project-${project.slug}` }}>
                 {project.logoUrl && <img className="poster__logo" src={project.logoUrl} alt="" width="48" height="48" />}
-                {shortName(project)}
+                <KeepWords text={shortName(project)} />
             </h3>
             {figure ? <img className="poster__shot" src={figure.url} alt="" loading="lazy" /> : <Mark project={project} className="poster__mark" />}
             <p className="poster__sub">{pick(project.domain, lang)}</p>
@@ -64,7 +64,7 @@ function Row({ project, copy, lang }) {
     return (
         <Link className="register__row" to={`/projets/${project.slug}`}>
             <span className="register__name" style={{ viewTransitionName: `project-${project.slug}` }}>
-                {shortName(project)}
+                <KeepWords text={shortName(project)} />
             </span>
             <span className="register__domain">{pick(project.domain, lang)}</span>
             <span className="register__stack">{tags.join(' · ')}</span>

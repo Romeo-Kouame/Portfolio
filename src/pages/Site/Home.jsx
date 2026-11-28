@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight, FiArrowUpRight, FiDownload, FiEdit3 } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
-import { ProofText, posterDate } from '../../components/Site/parts';
+import { KeepWords, ProofText, posterDate } from '../../components/Site/parts';
 import Mark from '../../components/Site/Mark';
 import { shortName } from '../../components/Site/useSiteContent';
 import { track } from '../../components/Site/track';
@@ -100,7 +100,7 @@ export default function Home() {
                         )}
                         <h2 className="poster__title" id="lead-title">
                             {lead.logoUrl && <img className="poster__logo" src={lead.logoUrl} alt="" width="48" height="48" />}
-                            {shortName(lead)}
+                            <KeepWords text={shortName(lead)} />
                         </h2>
                         {subtitleOf(lead) && <p className="poster__sub">{subtitleOf(lead)}</p>}
                         <Mark project={lead} className="poster__mark" />
@@ -137,15 +137,7 @@ export default function Home() {
                                     <Link className="series__item" to={`/projets/${project.slug}`}>
                                         <span className="series__text">
                                             <span className="series__name">
-                                                {/* each word unbreakable: "Multi-tenant" never splits at its hyphen */}
-                                                {shortName(project)
-                                                    .split(' ')
-                                                    .map((word, i) => (
-                                                        <React.Fragment key={i}>
-                                                            {i > 0 && ' '}
-                                                            <span className="nowrap">{word}</span>
-                                                        </React.Fragment>
-                                                    ))}
+                                                <KeepWords text={shortName(project)} />
                                                 <FiArrowRight className="series__arrow" aria-hidden="true" />
                                             </span>
                                             <span className="series__domain">{pick(project.domain, lang)}</span>
