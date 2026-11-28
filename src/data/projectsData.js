@@ -1,3 +1,6 @@
+// AUKAZ logo: the site's own icon, from https://aukaz.ci/favicon-512.png
+import aukazLogo from '../assets/projects/aukaz-logo.png'
+
 export const projectsData = [
     {
         id: 10,
@@ -22,7 +25,7 @@ export const projectsData = [
         },
         tags: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'OpenAPI', 'GitHub Actions'],
         code: '',
-        demo: '',
+        demo: 'https://esatic-polo.vercel.app/',
         imageUrl: '',
         problem: {
             fr: 'Le mobile money est le moyen de paiement des étudiants, mais il n\'existe pas d\'intégration simple et fiable pour un petit projet. Il fallait vendre en ligne sans compte client, tout en évitant les faux paiements et les commandes traitées deux fois.',
@@ -58,6 +61,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
+        logoUrl: aukazLogo,
         imageUrl: ''
     },
     {

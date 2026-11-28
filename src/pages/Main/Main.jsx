@@ -58,6 +58,15 @@ function usePageChange() {
     return shown
 }
 
+// The name of the current page, shown in the mobile bar.
+function pageLabel(pathname, copy) {
+    if (pathname === '/') return ''
+    if (pathname.startsWith('/projets')) return copy.nav.projects
+    if (pathname.startsWith('/parcours')) return copy.nav.career
+    if (pathname.startsWith('/contact')) return copy.nav.contact
+    return ''
+}
+
 // The project with the most recent date typed in the admin, if any.
 function latestProject(projects, lang) {
     const dated = projects.filter((p) => /^\d{4}-\d{2}/.test(String(p.date || '')))
@@ -116,7 +125,7 @@ function Main() {
                 <a className="skip" href="#contenu">
                     {copy.skip}
                 </a>
-                <Rail copy={copy} header={content.header} lang={lang} />
+                <Rail copy={copy} header={content.header} lang={lang} pageLabel={pageLabel(shown.pathname, copy)} />
                 <div className="site__main">
                     <main id="contenu" key={shown.pathname} className="page">
                         <Switch location={shown}>

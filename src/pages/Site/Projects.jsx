@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useHistory, useLocation } from 'react-router-dom';
-import { FiArrowRight, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiX } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { shortName } from '../../components/Site/useSiteContent';
@@ -39,7 +39,10 @@ function Poster({ project, copy, lang, lead }) {
                     {project.status && <span>{copy.statuses[project.status]}</span>}
                 </p>
             )}
+            {/* The whole card is the link: the corner arrow says so before the hover does. */}
+            <FiArrowUpRight className="poster__corner" aria-hidden="true" />
             <h3 className="poster__title" style={{ viewTransitionName: `project-${project.slug}` }}>
+                {project.logoUrl && <img className="poster__logo" src={project.logoUrl} alt="" width="48" height="48" />}
                 {shortName(project)}
             </h3>
             {figure ? <img className="poster__shot" src={figure.url} alt="" loading="lazy" /> : <Mark project={project} className="poster__mark" />}
@@ -142,9 +145,30 @@ export default function Projects() {
 
             {featured.length > 0 && (
                 <section className="block" aria-labelledby="featured-title">
-                    <h2 className="section-title" id="featured-title">
-                        {copy.featuredProjects}
-                    </h2>
+                    <div className="wall-head">
+                        <h2 className="section-title" id="featured-title">
+                            {copy.featuredProjects}
+                        </h2>
+                        {/* The geometry of a poster is data: here is how to read it. */}
+                        <dl className="legend" aria-label={copy.legend.label}>
+                            <div>
+                                <dt className="legend__swatch legend__swatch--red" aria-hidden="true" />
+                                <dd>{copy.legend.delivered}</dd>
+                            </div>
+                            <div>
+                                <dt className="legend__swatch legend__swatch--stripes" aria-hidden="true" />
+                                <dd>{copy.legend.progress}</dd>
+                            </div>
+                            <div>
+                                <dt className="legend__swatch legend__swatch--screen" aria-hidden="true" />
+                                <dd>{copy.legend.open}</dd>
+                            </div>
+                            <div>
+                                <dt className="legend__swatch legend__swatch--bars" aria-hidden="true" />
+                                <dd>{copy.legend.bars}</dd>
+                            </div>
+                        </dl>
+                    </div>
                     <ul className="wall">
                         {/* The lead poster takes the wall's large cell; the others stand beside it, smaller. */}
                         {featured.map((project, index) => (

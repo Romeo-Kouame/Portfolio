@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { usesSkill } from '../../components/Site/tech';
@@ -11,7 +12,7 @@ const ORDER = ['backend', 'frontend', 'database', 'devops', 'design'];
 const BUCKET = { other: 'design' };
 
 // The number of projects as a row of bars: the count is read, not decorated.
-function Count({ n, label, to }) {
+function Count({ n, text, label, to }) {
     return (
         <Link className="count" to={to} aria-label={label}>
             <span className="count__bars" aria-hidden="true">
@@ -19,7 +20,8 @@ function Count({ n, label, to }) {
                     <span key={i} />
                 ))}
             </span>
-            <span className="count__n">{n}</span>
+            <span className="count__n">{text}</span>
+            <FiArrowRight className="count__arrow" aria-hidden="true" />
         </Link>
     );
 }
@@ -70,7 +72,7 @@ export default function StackSection() {
                                     <li className="tech" key={skill.id || skill.name}>
                                         <span className="tech__name">{skill.name}</span>
                                         {pick(skill.description, lang) && <span className="tech__desc">{pick(skill.description, lang)}</span>}
-                                        {used > 0 && <Count n={used} label={copy.usedInLink(used, skill.name)} to={`/projets?tech=${encodeURIComponent(skill.name)}`} />}
+                                        {used > 0 && <Count n={used} text={copy.usedIn(used)} label={copy.usedInLink(used, skill.name)} to={`/projets?tech=${encodeURIComponent(skill.name)}`} />}
                                     </li>
                                 );
                             })}

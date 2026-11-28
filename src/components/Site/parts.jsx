@@ -40,9 +40,11 @@ export function Status({ header, lang, label }) {
     );
 }
 
-// The rail: on a wide screen the first column of every page (name, portrait,
-// navigation, preferences, status, CV); below 1100 px a bar with a drawer.
-export function Rail({ copy, header, lang }) {
+// The rail: on a wide screen the first column of every page. The navigation
+// comes first, right under the name, as real menu rows; then the portrait,
+// the preferences (named for what they do), the status and the CV.
+// Below 1100 px: a bar (name, current page, CV, Menu) with a drawer.
+export function Rail({ copy, header, lang, pageLabel }) {
     const { themeMode, toggleThemeMode } = useContext(ThemeContext);
     const { toggleLanguage } = useContext(LanguageContext);
     const [open, setOpen] = useState(false);
@@ -67,14 +69,15 @@ export function Rail({ copy, header, lang }) {
     }, [open]);
 
     const ink = themeMode !== 'light';
-    const themeLabel = ink ? copy.themeToDawn : copy.themeToNight;
     const close = () => setOpen(false);
+    const links = [{ to: '/', key: 'home', exact: true }, ...NAV];
 
     return (
         <aside className={`rail${open ? ' is-open' : ''}`} ref={railRef}>
             <div className="rail__bar">
                 <Link className="rail__name" to="/" onClick={close}>
                     {header.name}
+                    {pageLabel && <span className="rail__page">{pageLabel}</span>}
                 </Link>
                 {header.resumeUrl && (
                     <a className="rail__cv-mini" href={header.resumeUrl} target="_blank" rel="noreferrer" download={copy.cvFile} aria-label={copy.cv} onClick={() => track('cv_download', { from: 'bar' })}>
@@ -82,43 +85,35 @@ export function Rail({ copy, header, lang }) {
                         {copy.cvShort}
                     </a>
                 )}
-                <button
-                    ref={toggleRef}
-                    type="button"
-                    className="rail__menu"
-                    aria-expanded={open}
-                    aria-controls="rail-drawer"
-                    aria-label={copy.menu}
-                    onClick={() => setOpen((v) => !v)}
-                >
+                <button ref={toggleRef} type="button" className="rail__menu" aria-expanded={open} aria-controls="rail-drawer" onClick={() => setOpen((v) => !v)}>
                     {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+                    {open ? copy.menuClose : copy.menu}
                 </button>
             </div>
 
             <div className="rail__drawer" id="rail-drawer">
+                <nav className="rail__nav" aria-label={copy.menu}>
+                    {links.map((item) => (
+                        <NavLink key={item.to} exact={item.exact} to={item.to} className="rail__link" activeClassName="is-active" onClick={close}>
+                            <span className="rail__marker" aria-hidden="true" />
+                            {copy.nav[item.key]}
+                            <FiArrowRight className="rail__arrow" aria-hidden="true" />
+                        </NavLink>
+                    ))}
+                </nav>
                 {header.photoUrl && (
                     // the portrait stands on a red rule, flush with the grid
                     <span className="rail__portrait">
                         <img className="rail__photo" src={header.photoUrl} alt={header.name} width="240" height="300" />
                     </span>
                 )}
-                <nav className="rail__nav" aria-label={copy.menu}>
-                    <NavLink exact to="/" activeClassName="is-active" onClick={close}>
-                        {copy.nav.home}
-                    </NavLink>
-                    {NAV.map((item) => (
-                        <NavLink key={item.to} to={item.to} activeClassName="is-active" onClick={close}>
-                            {copy.nav[item.key]}
-                        </NavLink>
-                    ))}
-                </nav>
                 <div className="rail__prefs">
                     <button type="button" lang={copy.langSwitch.lang} aria-label={copy.langSwitch.label} onClick={() => withTransition('fade', toggleLanguage)}>
-                        {copy.langSwitch.short}
+                        {copy.langName}
                     </button>
-                    <button type="button" aria-label={themeLabel} title={themeLabel} onClick={() => withTransition('theme', toggleThemeMode)}>
+                    <button type="button" onClick={() => withTransition('theme', toggleThemeMode)}>
                         {ink ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
-                        {ink ? copy.themePaper : copy.themeInk}
+                        {ink ? copy.themeLight : copy.themeDark}
                     </button>
                 </div>
                 <Status header={header} lang={lang} label={copy.statusLabel} />
@@ -174,12 +169,11 @@ export function CopyEmail({ email, copy, className = '' }) {
                 {String(email).split('@')[0]}@<wbr />
                 {String(email).split('@').slice(1).join('@')}
             </a>
-            <button type="button" className="copy-email__btn" onClick={onCopy} aria-label={copy.copyEmail} title={copy.copyEmail}>
+            {/* Says what it does, then that it did it. */}
+            <button type="button" className="copy-email__btn" onClick={onCopy} aria-label={`${copy.copyEmail} ${email}`}>
                 {done ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+                <span aria-live="polite">{done ? copy.copiedShort : copy.copyShort}</span>
             </button>
-            <span className="copy-email__status" role="status" aria-live="polite">
-                {done ? copy.copied : ''}
-            </span>
         </span>
     );
 }
@@ -222,7 +216,7 @@ export function SiteFooter({ copy, lang, header, contact, updated, lastProject, 
             )}
             <nav className="foot__cell" aria-label={copy.menu}>
                 <p className="label">{copy.menu}</p>
-                <ul className="foot__nav">
+                <ul className="foot__nav link-list">
                     <li>
                         <Link to="/">{copy.nav.home}</Link>
                     </li>
@@ -398,23 +392,11 @@ export function ProjectFacts({ project, copy, lang, children }) {
     const status = project.status && copy.statuses[project.status];
     const proof = pick(project.proof, lang);
     const tags = Array.isArray(project.tags) ? project.tags : [];
-    const links = projectLinks(project, copy);
     const rows = [
         pick(project.domain, lang) && [copy.project.domain, pick(project.domain, lang)],
         status && [copy.project.status, <span className={project.status === 'delivered' ? 'is-delivered' : undefined}>{status}</span>],
         proof && [copy.project.proof, <ProofText text={proof} />],
         tags.length > 0 && [copy.project.stack, tags.join(', ')],
-        links.length > 0 && [
-            copy.project.links,
-            <span className="facts__links">
-                {links.map((link) => (
-                    <a key={link.label} className="arrow-link" href={link.href} target="_blank" rel="noreferrer">
-                        {link.label}
-                        <FiArrowRight aria-hidden="true" />
-                    </a>
-                ))}
-            </span>,
-        ],
     ].filter(Boolean);
     return (
         <aside className="facts" aria-label={copy.project.facts}>

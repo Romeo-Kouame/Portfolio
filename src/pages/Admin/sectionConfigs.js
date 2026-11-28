@@ -169,6 +169,7 @@ export const sectionConfigs = {
             { key: 'tags', label: 'Technologies', type: 'tags' },
             { key: 'code', label: 'Lien code (GitHub...)', type: 'text' },
             { key: 'demo', label: 'Lien démo', type: 'text' },
+            { key: 'logoUrl', label: 'Logo du projet (facultatif, carré, fond transparent)', type: 'image' },
             { key: 'images', label: "Captures d'écran (figures de la page d'accueil)", type: 'gallery' },
             { key: 'imageUrl', label: 'Image de vignette (ancienne page Projets)', type: 'image' },
             { key: 'problem', label: 'Problème (optionnel, fiche détaillée)', type: 'bilingual-textarea' },

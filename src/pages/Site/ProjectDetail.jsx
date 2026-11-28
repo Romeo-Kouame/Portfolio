@@ -1,10 +1,11 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useParams } from 'react-router-dom';
-import { FiArrowLeft, FiArrowRight, FiEdit3 } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCode, FiEdit3 } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { FlowSchema, ProjectFacts, ProjectStory, flowSteps, posterDate } from '../../components/Site/parts';
+import { externalUrl } from '../../utils/externalUrl';
 import { shortName } from '../../components/Site/useSiteContent';
 import { track } from '../../components/Site/track';
 import Mark from '../../components/Site/Mark';
@@ -108,18 +109,39 @@ export default function ProjectDetail() {
             <article aria-labelledby="project-title">
                 <header className="case-head grid-row">
                     <div className="cell">
-                        <Link className="arrow-link arrow-link--small" to="/projets">
-                            <FiArrowLeft aria-hidden="true" />
-                            {copy.allProjects}
-                        </Link>
+                        <nav className="breadcrumb" aria-label={copy.breadcrumb}>
+                            <ol>
+                                <li>
+                                    <Link to="/projets">{copy.nav.projects}</Link>
+                                </li>
+                                <li aria-current="page">{shortName(project)}</li>
+                            </ol>
+                        </nav>
                         <p className="poster__meta case-head__meta">
                             <span>{posterDate(project.date) || pick(project.domain, lang)}</span>
                             {project.status && <span>{copy.statuses[project.status]}</span>}
                         </p>
                         <h1 className="page-title case-head__title" id="project-title" style={{ viewTransitionName: `project-${project.slug}` }}>
+                            {project.logoUrl && <img className="case-head__logo" src={project.logoUrl} alt="" width="72" height="72" />}
                             {shortName(project)}
                         </h1>
                         {subtitle && <p className="case-head__sub">{subtitle}</p>}
+                        {(project.demo || project.code) && (
+                            <div className="case-head__actions">
+                                {project.demo && (
+                                    <a className="btn btn--line" href={externalUrl(project.demo)} target="_blank" rel="noreferrer">
+                                        {copy.liveSite}
+                                        <FiArrowUpRight aria-hidden="true" />
+                                    </a>
+                                )}
+                                {project.code && (
+                                    <a className="btn btn--line" href={externalUrl(project.code)} target="_blank" rel="noreferrer">
+                                        <FiCode aria-hidden="true" />
+                                        {copy.project.code}
+                                    </a>
+                                )}
+                            </div>
+                        )}
                     </div>
                     <div className="cell case-head__poster">
                         <Mark project={project} className="case-head__mark" />

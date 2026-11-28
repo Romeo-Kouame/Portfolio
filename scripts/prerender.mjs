@@ -38,7 +38,7 @@ async function fromDatabase() {
 
 async function loadContent() {
     const { headerData } = await loadPlain('src/data/headerData.js', "const resume = ''; const profilImage = '';\n");
-    const { projectsData } = await loadPlain('src/data/projectsData.js');
+    const { projectsData } = await loadPlain('src/data/projectsData.js', "const aukazLogo = '';\n");
     const { socialsData } = await loadPlain('src/data/socialsData.js');
     const { contactsData } = await loadPlain('src/data/contactsData.js');
     const db = (await fromDatabase()) || {};

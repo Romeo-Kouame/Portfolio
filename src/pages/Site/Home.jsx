@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiDownload, FiEdit3 } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiDownload, FiEdit3 } from 'react-icons/fi';
 
 import { useSite } from '../../components/Site/SiteContext';
 import { ProofText, posterDate } from '../../components/Site/parts';
@@ -9,6 +9,7 @@ import Mark from '../../components/Site/Mark';
 import { shortName } from '../../components/Site/useSiteContent';
 import { track } from '../../components/Site/track';
 import { formatPeriodLabel } from '../../utils/formatPeriod';
+import { externalUrl } from '../../utils/externalUrl';
 import { pick } from '../../components/Site/content';
 import { headerData as headerFallback } from '../../data/headerData';
 
@@ -98,15 +99,24 @@ export default function Home() {
                             </p>
                         )}
                         <h2 className="poster__title" id="lead-title">
+                            {lead.logoUrl && <img className="poster__logo" src={lead.logoUrl} alt="" width="48" height="48" />}
                             {shortName(lead)}
                         </h2>
                         {subtitleOf(lead) && <p className="poster__sub">{subtitleOf(lead)}</p>}
                         <Mark project={lead} className="poster__mark" />
                         <Evidence project={lead} copy={copy} lang={lang} />
-                        <Link className="arrow-link" to={`/projets/${lead.slug}`}>
-                            {copy.readCase}
-                            <FiArrowRight aria-hidden="true" />
-                        </Link>
+                        <div className="poster__actions">
+                            <Link className="arrow-link" to={`/projets/${lead.slug}`}>
+                                {copy.readCase}
+                                <FiArrowRight aria-hidden="true" />
+                            </Link>
+                            {lead.demo && (
+                                <a className="arrow-link" href={externalUrl(lead.demo)} target="_blank" rel="noreferrer">
+                                    {copy.liveSite}
+                                    <FiArrowUpRight aria-hidden="true" />
+                                </a>
+                            )}
+                        </div>
                     </article>
                 )}
 
@@ -130,6 +140,7 @@ export default function Home() {
                                             <span className="series__domain">{pick(project.domain, lang)}</span>
                                         </span>
                                         <Mark project={project} className="series__mark" />
+                                        <FiArrowUpRight className="series__arrow" aria-hidden="true" />
                                     </Link>
                                 </li>
                             ))}
