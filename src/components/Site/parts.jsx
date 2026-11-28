@@ -40,13 +40,49 @@ export function Status({ header, lang, label }) {
     );
 }
 
-// The rail: on a wide screen the first column of every page. The navigation
-// comes first, right under the name, as real menu rows; then the portrait,
-// the preferences (named for what they do), the status and the CV.
-// Below 1100 px: a bar (name, current page, CV, Menu) with a drawer.
-export function Rail({ copy, header, lang, pageLabel }) {
+const MENU = [{ to: '/', key: 'home', exact: true }, ...NAV];
+
+// Language and theme, each named for what it does.
+function Prefs({ copy, className }) {
     const { themeMode, toggleThemeMode } = useContext(ThemeContext);
     const { toggleLanguage } = useContext(LanguageContext);
+    const ink = themeMode !== 'light';
+    return (
+        <div className={className}>
+            <button type="button" lang={copy.langSwitch.lang} aria-label={copy.langSwitch.label} onClick={() => withTransition('fade', toggleLanguage)}>
+                {copy.langName}
+            </button>
+            <button type="button" onClick={() => withTransition('theme', toggleThemeMode)}>
+                {ink ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+                {ink ? copy.themeLight : copy.themeDark}
+            </button>
+        </div>
+    );
+}
+
+// Wide screens: the menu runs across the top of the page, where every
+// visitor looks for it, and stays there while the page scrolls.
+export function TopNav({ copy }) {
+    return (
+        <header className="topnav">
+            <nav className="topnav__links" aria-label={copy.menu}>
+                {MENU.map((item) => (
+                    <NavLink key={item.to} exact={item.exact} to={item.to} className="topnav__link" activeClassName="is-active">
+                        <span className="rail__marker" aria-hidden="true" />
+                        {copy.nav[item.key]}
+                    </NavLink>
+                ))}
+            </nav>
+            <Prefs copy={copy} className="topnav__prefs" />
+        </header>
+    );
+}
+
+// The rail: on a wide screen the first column of every page, fixed and never
+// taller than the screen: the name, the portrait, the status and the CV.
+// Below 1100 px: a bar (name, current page, CV, Menu) with a drawer that
+// also carries the menu and the preferences.
+export function Rail({ copy, header, lang, pageLabel }) {
     const [open, setOpen] = useState(false);
     const railRef = useRef(null);
     const toggleRef = useRef(null);
@@ -75,9 +111,7 @@ export function Rail({ copy, header, lang, pageLabel }) {
         };
     }, [open]);
 
-    const ink = themeMode !== 'light';
     const close = () => setOpen(false);
-    const links = [{ to: '/', key: 'home', exact: true }, ...NAV];
 
     return (
         <aside className={`rail${open ? ' is-open' : ''}`} ref={railRef}>
@@ -100,7 +134,7 @@ export function Rail({ copy, header, lang, pageLabel }) {
 
             <div className="rail__drawer" id="rail-drawer">
                 <nav className="rail__nav" aria-label={copy.menu}>
-                    {links.map((item) => (
+                    {MENU.map((item) => (
                         <NavLink key={item.to} exact={item.exact} to={item.to} className="rail__link" activeClassName="is-active" onClick={close}>
                             <span className="rail__marker" aria-hidden="true" />
                             {copy.nav[item.key]}
@@ -114,15 +148,7 @@ export function Rail({ copy, header, lang, pageLabel }) {
                         <img className="rail__photo" src={header.photoUrl} alt={header.name} width="240" height="300" />
                     </span>
                 )}
-                <div className="rail__prefs">
-                    <button type="button" lang={copy.langSwitch.lang} aria-label={copy.langSwitch.label} onClick={() => withTransition('fade', toggleLanguage)}>
-                        {copy.langName}
-                    </button>
-                    <button type="button" onClick={() => withTransition('theme', toggleThemeMode)}>
-                        {ink ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
-                        {ink ? copy.themeLight : copy.themeDark}
-                    </button>
-                </div>
+                <Prefs copy={copy} className="rail__prefs" />
                 <Status header={header} lang={lang} label={copy.statusLabel} />
                 {header.resumeUrl && (
                     <a className="btn btn--line rail__cv" href={header.resumeUrl} target="_blank" rel="noreferrer" download={copy.cvFile} onClick={() => track('cv_download', { from: 'rail' })}>

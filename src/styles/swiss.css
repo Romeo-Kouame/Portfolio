@@ -343,7 +343,8 @@ html.is-scroll-locked body {
     gap: 0.5rem;
 }
 
-.rail__prefs button {
+.rail__prefs button,
+.topnav__prefs button {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -357,7 +358,8 @@ html.is-scroll-locked body {
     text-transform: uppercase;
     cursor: pointer;
 }
-.rail__prefs button:hover {
+.rail__prefs button:hover,
+.topnav__prefs button:hover {
     background: var(--ink);
     color: var(--paper);
 }
@@ -477,6 +479,105 @@ html.is-scroll-locked body {
     /* The bar already carries the CV. */
     .rail__cv {
         display: none;
+    }
+}
+
+/* ---------- Wide screens: menu across the top, rail fixed to the screen ---------- */
+.topnav {
+    display: none;
+}
+@media (min-width: 1100px) {
+    .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 1.5rem;
+        height: var(--bar);
+        padding: 0 var(--pad) 0 0;
+        border-bottom: 1px solid var(--ink);
+        background: var(--paper);
+    }
+    .topnav__links {
+        display: flex;
+        align-items: stretch;
+    }
+    /* Rows of the old menu turned on their side: ruled cells, marker, label. */
+    .topnav__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0 1.35rem;
+        border-right: 1px solid var(--ink);
+        font-size: 0.9375rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .topnav__link.is-active .rail__marker {
+        border-color: var(--red);
+        background: var(--red);
+    }
+    .topnav__link:hover,
+    .topnav__link:focus-visible {
+        background: var(--ink);
+        color: var(--paper);
+    }
+    .topnav__prefs {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .topnav__prefs button {
+        white-space: nowrap;
+    }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+    .topnav__link {
+        padding: 0 1rem;
+    }
+}
+@media (min-width: 1100px) {
+
+    /* The rail holds only who he is, and always fits the screen. */
+    .rail {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding-top: 0;
+    }
+    /* The name sits in the same band as the menu: one rule runs across. */
+    .rail__bar {
+        flex: none;
+        align-items: center;
+        min-height: var(--bar);
+        margin: 0 -1.5rem;
+        padding: 0.4rem 1.5rem;
+        border-bottom: 1px solid var(--ink);
+    }
+    .rail__name {
+        font-size: 1.125rem;
+    }
+    .rail__nav,
+    .rail__drawer > .rail__prefs {
+        display: none;
+    }
+    .rail__drawer {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+    /* The portrait gives up height first on a short screen. */
+    .rail__photo {
+        max-height: calc(100dvh - 17rem);
+    }
+    .rail__drawer > .status {
+        margin-top: auto;
     }
 }
 
@@ -1027,7 +1128,7 @@ html.is-scroll-locked body {
 }
 .case-body__side .facts {
     position: sticky;
-    top: 1.5rem;
+    top: calc(var(--bar) + 1.5rem);
 }
 .facts dl > div {
     display: grid;

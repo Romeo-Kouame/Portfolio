@@ -9,7 +9,7 @@ import { useLastUpdate } from '../../components/Site/content'
 import { formatPeriodLabel } from '../../utils/formatPeriod'
 import { shortName, useSiteContent } from '../../components/Site/useSiteContent'
 import { SiteContext } from '../../components/Site/SiteContext'
-import { Rail, SiteFooter, Tabs } from '../../components/Site/parts'
+import { Rail, SiteFooter, Tabs, TopNav } from '../../components/Site/parts'
 import { prefersReducedMotion } from '../../components/Site/motion'
 import { supportsViewTransitions, withTransition } from '../../components/Site/transition'
 import Home from '../Site/Home'
@@ -127,6 +127,7 @@ function Main() {
                 </a>
                 <Rail copy={copy} header={content.header} lang={lang} pageLabel={pageLabel(shown.pathname, copy)} />
                 <div className="site__main">
+                    <TopNav copy={copy} />
                     <main id="contenu" key={shown.pathname} className="page">
                         <Switch location={shown}>
                             <Route path="/" exact component={Home} />
