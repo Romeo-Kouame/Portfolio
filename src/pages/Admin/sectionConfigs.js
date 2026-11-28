@@ -1,48 +1,21 @@
 // Field definitions + fallback defaults for every admin-editable section.
 // Shared by ObjectEditor/ListEditor (generic form renderers) and AdminDashboard.
 import { headerData } from '../../data/headerData';
-import { aboutData } from '../../data/aboutData';
 import { contactInfoData } from '../../data/contactInfoData';
 import { skillsData } from '../../data/skillsData';
 import { experienceData } from '../../data/experienceData';
 import { educationData } from '../../data/educationData';
 import { projectsData } from '../../data/projectsData';
-import { servicesData } from '../../data/servicesData';
 import { languagesData } from '../../data/languagesData';
 import { languageLevels } from '../../data/languageLevels';
-import { certificationsData } from '../../data/certificationsData';
-import { achievementData } from '../../data/achievementData';
-import { siteCopyFallback } from '../../data/siteCopyData';
-import { themePalettes } from '../../theme/theme';
 
 export const sectionConfigs = {
-    siteCopy: {
-        kind: 'object',
-        title: 'Textes du site',
-        fallback: siteCopyFallback,
-        fields: [
-            { key: 'servicesIntro', label: 'Introduction des services', type: 'bilingual-textarea' },
-            { key: 'contactHeadline', label: 'Accroche de contact', type: 'bilingual-textarea' },
-        ],
-    },
-    theme: {
-        kind: 'object',
-        title: 'Couleurs du site',
-        fallback: { paletteName: 'midnight' },
-        fields: [
-            {
-                key: 'paletteName',
-                label: 'Palette de couleurs',
-                type: 'select',
-                options: Object.entries(themePalettes).map(([key, val]) => ({ value: key, label: val.label })),
-            },
-        ],
-    },
     header: {
         kind: 'object',
         title: 'En-tête (Hero)',
         fallback: {
             name: headerData.name,
+            tagline: headerData.tagline,
             title: headerData.title,
             description: headerData.description,
             photoUrl: typeof headerData.photoUrl === 'string' ? headerData.photoUrl : '',
@@ -52,6 +25,7 @@ export const sectionConfigs = {
         },
         fields: [
             { key: 'name', label: 'Nom affiché', type: 'text' },
+            { key: 'tagline', label: "Accroche (la phrase principale de l'accueil : ce que vous apportez, en une ligne)", type: 'bilingual-text' },
             { key: 'title', label: 'Titre / poste', type: 'bilingual-text' },
             { key: 'description', label: 'Description', type: 'bilingual-textarea' },
             { key: 'photoUrl', label: 'Photo de profil', type: 'image' },
@@ -66,20 +40,6 @@ export const sectionConfigs = {
                 ],
             },
             { key: 'availabilityLabel', label: 'Texte affiché (ex: "Disponible pour un stage / CDI")', type: 'bilingual-text' },
-        ],
-    },
-    about: {
-        kind: 'object',
-        title: 'À propos',
-        fallback: {
-            title: aboutData.title,
-            description1: aboutData.description1,
-            description2: aboutData.description2,
-        },
-        fields: [
-            { key: 'title', label: 'Titre', type: 'bilingual-text' },
-            { key: 'description1', label: 'Description (partie 1)', type: 'bilingual-textarea' },
-            { key: 'description2', label: 'Description (partie 2)', type: 'bilingual-textarea' },
         ],
     },
     contactInfo: {
@@ -203,31 +163,17 @@ export const sectionConfigs = {
             { key: 'flowTitle', label: 'Titre du schéma (optionnel, ex: Le parcours d’une commande)', type: 'bilingual-text' },
             { key: 'flow', label: 'Schéma animé (optionnel) : une étape par ligne', type: 'bilingual-textarea' },
         ],
-        summarize: (item) => item.projectName,
-    },
-    achievements: {
-        kind: 'list',
-        title: 'R\u00e9alisations',
-        fallback: achievementData.achievements,
-        fields: [
-            { key: 'title', label: 'Titre', type: 'bilingual-text' },
-            { key: 'details', label: 'Description', type: 'bilingual-textarea' },
-            { key: 'date', label: 'Date', type: 'text' },
-            { key: 'field', label: 'Domaine', type: 'text' },
-            { key: 'image', label: 'Image', type: 'image' },
-        ],
-        summarize: (item) => item.title?.fr || item.title?.en || '',
-    },
-    services: {
-        kind: 'list',
-        title: 'Services',
-        fallback: servicesData,
-        fields: [
-            { key: 'title', label: 'Titre', type: 'bilingual-text' },
-            { key: 'description', label: 'Description', type: 'bilingual-textarea' },
-            { key: 'iconUrl', label: 'Icône', type: 'image' },
-        ],
-        summarize: (item) => item.title?.fr || '',
+        // Flags what a recruiter will look for and not find.
+        summarize: (item) => {
+            const missing = [];
+            if (!(Array.isArray(item.images) && item.images.some((img) => img && img.url))) missing.push('capture');
+            if (!item.code && !item.demo) missing.push('lien code ou démo');
+            const proof = item.proof && (item.proof.fr || item.proof.en || (typeof item.proof === 'string' && item.proof));
+            const result = item.result && (item.result.fr || item.result.en || (typeof item.result === 'string' && item.result));
+            if (!proof && !result) missing.push('résultat');
+            if (!(Array.isArray(item.tags) && item.tags.length > 0)) missing.push('technologies');
+            return missing.length ? `${item.projectName} · à compléter : ${missing.join(', ')}` : item.projectName;
+        },
     },
     languages: {
         kind: 'list',
@@ -244,32 +190,14 @@ export const sectionConfigs = {
         ],
         summarize: (item) => `${item.name?.fr || ''} — ${languageLevels.find((l) => l.value === item.level)?.fr || item.level || ''}`,
     },
-    certifications: {
-        kind: 'list',
-        title: 'Certifications',
-        fallback: certificationsData,
-        fields: [
-            { key: 'title', label: 'Titre', type: 'bilingual-text' },
-            { key: 'issuer', label: 'Organisme', type: 'text' },
-            { key: 'year', label: 'Année', type: 'text' },
-            { key: 'url', label: 'Lien (optionnel)', type: 'text' },
-        ],
-        summarize: (item) => `${item.title?.fr || ''}${item.issuer ? ' — ' + item.issuer : ''}`,
-    },
 };
 
 export const sectionOrder = [
-    'theme',
-    'siteCopy',
     'header',
-    'about',
     'contactInfo',
     'skills',
     'experiences',
     'education',
     'languages',
-    'certifications',
     'projects',
-    'achievements',
-    'services',
 ];

@@ -1,62 +1,37 @@
 {
   "name": "developer-portfolio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "dependencies": {
-    "@material-ui/core": "^4.12.2",
-    "@material-ui/icons": "^4.11.2",
-    "@neondatabase/serverless": "^1.1.0",
-    "@testing-library/jest-dom": "^5.11.4",
-    "@testing-library/react": "^11.1.0",
-    "@testing-library/user-event": "^12.1.10",
-    "@vercel/blob": "^2.6.1",
-    "axios": "^0.21.1",
-    "framer-motion": "^4.1.17",
-    "jsonwebtoken": "^9.0.3",
-    "nodemailer": "^9.0.4",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-fast-marquee": "^1.2.1",
-    "react-helmet": "^6.1.0",
-    "react-icons": "^4.2.0",
-    "react-reveal": "^1.2.2",
-    "react-router-dom": "^5.2.0",
-    "react-router-hash-link": "^2.4.3",
-    "react-scripts": "^4.0.3",
-    "react-slick": "^0.28.1",
-    "slick-carousel": "^1.8.1",
-    "validator": "^13.6.0",
-    "web-vitals": "^1.0.1"
+  "engines": {
+    "node": ">=20.19.0"
   },
   "scripts": {
-    "prestart": "node scripts/build-info.js",
-    "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts start",
+    "predev": "node scripts/build-info.js",
+    "dev": "vite",
+    "start": "npm run dev",
     "prebuild": "node scripts/build-info.js",
-    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts build",
-    "test": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts test",
-    "eject": "react-scripts eject",
+    "build": "vite build",
+    "preview": "vite preview",
     "seed": "node scripts/seed.js"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet": "^6.1.0",
+    "react-icons": "^4.12.0",
+    "react-router-dom": "^5.3.4",
+    "validator": "^13.15.35"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0",
-    "dotenv": "^17.4.2"
+    "@vitejs/plugin-react": "^6.3.0",
+    "dotenv": "^17.4.2",
+    "vite": "^8.4.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }

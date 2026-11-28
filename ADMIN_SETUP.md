@@ -14,9 +14,10 @@
 ## 4. Définir le mot de passe admin
 - Dashboard Vercel → ton projet → **Settings** → **Environment Variables** :
   - `ADMIN_PASSWORD` = le mot de passe que tu veux utiliser pour te connecter à `/admin`
-  - `SESSION_SECRET` = une longue chaîne aléatoire (ex: générée avec `openssl rand -hex 32`)
+  - `SESSION_SECRET` (facultatif) = une chaîne aléatoire d'au moins 32 caractères (ex: `openssl rand -hex 32`). Sans elle, une clé aléatoire est créée une fois et gardée dans `admin_settings`.
 - `ADMIN_PASSWORD` ne sert qu'au premier accès : ensuite, change le mot de passe depuis `/admin` → onglet **Mot de passe**. Le nouveau mot de passe est stocké haché (scrypt) dans la table `admin_settings` et remplace `ADMIN_PASSWORD`. Chaque changement déconnecte les autres sessions.
 - Mot de passe oublié : supprime la ligne `admin_password_hash` de la table `admin_settings` (console Neon) pour revenir à `ADMIN_PASSWORD`.
+- Connexion limitée à 5 essais par adresse et par quart d'heure ; formulaire de contact limité à 5 messages par adresse et par heure (table `rate_limits`).
 
 ## 5. Redéployer
 - Après avoir ajouté les variables/intégrations, redéploie le projet (Vercel → Deployments → onglet "..." → Redeploy) pour qu'elles soient prises en compte.
@@ -34,11 +35,11 @@ npm run seed                 # pousse le contenu actuel dans la base
 ## 7. Utiliser le back-office
 - Va sur `https://ton-site.vercel.app/admin`
 - Connecte-toi avec `ADMIN_PASSWORD`
-- Chaque section (Compétences, Expériences, Formations, Projets, Services, À propos, Coordonnées) a son propre formulaire : ajoute, modifie, supprime, réordonne, et upload des images/fichiers directement.
+- Chaque section affichée sur le site (En-tête, Coordonnées, Compétences, Expériences, Formations, Langues, Projets) a son propre formulaire : ajoute, modifie, supprime, réordonne, et upload des images/fichiers directement.
 - Les changements sont visibles immédiatement sur le site public (rafraîchis la page).
 
 ## Tester en local (optionnel, plus avancé)
-`npm start` seul ne fait tourner que la partie React — les routes `/api/*` (login, contenu, upload) n'existent pas dans ce mode, donc `/admin` ne pourra pas se connecter. Pour tester tout en local :
+`npm run dev` seul ne fait tourner que la partie React : les routes `/api/*` (login, contenu, upload) n'existent pas dans ce mode, donc `/admin` ne pourra pas se connecter. Pour tester tout en local, lancez `vercel dev` (port 3000) à côté de `npm run dev` (Vite transmet `/api` à `vercel dev`), ou `vercel dev` seul :
 
 ```bash
 vercel dev

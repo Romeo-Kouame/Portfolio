@@ -1,13 +1,3 @@
-import one from '../assets/svg/projects/one.svg'
-import two from '../assets/svg/projects/two.svg'
-import three from '../assets/svg/projects/three.svg'
-import four from '../assets/svg/projects/four.svg'
-import five from '../assets/svg/projects/five.svg'
-import six from '../assets/svg/projects/six.svg'
-import seven from '../assets/svg/projects/seven.svg'
-import eight from '../assets/svg/projects/eight.svg'
-import nine from '../assets/svg/projects/nine.svg'
-
 export const projectsData = [
     {
         id: 10,
@@ -63,7 +53,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:one
+        imageUrl: ''
     },
     {
         id: 2,
@@ -78,7 +68,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:two
+        imageUrl: ''
     },
     {
         id: 3,
@@ -93,7 +83,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:three
+        imageUrl: ''
     },
     {
         id: 4,
@@ -108,7 +98,7 @@ export const projectsData = [
         tags: ['Laravel', 'React JS', 'MySQL', 'JWT'],
         code: '',
         demo: '',
-        imageUrl:four
+        imageUrl: ''
     },
     {
         id: 5,
@@ -123,7 +113,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:five
+        imageUrl: ''
     },
     {
         id: 6,
@@ -138,7 +128,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:six
+        imageUrl: ''
     },
     {
         id: 7,
@@ -153,7 +143,7 @@ export const projectsData = [
         tags: [],
         code: '',
         demo: '',
-        imageUrl:seven
+        imageUrl: ''
     },
     {
         id: 8,
@@ -168,7 +158,7 @@ export const projectsData = [
         tags: ['Django', 'Tailwind CSS', 'Render.com'],
         code: '',
         demo: '',
-        imageUrl:eight
+        imageUrl: ''
     },
     {
         id: 9,
@@ -183,7 +173,7 @@ export const projectsData = [
         tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
         code: '',
         demo: '',
-        imageUrl:nine
+        imageUrl: ''
     },
 ]
 

@@ -3,6 +3,10 @@ import profilImage from '../assets/images/profil.jpeg'
 
 export const headerData = {
     name: 'Adjoussou Roméo Kouamé',
+    tagline: {
+        fr: 'Du besoin métier au logiciel en production.',
+        en: 'From business need to software in production.',
+    },
     title: {
         fr: 'Développeur Full-Stack web et mobile — Big Data & IA',
         en: 'Full-Stack Web & Mobile Developer — Big Data & AI',

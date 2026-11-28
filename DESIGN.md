@@ -4,6 +4,7 @@ description: Une lagune de nuit dont le plancton s'allume sous la main du visite
 colors:
   abyss: "#03060b"
   trace: "#1a2b3f"
+  edge: "#4b6682"
   wake: "#1fb8ff"
   lume: "#66f6ff"
   foam: "#eaf6ff"
@@ -12,6 +13,7 @@ colors:
   error: "#ff8f80"
   dawn-abyss: "#ecf4fa"
   dawn-trace: "#b4c7d6"
+  dawn-edge: "#6f879c"
   dawn-wake: "#0068be"
   dawn-lume: "#00519b"
   dawn-foam: "#06121f"
@@ -22,31 +24,31 @@ typography:
   page-title:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(3rem, 1.6rem + 7vw, 8.5rem)"
-    fontWeight: 200
+    fontWeight: 300
     lineHeight: 0.95
     letterSpacing: "-0.035em"
   display:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(2.6rem, 1.2rem + 6vw, 6rem)"
-    fontWeight: 200
+    fontWeight: 300
     lineHeight: 1
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(2.4rem, 1.3rem + 4.4vw, 5.5rem)"
-    fontWeight: 200
+    fontWeight: 300
     lineHeight: 1.02
     letterSpacing: "-0.025em"
   headline:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(2.2rem, 1.4rem + 3vw, 4rem)"
-    fontWeight: 200
+    fontWeight: 300
     lineHeight: 1.05
     letterSpacing: "-0.015em"
   row:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(1.6rem, 1rem + 2vw, 2.8rem)"
-    fontWeight: 200
+    fontWeight: 300
     lineHeight: 1.1
   card:
     fontFamily: "Jost, Segoe UI, system-ui, sans-serif"
@@ -176,15 +178,15 @@ Le site est une eau de nuit. Toute la page repose sur un champ de plancton peint
 
 La lumière n'est jamais décorative : elle est émise par ce qui est actif. Le sillage, l'élément survolé, le titre qui arrive, le courant qui s'allume nœud par nœud, et le bouton CV, seule lampe permanente de l'écran. Tout le reste est fait de lettres fines couleur écume, de gris de brume et de filets d'un pixel en trace fantôme. Aucune surface opaque, aucune ombre d'élévation, aucune image d'ambiance : l'atmosphère est entièrement produite en code. Le curseur reste celui du système, partout ; la main du visiteur ne se voit que par le sillage qu'elle laisse dans l'eau.
 
-Le site est une suite de pages qui partagent la même eau. Changer de page, c'est une marée : l'eau noire monte sur la page avec une lisière de lumière, la page change derrière elle, puis l'eau redescend. Chaque page s'ouvre sur un très grand titre fin et une phrase en brume, puis se lit en rangées séparées par des filets ; seuls les projets se présentent en cartes de verre d'eau (filet trace, fond voile), chacune avec sa capture ou sa propre signature de sillage. Le monde a deux temps : la nuit est l'identité et le défaut ; l'aube en est la variante claire, où les lueurs deviennent une encre bleue et le plancton une poussière grise plus rare. Le mouvement est ambitieux mais jamais bloquant, et « animations réduites » fige tout : pas de marée, textes affichés, courants allumés d'emblée, eau en image fixe.
+Le site est une suite de pages qui partagent la même eau. Changer de page, c'est une marée : l'eau noire monte sur la page avec une lisière de lumière, la page change derrière elle, puis l'eau redescend. Chaque page s'ouvre sur un très grand titre fin et une phrase en brume, puis se lit en rangées séparées par des filets ; seuls les projets se présentent en cartes de verre d'eau (filet trace, fond voile), chacune avec sa capture, l'aperçu de son schéma ou une bande de sa propre signature de sillage. Le monde a deux temps : la nuit est l'identité et le défaut ; l'aube en est la variante claire, où les lueurs deviennent une encre bleue et le plancton une poussière grise plus rare. Le mouvement est ambitieux mais jamais bloquant, et « animations réduites » fige tout : pas de marée, textes affichés, courants allumés d'emblée, eau en image fixe.
 
 **Key Characteristics:**
 - Fond d'eau animé plein écran, plancton émissif sur courants, sillage au pointeur.
 - Une seule lampe permanente : le bouton CV.
-- Lettres fines (Jost 200 à 300) en titrage, 400 en texte, 500 pour l'interface.
+- Lettres légères (Jost 300) en titrage, 400 en texte, 500 pour l'interface et le nom.
 - Filets d'un pixel, aucune surface opaque ni ombre d'élévation ; les cartes de projet sont un filet sur voile translucide.
 - Grammaire de mouvement unique : la lumière monte puis s'apaise, sur une seule courbe ; seule la marée qui recouvre la page accélère.
-- Pages en rangées (portes, réseaux, registre) et projets en cartes : grand titre, phrase en brume, puis des éléments qui s'allument au survol.
+- Pages en rangées (portes, registre) et projets en cartes : grand titre, phrase en brume, puis des éléments qui s'allument au survol.
 - Les listes ordonnées (stack, schéma d'étude de cas) sont des courants de lumière dont les nœuds s'allument en séquence.
 - Curseur natif partout.
 - Nuit par défaut, aube en variante claire symétrique.
@@ -223,7 +225,7 @@ Les mêmes rôles, inversés : abysse devient un ciel pâle (dawn-abyss), écume
 **Character:** Une seule géométrique, utilisée comme de la lumière : très fine et grande pour les titres, qui semblent tracés au néon éteint, plus pleine pour le texte courant. Toute la hiérarchie se fait par la graisse et la taille, jamais par une seconde famille.
 
 ### Hierarchy
-- **Page title** (200, clamp 3–8.5rem, 0.95, -0.035em): titre d'ouverture de chaque page (Projets, Stack, Parcours, Réseaux). Ses mots montent du masque à l'arrivée.
+- **Page title** (200, clamp 3–8.5rem, 0.95, -0.035em): titre d'ouverture de chaque page (Projets, Parcours, Contact). Ses mots montent du masque à l'arrivée.
 - **Display** (200, clamp 2.6–6rem, 1): le nom dans le héros et la phrase de clôture qui ouvre la page Contact (14ch, text-wrap: balance).
 - **Title** (200, clamp 2.4–5.5rem, 1.02, -0.025em): titre de la page d'étude de cas, 18ch au plus, suivi de son sillage SVG.
 - **Headline** (200, clamp 2.2–4rem, 1.05): titres de bande sur l'accueil (les portes vers les pages).
@@ -233,26 +235,26 @@ Les mêmes rôles, inversés : abysse devient un ciel pâle (dawn-abyss), écume
 - **UI** (500, 0.9375rem): nom dans la barre, boutons, intertitres de détail (1rem, couleur lume).
 - **Label** (400, 0.875rem): dates, termes de fiche, description d'une technologie, légendes, bandeau défilant, couleur brume.
 
-- **Card** (300, 1.6rem, 1.15): nom dans une carte de projet. La carte phare passe en 200, clamp 1.8–2.4rem.
+- **Card** (300, 1.6rem, 1.15): nom dans une carte de projet. La carte phare passe à clamp 1.8–2.4rem.
 
 Les noms de technologie et de projet phare du héros sont en 300 (1.35rem et 1.3rem) : petits titres de grille, pas des rangées. Le titre du schéma d'étude de cas est en 200 (clamp 1.6–2.4rem) ; ses numéros d'étape en Label lume, chiffres tabulaires. Les intitulés de groupe de cartes (« Projets phares ») sont en 400 1.25rem brume, sans capitales ni espacement.
 
 ### Named Rules
-**The Thin Light Rule.** Quatre graisses seulement : 200 pour tout ce qui s'affiche en grand (pages, nom, rangées), 300 pour les chapeaux, introductions et petits titres, 400 pour lire, 500 pour agir. Jamais de 600 ou plus.
+**The Light Rule.** Trois graisses seulement : 300 pour tout ce qui s'affiche en grand (accroche, pages, rangées, chapeaux), 400 pour lire, 500 pour agir et pour le nom. Jamais de 200 (le trait se casse sur un fond animé), jamais de 600 ou plus.
 
-**The Justified Prose Rule.** Seule la prose d'étude de cas est justifiée (chapeau et paragraphes de détail), avec césure automatique pilotée par la langue du document (hyphenate-limit-chars 7 3 3) et une mesure en em (34em le chapeau, 36em le détail), car le « 0 » étroit de Jost fait déborder une mesure en ch. Introductions de page, chapeau de contact et textes courts restent alignés au début. Sous 720 px, la mesure est trop courte : le chapeau et le détail repassent alignés au début, sans justification.
+**The Ragged Prose Rule.** Aucune prose n'est justifiée : la justification ouvrait des lézardes dans les lignes courtes de l'étude de cas. Chapeau et détail s'alignent au début, avec `text-wrap: pretty`, sur une mesure en em (34em le chapeau, 36em le détail), car le « 0 » étroit de Jost fait déborder une mesure en ch.
 
 ## Layout
 
-Le site est une coquille commune (barre fixe, eau, pied de page avec la navigation complète) et sept pages : accueil, index des projets, étude de cas, stack, parcours, contact, réseaux. La barre du haut est fixe, haute de 4rem, en dégradé de l'abysse vers la transparence ; le lien de la page courante y est marqué.
+Le site est une coquille commune (barre fixe, eau, pied de page avec la navigation complète) et cinq pages : accueil, index des projets, étude de cas, parcours (avec la stack en seconde section, ancre `#competences`), contact (avec les coordonnées et réseaux, ancre `#reseaux`). La navigation n'a que trois entrées : Projets, Parcours, Contact. Les anciennes adresses `/stack` et `/reseaux` redirigent vers ces ancres. La barre du haut est fixe, haute de 4rem, en dégradé de l'abysse vers la transparence ; le lien de la page courante y est marqué.
 
-L'accueil garde le héros plein écran (100svh) en trois rangs : la zone calme centrée (60rem au plus) avec portrait, icônes sociales dessous et statut, nom, rôle, actions ; puis les quatre courants (projets phares) en grille de quatre colonnes au pied ; puis le bandeau bilingue bord à bord. Sous le héros, une bande de portes mène aux pages (padding haut 6rem). Sur un écran de 960 px de haut ou moins (721 px de large au moins), l'invite disparaît et l'identité se resserre ; à 920 px de haut ou moins, le portrait passe à côté des icônes et du statut (deux colonnes centrées, largeur clamp(5rem, 13vh − 1rem, 7rem)) et la place est prise sur le padding haut, jamais sur les courants ou le bandeau.
+L'accueil garde le héros plein écran (100svh) en trois rangs : la zone calme ; puis les quatre courants (projets phares) en grille de quatre colonnes au pied ; puis le bandeau bord à bord. À 1024 px et plus, la zone calme (80rem au plus) a deux colonnes : à gauche le nom (500, écume, petit), l'accroche (300, clamp(3.4rem, 1.4rem + 3.6vw, 5rem)), le rôle (46ch au plus) et les actions, alignés au début ; à droite l'identité (largeur clamp(14rem, 9rem + 8vw, 19rem), plafonnée à 34vh sur un écran de 920 px de haut ou moins) : portrait pleine largeur, pastille de statut, icônes sociales. Sous 1024 px, une seule colonne centrée (60rem au plus) où l'identité passe au-dessus du texte ; entre 721 et 1023 px, sur un écran bas, le portrait se place à côté de la pastille et des icônes et la place est prise sur le padding haut, jamais sur les courants ou le bandeau. Sous le héros, une bande de portes (trois) mène aux pages (padding haut 6rem).
 
-Les autres pages s'ouvrent sur un en-tête : bande de 82rem au plus, padding haut égal à la barre plus 7rem (plus 4rem sous 480 px), bas 3rem, titre de page puis introduction 1.75rem plus bas. Le contenu suit dans une bande sans padding haut (1rem). Les listes de navigation sont des rangées pleine largeur entre filets : réseaux (icône, nom, identifiant, flèche), portes (nom, description, flèche ; 1fr / 1.2fr / auto). L'index des projets est une grille de cartes : les phares en deux colonnes, les autres en trois (écart 1.5rem, 4rem sous chaque groupe), chaque groupe précédé de son intitulé en brume ; deux colonnes sous 900 px, une sous 480 px. La stack groupe les technologies par catégorie : en-tête de catégorie (titre 200 à gauche, compteur en brume à droite, sans filet), puis un courant en grille auto-fill de colonnes de 13rem au moins ; deux colonnes sous 480 px. L'étude de cas : lien retour, en-tête, récit (fraction libre) à côté de sa fiche en marge (17rem, collante sous la barre, filet gauche), écart 3.5rem, figures, schéma éventuel (4rem plus bas, sous un filet), puis un pager précédent/suivant en deux colonnes sous filet. Le parcours est un registre en tableau, chiffres tabulaires, avec une ligne de lumière verticale à gauche. Le contact ouvre sur la phrase de clôture, le chapeau et la lampe CV, puis coordonnées et formulaire côte à côte (1.2fr / 1fr).
+Les autres pages s'ouvrent sur un en-tête : bande de 82rem au plus, padding haut égal à la barre plus 7rem (plus 4rem sous 480 px), bas 3rem, titre de page puis introduction 1.75rem plus bas. Le contenu suit dans une bande sans padding haut (1rem). Les portes sont des rangées pleine largeur entre filets (nom, description, flèche ; 1fr / 1.2fr / auto). L'index des projets est une grille de cartes : les phares en trois colonnes, le premier phare pleine largeur quand il a un visuel (capture ou schéma), son visuel (52 %) à côté de son récit, les autres en trois (écart 1.5rem, 4rem sous chaque groupe), chaque groupe précédé de son intitulé en brume ; deux colonnes sous 900 px, une sous 480 px. La stack, seconde section du parcours (titre de bande et introduction en brume, 5rem au-dessus), groupe les technologies par catégorie : en-tête de catégorie (titre 300 à gauche, compteur en brume à droite, sans filet), puis un courant en grille auto-fill de colonnes de 13rem au moins ; deux colonnes sous 480 px. L'étude de cas : lien retour, en-tête (le nom court du projet en titre, une à deux lignes ; ce qui suit le tiret du nom devient un sous-titre en brume, clamp(1.25rem, 1rem + 1vw, 1.75rem), 32ch ; sous le sillage, statut et preuve en pastilles puis liens Démo et Code source en liens contour, jamais en lampe), récit (fraction libre) à côté de sa fiche en marge (domaine et technologies ; 17rem, collante sous la barre, filet gauche), écart 3.5rem, figures, schéma éventuel (4rem plus bas, sous un filet), puis un pager précédent/suivant en deux colonnes sous filet. Le parcours est un registre en tableau, chiffres tabulaires, avec une ligne de lumière verticale à gauche. Le contact ouvre sur la phrase de clôture, le chapeau et la lampe CV, puis formulaire et coordonnées côte à côte (1.2fr / 1fr), les coordonnées sous l'intitulé « Me retrouver » (500, écume).
 
 Rythme vertical : 1.5rem entre éléments d'une rangée, 2.5rem entre blocs, 3.5rem entre titre de bande et contenu, 7rem entre bandes. Une rangée respire de 1.6 à 1.8rem en haut et en bas.
 
-Responsive : sous 1023 px, les liens de la barre passent dans un menu plein écran (hauteur de l'écran moins la barre, défilement propre, page dessous verrouillée), la fiche de projet remonte au-dessus du récit en grille auto-fit (10rem) avec un filet haut à la place du filet gauche, le contact s'empile. Sous 900 px, les rangées se replient en deux colonnes (texte empilé, flèche centrée à droite) et le pager s'empile. Sous 720 px, les courants passent à deux colonnes, le registre devient une liste, la prose d'étude de cas n'est plus justifiée. Sous 480 px, le corps passe à 1.0625rem, le bouton CV de la barre ne garde que son icône, l'invite « Bougez la souris » disparaît, la stack passe à deux colonnes, les cartes à une, le schéma d'étude de cas devient vertical, les icônes de réseau passent à 2.75rem.
+Responsive : sous 1023 px, les liens de la barre passent dans un menu plein écran (hauteur de l'écran moins la barre, défilement propre, page dessous verrouillée), la fiche de projet remonte au-dessus du récit en grille auto-fit (10rem) avec un filet haut à la place du filet gauche, le contact s'empile. Sous 900 px, les rangées se replient en deux colonnes (texte empilé, flèche centrée à droite) et le pager s'empile. Sous 720 px, les courants passent à deux colonnes, le registre devient une liste, Sous 480 px, le corps passe à 1.0625rem, le bouton CV de la barre ne garde que son icône, la stack passe à deux colonnes, les cartes à une, le schéma d'étude de cas devient vertical.
 
 ## Elevation & Depth
 
@@ -272,7 +274,7 @@ Aucune ombre d'élévation. La profondeur vient de la lumière et de l'eau : le 
 
 ## Shapes
 
-Formes nettes, presque sans rayon. Les commandes (boutons, sélecteur de langue, champs), les cartes de projet et le portrait ont des coins à peine adoucis (6px) ; le cadre du portrait, décalé de 7px, en prend 10 ; les captures d'étude de cas 4px, l'anneau de focus 2px. Les étiquettes de technologie des cartes sont les seules pilules (999px, contour trace). Le cercle est réservé aux icônes de réseau (2rem sous le portrait, 3.5rem dans les rangées de réseaux), contour d'un pixel, et aux nœuds des courants (9px pour la stack, 11px pour le schéma), contour brume éteint puis disque lume une fois allumé. La structure ne se dessine qu'en filets d'un pixel couleur trace : au-dessus de chaque courant, entre les rangées, autour des cartes et sous leur image, ligne de registre et coordonnée, au-dessus du schéma et du pager, à gauche de la fiche. La seule courbe libre est le sillage, une onde SVG tracée sous chaque titre de projet (trait 1.5, extrémités rondes, non mis à l'échelle).
+Formes nettes, presque sans rayon. Les commandes (boutons, sélecteur de langue, champs), les cartes de projet et le portrait ont des coins à peine adoucis (6px) ; le cadre du portrait, décalé de 7px, en prend 10 ; les captures d'étude de cas 4px, l'anneau de focus 2px. Les étiquettes de technologie des cartes sont les seules pilules (999px, contour trace). Le cercle est réservé aux icônes de réseau (2rem sous le portrait), contour d'un pixel, et aux nœuds des courants (9px pour la stack, 11px pour le schéma), contour brume éteint puis disque lume une fois allumé. La structure ne se dessine qu'en filets d'un pixel couleur trace : au-dessus de chaque courant, entre les rangées, autour des cartes et sous leur image, ligne de registre et coordonnée, au-dessus du schéma et du pager, à gauche de la fiche. La seule courbe libre est le sillage, une onde SVG tracée sous chaque titre de projet (trait 1.5, extrémités rondes, non mis à l'échelle).
 
 ## Components
 
@@ -294,17 +296,17 @@ Doux, nets, et un seul qui brille.
 - Sous 1023 px, un bouton menu ouvre un panneau abysse plein écran sous la barre : accueil puis les pages, liens à 1.125rem séparés par des filets, page courante en lume. Échap ou un clic dehors le ferme, le focus revient au bouton, la page dessous ne défile pas.
 - Le pied de page répète toute la navigation au-dessus d'un filet.
 
-### Rangées (portes, réseaux)
+### Rangées (portes)
 Le motif de liste de navigation. Une rangée est un lien pleine largeur entre deux filets trace : nom en Row 200 écume, texte secondaire en brume, flèche diagonale Feather en brume à droite. Au survol, un filet lume balaie le bas de la rangée de gauche à droite (700 ms), le nom glisse de 0.75 à 1rem vers la droite et passe en lume (500 ms), la flèche monte de 4px en diagonale et s'allume. La rangée de réseau porte une grande icône ronde magnétique.
 
 ### Carte de projet
-Sur /projets, à la demande du propriétaire, chaque projet est une carte, lien entier vers son étude de cas : filet trace d'un pixel, 6px, fond voile, sans ombre. En haut, une image 16:9 sous un filet : la première capture du projet (zoom 1.04 au survol, 900 ms), ou à défaut sa signature. Puis le corps (1.4rem 1.5rem 1.5rem, écart 0.45rem) : nom en Card 300 (200 et plus grand pour une carte phare), domaine en brume, preuve en lume, description en 0.9375rem coupée à trois lignes, jusqu'à quatre étiquettes en pilules, et « Lire l'étude de cas » avec flèche Feather poussé en bas de la carte. Au survol et au focus clavier : bordure lume, montée de 4px (500 ms), nom et lien en lume, l'écart entre texte et flèche s'ouvre (0.45 à 0.75rem), le sillage de la signature se redessine en lume (1400 ms).
+Sur /projets, à la demande du propriétaire, chaque projet est une carte, lien entier vers son étude de cas : filet trace d'un pixel, 6px, fond voile, sans ombre. En haut, sous un filet, le visuel le plus utile disponible : la première capture du projet en 16:9 (zoom 1.04 au survol, 900 ms) ; sinon l'aperçu du schéma (intitulé en brume 0.875rem, quatre premières étapes sur une ligne de lumière wake → trace, numéros dans des cercles de 1.5rem qui passent en lume au survol, texte d'une ligne coupé par une ellipse, puis « + N étapes dans l'étude de cas » en brume) ; sinon une simple bande de sa signature (16:3.5), pour ne pas promettre une image que le projet n'a pas encore. La carte phare pleine largeur met son visuel à gauche (52 %, filet à droite, 20rem de haut au moins) et son récit à droite ; elle s'empile sous 900 px. Puis le corps (1.4rem 1.5rem 1.5rem, écart 0.45rem) : nom en Card 300, équilibré (plus grand pour une carte phare), domaine en brume, preuve en lume, description en 0.9375rem coupée à trois lignes, jusqu'à quatre étiquettes en pilules, et « Lire l'étude de cas » avec flèche Feather poussé en bas de la carte. Au survol et au focus clavier : bordure lume, montée de 4px (500 ms), nom et lien en lume, l'écart entre texte et flèche s'ouvre (0.45 à 0.75rem), le sillage de la signature se redessine en lume (1400 ms).
 
 ### Signature de projet
 L'image d'un projet sans capture : un carré d'eau en SVG tiré de son adresse (même slug, même image). Trois courants faibles en trace, jamais une grille ; un seul sillage dont la hauteur, la pente, la courbure et le sens varient par projet, en dégradé de la queue (sillage transparent) vers la tête (lume), sous un halo flou ; une tête d'écume rayonnante ; 42 grains de plancton denses près de la tête, épars vers la queue.
 
 ### Portrait
-Le portrait du héros flotte sur l'eau : 4:5, filet trace, 6px, largeur clamp(6rem, 4.4rem + 4.4vw, 8rem), léger parallaxe. Un cadre d'un pixel, décalé de 7px, respire doucement au repos (opacité 0.6 à 1, décalage 6 à 8px, 5.5 s en aller-retour) en trace, et passe en lume quand le pointeur ou le focus atteint le portrait, ses icônes ou son statut. Icônes sociales puis statut dessous ; sur un écran bas, à côté (voir Layout).
+Le portrait du héros flotte sur l'eau : 4:5, filet trace, 6px, largeur clamp(6rem, 4.4rem + 4.4vw, 8rem) sur mobile et tablette, toute la colonne d'identité sur ordinateur, léger parallaxe. Un cadre d'un pixel, décalé de 7px, respire doucement au repos (opacité 0.6 à 1, décalage 6 à 8px, 5.5 s en aller-retour) en trace, et passe en lume quand le pointeur ou le focus atteint le portrait, ses icônes ou son statut. Dessous, la pastille de statut (filet trace, fond voile, rayon 1.2rem, écume 0.9375rem) précédée d'un point : lume avec une lueur wake qui respire (2.8 s) quand le statut est « disponible », brume et éteint quand il est « non disponible ». Puis les icônes sociales.
 
 ### En-tête de page
 Titre de page en 200 géant, mots qui montent du masque, puis une phrase d'introduction en brume 300 (48ch). Aucun surtitre, aucune numérotation : le titre suffit.
@@ -345,7 +347,7 @@ Une seule courbe pour tout ce qui arrive ou s'apaise : cubic-bezier(0.16, 1, 0.3
 - **Mots qui montent** : un titre se découpe en mots qui montent d'un masque coupé seulement sous les jambages (accents et lueur restent libres), 900 ms, 55 ms d'écart entre mots, une fois à l'arrivée dans la vue.
 - **Héros** : « rise-light » 1600 ms (part déjà lisible : opacité 0,85, 8px de montée, aucun flou) sur le nom, le rôle puis les actions à 0, 220 et 420 ms ; les mots du nom montent en plus de leur masque.
 - **Allumage** : « ignite » 1800 ms, la lumière culmine à 35 % puis s'apaise (en-tête d'étude de cas).
-- **Défilement doux** : seule la molette est amortie ; clavier, barre de défilement, ancres et toucher restent natifs ; la zone de message et le menu gardent leur propre molette.
+- **Défilement** : entièrement natif (molette, clavier, barre, ancres, toucher). L'amortissement de la molette a été retiré : il cassait l'inertie du pavé tactile et les zones qui défilent seules.
 - **Magnétisme** : les éléments marqués penchent vers le pointeur (force 0.12 à 0.4) et reviennent en 420 ms.
 - **Courants qui s'allument** : stack et schéma s'allument une fois à l'entrée dans la vue, nœud après nœud (110 ms ou 260 ms d'écart).
 - **Respiration du portrait** : 5.5 s en aller-retour, la seule boucle lente hors de l'eau et du bandeau.
@@ -361,7 +363,7 @@ Une seule courbe pour tout ce qui arrive ou s'apaise : cubic-bezier(0.16, 1, 0.3
 - **Do** marquer chaque nouveau bloc de lecture comme zone calme pour que le plancton s'efface derrière.
 - **Do** structurer par filets d'un pixel couleur trace, jamais par des surfaces.
 - **Do** animer avec cubic-bezier(0.16, 1, 0.3, 1) et la grammaire « s'allumer » : la lumière monte puis s'apaise.
-- **Do** ouvrir chaque nouvelle page par un titre de page fin et une phrase en brume, puis lister en rangées à filets ; présenter les projets en cartes de verre d'eau (filet trace, voile, capture ou signature).
+- **Do** ouvrir chaque nouvelle page par un titre de page fin et une phrase en brume, puis lister en rangées à filets ; présenter les projets en cartes de verre d'eau (filet trace, voile, capture, schéma ou bande de signature).
 - **Do** tracer toute suite ordonnée (technologies, étapes) comme un courant dont les nœuds s'allument en séquence.
 - **Do** livrer chaque nouvel écran en nuit et en aube, et une version figée pour « animations réduites ».
 
@@ -373,5 +375,5 @@ Une seule courbe pour tout ce qui arrive ou s'apaise : cubic-bezier(0.16, 1, 0.3
 - **Don't** laisser du texte au-dessus de l'eau vive sans zone calme ni voile.
 - **Don't** afficher de jauges ou de pourcentages de compétences.
 - **Don't** laisser une animation retarder l'accès au nom, au rôle, aux projets ou au CV.
-- **Don't** amortir autre chose que la molette : clavier, barre de défilement et toucher restent natifs.
-- **Don't** justifier une prose courte ou une phrase d'introduction : la justification est réservée à l'étude de cas.
+- **Don't** amortir ou détourner le défilement, molette comprise.
+- **Don't** justifier la prose, étude de cas comprise.

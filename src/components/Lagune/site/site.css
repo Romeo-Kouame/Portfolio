@@ -30,11 +30,11 @@
     box-shadow: 0 0 24px var(--wake), 0 0 60px var(--wake);
 }
 .tide--out {
-    animation: tide-rise 560ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    animation: tide-rise 180ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
 }
 .tide--in {
     clip-path: inset(0 0 0 0);
-    animation: tide-ebb 720ms var(--ease) forwards;
+    animation: tide-ebb 260ms var(--ease) forwards;
 }
 .tide--in::before {
     top: auto;
@@ -57,11 +57,11 @@
     }
 }
 .page--in {
-    animation: page-settle 720ms var(--ease) both;
+    animation: page-settle 260ms var(--ease) both;
 }
 @keyframes page-settle {
     from {
-        transform: translateY(24px);
+        transform: translateY(10px);
     }
     to {
         transform: none;
@@ -69,10 +69,7 @@
 }
 
 /* Short screens: the featured projects stay in the first view. */
-@media (max-height: 960px) and (min-width: 721px) {
-    .hero__hint {
-        display: none;
-    }
+@media (max-height: 960px) and (min-width: 721px) and (max-width: 1023px) {
     .hero__id {
         gap: 0.6rem;
         margin-bottom: 1rem;
@@ -84,7 +81,7 @@
 
 /* Laptop-height screens: the portrait sits beside its links and status,
    so the CV and the featured projects still fit in the first view. */
-@media (max-height: 920px) and (min-width: 721px) {
+@media (max-height: 920px) and (min-width: 721px) and (max-width: 1023px) {
     /* The room comes from the top padding, never from the band or projects. */
     .hero {
         padding-top: calc(var(--bar-h) + 0.75rem);
@@ -115,13 +112,16 @@
     }
 }
 
-/* Narrow screens: the measure is too short for justified prose. */
-@media (max-width: 720px) {
-    .project__lede,
-    .detail p {
-        text-align: start;
+/* Desktop, laptop height: the portrait shrinks before the projects leave the first view. */
+@media (min-width: 1024px) and (max-height: 920px) {
+    .hero {
+        padding-top: calc(var(--bar-h) + 1rem);
+    }
+    .hero__id {
+        width: min(clamp(14rem, 9rem + 8vw, 19rem), 34vh);
     }
 }
+
 
 /* Open mobile menu: the page underneath stays put. */
 html.is-scroll-locked,
@@ -160,7 +160,7 @@ html.is-scroll-locked body {
     position: relative;
     width: clamp(6rem, 4.4rem + 4.4vw, 8rem);
     aspect-ratio: 4 / 5;
-    margin: 0 0 1.25rem;
+    margin: 0 0 0.5rem;
     border: 1px solid var(--trace);
     border-radius: 6px;
 }
@@ -193,6 +193,11 @@ html.is-scroll-locked body {
 .social-icons {
     display: flex;
     gap: 0.35rem;
+}
+@media (min-width: 1024px) {
+    .hero__id .hero__portrait {
+        width: 100%;
+    }
 }
 .social-icons a {
     display: inline-flex;
@@ -248,7 +253,7 @@ html.is-scroll-locked body {
 }
 .door__name {
     font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1;
     letter-spacing: -0.015em;
     transition: transform 500ms var(--ease), color 300ms var(--ease);
@@ -279,7 +284,7 @@ html.is-scroll-locked body {
 .page-head__title {
     font-size: clamp(3rem, 1.6rem + 7vw, 8.5rem);
     line-height: 0.95;
-    font-weight: 200;
+    font-weight: 300;
     letter-spacing: -0.035em;
 }
 .page-head__intro {
@@ -307,7 +312,28 @@ html.is-scroll-locked body {
     margin-bottom: 4rem;
 }
 .pcards--featured {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pcards > li.is-wide {
+    grid-column: 1 / -1;
+}
+/* The lead project: its visual beside its story, on one row. */
+.pcard.pcard--wide {
+    flex-direction: row;
+}
+.pcard--wide .pcard__media {
+    flex: 0 0 52%;
+    aspect-ratio: auto;
+    min-height: 20rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--trace);
+}
+.pcard--wide .pcard__body {
+    align-content: center;
+    padding: 2rem 2.25rem;
+}
+.pcard--wide .flow-preview__text {
+    white-space: normal;
 }
 .pcards > li {
     display: flex;
@@ -334,6 +360,79 @@ html.is-scroll-locked body {
     border-bottom: 1px solid var(--trace);
     background: var(--abyss);
 }
+/* Without a screenshot the media shrinks to a strip of the project's water. */
+.pcard__media--strip {
+    aspect-ratio: 16 / 3.5;
+}
+/* The flow preview: how the system works, read at a glance. */
+.pcard__media--flow {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+}
+.flow-preview {
+    width: 100%;
+}
+.flow-preview__title {
+    margin-bottom: 0.85rem;
+    font-size: 0.875rem;
+    color: var(--mist);
+}
+.flow-preview__steps {
+    position: relative;
+    display: grid;
+    gap: 0.55rem;
+    list-style: none;
+}
+/* the line of light that joins the steps */
+.flow-preview__steps::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    width: 1px;
+    background: linear-gradient(var(--wake), var(--trace));
+}
+.flow-preview__steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+}
+.flow-preview__num {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--trace);
+    border-radius: 50%;
+    background: var(--abyss);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--foam);
+    transition: border-color 300ms var(--ease), color 300ms var(--ease);
+}
+.pcard:hover .flow-preview__num,
+.pcard:focus-visible .flow-preview__num {
+    border-color: var(--lume);
+    color: var(--lume);
+}
+.flow-preview__text {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.flow-preview__more {
+    margin-top: 0.85rem;
+    padding-left: 2.25rem;
+    font-size: 0.8125rem;
+    color: var(--mist);
+}
 .pcard__media img {
     display: block;
     width: 100%;
@@ -355,11 +454,13 @@ html.is-scroll-locked body {
     font-size: 1.6rem;
     font-weight: 300;
     line-height: 1.15;
+    text-wrap: balance;
+    hyphens: manual;
     transition: color 300ms var(--ease);
 }
 .pcard--large .pcard__name {
     font-size: clamp(1.8rem, 1.3rem + 1.2vw, 2.4rem);
-    font-weight: 200;
+    font-weight: 300;
 }
 .pcard:hover .pcard__name,
 .pcard:focus-visible .pcard__name {
@@ -476,10 +577,21 @@ html.is-scroll-locked body {
 }
 .project__title--page {
     font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5.5rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.02;
     letter-spacing: -0.025em;
     max-width: 18ch;
+}
+/* What follows the dash in the project name: a subtitle, so the title
+   itself stays on one or two lines. */
+.project__subtitle {
+    max-width: 32ch;
+    margin-top: 1rem;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--mist);
+    text-wrap: balance;
 }
 .project--page .detail h2 {
     font-size: 1rem;
@@ -516,7 +628,7 @@ html.is-scroll-locked body {
 }
 .pager__name {
     font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.05;
     transition: color 300ms var(--ease);
 }
@@ -524,7 +636,24 @@ html.is-scroll-locked body {
     color: var(--lume);
 }
 
-/* ---------- Stack: a current of light per category ---------- */
+/* ---------- Stack (inside Career): a current of light per category ---------- */
+.stack {
+    padding-top: 5rem;
+    scroll-margin-top: var(--bar-h);
+}
+.stack__head {
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 1.5rem;
+}
+.stack__head .band__title {
+    margin-bottom: 0;
+}
+.stack__intro {
+    max-width: 52ch;
+    margin-top: 1rem;
+    color: var(--mist);
+}
 .stack-group {
     padding-bottom: 3rem;
 }
@@ -537,8 +666,8 @@ html.is-scroll-locked body {
     margin-bottom: 0.5rem;
 }
 .stack-group__title {
-    font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
-    font-weight: 200;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    font-weight: 300;
     line-height: 1.05;
 }
 .stack-group__count {
@@ -630,7 +759,7 @@ html.is-scroll-locked body {
 }
 .flow__title {
     font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem);
-    font-weight: 200;
+    font-weight: 300;
     margin-bottom: 2rem;
 }
 .flow__steps {
@@ -700,57 +829,6 @@ html.is-scroll-locked body {
     max-width: 22ch;
 }
 
-/* ---------- Socials ---------- */
-.socials {
-    border-top: 1px solid var(--trace);
-}
-.social {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) auto;
-    align-items: center;
-    gap: 1.75rem;
-    padding: 1.75rem 0;
-    border-bottom: 1px solid var(--trace);
-}
-.social__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 1px solid var(--trace);
-    border-radius: 50%;
-    font-size: 1.3rem;
-    color: var(--foam);
-    transition: color 250ms var(--ease), border-color 250ms var(--ease), translate 420ms var(--ease);
-}
-.social:hover .social__icon {
-    color: var(--lume);
-    border-color: var(--lume);
-}
-.social__label {
-    font-size: clamp(1.8rem, 1.1rem + 2.4vw, 3.25rem);
-    font-weight: 200;
-    line-height: 1;
-    transition: color 300ms var(--ease);
-}
-.social:hover .social__label {
-    color: var(--lume);
-}
-.social__handle {
-    color: var(--mist);
-    overflow-wrap: anywhere;
-}
-.social__arrow {
-    font-size: 1.5rem;
-    color: var(--mist);
-    transition: transform 500ms var(--ease), color 300ms var(--ease);
-}
-.social:hover .social__arrow {
-    transform: translate(4px, -4px);
-    color: var(--lume);
-}
-
 /* ---------- Footer navigation ---------- */
 .lagune-foot__nav {
     display: flex;
@@ -796,20 +874,17 @@ html.is-scroll-locked body {
     .pcards--featured {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .social {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 0.3rem 1.1rem;
+    .pcard.pcard--wide {
+        flex-direction: column;
     }
-    .social__handle {
-        grid-column: 2;
-        grid-row: 2;
+    .pcard--wide .pcard__media {
+        flex: none;
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--trace);
     }
-    .social__icon {
-        grid-row: 1 / span 2;
-    }
-    .social__arrow {
-        grid-row: 1 / span 2;
-        grid-column: 3;
+    .pcard--wide .pcard__body {
+        padding: 1.4rem 1.5rem 1.5rem;
     }
     .pager {
         grid-template-columns: minmax(0, 1fr);
@@ -870,11 +945,6 @@ html.is-scroll-locked body {
     }
     .tech__name {
         font-size: 1.15rem;
-    }
-    .social__icon {
-        width: 2.75rem;
-        height: 2.75rem;
-        font-size: 1.05rem;
     }
 }
 

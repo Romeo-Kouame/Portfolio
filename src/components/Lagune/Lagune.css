@@ -23,6 +23,8 @@
     --lume: #66f6ff;
     --foam: #eaf6ff;
     --mist: #93acc2;
+    /* Outline of a control (form field): 3.4:1 on the abyss, WCAG 1.4.11. */
+    --edge: #4b6682;
     --veil: rgba(3, 6, 11, 0.58);
     --cta-ink: #03060b;
     --cta-glow: 0 0 22px rgba(102, 246, 255, 0.55), 0 0 64px rgba(31, 184, 255, 0.35);
@@ -56,6 +58,7 @@
     --lume: #00519b;
     --foam: #06121f;
     --mist: #3f5568;
+    --edge: #6f879c;
     --veil: rgba(236, 244, 250, 0.8);
     --cta-ink: #ecf4fa;
     --cta-glow: 0 6px 18px rgba(0, 81, 155, 0.28);
@@ -247,11 +250,14 @@
 .hero__calm {
     align-self: center;
     justify-self: center;
+    display: grid;
     width: min(100%, 60rem);
     text-align: center;
     padding: 1rem 0 2rem;
 }
+/* Phones and tablets: the portrait and status come first, above the words. */
 .hero__id {
+    order: -1;
     display: grid;
     justify-items: center;
     gap: 0.85rem;
@@ -265,18 +271,62 @@
     border-radius: 6px;
 }
 .hero__status {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
     max-width: 36ch;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--trace);
+    border-radius: 1.2rem;
+    background: var(--veil);
     font-size: 0.9375rem;
     line-height: 1.45;
-    color: var(--mist);
+    color: var(--foam);
+    text-align: start;
+}
+/* Open to offers is a live state, so the dot is lit; busy, it goes dark. */
+.hero__status-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--lume);
+    box-shadow: 0 0 10px var(--wake);
+    translate: 0 -0.05rem;
+    animation: status-glow 2.8s ease-in-out infinite alternate;
+}
+.hero__status.is-busy .hero__status-dot {
+    background: var(--mist);
+    box-shadow: none;
+    animation: none;
+}
+@keyframes status-glow {
+    from {
+        box-shadow: 0 0 4px var(--wake);
+    }
+    to {
+        box-shadow: 0 0 12px var(--wake);
+    }
 }
 .hero__name {
-    font-size: clamp(2.6rem, 1.2rem + 6vw, 6rem);
-    line-height: 1;
-    font-weight: 200;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--foam);
     text-wrap: balance;
     animation: rise-light 1600ms var(--ease) both;
+}
+/* The tagline carries the page: what he brings, in one line. */
+.hero__pitch {
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 1.1rem + 5.2vw, 5.4rem);
+    line-height: 1.02;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    color: var(--foam);
+    text-wrap: balance;
+    animation: rise-light 1600ms var(--ease) 120ms both;
 }
 .hero__role {
     margin-top: 1.25rem;
@@ -295,11 +345,30 @@
     margin-top: 2.5rem;
     animation: rise-light 1600ms var(--ease) 420ms both;
 }
-.hero__hint {
-    margin-top: 2rem;
-    font-size: 0.875rem;
-    color: var(--mist);
-    opacity: 0.8;
+/* Desktop: what he brings on the left, who he is on the right. */
+@media (min-width: 1024px) {
+    .hero__calm {
+        width: min(100%, 80rem);
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: clamp(3rem, 7vw, 7rem);
+        text-align: start;
+    }
+    .hero__id {
+        order: 0;
+        width: clamp(14rem, 9rem + 8vw, 19rem);
+        margin-bottom: 0;
+        gap: 1.1rem;
+    }
+    .hero__pitch {
+        font-size: clamp(3.4rem, 1.4rem + 3.6vw, 5rem);
+    }
+    .hero__role {
+        max-width: 46ch;
+    }
+    .hero__actions {
+        justify-content: flex-start;
+    }
 }
 
 /* Starts already legible: the hero settles into place, it never fades in from nothing. */
@@ -461,7 +530,7 @@
 .band__title {
     font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
     line-height: 1.05;
-    font-weight: 200;
+    font-weight: 300;
     letter-spacing: -0.015em;
     margin-bottom: 3.5rem;
 }
@@ -592,17 +661,32 @@
 .project__notes dd {
     margin-bottom: 1rem;
 }
-.project__notes dd.is-delivered {
-    color: var(--lume);
+.project__proof {
+    display: grid;
+    gap: 1.25rem;
+    margin: -0.5rem 0 2.75rem;
 }
-.project__links {
+.project__evidence {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.5rem;
 }
-.project__links a {
+.project__evidence span {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--trace);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--foam);
+}
+.project__evidence .is-delivered {
+    border-color: var(--wake);
     color: var(--lume);
-    border-bottom: 1px solid var(--trace);
+}
+.project__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
 }
 .project__figures {
     display: grid;
@@ -622,9 +706,8 @@
     color: var(--mist);
 }
 
-/* Justified running prose, with hyphenation driven by <html lang>. */
-/* Measured in em: Jost's "0" is narrow, so ch overshoots the 65–75
-   characters a justified line needs. */
+/* Running prose, ragged right: justification opened rivers in short lines.
+   Measured in em: Jost's "0" is narrow, so ch overshoots a 65–75 character line. */
 .project__lede {
     max-width: 34em;
 }
@@ -633,10 +716,8 @@
 }
 .project__lede,
 .detail p {
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
+    text-align: start;
+    text-wrap: pretty;
 }
 
 /* ---------- Career: ledger tables with a line of light ---------- */
@@ -702,7 +783,7 @@
 .closing {
     font-size: clamp(2.6rem, 1.2rem + 5.5vw, 6rem);
     line-height: 1;
-    font-weight: 200;
+    font-weight: 300;
     letter-spacing: -0.02em;
     text-wrap: balance;
     max-width: 14ch;
@@ -719,6 +800,15 @@
     gap: 4rem;
     margin-top: 4rem;
     align-items: start;
+}
+.channels__title {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--foam);
+}
+.channels-wrap {
+    scroll-margin-top: calc(var(--bar-h) + 1.5rem);
 }
 .channels > div {
     display: grid;
@@ -754,13 +844,12 @@
 }
 .form label small {
     color: var(--mist);
-    opacity: 0.8;
 }
 .form input,
 .form textarea {
     appearance: none;
     width: 100%;
-    border: 1px solid var(--trace);
+    border: 1px solid var(--edge);
     border-radius: 6px;
     background: var(--veil);
     color: var(--foam);
@@ -924,9 +1013,6 @@
     }
     .topbar__cv {
         padding: 0 0.7rem;
-    }
-    .hero__hint {
-        display: none;
     }
     .project__lede {
         font-size: 1.0625rem;

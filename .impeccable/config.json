@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-27T19:35:11.612Z",
+        "reason": "Claude: api/contact.js builds a notification email; email clients need web-safe fonts like Arial, web fonts are unreliable there"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "createdAt": "2026-11-27T19:35:11.753Z",
+        "reason": "Claude: Arial appears only in the notification email template (api/contact.js), which DESIGN.md does not cover"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "api/contact.js"
+        ],
+        "createdAt": "2026-11-27T19:35:11.899Z",
+        "reason": "Claude: left rule marks the quoted visitor message in the notification email, a standard email-client convention, not site UI"
+      }
+    ]
+  }
+}
