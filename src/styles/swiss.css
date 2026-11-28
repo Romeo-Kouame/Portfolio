@@ -1669,7 +1669,7 @@ html:has(.site[data-theme='ink']) {
     }
 }
 
-/* ---------- Motion: the bars of a poster rise once ---------- */
+/* ---------- Motion: the bars of a poster rise once, from a visible start ---------- */
 .mark__bar {
     transform-box: fill-box;
     transform-origin: bottom;
@@ -1680,14 +1680,15 @@ html:has(.site[data-theme='ink']) {
     transform-origin: left;
     animation-name: bar-grow;
 }
+/* From an already visible bar: a capture or a slow device never sees an empty poster. */
 @keyframes bar-rise {
     from {
-        transform: scaleY(0);
+        transform: scaleY(0.35);
     }
 }
 @keyframes bar-grow {
     from {
-        transform: scaleX(0);
+        transform: scaleX(0.35);
     }
 }
 
