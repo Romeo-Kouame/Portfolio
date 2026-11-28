@@ -28,7 +28,7 @@ typography:
     letterSpacing: "-0.03em"
   page-title:
     fontFamily: "Archivo, Archivo Fallback, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.75rem, 14cqi, 8.5rem)"
+    fontSize: "clamp(2.25rem, 14cqi, 8.5rem)"
     fontWeight: 800
     lineHeight: 0.88
     letterSpacing: "-0.03em"
