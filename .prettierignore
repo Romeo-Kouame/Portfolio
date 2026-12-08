@@ -1,0 +1,13 @@
+.next
+node_modules
+package-lock.json
+public
+graphify-out
+.impeccable
+.claude
+Mes_infos
+backups
+playwright-report
+test-results
+tests/visual/__snapshots__
+next-env.d.ts

@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('motion', 'off'));
+});
+
+test('number keys open the pages and ? shows the shortcuts', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
+  await page.goto('/');
+  await page.keyboard.press('1');
+  await expect(page).toHaveURL(/\/projets$/);
+  await page.keyboard.press('3');
+  await expect(page).toHaveURL(/\/a-propos$/);
+  await page.keyboard.press('0');
+  await expect(page).toHaveURL(/\/$/);
+  await page.keyboard.press('Shift+?');
+  await expect(page.getByRole('dialog', { name: 'Raccourcis clavier' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('the skip link is the first stop and reaches the content', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Tab navigation is checked on desktop.');
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Aller au contenu' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+});
+
+test('the contact form explains what is missing before sending', async ({ page }) => {
+  await page.goto('/contact');
+  const form = page.locator('main form');
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(form.getByLabel('Nom', { exact: true })).toBeFocused();
+  await expect(form.getByText('Ce champ est requis.').first()).toBeVisible();
+  await form.getByLabel('Nom', { exact: true }).fill('Test');
+  await form.getByLabel('E-mail', { exact: true }).fill('pas-une-adresse');
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(form.getByText('Cette adresse e-mail ne semble pas valide.')).toBeVisible();
+});
+
+test('coming from a case study starts the message with the project', async ({ page }) => {
+  await page.goto('/contact?projet=polo-esatic');
+  await expect(page.locator('main form').getByLabel('Message', { exact: true })).toHaveValue(/Polo ESATIC/);
+});
+
+test('the projects can be shown as a list and filtered by sector', async ({ page }) => {
+  await page.goto('/projets');
+  await page.getByRole('button', { name: 'Liste' }).click();
+  await expect(page.locator('ol li').first()).toBeVisible();
+  await page.getByLabel('Secteur').selectOption({ label: 'Santé' });
+  await expect(page.getByRole('link', { name: 'DocOnline' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'AUKAZ' })).toHaveCount(0);
+});
+
+test('the theme and animation switches are remembered', async ({ page }) => {
+  await page.goto('/');
+  const theme = page.getByRole('button', { name: /Thème/ });
+  await theme.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+});
+
+test('the English pages are in English and link back to French', async ({ page }) => {
+  await page.goto('/en/projets');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute('href', /\/projets$/);
+});
+
+test('the admin asks for a password', async ({ page }) => {
+  await page.goto('/admin');
+  await expect(page.getByLabel('Mot de passe')).toBeVisible();
+});

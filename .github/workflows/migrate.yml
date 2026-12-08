@@ -1,0 +1,27 @@
+name: Migration du contenu
+
+# À lancer à la main (Actions › Migration du contenu › Run workflow) :
+# retire les projets supprimés, complète les nouveaux champs des projets et
+# normalise les technologies. Commencez par un essai à blanc.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Essai à blanc (affiche les changements sans les écrire)'
+        type: boolean
+        default: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run migrate -- ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

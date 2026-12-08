@@ -1,0 +1,43 @@
+name: Rappels d'entretien
+
+# Ouvre une issue avec une liste à cocher : chaque mois (contenu, liens,
+# dépendances) et chaque semestre (relecture complète, CV, test recruteurs).
+on:
+  schedule:
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const month = new Date().getUTCMonth() + 1;
+            const semester = month === 1 || month === 7;
+            const label = new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+            const monthly = [
+              'Ajouter les projets terminés ce mois-ci (problème, solution, stack et pourquoi, durée, lien)',
+              'Vérifier que les liens de démo et de code répondent encore',
+              'Mettre à jour la disponibilité sur la page d’accueil',
+              'Fusionner ou fermer les mises à jour Dependabot',
+              'Regarder le dernier rapport Lighthouse et les erreurs remontées',
+            ];
+            const semiannual = [
+              'Relire toutes les pages, en français et en anglais',
+              'Régénérer les CV PDF (`npm run cv:pdf -- --force`) et vérifier qu’ils sont à jour',
+              'Faire tester le site par un recruteur ou un pair (docs/test-recruteurs.md)',
+              'Archiver les projets qui ne vous représentent plus',
+              'Vérifier qu’une sauvegarde récente se restaure (`npm run restore`)',
+            ];
+            const items = semester ? [...monthly, ...semiannual] : monthly;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `${semester ? 'Revue semestrielle' : 'Entretien mensuel'} du portfolio — ${label}`,
+              body: items.map((item) => `- [ ] ${item}`).join('\n'),
+            });

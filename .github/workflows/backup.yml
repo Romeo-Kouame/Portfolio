@@ -1,0 +1,38 @@
+name: Sauvegarde du contenu
+
+# Chaque dimanche, copie tout le contenu de la base dans un fichier JSON gardé
+# 90 jours comme artefact. Nécessite le secret DATABASE_URL du dépôt.
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Secret présent ?
+        id: secret
+        run: echo "ok=${{ secrets.DATABASE_URL != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.secret.outputs.ok != 'true'
+        run: echo "::warning::Ajoutez le secret DATABASE_URL (Settings › Secrets › Actions) pour activer la sauvegarde."
+      - if: steps.secret.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.secret.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.secret.outputs.ok == 'true'
+        run: npm ci
+      - if: steps.secret.outputs.ok == 'true'
+        run: npm run backup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - if: steps.secret.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: contenu-${{ github.run_number }}
+          path: backups/
+          retention-days: 90
