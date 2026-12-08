@@ -1,17 +1,21 @@
 # Mise en route du back-office
 
 ## 1. Déployer sur Vercel (si pas déjà fait)
+
 - Connecte ce dépôt GitHub à un projet Vercel (vercel.com → New Project).
 
 ## 2. Connecter une base de données
+
 - Dashboard Vercel → ton projet → onglet **Storage** → **Create Database** → **Postgres** (propulsé par Neon).
 - Une fois créée, clique **Connect** pour la lier à ton projet : Vercel ajoute automatiquement la variable `DATABASE_URL` (ou `POSTGRES_URL`).
 
 ## 3. Connecter le stockage de fichiers (photos, CV, icônes)
+
 - Dashboard Vercel → **Storage** → **Create Database** → **Blob**.
 - Connecte-le au projet : Vercel ajoute automatiquement `BLOB_READ_WRITE_TOKEN`.
 
 ## 4. Définir le mot de passe admin
+
 - Dashboard Vercel → ton projet → **Settings** → **Environment Variables** :
   - `ADMIN_PASSWORD` = le mot de passe que tu veux utiliser pour te connecter à `/admin`
   - `SESSION_SECRET` (facultatif) = une chaîne aléatoire d'au moins 32 caractères (ex: `openssl rand -hex 32`). Sans elle, une clé aléatoire est créée une fois et gardée dans `admin_settings`.
@@ -19,10 +23,18 @@
 - Mot de passe oublié : supprime la ligne `admin_password_hash` de la table `admin_settings` (console Neon) pour revenir à `ADMIN_PASSWORD`.
 - Connexion limitée à 5 essais par adresse et par quart d'heure ; formulaire de contact limité à 5 messages par adresse et par heure (table `rate_limits`).
 
+### Formulaire de contact
+
+- `GMAIL_USER` (adresse Gmail d'envoi) et `GMAIL_APP_PASSWORD` (mot de passe d'application Google, pas le mot de passe du compte).
+- `CONTACT_EMAIL` (facultatif) : adresse qui reçoit les messages, par défaut `GMAIL_USER`.
+- `NEXT_PUBLIC_SITE_URL` : adresse publique du site, utilisée pour les liens absolus, le sitemap et l'image de partage.
+
 ## 5. Redéployer
+
 - Après avoir ajouté les variables/intégrations, redéploie le projet (Vercel → Deployments → onglet "..." → Redeploy) pour qu'elles soient prises en compte.
 
 ## 6. Remplir la base avec le contenu actuel (une seule fois)
+
 Le site fonctionne déjà sans ça (il utilise le contenu actuel du code tant que la base est vide), mais pour pouvoir tout éditer depuis `/admin` dès le départ :
 
 ```bash
@@ -33,16 +45,71 @@ npm run seed                 # pousse le contenu actuel dans la base
 ```
 
 ## 7. Utiliser le back-office
+
 - Va sur `https://ton-site.vercel.app/admin`
 - Connecte-toi avec `ADMIN_PASSWORD`
 - Chaque section affichée sur le site (En-tête, Coordonnées, Compétences, Expériences, Formations, Langues, Projets) a son propre formulaire : ajoute, modifie, supprime, réordonne, et upload des images/fichiers directement.
-- Les changements sont visibles immédiatement sur le site public (rafraîchis la page).
+- Les changements apparaissent sur le site public dès la visite suivante (voir plus bas).
 
-## Tester en local (optionnel, plus avancé)
-`npm run dev` seul ne fait tourner que la partie React : les routes `/api/*` (login, contenu, upload) n'existent pas dans ce mode, donc `/admin` ne pourra pas se connecter. Pour tester tout en local, lancez `vercel dev` (port 3000) à côté de `npm run dev` (Vite transmet `/api` à `vercel dev`), ou `vercel dev` seul :
+## Tester en local
 
 ```bash
-vercel dev
+vercel link                  # relie ce dossier au projet Vercel
+vercel env pull .env.local   # récupère DATABASE_URL, BLOB_READ_WRITE_TOKEN, etc.
+npm run dev                  # site, API et admin sur http://localhost:3000
 ```
 
-(nécessite `vercel link` + `vercel env pull .env.local` au préalable, voir étape 6).
+En local (HTTP), le cookie de session n'a pas l'attribut `Secure`, pour que la connexion à `/admin` fonctionne ; en production il l'a toujours.
+
+## Après un enregistrement dans l'admin
+
+Les pages publiques sont pré-rendues et mises en cache. Chaque enregistrement invalide ce cache : la visite suivante reconstruit la page avec le contenu à jour (la toute première visite peut encore voir l'ancienne version quelques secondes).
+
+## Remplir un projet
+
+Chaque projet suit le même modèle, numéroté dans le formulaire :
+
+1. **Nom du projet**, secteur et rôle ;
+2. **Le problème** rencontré ;
+3. **La solution** ;
+4. **Stack et pourquoi** : une ligne par technologie, `Django | API typée et admin fournis` ;
+5. **Durée de réalisation** (ex. « 3 jours ») ;
+6. **Lien de visionnage** : démo, vidéo, code.
+
+La liste des projets indique ce qui manque (`3/5`). Cocher **Archivé** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
+
+## Brouillon, aperçu et historique
+
+- **Prévisualiser** enregistre un brouillon et ouvre la page concernée dans un nouvel onglet, avec un bandeau « Aperçu ». Le public ne voit rien tant que vous n'avez pas cliqué **Publier**.
+- Chaque publication garde la version précédente : les 30 dernières sont listées sous chaque section, avec un bouton **Restaurer**.
+
+## Double authentification (recommandée)
+
+```bash
+npm run totp:setup
+```
+
+Le script affiche un secret et un lien `otpauth://` à ouvrir ou scanner dans une application d'authentification (Google Authenticator, Aegis, 1Password…). Ajoutez ensuite `ADMIN_TOTP_SECRET` dans Vercel puis redéployez : la connexion demandera le code à 6 chiffres.
+
+## Formulaire de contact : options
+
+- **Resend** (meilleure délivrabilité) : `RESEND_API_KEY` et `RESEND_FROM` (adresse d'un domaine vérifié). Prioritaire sur Gmail.
+- **Accusé de réception** : envoyé au visiteur par défaut, sans recopier son message. `CONTACT_AUTOREPLY=off` pour le couper.
+- **Anti-robot** : créez un widget Cloudflare Turnstile, puis `NEXT_PUBLIC_TURNSTILE_SITE_KEY` et `TURNSTILE_SECRET_KEY`.
+
+## Mettre la base à jour après cette refonte
+
+Les projets ERP / CRM et ELEPHANT Santé ont été retirés, et les projets ont de nouveaux champs. Si la base a été remplie avant :
+
+```bash
+npm run backup                 # par précaution
+npm run migrate -- --dry-run   # voir ce qui va changer
+npm run migrate
+```
+
+Ou depuis GitHub : **Actions › Migration du contenu › Run workflow** (ajoutez d'abord le secret `DATABASE_URL` dans **Settings › Secrets and variables › Actions** ; le même secret active la sauvegarde hebdomadaire).
+
+## Erreurs et référencement
+
+- `SENTRY_DSN` : les erreurs du serveur et du navigateur sont envoyées à Sentry ; sinon elles vont dans les journaux Vercel.
+- `GOOGLE_SITE_VERIFICATION` et `BING_SITE_VERIFICATION` : codes donnés par Search Console et Bing Webmaster Tools ; envoyez-y ensuite `/sitemap.xml`.

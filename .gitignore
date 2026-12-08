@@ -10,6 +10,10 @@
 
 # production
 /build
+/.next
+/out
+next-env.d.ts
+*.tsbuildinfo
 
 # misc
 .DS_Store
@@ -22,8 +26,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Generated before start/build (scripts/build-info.js)
-/src/buildInfo.json
 
 # Impeccable catalog references downloaded during design (not ours to ship)
 /.impeccable/reference/
@@ -33,3 +35,11 @@ yarn-error.log*
 
 .vercel
 .env*
+!.env.example
+
+# Tests et sauvegardes locales
+/playwright-report/
+/test-results/
+/blob-report/
+/backups/
+/.husky/_

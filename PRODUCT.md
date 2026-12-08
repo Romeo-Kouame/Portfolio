@@ -50,10 +50,10 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Ton** (partout, micro-textes et messages d'erreur compris) : professionnel, calme, sobre, confiant, authentique, humain. Le métier d'abord (pourquoi le produit existe, à qui il sert), la technique ensuite. Jamais arrogant, aucun buzzword creux, aucune exagération.
 - Ne jamais inventer de chiffres, d'utilisateurs, de clients, de résultats ou de témoignages.
 - **Animation ambitieuse (décision du 23/11/2026) :** le site doit être animé de façon marquante. Référence citée : motionsites.ai (sites cinématiques, fonds animés, 3D, défilement scénarisé). Cette référence fixe le niveau d'ambition visuelle, pas l'univers. Le ton des textes, lui, reste calme et factuel.
-- **Monde visuel (décision du 28/11/2026) :** le propriétaire a demandé « un design complètement différent, très en vogue, qui fait professionnel » et a choisi le mur d'affiches du style typographique international (papier, encre, un seul rouge, grille à filets). Cette décision remplace l'« animation ambitieuse » du 23/11/2026 : le mouvement reste rare et sur la grille.
+- **Monde visuel (décision du 08/12/2026, remplace celle du 28/11/2026) :** refonte complète en Next.js, librement imaginée et sans reprendre l'ancien style, avec des animations marquantes. Le monde retenu est « le guichet » : le reçu de transaction mobile money. Un comptoir vert kiosque couvre chaque page d'un bord à l'autre ; les projets s'impriment en reçus sur papier thermique, à l'encre violet-noir. Un tampon violet n'apparaît que lorsqu'un statut a réellement été saisi. Le vert-citron est réservé à l'action principale. Bricolage Grotesque porte la voix et Geist Mono les données des reçus. Le mouvement est marquant (impression du reçu, section Méthode épinglée au défilement, apparitions au défilement) mais respecte toujours `prefers-reduced-motion`.
 - Ne jamais présenter les projets comme des exercices scolaires.
 - Pas de jauges ni de pourcentages de compétences.
-- Assets existants : photo de profil (`src/assets/images/profil.jpeg`, `Mes_infos/profil.jpeg`), CV (`src/assets/pdf/resume.pdf`, `Mes_infos/CV_Romeo_Kouame.pdf`), favicon (`public/favicon.svg`).
+- Assets existants : photo de profil (`public/images/profil.jpeg`, `Mes_infos/profil.jpeg`), CV (`public/files/CV-Adjoussou-Romeo-Kouame.pdf`, `Mes_infos/CV_Romeo_Kouame.pdf`), icône (`src/app/icon.svg`).
 
 ## Evidence on Hand
 
