@@ -1,0 +1,271 @@
+// Field definitions and fallback defaults for every admin-editable section.
+// Shared by ObjectEditor/ListEditor (generic form renderers) and AdminDashboard.
+import {
+  certificationsData,
+  contactInfoData,
+  educationData,
+  experienceData,
+  headerData,
+  languagesData,
+  projectsData,
+  skillsData,
+  usesData,
+} from '../data/defaults';
+import { languageLevels } from '../data/languageLevels';
+import { slugify } from '../lib/format';
+import type { Bilingual, Entry, SectionConfig } from './types';
+
+const filled = (value: unknown): boolean => {
+  if (!value) return false;
+  if (typeof value === 'string') return Boolean(value.trim());
+  const bilingual = value as Bilingual;
+  return Boolean(bilingual.fr?.trim() || bilingual.en?.trim());
+};
+
+const fr = (value: unknown): string => (typeof value === 'string' ? value : (value as Bilingual | undefined)?.fr || '');
+
+/**
+ * What every project page should tell, as decided with the owner: the problem,
+ * the solution, the stack and why, how long it took, and a link to see it.
+ */
+export const PROJECT_CHECKS = [
+  { label: 'problème', done: (item: Entry) => filled(item.problem) },
+  { label: 'solution', done: (item: Entry) => filled(item.solution) },
+  { label: 'stack et pourquoi', done: (item: Entry) => filled(item.stackWhy) },
+  { label: 'durée', done: (item: Entry) => filled(item.duration) },
+  { label: 'lien de visionnage', done: (item: Entry) => filled(item.demo) || filled(item.video) },
+];
+
+export function projectGaps(item: Entry): string[] {
+  return PROJECT_CHECKS.filter((check) => !check.done(item)).map((check) => check.label);
+}
+
+const statusOptions = [
+  { value: '', label: 'Non précisé (rien affiché)' },
+  { value: 'delivered', label: 'Livré' },
+  { value: 'in-progress', label: 'En cours' },
+  { value: 'prototype', label: 'Prototype' },
+  { value: 'concept', label: 'Concept' },
+];
+
+export const sectionConfigs: Record<string, SectionConfig> = {
+  header: {
+    kind: 'object',
+    title: 'En-tête et À propos',
+    previewPath: '/',
+    fallback: headerData,
+    fields: [
+      { key: 'name', label: 'Nom affiché', type: 'text' },
+      { key: 'tagline', label: "Accroche (la phrase principale de l'accueil : ce que vous apportez, en une ligne)", type: 'bilingual-text' },
+      { key: 'title', label: 'Titre / poste', type: 'bilingual-text' },
+      { key: 'description', label: 'Description courte (page Parcours)', type: 'bilingual-textarea' },
+      {
+        key: 'about',
+        label: 'Texte de la page À propos (laisser vide pour reprendre la description). Une ligne vide sépare deux paragraphes.',
+        type: 'bilingual-textarea',
+      },
+      { key: 'seeking', label: 'Ce que je cherche (type de poste, ville, télétravail)', type: 'bilingual-textarea' },
+      { key: 'availableFrom', label: 'Disponible à partir de (ex : janvier 2027)', type: 'bilingual-text' },
+      { key: 'interests', label: 'Centres d’intérêt : un par ligne', type: 'bilingual-textarea' },
+      { key: 'photoUrl', label: 'Photo de profil', type: 'image' },
+      { key: 'resumeUrl', label: 'CV en français (PDF)', type: 'file', accept: 'application/pdf' },
+      { key: 'resumeUrlEn', label: 'CV en anglais (PDF, proposé sur les pages en anglais)', type: 'file', accept: 'application/pdf' },
+      {
+        key: 'availabilityStatus',
+        label: 'Statut de disponibilité',
+        type: 'select',
+        options: [
+          { value: 'available', label: 'Disponible' },
+          { value: 'busy', label: 'Non disponible' },
+        ],
+      },
+      { key: 'availabilityLabel', label: 'Texte affiché (ex : « Disponible pour un CDI »)', type: 'bilingual-text' },
+    ],
+  },
+  contactInfo: {
+    kind: 'object',
+    title: 'Coordonnées et réseaux',
+    previewPath: '/contact',
+    fallback: contactInfoData,
+    fields: [
+      { key: 'email', label: 'E-mail', type: 'text' },
+      { key: 'phone', label: 'Téléphone', type: 'text' },
+      { key: 'address', label: 'Adresse', type: 'bilingual-text' },
+      { key: 'github', label: 'GitHub', type: 'text' },
+      { key: 'linkedIn', label: 'LinkedIn', type: 'text' },
+      { key: 'whatsapp', label: 'WhatsApp (lien wa.me)', type: 'text' },
+      { key: 'facebook', label: 'Facebook', type: 'text' },
+      { key: 'instagram', label: 'Instagram', type: 'text' },
+      { key: 'twitter', label: 'Twitter / X', type: 'text' },
+      { key: 'youtube', label: 'YouTube', type: 'text' },
+      { key: 'medium', label: 'Medium', type: 'text' },
+      { key: 'stackOverflow', label: 'Stack Overflow', type: 'text' },
+      { key: 'gitlab', label: 'GitLab', type: 'text' },
+    ],
+  },
+  projects: {
+    kind: 'list',
+    title: 'Projets',
+    intro:
+      'Chaque fiche projet raconte, dans cet ordre : le problème rencontré, la solution, la stack utilisée et pourquoi, la durée de réalisation et un lien pour voir le projet. Le compteur en haut indique ce qui manque.',
+    fallback: projectsData,
+    importDefaults: true,
+    previewPath: (item) => (item && typeof item.projectName === 'string' ? `/projets/${slugify(item.projectName)}` : '/projets'),
+    fields: [
+      { key: 'projectName', label: '1. Nom du projet', type: 'text' },
+      { key: 'problem', label: '2. Le problème rencontré : qui avait besoin de quoi, et pourquoi c’était difficile', type: 'bilingual-textarea' },
+      { key: 'solution', label: '3. La solution : ce que vous avez construit et comment ça répond au problème', type: 'bilingual-textarea' },
+      {
+        key: 'stackWhy',
+        label: '4. La stack et pourquoi : une technologie par ligne, « Technologie | pourquoi ce choix »',
+        type: 'bilingual-textarea',
+        placeholder: 'Django REST Framework | Une API découpée en apps, avec des droits vérifiés côté serveur.',
+      },
+      { key: 'tags', label: '4 bis. Technologies (pour les filtres), séparées par des virgules', type: 'tags' },
+      { key: 'duration', label: '5. Durée de réalisation (ex : 3 jours, 2 mois)', type: 'bilingual-text' },
+      { key: 'demo', label: '6. Lien de visionnage : le site ou l’application en ligne', type: 'text' },
+      { key: 'video', label: '6 bis. Vidéo de démonstration (YouTube, Vimeo… facultatif)', type: 'text' },
+      { key: 'projectDesc', label: 'Résumé en deux phrases (cartes et partage)', type: 'bilingual-textarea' },
+      { key: 'role', label: 'Votre rôle : seul, en binôme, lead…', type: 'bilingual-textarea' },
+      { key: 'date', label: 'Date de livraison ou de dernière mise à jour', type: 'month' },
+      { key: 'domain', label: 'Domaine précis (ex : Marketplace automobile)', type: 'bilingual-text' },
+      { key: 'sector', label: 'Secteur, pour le filtre (ex : Santé, Éducation)', type: 'bilingual-text' },
+      { key: 'status', label: 'Statut (un tampon n’apparaît que s’il est renseigné)', type: 'select', options: statusOptions },
+      {
+        key: 'featured',
+        label: 'Projet phare',
+        type: 'checkbox',
+        hint: 'Les projets phares (4 au maximum, dans l’ordre de la liste) sont mis en avant sur l’accueil.',
+      },
+      { key: 'archived', label: 'Archiver', type: 'checkbox', hint: 'Le projet reste en ligne mais sort des listes : il apparaît dans « Archives ».' },
+      { key: 'figures', label: 'Chiffres (facultatif) : un par ligne, « valeur | libellé ». Uniquement des faits vérifiables.', type: 'bilingual-textarea' },
+      { key: 'proof', label: 'Preuve courte affichée sur la carte (ex : 138 tests)', type: 'bilingual-text' },
+      { key: 'code', label: 'Lien vers le code (GitHub…)', type: 'text' },
+      { key: 'logoUrl', label: 'Logo (facultatif, carré, fond transparent)', type: 'image' },
+      { key: 'images', label: 'Captures d’écran, avec un texte alternatif qui décrit ce qu’on voit', type: 'gallery' },
+      { key: 'architecture', label: 'Pour aller plus loin : l’architecture (facultatif)', type: 'bilingual-textarea' },
+      { key: 'difficulties', label: 'Pour aller plus loin : les difficultés (facultatif)', type: 'bilingual-textarea' },
+      { key: 'result', label: 'Pour aller plus loin : le résultat (facultatif)', type: 'bilingual-textarea' },
+      { key: 'flowTitle', label: 'Titre du schéma (facultatif, ex : Le parcours d’une commande)', type: 'bilingual-text' },
+      { key: 'flow', label: 'Schéma (facultatif) : une étape par ligne', type: 'bilingual-textarea' },
+    ],
+    summarize: (item) => {
+      const missing = projectGaps(item);
+      const name = String(item.projectName || '');
+      const flags = [item.archived ? 'archivé' : '', missing.length ? `à compléter : ${missing.join(', ')}` : ''].filter(Boolean).join(' · ');
+      return flags ? `${name} · ${flags}` : name;
+    },
+  },
+  skills: {
+    kind: 'list',
+    title: 'Stack technique',
+    previewPath: '/parcours#stack',
+    fallback: skillsData,
+    fields: [
+      { key: 'name', label: 'Nom', type: 'text' },
+      { key: 'description', label: 'Description courte', type: 'bilingual-text' },
+      {
+        key: 'category',
+        label: 'Catégorie',
+        type: 'select',
+        options: [
+          { value: 'backend', label: 'Back-end' },
+          { value: 'frontend', label: 'Front-end' },
+          { value: 'database', label: 'Bases de données' },
+          { value: 'devops', label: 'DevOps' },
+          { value: 'design', label: 'Design et outils' },
+          { value: 'other', label: 'Autres' },
+        ],
+      },
+      { key: 'iconUrl', label: 'Icône', type: 'image' },
+    ],
+    summarize: (item) => String(item.name || ''),
+  },
+  experiences: {
+    kind: 'list',
+    title: 'Expériences',
+    previewPath: '/parcours',
+    fallback: experienceData,
+    fields: [
+      { key: 'company', label: 'Entreprise', type: 'text' },
+      { key: 'jobtitle', label: 'Poste', type: 'bilingual-text' },
+      { key: 'startYear', label: 'Début', type: 'month' },
+      { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
+      { key: 'context', label: 'Contexte (facultatif)', type: 'bilingual-textarea' },
+      { key: 'role', label: 'Rôle (facultatif)', type: 'bilingual-textarea' },
+      { key: 'responsibilities', label: 'Missions : une par ligne, concrètes (facultatif)', type: 'bilingual-textarea' },
+      { key: 'technologies', label: 'Technologies (facultatif)', type: 'tags' },
+      { key: 'results', label: 'Résultats (facultatif, uniquement des faits)', type: 'bilingual-textarea' },
+    ],
+    summarize: (item) => `${fr(item.jobtitle)} — ${String(item.company || '')} (${String(item.startYear || '')}–${String(item.endYear || '')})`,
+  },
+  education: {
+    kind: 'list',
+    title: 'Formation',
+    previewPath: '/parcours',
+    fallback: educationData,
+    fields: [
+      { key: 'diploma', label: 'Diplôme', type: 'bilingual-text' },
+      { key: 'institution', label: 'Établissement', type: 'bilingual-text' },
+      { key: 'field', label: 'Filière (facultatif)', type: 'bilingual-text' },
+      { key: 'level', label: 'Niveau (facultatif, ex : Bac+5)', type: 'bilingual-text' },
+      { key: 'specialization', label: 'Spécialisation (facultatif)', type: 'bilingual-text' },
+      { key: 'thesis', label: 'Sujet du mémoire ou du projet de fin d’études (facultatif)', type: 'bilingual-text' },
+      { key: 'startYear', label: 'Début', type: 'month' },
+      { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
+    ],
+    summarize: (item) => `${fr(item.diploma) || fr(item.course)} — ${fr(item.institution)} (${String(item.startYear || '')}–${String(item.endYear || '')})`,
+  },
+  certifications: {
+    kind: 'list',
+    title: 'Certifications',
+    previewPath: '/parcours',
+    fallback: certificationsData,
+    fields: [
+      { key: 'name', label: 'Certification', type: 'bilingual-text' },
+      { key: 'issuer', label: 'Organisme', type: 'text' },
+      { key: 'date', label: 'Date d’obtention', type: 'month' },
+      { key: 'url', label: 'Lien de vérification (facultatif)', type: 'text' },
+    ],
+    summarize: (item) => `${fr(item.name)} — ${String(item.issuer || '')}`,
+  },
+  languages: {
+    kind: 'list',
+    title: 'Langues parlées',
+    previewPath: '/a-propos',
+    fallback: languagesData,
+    fields: [
+      { key: 'name', label: 'Langue', type: 'bilingual-text' },
+      { key: 'level', label: 'Niveau', type: 'select', options: languageLevels.map((l) => ({ value: l.value, label: l.fr })) },
+    ],
+    summarize: (item) => `${fr(item.name)} — ${languageLevels.find((l) => l.value === item.level)?.fr || String(item.level || '')}`,
+  },
+  // Quotes from real people only, with their agreement: never invented.
+  testimonials: {
+    kind: 'list',
+    title: 'Témoignages',
+    previewPath: '/',
+    fallback: [],
+    fields: [
+      { key: 'quote', label: 'Citation (avec l’accord de la personne)', type: 'bilingual-textarea' },
+      { key: 'name', label: 'Nom', type: 'text' },
+      { key: 'role', label: 'Poste et entreprise', type: 'bilingual-text' },
+    ],
+    summarize: (item) => String(item.name || 'Témoignage'),
+  },
+  uses: {
+    kind: 'list',
+    title: 'Outils (page /outils)',
+    intro: 'Le matériel et les logiciels avec lesquels vous travaillez. La page n’existe que si au moins un outil est listé.',
+    previewPath: '/outils',
+    fallback: usesData,
+    fields: [
+      { key: 'name', label: 'Nom (ex : VS Code, ThinkPad T14)', type: 'text' },
+      { key: 'category', label: 'Catégorie (ex : Matériel, Éditeur, Terminal)', type: 'bilingual-text' },
+      { key: 'description', label: 'Pourquoi / comment vous l’utilisez', type: 'bilingual-text' },
+    ],
+    summarize: (item) => String(item.name || 'Outil'),
+  },
+};
+
+export const sectionOrder = ['header', 'projects', 'experiences', 'education', 'certifications', 'skills', 'languages', 'testimonials', 'contactInfo', 'uses'];
