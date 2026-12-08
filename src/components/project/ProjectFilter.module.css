@@ -1,0 +1,181 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-bottom: var(--space-m);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-xl);
+}
+
+.views {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.select select {
+  min-height: 2.5rem;
+  padding: 0.4rem 2rem 0.4rem 0.9rem;
+  border: 1.5px solid rgb(198 227 211 / 0.45);
+  border-radius: 999px;
+  background: var(--kiosk-deep);
+  color: var(--on-kiosk);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.legend {
+  margin-right: var(--space-2xs);
+  color: var(--on-kiosk-soft);
+  font-size: var(--step--1);
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid rgb(198 227 211 / 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-kiosk);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--on-kiosk);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  margin-bottom: var(--space-m);
+  color: var(--on-kiosk-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.subhead {
+  margin-block: var(--space-2xl) var(--space-l);
+  font-size: var(--step-3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.first {
+  margin-top: var(--space-l);
+}
+
+.empty {
+  padding: var(--space-xl) 0;
+  font-size: var(--step-1);
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-kiosk);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Receipts pinned in columns of uneven height, like a board of saved pins */
+.masonry {
+  columns: 3 19rem;
+  column-gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+}
+
+.masonry > * {
+  break-inside: avoid;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* The compact list: one line per project */
+.list {
+  border-top: 1px dashed var(--kiosk-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: var(--space-s);
+  border-bottom: 1px dashed var(--kiosk-line);
+}
+
+.ref {
+  color: var(--on-kiosk-soft);
+  font-size: 0.8125rem;
+}
+
+.rowName {
+  font-size: var(--step-1);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.rowName:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+}
+
+.rowSector {
+  color: var(--on-kiosk-soft);
+}
+
+.rowMeta {
+  display: inline-flex;
+  gap: var(--space-s);
+  color: var(--on-kiosk-soft);
+  font-size: 0.8125rem;
+}
+
+.rowStatus {
+  color: var(--lime);
+}
+
+.archives {
+  margin-top: var(--space-2xl);
+}
+
+.archives summary {
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ref,
+  .rowSector {
+    display: none;
+  }
+}

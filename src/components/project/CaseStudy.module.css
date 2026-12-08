@@ -1,0 +1,334 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--bar) + var(--space-m));
+}
+
+.factsTitle {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.fact dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2xs) var(--space-s);
+  align-items: baseline;
+  margin: 0;
+}
+
+.figure {
+  display: contents;
+}
+
+.figure dt {
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.figure dd {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+/* Reading column on the counter */
+.body {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.toc a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--kiosk-line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  text-decoration: none;
+  color: var(--on-kiosk-soft);
+}
+
+.toc a:hover {
+  border-color: var(--on-kiosk);
+  color: var(--on-kiosk);
+}
+
+.part {
+  scroll-margin-top: calc(var(--bar) + var(--space-l));
+}
+
+.partTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  font-size: var(--step-3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin-top: var(--space-s);
+  max-width: 68ch;
+  font-size: var(--step-1);
+  line-height: 1.6;
+}
+
+.lead {
+  font-size: var(--step-2);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  max-width: 40ch;
+}
+
+.note {
+  padding: var(--space-m);
+  border: 1.5px dashed var(--kiosk-line);
+  border-radius: var(--radius);
+  color: var(--on-kiosk-soft);
+  font-size: var(--step-1);
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 4px solid var(--paper);
+}
+
+.shot figcaption {
+  margin-top: var(--space-2xs);
+  color: var(--on-kiosk-soft);
+  font-size: var(--step--1);
+}
+
+/* The call to action, printed as a coupon to tear off along the dotted line */
+.coupon {
+  display: grid;
+  gap: var(--space-2xs);
+  max-width: 34rem;
+}
+
+.couponCut {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--on-kiosk-soft);
+  font-size: 0.75rem;
+}
+
+.couponCut::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed var(--kiosk-line);
+}
+
+.couponCut span {
+  font-size: 1.1rem;
+  transform: rotate(-90deg);
+}
+
+.ctaTitle {
+  font-size: var(--step-3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ctaText {
+  margin-top: var(--space-2xs);
+  color: var(--ink-soft);
+}
+
+/* The stack and why each piece is there */
+.stack {
+  display: grid;
+  margin: 0;
+  color: var(--ink);
+}
+
+.stackLine {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: 0.7rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.stackLine:last-child {
+  border-bottom: 0;
+}
+
+.stackLine dt {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stackLine dd {
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem var(--space-m);
+  margin-top: var(--space-m);
+  color: var(--on-kiosk-soft);
+  font-size: var(--step--1);
+}
+
+/* Reading progress, drawn by the scroll itself */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--lime);
+    transform-origin: left center;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media print {
+  .progress,
+  .coupon {
+    display: none;
+  }
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+  padding-top: var(--space-l);
+  border-top: 1px dashed var(--kiosk-line);
+}
+
+.pagerLink {
+  display: grid;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+.pagerLink:last-child {
+  text-align: right;
+  justify-items: end;
+}
+
+.pagerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--on-kiosk-soft);
+}
+
+.pagerName {
+  font-size: var(--step-2);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.pagerLink:hover .pagerName {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    position: static;
+    order: -1;
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .stackLine {
+    grid-template-columns: 1fr;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pagerLink:last-child {
+    text-align: left;
+    justify-items: start;
+  }
+}

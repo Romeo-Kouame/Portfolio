@@ -1,0 +1,417 @@
+// Default content, shown while the database is empty or unreachable, and
+// imported into it by `npm run seed` or from /admin. Real facts only:
+// links, statuses and figures stay empty until they are confirmed.
+import type { Certification, ContactInfo, Education, Experience, Header, Language, Project, Skill, UsesItem } from '../lib/types';
+
+export const headerData: Header = {
+  name: 'Adjoussou Roméo Kouamé',
+  tagline: {
+    fr: 'Du besoin métier au logiciel en production.',
+    en: 'From business need to software in production.',
+  },
+  title: {
+    fr: 'Développeur Full-Stack web et mobile — Big Data & IA',
+    en: 'Full-Stack Web & Mobile Developer — Big Data & AI',
+  },
+  description: {
+    fr: "Développeur Full-Stack web et mobile, spécialisé en Big Data et Intelligence Artificielle (Master 2, ESATIC). Je pars d'un besoin métier, je conçois l'architecture, puis je développe et déploie la solution.",
+    en: "Full-stack web and mobile developer specialising in Big Data and Artificial Intelligence (Master's, ESATIC). I start from a business need, design the architecture, then build and ship the solution.",
+  },
+  photoUrl: '/images/profil.jpeg',
+  resumeUrl: '/files/CV-Adjoussou-Romeo-Kouame.pdf',
+  resumeUrlEn: '/files/CV-Adjoussou-Romeo-Kouame-EN.pdf',
+  availabilityStatus: 'available',
+  availabilityLabel: {
+    fr: 'En poste chez SAID, ouvert aux opportunités (CDI et missions freelance)',
+    en: 'Employed at SAID, open to opportunities (full-time roles and freelance work)',
+  },
+  seeking: {
+    fr: 'Un poste en CDI ou des missions freelance de développement full-stack, web et mobile. Basé à Abidjan, Côte d’Ivoire.',
+    en: 'A full-time role or freelance work in full-stack web and mobile development. Based in Abidjan, Côte d’Ivoire.',
+  },
+  availableFrom: { fr: '', en: '' },
+  about: { fr: '', en: '' },
+  // From the CV.
+  interests: {
+    fr: 'Marchés financiers (BRVM)\nVeille technologique et IA\nSport et randonnée\nLecture',
+    en: 'Financial markets (BRVM)\nTech and AI watch\nSport and hiking\nReading',
+  },
+};
+
+const contactsData = {
+  email: 'kouameromeo962@gmail.com',
+  phone: '+2250798419730',
+  address: {
+    fr: "Abidjan, Côte d'Ivoire",
+    en: 'Abidjan, Ivory Coast',
+  },
+
+  sheetAPI: '',
+};
+
+const socialsData = {
+  github: 'https://github.com/Romeo-Kouame',
+  facebook: '',
+  linkedIn: 'https://www.linkedin.com/in/adjoussou-romeo',
+  whatsapp: 'https://wa.me/225798419730',
+  instagram: '',
+  codepen: '',
+  twitter: '',
+  reddit: '',
+  blogger: '',
+  medium: '',
+  stackOverflow: '',
+  gitlab: '',
+  youtube: '',
+};
+
+// facebook: waiting on the real profile link ("Roméo Kouamé") — fill in once received.
+// whatsapp: click-to-chat link built from +225 07 98 41 97 30 (leading 0 dropped for the international format).
+
+// Fallback used until the admin-editable "contactInfo" section is fetched
+// from the API — merges the legacy contactsData + socialsData shape into
+// the single object the backend now stores.
+export const contactInfoData: ContactInfo = {
+  email: contactsData.email,
+  phone: contactsData.phone,
+  address: contactsData.address,
+  sheetAPI: contactsData.sheetAPI,
+  ...socialsData,
+};
+
+export const experienceData: Experience[] = [
+  {
+    id: 1,
+    company: 'SAID',
+    jobtitle: {
+      fr: 'Développeur Web & Mobile',
+      en: 'Web & Mobile Developer',
+    },
+    startYear: '2026',
+    endYear: 'Present',
+  },
+  {
+    id: 2,
+    company: 'KW Legal et Technologie',
+    jobtitle: {
+      fr: 'Développeur',
+      en: 'Developer',
+    },
+    startYear: '2025-06',
+    endYear: '2025-09',
+  },
+  {
+    id: 3,
+    company: 'Mandigo',
+    jobtitle: {
+      fr: 'Développeur',
+      en: 'Developer',
+    },
+    startYear: '2022-09',
+    endYear: '2023-01',
+  },
+  {
+    id: 4,
+    company: 'Hôpital Général de Katiola (EPHR)',
+    jobtitle: {
+      fr: 'Stagiaire en développement',
+      en: 'Development Intern',
+    },
+    startYear: '2022',
+    endYear: '2023',
+  },
+];
+
+export const educationData: Education[] = [
+  {
+    id: 1,
+    diploma: { fr: 'Master', en: "Master's" },
+    field: {
+      fr: 'Big Data & Intelligence Artificielle',
+      en: 'Big Data & Artificial Intelligence',
+    },
+    institution: { fr: 'ESATIC, Abidjan', en: 'ESATIC, Abidjan' },
+    level: { fr: 'Bac+5', en: 'Bac+5' },
+    specialization: { fr: '', en: '' },
+    startYear: '2025',
+    endYear: 'Present',
+  },
+  {
+    id: 2,
+    diploma: { fr: 'Licence', en: 'Bachelor' },
+    field: {
+      fr: "Développement d'Applications & Systèmes d'Information",
+      en: 'Application Development & Information Systems',
+    },
+    institution: { fr: 'ESATIC, Abidjan', en: 'ESATIC, Abidjan' },
+    level: { fr: 'Bac+3', en: 'Bac+3' },
+    specialization: { fr: '', en: '' },
+    startYear: '2022',
+    endYear: '2025',
+  },
+  {
+    id: 3,
+    diploma: { fr: 'BTS Informatique', en: 'BTS in Computer Science' },
+    field: {
+      fr: "Développement d'Applications",
+      en: 'Application Development',
+    },
+    institution: { fr: 'EPCT, Bouaké', en: 'EPCT, Bouaké' },
+    level: { fr: 'Bac+2', en: 'Bac+2' },
+    specialization: { fr: '', en: '' },
+    startYear: '2020',
+    endYear: '2022',
+  },
+  {
+    id: 4,
+    diploma: { fr: 'Baccalauréat', en: 'High School Diploma' },
+    field: { fr: '', en: '' },
+    institution: { fr: 'Lycée Moderne G. O. Koné, Katiola', en: 'Lycée Moderne G. O. Koné, Katiola' },
+    level: { fr: '', en: '' },
+    specialization: { fr: '', en: '' },
+    startYear: '2019',
+    endYear: '2020',
+  },
+];
+
+export const skillsData: Skill[] = [
+  {
+    id: 1,
+    name: 'Laravel',
+    description: { fr: 'Framework PHP', en: 'PHP framework' },
+    category: 'backend',
+    iconUrl: 'https://cdn.simpleicons.org/laravel/FF2D20',
+  },
+  { id: 2, name: 'PHP', description: { fr: 'Langage côté serveur', en: 'Server-side language' }, category: 'backend', iconUrl: '' },
+  { id: 3, name: 'Django', description: { fr: 'Framework Python', en: 'Python framework' }, category: 'backend', iconUrl: '' },
+  { id: 4, name: 'Python', description: { fr: 'Langage polyvalent', en: 'General-purpose language' }, category: 'backend', iconUrl: '' },
+  { id: 5, name: 'React', description: { fr: 'Interfaces dynamiques', en: 'Dynamic interfaces' }, category: 'frontend', iconUrl: '' },
+  { id: 6, name: 'Angular', description: { fr: 'Framework frontend', en: 'Frontend framework' }, category: 'frontend', iconUrl: '' },
+  { id: 7, name: 'JavaScript', description: { fr: 'Langage du web', en: 'Web programming language' }, category: 'frontend', iconUrl: '' },
+  { id: 8, name: 'MySQL', description: { fr: 'Base de données relationnelle', en: 'Relational database' }, category: 'database', iconUrl: '' },
+  { id: 9, name: 'PostgreSQL', description: { fr: 'Base de données relationnelle', en: 'Relational database' }, category: 'database', iconUrl: '' },
+  { id: 10, name: 'Git', description: { fr: 'Gestion de versions', en: 'Version control' }, category: 'devops', iconUrl: '' },
+  { id: 11, name: 'Tailwind CSS', description: { fr: 'Styles utilitaires pour le web', en: 'Utility-first CSS framework' }, category: 'frontend', iconUrl: '' },
+  { id: 12, name: 'Render', description: { fr: 'Hébergement et déploiement', en: 'Hosting and deployment' }, category: 'devops', iconUrl: '' },
+  {
+    id: 13,
+    name: 'Node.js',
+    description: { fr: 'Environnement JavaScript côté serveur', en: 'Server-side JavaScript runtime' },
+    category: 'backend',
+    iconUrl: 'https://cdn.simpleicons.org/nodedotjs/339933',
+  },
+  { id: 14, name: 'Next.js', description: { fr: 'Framework basé sur React', en: 'React framework' }, category: 'frontend', iconUrl: '' },
+  {
+    id: 15,
+    name: 'Flask',
+    description: { fr: 'Micro-framework Python', en: 'Python microframework' },
+    category: 'backend',
+    iconUrl: 'https://cdn.simpleicons.org/flask/000000',
+  },
+  {
+    id: 16,
+    name: 'SQLite',
+    description: { fr: 'Base de données relationnelle embarquée', en: 'Embedded relational database' },
+    category: 'database',
+    iconUrl: '',
+  },
+  { id: 17, name: 'MongoDB', description: { fr: 'Base de données orientée documents', en: 'Document database' }, category: 'database', iconUrl: '' },
+  { id: 18, name: 'Docker', description: { fr: 'Conteneurisation d’applications', en: 'Application containerization' }, category: 'devops', iconUrl: '' },
+  { id: 19, name: 'HTML', description: { fr: 'Structure des pages web', en: 'Web page structure' }, category: 'frontend', iconUrl: '' },
+  { id: 20, name: 'CSS', description: { fr: 'Mise en forme des interfaces web', en: 'Web interface styling' }, category: 'frontend', iconUrl: '' },
+  { id: 21, name: 'Bootstrap', description: { fr: 'Framework CSS responsive', en: 'Responsive CSS framework' }, category: 'frontend', iconUrl: '' },
+  {
+    id: 22,
+    name: 'Bootstrap Studio',
+    description: { fr: 'Conception visuelle de sites web', en: 'Visual website design tool' },
+    category: 'design',
+    iconUrl: '',
+  },
+  { id: 23, name: 'Vercel', description: { fr: 'Déploiement et hébergement web', en: 'Web hosting and deployment' }, category: 'devops', iconUrl: '' },
+];
+
+// The additional technologies are confirmed by the projects and deployment
+// details listed in this portfolio. Edit the bilingual descriptions in admin.
+
+// Empty by default — fill in via /admin. Kept empty (not guessed) so nothing
+// false ever displays on the public site before real data is entered.
+export const languagesData: Language[] = [];
+
+export const projectsData: Project[] = [
+  {
+    id: 10,
+    projectName: 'Polo ESATIC — API de vente & paiement mobile money',
+    date: '2026-11',
+    figures: {
+      fr: '138 | tests automatisés\n3 jours | pour livrer (18–20 novembre 2026)\n6 300 | lignes écrites de ma part, environ\n3 | alertes anti-fraude',
+      en: '138 | automated tests\n3 days | to deliver (18–20 November 2026)\n6,300 | lines written by me, approximately\n3 | fraud alerts',
+    },
+    domain: { fr: 'Vente en ligne et paiement mobile money', en: 'Online sales and mobile money payments' },
+    featured: true,
+    status: 'delivered',
+    sector: { fr: 'Paiement et e-commerce', en: 'Payments and e-commerce' },
+    role: {
+      fr: 'Lead back-end, en binôme avec Ange Samuel ABOU ABIALY (revue de code croisée) ; une équipe front React travaillait en parallèle.',
+      en: 'Back-end lead, paired with Ange Samuel ABOU ABIALY (cross code review); a React front-end team worked in parallel.',
+    },
+    duration: { fr: '3 jours (18–20 novembre 2026)', en: '3 days (18–20 November 2026)' },
+    stackWhy: {
+      fr: 'Django REST Framework | Une API découpée en apps, avec des droits vérifiés côté serveur et fermés par défaut.\nPostgreSQL | Le verrou sur la commande, pour que deux trésorières ne décident pas en même temps, et un tableau de bord calculé directement en base.\nJWT | L’authentification des trésorières ; les étudiants, eux, commandent sans compte.\nOpenAPI / Swagger | Un contrat partagé avec l’équipe front React, qui a pu travailler en parallèle.\nGitHub Actions | L’intégration continue (ruff) sur chaque Pull Request.',
+      en: 'Django REST Framework | An API split into apps, with server-side permissions that deny by default.\nPostgreSQL | Row locking on the order, so two treasurers can’t decide at the same time, and a dashboard computed in the database.\nJWT | Authentication for treasurers; students order without an account.\nOpenAPI / Swagger | A contract shared with the React front-end team, so they could work in parallel.\nGitHub Actions | Continuous integration (ruff) on every pull request.',
+    },
+    proof: { fr: '138 tests', en: '138 tests' },
+    flowTitle: { fr: 'Le parcours d’une commande', en: 'An order’s journey' },
+    flow: {
+      fr: 'Commande sans compte\nPaiement Wave, Orange, MTN ou Moov Money\nCapture du paiement jointe à la commande\nVérification par une trésorière, avec 3 alertes anti-fraude\nValidation : le stock n’est réservé qu’à ce moment\nChaque décision est historisée, aucune commande supprimée\nClôture automatique après 7 jours sans réponse',
+      en: 'Order without an account\nPayment with Wave, Orange, MTN or Moov Money\nPayment screenshot attached to the order\nCheck by a treasurer, with 3 fraud alerts\nApproval: stock is reserved only at this point\nEvery decision is logged, no order is ever deleted\nAutomatic closing after 7 days without an answer',
+    },
+    projectDesc: {
+      fr: "API de vente pour les polos de l'ESATIC : les étudiants commandent sans compte, paient par Wave, Orange, MTN ou Moov Money et joignent la capture du paiement, qu'une trésorière vérifie avant de valider la commande. Lead back-end, projet d'équipe livré en 3 jours (novembre 2026).",
+      en: 'A sales API for ESATIC polo shirts: students order without an account, pay with Wave, Orange, MTN or Moov Money and attach a screenshot of the payment, which a treasurer checks before approving the order. Back-end lead on a team project delivered in 3 days (November 2026).',
+    },
+    tags: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'OpenAPI', 'GitHub Actions'],
+    code: '',
+    demo: 'https://esatic-polo.vercel.app/',
+    imageUrl: '',
+    problem: {
+      fr: "Le mobile money est le moyen de paiement des étudiants, mais il n'existe pas d'intégration simple et fiable pour un petit projet. Il fallait vendre en ligne sans compte client, tout en évitant les faux paiements et les commandes traitées deux fois.",
+      en: 'Mobile money is how students pay, but there is no simple, reliable integration for a small project. We had to sell online without customer accounts while preventing fake payments and orders being handled twice.',
+    },
+    architecture: {
+      fr: "API Django REST découpée en apps, base PostgreSQL, authentification JWT pour les trésorières, contrat OpenAPI/Swagger partagé avec l'équipe front React (qui a pu travailler en parallèle), un format d'erreur unique et des droits vérifiés côté serveur, fermés par défaut. CI GitHub Actions avec ruff, servi par gunicorn.",
+      en: 'Django REST API split into apps, PostgreSQL, JWT authentication for treasurers, an OpenAPI/Swagger contract shared with the React front-end team (so they could work in parallel), a single error format and server-side permissions that deny by default. GitHub Actions CI with ruff, served by gunicorn.',
+    },
+    solution: {
+      fr: "Cycle de vie des commandes en 7 statuts, piloté par une table des actions permises (depuis quel statut, par qui) et une fonction unique, appliquer_transition, qui verrouille la commande en base pour que deux trésorières ne décident pas en même temps ; chaque décision est historisée et aucune commande n'est supprimée. Espace trésorière : fiche commande avec 3 alertes anti-fraude (capture déjà utilisée repérée par empreinte SHA-256, référence de transaction déjà utilisée, stock insuffisant), tableau de bord calculé en base, export CSV compatible Excel protégé contre l'injection de formules, téléchargement des captures journalisé et clôture automatique des commandes sans réponse après 7 jours. Prix toujours recalculés par le serveur, stock réservé à la validation seulement.",
+      en: "A 7-status order lifecycle, driven by a table of allowed actions (from which status, by whom) and a single function, appliquer_transition, which locks the order row so two treasurers can't decide at the same time; every decision is logged and no order is ever deleted. Treasurer area: order sheet with 3 fraud alerts (reused screenshot detected by SHA-256 fingerprint, reused transaction reference, insufficient stock), a dashboard computed in the database, an Excel-friendly CSV export protected against formula injection, logged access to payment screenshots, and automatic closing of orders left unanswered for 7 days. Prices are always recomputed server-side and stock is only reserved on approval.",
+    },
+    difficulties: {
+      fr: "Choisir une vérification humaine des paiements plutôt qu'une API de paiement, adaptée à l'usage local du mobile money, et la rendre sûre : vérification du type réel des fichiers envoyés, limite du nombre d'essais, aucune donnée personnelle dans les logs, verrouillage contre les décisions concurrentes. Travail en binôme avec Ange Samuel ABOU ABIALY, avec revue de code croisée.",
+      en: 'Choosing human payment verification over a payment API, to fit how mobile money is used locally, and making it safe: checking the real type of uploaded files, rate limiting, no personal data in logs, locking against concurrent decisions. Worked in pair with Ange Samuel ABOU ABIALY, with cross code review.',
+    },
+    result: {
+      fr: '138 tests automatisés au vert sur le projet, environ 6 300 lignes écrites de ma part, livraison en 3 jours (18–20 novembre 2026). Prêt pour la mise en production : HTTPS forcé, cookies sécurisés, check --deploy sans erreur et guide de déploiement. Organisation en kanban, une branche et une Pull Request par tâche.',
+      en: '138 passing automated tests across the project, about 6,300 lines written by me, delivered in 3 days (18–20 November 2026). Ready for deployment: forced HTTPS, secure cookies, a clean check --deploy and a deployment guide. Kanban workflow with one branch and one pull request per task.',
+    },
+  },
+  {
+    id: 1,
+    projectName: 'AUKAZ',
+    sector: { fr: 'Marketplace', en: 'Marketplace' },
+    domain: { fr: 'Marketplace automobile', en: 'Car marketplace' },
+    featured: true,
+    status: '',
+    projectDesc: {
+      fr: 'Plateforme de petites annonces automobiles pour vendre, acheter, comparer et estimer un véhicule.',
+      en: 'A classified-ads platform for selling, buying, comparing and estimating vehicles.',
+    },
+    tags: [],
+    code: '',
+    demo: '',
+    logoUrl: '/images/projects/aukaz-logo.png',
+    imageUrl: '',
+  },
+  {
+    id: 4,
+    projectName: 'DocOnline',
+    sector: { fr: 'Santé', en: 'Healthcare' },
+    domain: { fr: 'Téléconsultation médicale', en: 'Medical teleconsultation' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: 'Plateforme de téléconsultation médicale : prise de rendez-vous, architecture MVC, API REST sécurisée par JWT et gestion multi-rôles (médecin/patient/admin).',
+      en: 'Medical teleconsultation platform: appointment booking, MVC architecture, JWT-secured REST API and multi-role management (doctor/patient/admin).',
+    },
+    tags: ['Laravel', 'React', 'MySQL', 'JWT'],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 5,
+    projectName: 'EDU-CI',
+    sector: { fr: 'Éducation', en: 'Education' },
+    domain: { fr: 'Éducation', en: 'Education' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: "Plateforme d'apprentissage en micro-learning pour la préparation au BEPC et au BAC.",
+      en: 'Micro-learning platform to help students prepare for the BEPC and BAC exams.',
+    },
+    tags: [],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 6,
+    projectName: 'CINEDROME',
+    sector: { fr: 'Médias', en: 'Media' },
+    domain: { fr: 'Streaming vidéo', en: 'Video streaming' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: 'Plateforme de streaming vidéo adaptée au contexte africain.',
+      en: 'A video streaming platform adapted to the African context.',
+    },
+    tags: [],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 7,
+    projectName: 'SIRAWAY',
+    sector: { fr: 'Gestion documentaire', en: 'Document management' },
+    domain: { fr: 'Gestion documentaire', en: 'Document management' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: 'Gestion électronique des documents et des courriers (GED/GEC).',
+      en: 'Electronic document and mail management system (EDM/EMM).',
+    },
+    tags: [],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 8,
+    projectName: 'Portfolio Full Stack v2',
+    sector: { fr: 'Sites web', en: 'Websites' },
+    domain: { fr: 'Site personnel', en: 'Personal website' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: 'Backend Django avec API REST, formulaire de contact et notifications e-mail (Gmail SMTP). Mode clair/sombre, déploiement sur Render.com.',
+      en: 'Django backend with a REST API, contact form and email notifications (Gmail SMTP). Light/dark mode, deployed on Render.com.',
+    },
+    tags: ['Django', 'Tailwind CSS', 'Render'],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 9,
+    projectName: 'Site Institutionnel — Mission Les Amis du Christ',
+    sector: { fr: 'Sites web', en: 'Websites' },
+    domain: { fr: 'Site institutionnel', en: 'Institutional website' },
+    featured: false,
+    status: '',
+    projectDesc: {
+      fr: 'Site vitrine pour actualités communautaires, événements et ressources spirituelles. Interface responsive et accessible.',
+      en: 'Showcase site for community news, events and spiritual resources. Responsive, accessible interface.',
+    },
+    tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
+    code: '',
+    demo: '',
+    imageUrl: '',
+  },
+];
+
+// Real projects from Roméo Kouamé's CV and portfolio brief. Code/demo links stay empty until a
+// real repository or demo exists; status stays empty unless confirmed.
+
+// Filled from /admin once real; nothing is shown while they are empty.
+export const certificationsData: Certification[] = [];
+export const usesData: UsesItem[] = [];

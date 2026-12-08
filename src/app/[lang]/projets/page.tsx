@@ -1,0 +1,41 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PageHead } from '@/components/page/PageHead';
+import { ProjectFilter } from '@/components/project/ProjectFilter';
+import { getContent } from '@/lib/content';
+import { getCopy } from '@/lib/copy';
+import { isLang, localePath } from '@/lib/i18n';
+import { alternates } from '@/lib/seo';
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/projets'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const copy = getCopy(lang);
+  return {
+    title: copy.projects.title,
+    description: copy.projects.intro,
+    alternates: alternates(lang, '/projets'),
+    openGraph: {
+      title: copy.projects.title,
+      description: copy.projects.intro,
+      url: localePath(lang, '/projets'),
+      images: [{ url: `/og?lang=${lang}&page=projets`, width: 1200, height: 630 }],
+    },
+  };
+}
+
+export default async function ProjectsPage({ params }: PageProps<'/[lang]/projets'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const copy = getCopy(lang);
+  const content = await getContent();
+
+  return (
+    <>
+      <PageHead title={copy.projects.title} intro={copy.projects.intro} />
+      <div className="container page-body">
+        <ProjectFilter lang={lang} featured={content.featured} others={content.others} archived={content.archived} />
+      </div>
+    </>
+  );
+}

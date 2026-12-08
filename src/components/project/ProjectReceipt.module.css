@@ -1,0 +1,147 @@
+.card {
+  position: relative;
+  transition:
+    transform 0.5s var(--ease-out),
+    filter 0.5s var(--ease-out);
+  transform: rotate(var(--tilt, 0deg));
+}
+
+/* Picked off the board: straightens, lifts, its shadow deepens */
+.card:hover,
+.card:focus-within {
+  transform: rotate(0deg) translateY(-8px) scale(1.015);
+  filter: drop-shadow(0 26px 24px rgb(3 20 14 / 0.42));
+}
+
+/* Each receipt prints into view as it enters the screen */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      animation: print-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes print-in {
+  from {
+    clip-path: inset(-3rem -3rem 100% -3rem);
+    translate: 0 -2.5rem;
+  }
+  to {
+    clip-path: inset(-3rem -3rem -6rem -3rem);
+    translate: 0 0;
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+}
+
+.logo {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.name {
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole receipt is one link target */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:focus-visible) {
+  outline: 3px solid var(--lime);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.domain {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--stamp);
+}
+
+.desc {
+  margin-top: var(--space-s);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.tags li::before {
+  content: '+ ';
+  color: var(--stamp);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-height: 2.75rem;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+
+.open svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover .open svg {
+  transform: translateX(4px);
+}
+
+.proof {
+  margin-top: var(--space-2xs);
+}

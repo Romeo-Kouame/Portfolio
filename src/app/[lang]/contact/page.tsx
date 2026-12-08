@@ -1,0 +1,56 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { Channels } from '@/components/contact/Channels';
+import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
+import styles from '@/components/home/Sections.module.css';
+import { PageHead } from '@/components/page/PageHead';
+import { Receipt, ReceiptRule } from '@/components/receipt/Receipt';
+import { getContent } from '@/lib/content';
+import { getCopy } from '@/lib/copy';
+import { shortName } from '@/lib/format';
+import { isLang, localePath } from '@/lib/i18n';
+import { alternates } from '@/lib/seo';
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const copy = getCopy(lang);
+  return {
+    title: copy.contact.title,
+    description: copy.contact.intro,
+    alternates: alternates(lang, '/contact'),
+    openGraph: {
+      title: copy.contact.title,
+      description: copy.contact.intro,
+      url: localePath(lang, '/contact'),
+      images: [{ url: `/og?lang=${lang}&page=contact`, width: 1200, height: 630 }],
+    },
+  };
+}
+
+export default async function ContactPage({ params }: PageProps<'/[lang]/contact'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const copy = getCopy(lang);
+  const content = await getContent();
+  const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
+
+  return (
+    <>
+      <PageHead title={copy.contact.title} intro={copy.contact.intro} />
+      <div className={`container page-body ${styles.contactGrid}`}>
+        <Receipt>
+          <Suspense fallback={<ContactForm lang={lang} />}>
+            <ContactFormFromLink lang={lang} projects={projects} />
+          </Suspense>
+        </Receipt>
+        <Receipt>
+          <h2 className={styles.channelsTitle}>{copy.contact.channels}</h2>
+          <ReceiptRule />
+          <Channels lang={lang} content={content} withAddress />
+        </Receipt>
+      </div>
+    </>
+  );
+}

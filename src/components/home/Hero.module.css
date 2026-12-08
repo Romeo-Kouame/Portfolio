@@ -1,0 +1,237 @@
+.hero {
+  position: relative;
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--space-xl);
+  overflow: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 1rem + 4vw, 5.5rem);
+  align-items: start;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.photo {
+  flex: none;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  background: var(--kiosk-deep);
+}
+
+.name {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+  color: var(--on-kiosk-soft);
+  font-size: var(--step--1);
+  line-height: 1.35;
+}
+
+.dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgb(216 243 106 / 0.6);
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+
+.dot[data-busy='true'] {
+  background: var(--on-kiosk-soft);
+  animation: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(216 243 106 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.6rem rgb(216 243 106 / 0);
+  }
+}
+
+.title {
+  margin-top: var(--space-m);
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 96;
+}
+
+/* Each word rises out of the counter, once */
+.word {
+  display: inline-block;
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(0.08s + var(--i) * 0.055s);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.45em);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.role {
+  margin-top: var(--space-s);
+  max-width: 34ch;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+}
+
+/* The printer the lead receipt comes out of */
+.printer {
+  position: relative;
+  padding-top: var(--space-s);
+}
+
+.slot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.6rem;
+  margin-inline: -0.9rem;
+  padding-inline: 1rem;
+  border-radius: 12px 12px 6px 6px;
+  background: var(--ink);
+  color: var(--on-kiosk-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  box-shadow:
+    0 16px 30px -12px rgb(3 20 14 / 0.7),
+    inset 0 -6px 0 rgb(0 0 0 / 0.35);
+}
+
+.slot::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #07060c;
+}
+
+.led {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.led::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: blink 0.4s steps(2, jump-none) 6 0.3s both;
+}
+
+@keyframes blink {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.track {
+  position: relative;
+  z-index: 1;
+  margin-top: -6px;
+  overflow: clip;
+  filter: drop-shadow(0 26px 30px rgb(3 32 22 / 0.4)) drop-shadow(0 2px 3px rgb(3 32 22 / 0.25));
+}
+
+/* Printed line by line: the paper unrolls from the slot, top first */
+.feed {
+  filter: none;
+  animation: feed 1.9s steps(18, end) 0.4s both;
+}
+
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -2rem 0);
+  }
+}
+
+.tilt {
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
+}
+
+.printer:hover .tilt {
+  transform: rotate(-1.2deg) translateY(4px);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* On phones the actions come before the longer description */
+  .copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .actions {
+    order: 1;
+    margin-top: var(--space-m);
+  }
+
+  .printer {
+    max-width: 30rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed,
+  .word {
+    animation: none;
+  }
+}

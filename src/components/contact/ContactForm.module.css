@@ -1,0 +1,151 @@
+.form {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.title {
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.optional {
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+/* Fill-in lines of a thermal form: a label above a dotted baseline */
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.1rem;
+  border: 0;
+  border-bottom: 2px dotted var(--ink-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.input::placeholder {
+  color: #6f6c82;
+}
+
+.input:hover {
+  border-bottom-color: var(--stamp);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-bottom-style: solid;
+  border-bottom-color: var(--stamp);
+  background: rgb(91 53 213 / 0.05);
+}
+
+.input[aria-invalid='true'] {
+  border-bottom-color: var(--danger);
+  border-bottom-style: solid;
+}
+
+/* Ruled lines to write on */
+textarea.input {
+  min-height: 11rem;
+  padding-top: 0.2rem;
+  border: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.45em - 1px), var(--rule) calc(1.45em - 1px), var(--rule) 1.45em);
+  background-attachment: local;
+  resize: vertical;
+}
+
+textarea.input:focus-visible {
+  background-color: rgb(91 53 213 / 0.05);
+}
+
+.captcha {
+  min-height: 65px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.status {
+  padding: var(--space-s) var(--space-m);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status[data-kind='error'] {
+  background: #fde8e6;
+  color: var(--danger);
+}
+
+.sent {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+}
+
+.sentText {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
