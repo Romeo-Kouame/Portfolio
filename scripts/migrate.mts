@@ -1,7 +1,7 @@
 // Brings the saved content in line with the current site, without touching
 // anything written by hand in /admin:
 //  - removes the projects the owner asked to take down;
-//  - fills the new project fields (stack and why, duration, role, sector)
+//  - fills the new project fields (stack and why, duration, role, sector, summary, audience)
 //    from the defaults when they are still empty;
 //  - writes technology names one way (React, not "React JS").
 // Safe to run several times. Usage: `npm run migrate` (add --dry-run to only print).
@@ -10,7 +10,7 @@ import { normalizeTags } from '../src/lib/tech.ts';
 import { connect } from './db.mts';
 
 const REMOVED = [/^erp\s*\/\s*crm/i, /^elephant\s+sant/i];
-const FILLED = ['stackWhy', 'duration', 'role', 'sector'] as const;
+const FILLED = ['stackWhy', 'duration', 'role', 'sector', 'summary', 'audience'] as const;
 const dryRun = process.argv.includes('--dry-run');
 
 type Project = Record<string, unknown> & { id: number; projectName?: string; tags?: string[] };

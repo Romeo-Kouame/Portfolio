@@ -76,7 +76,9 @@ Chaque projet suit le même modèle, numéroté dans le formulaire :
 5. **Durée de réalisation** (ex. « 3 jours ») ;
 6. **Lien de visionnage** : démo, vidéo, code.
 
-La liste des projets indique ce qui manque (`3/5`). Cocher **Archivé** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
+Deux champs nourrissent la galerie de `/projets` : **Ce que ça fait** (une phrase simple, affichée en premier) et **Pour qui**. La première capture d'écran sert d'image de vignette ; sans capture, une couverture typographique s'affiche. Pendant la saisie, un aperçu de la vignette s'affiche en haut du formulaire.
+
+La liste des projets indique ce qui manque (`4/7`). Cocher **Archivé** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
 
 ## Brouillon, aperçu et historique
 

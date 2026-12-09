@@ -126,6 +126,7 @@ export default function ListEditor({ section, config, initialValue }: Props) {
           <div className="admin-list-item" key={String(item.id)}>
             {editingId === item.id && draft ? (
               <>
+                {config.preview ? config.preview(draft) : null}
                 <EntryForm fields={fields} entry={draft} onChange={(k, v) => setDraft((prev) => ({ ...(prev as Entry), [k]: v }))} />
                 <div className="admin-editor--actions admin-editor--sticky">
                   <button type="button" className="admin-btn" onClick={saveEdit} disabled={status === 'saving'}>
@@ -186,6 +187,7 @@ export default function ListEditor({ section, config, initialValue }: Props) {
 
       {adding ? (
         <div className="admin-list-item admin-list-item--new">
+          {config.preview ? config.preview(newEntry) : null}
           <EntryForm fields={fields} entry={newEntry} onChange={(k, v) => setNewEntry((prev) => ({ ...prev, [k]: v }))} />
           <div className="admin-editor--actions">
             <button type="button" className="admin-btn" onClick={addNew}>

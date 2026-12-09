@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/projets/[s
   const { project } = await findProject(slug);
   if (!project) return {};
   const title = shortName(project);
-  const description = truncate(pick(project.projectDesc, lang) || pick(project.domain, lang));
+  const description = truncate(pick(project.summary, lang) || pick(project.projectDesc, lang) || pick(project.domain, lang));
   const path = `/projets/${project.slug}`;
   const image = `/og?lang=${lang}&project=${project.slug}`;
   return {
@@ -307,6 +307,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                 <div className={styles.fact}>
                   <dt>{copy.project.domain}</dt>
                   <dd>{pick(project.domain, lang)}</dd>
+                </div>
+              ) : null}
+              {project.audience ? (
+                <div className={styles.fact}>
+                  <dt>{copy.projects.audience}</dt>
+                  <dd lang={shownLang(project.audience, lang)}>{pick(project.audience, lang)}</dd>
                 </div>
               ) : null}
               {role ? (

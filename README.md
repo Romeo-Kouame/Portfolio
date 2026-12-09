@@ -15,7 +15,11 @@ Chaque étude de cas suit le même ordre, pour qu'un recruteur trouve les répon
 5. **Durée de réalisation** ;
 6. **Lien de visionnage** : démo en ligne, vidéo, code.
 
-Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`3/5`).
+Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/7`), avec un aperçu de la vignette de galerie pendant la saisie.
+
+## La galerie des projets
+
+`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon une couverture typographique dans la couleur du secteur). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Les vues « Reçus » et « Liste » restent disponibles, avec un tri par sélection ou par date.
 
 ## Stack
 

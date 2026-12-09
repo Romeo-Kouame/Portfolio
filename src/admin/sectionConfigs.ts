@@ -13,6 +13,8 @@ import {
 } from '../data/defaults';
 import { languageLevels } from '../data/languageLevels';
 import { slugify } from '../lib/format';
+import { createElement } from 'react';
+import { ProjectTilePreview } from './ProjectTilePreview';
 import type { Bilingual, Entry, SectionConfig } from './types';
 
 const filled = (value: unknown): boolean => {
@@ -29,11 +31,13 @@ const fr = (value: unknown): string => (typeof value === 'string' ? value : (val
  * the solution, the stack and why, how long it took, and a link to see it.
  */
 export const PROJECT_CHECKS = [
+  { label: 'ce que ça fait', done: (item: Entry) => filled(item.summary) },
   { label: 'problème', done: (item: Entry) => filled(item.problem) },
   { label: 'solution', done: (item: Entry) => filled(item.solution) },
   { label: 'stack et pourquoi', done: (item: Entry) => filled(item.stackWhy) },
   { label: 'durée', done: (item: Entry) => filled(item.duration) },
   { label: 'lien de visionnage', done: (item: Entry) => filled(item.demo) || filled(item.video) },
+  { label: 'capture d’écran', done: (item: Entry) => (Array.isArray(item.images) && item.images.length > 0) || filled(item.imageUrl) },
 ];
 
 export function projectGaps(item: Entry): string[] {
@@ -111,8 +115,21 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     fallback: projectsData,
     importDefaults: true,
     previewPath: (item) => (item && typeof item.projectName === 'string' ? `/projets/${slugify(item.projectName)}` : '/projets'),
+    preview: (item) => createElement(ProjectTilePreview, { entry: item }),
     fields: [
       { key: 'projectName', label: '1. Nom du projet', type: 'text' },
+      {
+        key: 'summary',
+        label: '1 bis. Ce que ça fait, en une phrase simple (affichée en premier dans la galerie)',
+        type: 'bilingual-text',
+        placeholder: 'Les étudiants commandent leur polo et le paient en mobile money.',
+      },
+      {
+        key: 'audience',
+        label: '1 ter. Pour qui : les vrais utilisateurs',
+        type: 'bilingual-text',
+        placeholder: 'Les étudiants et les trésorières qui vérifient les paiements.',
+      },
       { key: 'problem', label: '2. Le problème rencontré : qui avait besoin de quoi, et pourquoi c’était difficile', type: 'bilingual-textarea' },
       { key: 'solution', label: '3. La solution : ce que vous avez construit et comment ça répond au problème', type: 'bilingual-textarea' },
       {

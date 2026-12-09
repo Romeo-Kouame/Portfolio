@@ -250,6 +250,14 @@ export const projectsData: Project[] = [
     featured: true,
     status: 'delivered',
     sector: { fr: 'Paiement et e-commerce', en: 'Payments and e-commerce' },
+    summary: {
+      fr: 'Les étudiants de l’ESATIC commandent leur polo et le paient en mobile money, sans créer de compte.',
+      en: 'ESATIC students order their polo shirt and pay with mobile money, without creating an account.',
+    },
+    audience: {
+      fr: 'Les étudiants de l’ESATIC, et les trésorières qui vérifient chaque paiement.',
+      en: 'ESATIC students, and the treasurers who check every payment.',
+    },
     role: {
       fr: 'Lead back-end, en binôme avec Ange Samuel ABOU ABIALY (revue de code croisée) ; une équipe front React travaillait en parallèle.',
       en: 'Back-end lead, paired with Ange Samuel ABOU ABIALY (cross code review); a React front-end team worked in parallel.',

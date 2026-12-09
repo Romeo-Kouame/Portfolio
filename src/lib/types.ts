@@ -118,6 +118,10 @@ export interface Project {
   featured?: boolean;
   /** Kept online but out of the lists. */
   archived?: boolean;
+  /** What it does, in one plain sentence: shown first in the gallery. */
+  summary?: Localized;
+  /** Who it is for: the real users. */
+  audience?: Localized;
   /** Broad sector, for the filter (e.g. Santé, Éducation). */
   sector?: Localized;
   /** Who did what: solo, pair, team, lead. */

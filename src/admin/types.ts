@@ -1,5 +1,7 @@
 // Shapes shared by the admin editors.
 
+import type { ReactNode } from 'react';
+
 export type FieldType = 'text' | 'textarea' | 'bilingual-text' | 'bilingual-textarea' | 'image' | 'file' | 'tags' | 'select' | 'month' | 'checkbox' | 'gallery';
 
 export interface FieldOption {
@@ -33,6 +35,8 @@ export interface SectionConfig {
   summarize?: (item: Entry) => string;
   /** Offer to import entries added to the code defaults. */
   importDefaults?: boolean;
+  /** Shown above the form while an entry is edited. */
+  preview?: (item: Entry) => ReactNode;
   /** The public page the preview opens. */
   previewPath?: string | ((item?: Entry) => string);
 }

@@ -61,6 +61,8 @@ const project = z.looseObject({
   status: z.string().max(40).optional(),
   domain: localized.optional(),
   sector: localized.optional(),
+  summary: localized.optional(),
+  audience: localized.optional(),
   role: localized.optional(),
   duration: localized.optional(),
   stackWhy: localized.optional(),
