@@ -24,7 +24,8 @@ const empty = (value: unknown) =>
   value === undefined ||
   value === null ||
   value === '' ||
-  (typeof value === 'object' && !Object.values(value as object).some((v) => typeof v === 'string' && v.trim()));
+  (Array.isArray(value) && value.length === 0) ||
+  (!Array.isArray(value) && typeof value === 'object' && !Object.values(value as object).some((v) => typeof v === 'string' && v.trim()));
 
 const sql = connect();
 const rows = await sql`SELECT data FROM content_sections WHERE section_key = 'projects'`;
