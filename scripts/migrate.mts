@@ -1,7 +1,8 @@
 // Brings the saved content in line with the current site, without touching
 // anything written by hand in /admin:
 //  - removes the projects the owner asked to take down;
-//  - fills the new project fields (stack and why, duration, role, sector, summary, audience)
+//  - fills the new project fields (stack and why, duration, role, sector, summary, audience,
+//    screenshots, demo link)
 //    from the defaults when they are still empty;
 //  - writes technology names one way (React, not "React JS");
 //  - drops links to a GitHub account that does not exist, and a website
@@ -12,7 +13,7 @@ import { normalizeTags } from '../src/lib/tech.ts';
 import { connect } from './db.mts';
 
 const REMOVED = [/^erp\s*\/\s*crm/i, /^elephant\s+sant/i];
-const FILLED = ['stackWhy', 'duration', 'role', 'sector', 'domain', 'summary', 'audience'] as const;
+const FILLED = ['stackWhy', 'duration', 'role', 'sector', 'domain', 'summary', 'audience', 'images', 'demo'] as const;
 // Answers 404: the account is github.com/Romeo-Kouame.
 const DEAD_LINKS = [/^https?:\/\/(www\.)?github\.com\/RomeoKouame\/?$/i];
 const dryRun = process.argv.includes('--dry-run');

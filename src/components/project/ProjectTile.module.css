@@ -28,6 +28,8 @@
 
 .image {
   object-fit: cover;
+  /* Screenshots of websites: keep the top left, where the logo and title sit. */
+  object-position: left top;
   transition: transform 0.8s var(--ease-out);
 }
 
