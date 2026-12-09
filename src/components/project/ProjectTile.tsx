@@ -6,7 +6,7 @@ import { useId, useState, type CSSProperties } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import type { SluggedProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { formatMonth, isoMonth, receiptRef, shortName, truncate } from '@/lib/format';
+import { externalUrl, formatMonth, isoMonth, receiptRef, shortName, truncate } from '@/lib/format';
 import { coverImage, projectSummary, toneFor } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
@@ -42,7 +42,7 @@ export function ProjectTile({ project, lang, size = 'regular', headingLevel: Hea
   const duration = pick(project.duration, lang);
   const date = formatMonth(project.date, lang, copy.career.present);
   const image = coverImage(project, lang);
-  const watch = project.demo || project.video || '';
+  const watch = externalUrl(project.demo) || externalUrl(project.video);
   const href = inert ? '#' : localePath(lang, `/projets/${project.slug}`);
   const tags = (project.tags || []).slice(0, 4);
 

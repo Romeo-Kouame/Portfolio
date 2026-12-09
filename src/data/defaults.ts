@@ -305,6 +305,14 @@ export const projectsData: Project[] = [
   {
     id: 1,
     projectName: 'AUKAZ',
+    summary: {
+      fr: 'Vendre, acheter, comparer et estimer un véhicule à partir de petites annonces automobiles.',
+      en: 'Sell, buy, compare and value a vehicle through car classified ads.',
+    },
+    audience: {
+      fr: 'Les personnes qui veulent vendre ou acheter un véhicule.',
+      en: 'People who want to sell or buy a vehicle.',
+    },
     sector: { fr: 'Marketplace', en: 'Marketplace' },
     domain: { fr: 'Marketplace automobile', en: 'Car marketplace' },
     featured: true,
@@ -322,6 +330,22 @@ export const projectsData: Project[] = [
   {
     id: 4,
     projectName: 'DocOnline',
+    summary: {
+      fr: 'Les patients prennent rendez-vous avec un médecin et le consultent à distance.',
+      en: 'Patients book an appointment with a doctor and see them remotely.',
+    },
+    audience: {
+      fr: 'Les patients et les médecins, avec un espace d’administration.',
+      en: 'Patients and doctors, with an admin area.',
+    },
+    role: {
+      fr: 'Développeur full-stack, projet académique à l’ESATIC, avec la modélisation UML complète (classes, cas d’utilisation, séquences).',
+      en: 'Full-stack developer, academic project at ESATIC, including the full UML model (class, use case and sequence diagrams).',
+    },
+    duration: {
+      fr: 'Année universitaire 2024–2025',
+      en: '2024–2025 academic year',
+    },
     sector: { fr: 'Santé', en: 'Healthcare' },
     domain: { fr: 'Téléconsultation médicale', en: 'Medical teleconsultation' },
     featured: false,
@@ -331,13 +355,21 @@ export const projectsData: Project[] = [
       en: 'Medical teleconsultation platform: appointment booking, MVC architecture, JWT-secured REST API and multi-role management (doctor/patient/admin).',
     },
     tags: ['Laravel', 'React', 'MySQL', 'JWT'],
-    code: '',
+    code: 'https://github.com/Romeo-Kouame/Api-DocOnline',
     demo: '',
     imageUrl: '',
   },
   {
     id: 5,
     projectName: 'EDU-CI',
+    summary: {
+      fr: 'Les élèves révisent le BEPC et le BAC par courtes leçons (micro-learning).',
+      en: 'Students revise for the BEPC and BAC exams in short lessons (micro-learning).',
+    },
+    audience: {
+      fr: 'Les élèves qui préparent le BEPC ou le BAC.',
+      en: 'Students preparing for the BEPC or BAC exams.',
+    },
     sector: { fr: 'Éducation', en: 'Education' },
     domain: { fr: 'Éducation', en: 'Education' },
     featured: false,
@@ -354,6 +386,10 @@ export const projectsData: Project[] = [
   {
     id: 6,
     projectName: 'CINEDROME',
+    summary: {
+      fr: 'Regarder des vidéos en streaming, sur une plateforme pensée pour le contexte africain.',
+      en: 'Watch videos online, on a streaming platform designed for the African context.',
+    },
     sector: { fr: 'Médias', en: 'Media' },
     domain: { fr: 'Streaming vidéo', en: 'Video streaming' },
     featured: false,
@@ -370,6 +406,10 @@ export const projectsData: Project[] = [
   {
     id: 7,
     projectName: 'SIRAWAY',
+    summary: {
+      fr: 'Gérer les documents et le courrier sous forme électronique (GED/GEC).',
+      en: 'Manage documents and mail electronically (EDM/EMM).',
+    },
     sector: { fr: 'Gestion documentaire', en: 'Document management' },
     domain: { fr: 'Gestion documentaire', en: 'Document management' },
     featured: false,
@@ -386,6 +426,14 @@ export const projectsData: Project[] = [
   {
     id: 8,
     projectName: 'Portfolio Full Stack v2',
+    summary: {
+      fr: 'Mon précédent site personnel : il présente mon travail et transmet les messages de contact par e-mail.',
+      en: 'My previous personal website: it presents my work and forwards contact messages by email.',
+    },
+    audience: {
+      fr: 'Les recruteurs et les clients qui découvrent mon travail.',
+      en: 'Recruiters and clients discovering my work.',
+    },
     sector: { fr: 'Sites web', en: 'Websites' },
     domain: { fr: 'Site personnel', en: 'Personal website' },
     featured: false,
@@ -402,6 +450,14 @@ export const projectsData: Project[] = [
   {
     id: 9,
     projectName: 'Site Institutionnel — Mission Les Amis du Christ',
+    summary: {
+      fr: 'Le site de la Mission Les Amis du Christ : actualités, événements et ressources spirituelles.',
+      en: 'The website of the Mission Les Amis du Christ: news, events and spiritual resources.',
+    },
+    audience: {
+      fr: 'Les membres de la communauté et ses visiteurs.',
+      en: 'Community members and visitors.',
+    },
     sector: { fr: 'Sites web', en: 'Websites' },
     domain: { fr: 'Site institutionnel', en: 'Institutional website' },
     featured: false,
@@ -413,6 +469,23 @@ export const projectsData: Project[] = [
     tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
     code: '',
     demo: '',
+    imageUrl: '',
+  },
+  {
+    id: 11,
+    projectName: 'IT Gala',
+    sector: { fr: 'Sites web', en: 'Websites' },
+    domain: { fr: 'Site événementiel', en: 'Event website' },
+    featured: false,
+    status: '',
+    // From the live site (itgala-esatic.org).
+    summary: {
+      fr: 'Le site officiel des IT Awards 2026, le gala annuel qui célèbre les talents tech, les étudiants et leurs projets.',
+      en: 'The official website of the IT Awards 2026, the yearly gala celebrating tech talent, students and their projects.',
+    },
+    tags: [],
+    code: '',
+    demo: 'https://itgala-esatic.org/',
     imageUrl: '',
   },
 ];
