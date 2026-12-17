@@ -43,3 +43,6 @@ yarn-error.log*
 /blob-report/
 /backups/
 /.husky/_
+
+# Local knowledge graph (graphify)
+graphify-out/
