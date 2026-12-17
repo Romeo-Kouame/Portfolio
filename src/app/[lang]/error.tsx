@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { Receipt, ReceiptRow, ReceiptRule, Stamp } from '@/components/receipt/Receipt';
+import { FlockFigure } from '@/components/sky/FlockFigure';
 import styles from '@/components/page/NotFound.module.css';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { getCopy } from '@/lib/copy';
@@ -24,25 +24,23 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error, pathname]);
 
   return (
-    <div className={`container ${styles.wrap}`}>
-      <div>
-        <h1 className={styles.title}>{copy.title}</h1>
-        <p className={styles.text}>{copy.text}</p>
-        <div className={styles.action}>
-          <Button variant="primary" onClick={reset}>
-            {copy.retry}
-          </Button>{' '}
-          <ButtonLink href={localePath(lang, '/')} variant="outline">
-            {copy.home}
-          </ButtonLink>
+    <div className={styles.page} data-hour="night" data-sky="">
+      <div className={`container ${styles.grid}`}>
+        <div>
+          <h1 className={styles.title}>{copy.title}</h1>
+          <p className={styles.text}>{copy.text}</p>
+          <div className={styles.actions}>
+            <Button variant="primary" onClick={reset}>
+              {copy.retry}
+            </Button>
+            <ButtonLink href={localePath(lang, '/')} variant="outline">
+              {copy.home}
+            </ButtonLink>
+          </div>
+          {error.digest ? <p className={styles.ref}>{error.digest}</p> : null}
         </div>
+        <FlockFigure name="ring" count={320} className={styles.figure} />
       </div>
-      <Receipt className={styles.receipt}>
-        <ReceiptRow label="HTTP">500</ReceiptRow>
-        {error.digest ? <ReceiptRow label="Ref.">{error.digest}</ReceiptRow> : null}
-        <ReceiptRule />
-        <Stamp angle={-8}>Incident</Stamp>
-      </Receipt>
     </div>
   );
 }

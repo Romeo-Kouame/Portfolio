@@ -1,0 +1,32 @@
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-s) var(--space-xl);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--line);
+}
+
+.part h2 {
+  font-size: var(--step-2);
+}
+
+.part ul {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.part li,
+.part p {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.action {
+  margin-top: var(--space-m);
+}
+
+@media (max-width: 56rem) {
+  .part {
+    grid-template-columns: 1fr;
+  }
+}

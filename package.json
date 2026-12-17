@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -25,6 +25,7 @@
     "backup": "node scripts/backup.mts",
     "restore": "node scripts/restore.mts",
     "totp:setup": "node scripts/totp-setup.mts",
+    "links": "node scripts/links.mts",
     "cv:pdf": "node scripts/cv-pdf.mjs",
     "prepare": "husky"
   },
@@ -44,6 +45,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.65.2",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",

@@ -44,6 +44,8 @@ export interface ContactInfo {
   codepen?: string;
   reddit?: string;
   gitlab?: string;
+  /** Page where a visitor can pick a meeting time. */
+  booking?: string;
   [key: string]: unknown;
 }
 
@@ -103,6 +105,8 @@ export type ProjectStatus = '' | 'delivered' | 'in-progress' | 'prototype' | 'co
 
 export interface ProjectImage {
   url: string;
+  /** A tiny blurred copy, shown while the picture loads. */
+  blur?: string;
   alt?: Localized;
   caption?: Localized;
 }
@@ -148,6 +152,13 @@ export interface Project {
   solution?: Localized;
   difficulties?: Localized;
   result?: Localized;
+  /** What would be done differently today. */
+  lessons?: Localized;
+  /** Why the code can't be shown, when there is no link to it. */
+  codeNote?: Localized;
+  /** A few lines of real code worth showing. */
+  snippet?: string;
+  snippetNote?: Localized;
   flowTitle?: Localized;
   flow?: Localized;
 }

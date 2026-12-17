@@ -1,0 +1,394 @@
+.stage {
+  position: relative;
+  margin-top: calc(var(--bar) * -1);
+}
+
+.sticky {
+  --mass-h: 9.75rem;
+  --scene-h: 100svh;
+  --mass: #141a26;
+  position: relative;
+  overflow: clip;
+}
+
+.sticky[data-hour='night'] {
+  --mass: var(--ground);
+}
+
+.sky {
+  bottom: auto;
+  height: var(--scene-h);
+}
+
+.sun {
+  top: 34%;
+  left: 73%;
+  height: 42%;
+  transform: translateX(-50%);
+}
+
+.city {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--scene-h);
+  pointer-events: none;
+}
+
+.skyline {
+  height: clamp(8.5rem, 27svh, 17rem);
+  margin-bottom: -1px;
+}
+
+.mass {
+  height: var(--mass-h);
+  background: var(--mass);
+  transition: background-color 0.6s ease;
+}
+
+/* ---------- Opening ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--scene-h);
+  padding-top: calc(var(--bar) + clamp(1.25rem, 5svh, 4rem));
+}
+
+.identity[data-hour] {
+  display: flex;
+  align-items: center;
+  min-height: var(--mass-h);
+  background: transparent;
+}
+
+.identityInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m) var(--space-l);
+}
+
+/* ---------- The four steps ---------- */
+
+.method[data-hour] {
+  position: relative;
+  padding-block: var(--space-2xl);
+}
+
+.methodTitle {
+  font-size: var(--step-3);
+}
+
+.marks,
+.hint {
+  display: none;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-xl) var(--space-l);
+  margin-top: var(--space-xl);
+}
+
+.step {
+  max-width: 40rem;
+}
+
+.stepTitle {
+  font-size: var(--step-3);
+}
+
+.stepText {
+  max-width: 34rem;
+  margin-top: var(--space-m);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.example {
+  max-width: 34rem;
+  margin-top: var(--space-m);
+  color: var(--fg-soft);
+}
+
+.example strong {
+  color: var(--mark);
+  font-weight: 650;
+}
+
+.line {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--line);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--sun);
+  transform-origin: left;
+}
+
+.mark {
+  min-height: 3rem;
+  padding: 0.9rem 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  font-weight: 550;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.mark:hover,
+.mark[aria-current='step'] {
+  color: var(--fg);
+}
+
+@media (min-width: 56rem) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The two buttons go under the name. */
+@media (max-width: 64rem) {
+  .sticky {
+    --mass-h: 13rem;
+  }
+}
+
+/* A phone held sideways: the scene takes the height it needs. */
+@media (max-height: 33rem) {
+  .sticky {
+    --scene-h: max(100svh, 38rem);
+  }
+}
+
+@media (max-width: 46rem) {
+  .sticky {
+    --mass-h: 15.5rem;
+  }
+
+  .sun {
+    top: 38%;
+    left: 65%;
+    width: 62vw;
+    height: auto;
+  }
+
+  .skyline {
+    height: clamp(6rem, 17svh, 11rem);
+  }
+}
+
+@keyframes nudge {
+  from {
+    translate: 0 -2px;
+  }
+  to {
+    translate: 0 3px;
+  }
+}
+
+/* ---------- Pinned: only with scripts, motion and enough height ---------- */
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 33rem) {
+  :global(:root[data-js]:not([data-motion='off'])) {
+    .stage {
+      height: 640vh;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+
+    .hero {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .hero[data-away='true'] {
+      pointer-events: none;
+    }
+
+    .method {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 0;
+      background: transparent;
+    }
+
+    .rail {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      grid-template-columns: minmax(12rem, 1fr) 3fr;
+      gap: var(--space-l);
+      align-items: center;
+      padding-block: var(--space-m);
+      opacity: 0;
+    }
+
+    .methodTitle {
+      font-size: var(--step-1);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .marks {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-s);
+    }
+
+    .skip {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + var(--space-2xs));
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: var(--step--1);
+      font-weight: 600;
+    }
+
+    /* Standing on the roofline, over the middle of the page. */
+    .hint {
+      position: absolute;
+      bottom: calc(var(--mass-h) - 1.4rem);
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding-inline: 1.1rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--glow);
+      color: var(--ink);
+      font-size: var(--step--1);
+      font-weight: 650;
+      translate: -50% 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .hint svg {
+      rotate: 180deg;
+      animation: nudge 1.8s var(--ease-in-out) infinite alternate;
+    }
+
+    .hero[data-away='true'] .hint {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (max-width: 56rem) {
+      .hint {
+        display: none;
+      }
+    }
+
+    .marks[data-away='true'] {
+      visibility: hidden;
+    }
+
+    .steps {
+      display: block;
+      margin-block: 0;
+    }
+
+    .step {
+      position: absolute;
+      top: calc(var(--bar) + 12svh);
+      width: min(46vw, 43rem);
+      max-width: none;
+      opacity: 0;
+    }
+
+    .stepTitle {
+      font-size: clamp(2.375rem, 5.1vw, 6.5rem);
+      line-height: 0.95;
+    }
+
+    @media (max-width: 56rem) {
+      /* The text takes the place of the city, so the city bows out. */
+      .skyline {
+        transition:
+          opacity 0.5s ease,
+          transform 0.9s var(--ease-in-out);
+      }
+
+      .city[data-lit='true'] .skyline {
+        opacity: 0;
+        transform: translateY(45%);
+      }
+
+      .city[data-lit='true'] .mass {
+        background: linear-gradient(to top, var(--mass) 55%, transparent);
+      }
+
+      .step {
+        top: auto;
+        bottom: 10.5rem;
+        width: calc(100% - 2 * var(--gutter));
+      }
+
+      /* Night thickens behind the words, so no wing crosses a letter. */
+      .step::before {
+        position: absolute;
+        inset: -4rem calc(var(--gutter) * -1) -2rem;
+        z-index: -1;
+        background: linear-gradient(to top, transparent, rgb(15 26 43 / 0.9) 2rem, rgb(15 26 43 / 0.9) calc(100% - 4rem), transparent);
+        content: '';
+      }
+
+      .stepTitle {
+        font-size: var(--step-4);
+      }
+
+      .stepText {
+        margin-top: var(--space-s);
+        font-size: var(--step-0);
+      }
+
+      .example {
+        margin-top: var(--space-xs);
+        font-size: var(--step--1);
+      }
+
+      .rail {
+        grid-template-columns: 1fr;
+        gap: var(--space-s);
+        padding-bottom: 3rem;
+      }
+
+      .skip {
+        top: 100%;
+        right: auto;
+        bottom: auto;
+        left: 0;
+      }
+
+      /* Four short marks; the step itself is named above them. */
+      .mark {
+        min-height: 1.75rem;
+        padding: 0;
+        font-size: 0;
+      }
+    }
+  }
+}

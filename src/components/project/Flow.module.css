@@ -1,71 +1,78 @@
 .flow {
-  display: grid;
-  gap: 0;
-  color: var(--ink);
+  position: relative;
+  max-width: 44rem;
+  view-timeline: --flow block;
+}
+
+.flow::before,
+.flow::after {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  left: 0.5rem;
+  width: 2px;
+  background: var(--line);
+}
+
+.flow::after {
+  background: var(--fg);
+  transform-origin: top;
 }
 
 .item {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, auto) minmax(1.5rem, 1fr) auto;
-  align-items: baseline;
-  gap: var(--space-2xs);
-  padding-block: 0.55rem;
-  border-bottom: 1px dashed var(--rule);
-  font-size: var(--step-0);
-  line-height: 1.45;
+  position: relative;
+  padding: 0.85rem 0 0.85rem 2.5rem;
+  font-size: var(--step-1);
+  line-height: 1.4;
 }
 
-.item:last-child {
-  border-bottom: 0;
+.item::before {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  z-index: 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--sun);
 }
 
-.code {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
+/* The last stop is where the sun is. */
+.item:last-child::before {
+  top: 0.95rem;
+  left: -0.25rem;
+  width: 1.625rem;
+  height: 1.625rem;
 }
 
-.leader {
-  align-self: end;
-  margin-bottom: 0.35em;
-  border-bottom: 1.5px dotted var(--rule);
-}
-
-.tick {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--stamp);
-}
-
-/* Each line prints after the one before it as the receipt scrolls in */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='off']) .item {
-      animation: print-line linear both;
-      animation-timeline: view();
-      animation-range: entry calc(10% + var(--i) * 6%) cover calc(25% + var(--i) * 6%);
+    :global(:root:not([data-motion='off'])) .flow::after {
+      animation: draw linear both;
+      animation-timeline: --flow;
+      animation-range: entry 55% cover 55%;
+    }
+
+    :global(:root:not([data-motion='off'])) .item::before {
+      animation: arrive linear both;
+      animation-timeline: --flow;
+      animation-range: entry calc(55% + var(--i) / var(--n) * 45%) entry calc(62% + var(--i) / var(--n) * 45%);
     }
   }
 }
 
-@keyframes print-line {
+@keyframes draw {
   from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
+    transform: scaleY(0);
   }
 }
 
-@media (max-width: 560px) {
-  .item {
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
-  }
-
-  .leader {
-    display: none;
+@keyframes arrive {
+  from {
+    background: var(--ground);
+    transform: scale(0.6);
   }
 }

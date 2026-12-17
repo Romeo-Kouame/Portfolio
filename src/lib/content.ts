@@ -14,6 +14,7 @@ import {
 } from '@/data/defaults';
 import { connectionString, getAllSections } from '@/server/db';
 import { CONTENT_TAG } from '@/server/sections';
+import { whatsappUrl } from './contact';
 import { slugify } from './format';
 import { normalizeTags } from './tech';
 import type { ContactInfo, Header, Project, SiteContent } from './types';
@@ -32,6 +33,8 @@ export interface Content extends Omit<SiteContent, 'projects'> {
   archived: SluggedProject[];
   /** True while the owner previews unsaved drafts from /admin. */
   preview: boolean;
+  /** When each section was last saved. */
+  savedAt: Record<string, string>;
 }
 
 // Files bundled by the former Vite build ("/assets/resume-1a2b.pdf") no
@@ -59,13 +62,13 @@ function withSlugs(list: Project[]): SluggedProject[] {
 
 const loadSections = unstable_cache(
   async () => {
-    if (!connectionString()) return { sections: {}, updatedAt: null };
+    if (!connectionString()) return { sections: {}, versions: {}, updatedAt: null };
     try {
       return await getAllSections();
     } catch (error) {
       // The site never breaks when the database is unreachable: it shows the defaults.
       console.error('Content database unreachable, using defaults.', error);
-      return { sections: {}, updatedAt: null };
+      return { sections: {}, versions: {}, updatedAt: null };
     }
   },
   ['site-content'],
@@ -104,7 +107,8 @@ export async function getContent(): Promise<Content> {
     resumeUrlEn: liveUrl(savedHeader.resumeUrlEn, headerData.resumeUrlEn),
   };
 
-  const contact: ContactInfo = { ...contactInfoData, ...((sections.contactInfo as ContactInfo | undefined) || {}) };
+  const savedContact: ContactInfo = { ...contactInfoData, ...((sections.contactInfo as ContactInfo | undefined) || {}) };
+  const contact: ContactInfo = { ...savedContact, whatsapp: whatsappUrl(savedContact) };
 
   const all = withSlugs(asList<Project>(sections.projects, projectsData)).map((project) => ({
     ...project,
@@ -134,6 +138,7 @@ export async function getContent(): Promise<Content> {
     others,
     archived,
     preview,
+    savedAt: loaded.versions,
     updatedAt,
   };
 }

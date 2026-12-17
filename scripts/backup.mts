@@ -1,4 +1,6 @@
 // Saves every row of the content tables to a JSON file (backups/…).
+// Messages from the contact form are left out on purpose: they are personal, and
+// the weekly copy is kept as an artifact of the repository.
 // Used by the weekly GitHub Action; can also be run by hand: `npm run backup`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { connect } from './db.mts';

@@ -1,20 +1,20 @@
 :root {
-  /* The back-office in the site's own world: thermal paper, ink, kiosk green. */
-  --admin-primary: #0f6b4c;
-  --admin-primary-hover: #0a4a35;
-  --admin-bg: #f6f7f4;
+  /* The back-office in the site's own world: night ink on a pale dawn. */
+  --admin-primary: #a8320f;
+  --admin-primary-hover: #7f240a;
+  --admin-bg: #eef3f4;
   --admin-panel: #ffffff;
-  --admin-panel-alt: #e9ebe5;
-  --admin-border: #1c1a27;
-  --admin-text: #1c1a27;
-  --admin-text-dim: #55526a;
+  --admin-panel-alt: #dde8ea;
+  --admin-border: #141a26;
+  --admin-text: #141a26;
+  --admin-text-dim: #46535f;
   --admin-danger: #b42318;
   --admin-success: #0f6b4c;
 }
 
 .admin-login,
 .admin-shell {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-mona), system-ui, sans-serif;
 }
 
 .admin-login {
@@ -56,6 +56,8 @@
 
 .admin-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   align-items: center;
   justify-content: space-between;
   padding: 1.4rem 2.5rem;
@@ -82,6 +84,7 @@
 
 .admin-header--actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1.2rem;
 }
@@ -122,12 +125,12 @@
 }
 
 .admin-nav-item:hover {
-  background: rgba(227, 6, 19, 0.08);
+  background: rgb(168 50 15 / 0.08);
   color: var(--admin-text);
 }
 
 .admin-nav-item--active {
-  background: rgba(227, 6, 19, 0.14);
+  background: rgb(168 50 15 / 0.14);
   color: var(--admin-primary);
   font-weight: 600;
   border-left-color: var(--admin-primary);
@@ -171,6 +174,7 @@
 
 .admin-field input[type='text'],
 .admin-field input[type='password'],
+.admin-field input[type='search'],
 .admin-field input:not([type]),
 .admin-field textarea {
   width: 100%;
@@ -187,7 +191,8 @@
 
 .admin-field input:focus,
 .admin-field textarea:focus {
-  outline: none;
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 1px;
   border-color: var(--admin-primary);
 }
 
@@ -238,6 +243,10 @@
   margin: 0.35rem 0 0;
 }
 
+p.admin-field--hint:not(:last-child) {
+  margin-bottom: 0.9rem;
+}
+
 .admin-field--hint a {
   color: var(--admin-primary);
 }
@@ -263,6 +272,7 @@
 
 .admin-editor--actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   margin-top: 1.1rem;
@@ -301,7 +311,7 @@
 }
 
 .admin-btn--add:hover:not(:disabled) {
-  background: rgba(227, 6, 19, 0.1);
+  background: rgb(168 50 15 / 0.1);
   transform: none;
 }
 
@@ -375,13 +385,14 @@
 
 .admin-list-item--actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
   margin-top: 0.7rem;
 }
 
 .admin-list-item--new {
-  background: rgba(227, 6, 19, 0.05);
+  background: rgb(168 50 15 / 0.05);
   border-style: dashed;
   border-color: var(--admin-primary);
 }
@@ -490,22 +501,21 @@
 }
 
 .admin-tile-preview--stage {
-  --kiosk: #0f6b4c;
-  --kiosk-night: #073727;
-  --kiosk-line: rgb(198 227 211 / 0.28);
-  --on-kiosk: #f3f7f1;
-  --on-kiosk-soft: #c6e3d3;
-  --paper: #f6f7f4;
-  --paper-shade: #e9ebe5;
-  --ink: #1c1a27;
-  --ink-soft: #55526a;
-  --stamp: #5b35d5;
-  --lime: #d8f36a;
-  --lime-press: #c4e24a;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ink: #141a26;
+  --glow: #fbe9d7;
+  --sun: #ff6a3a;
+  --sun-hover: #ff855c;
+  --fg: #fbe9d7;
+  --fg-soft: #b6c2d1;
+  --raise: #192941;
+  --mark: #8f2206;
+  --focus: #ffc9a3;
   --step--1: 0.875rem;
   --step-1: 1.25rem;
   --step-2: 1.75rem;
+  --step-3: 2rem;
+  --space-s: 1rem;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
@@ -515,5 +525,126 @@
   max-width: 24rem;
   padding: 1.25rem;
   border-radius: 12px;
-  background: var(--kiosk);
+  background: #0f1a2b;
+  color: var(--fg);
+}
+
+/* The sky of a tile without a picture. */
+.admin-tile-preview--stage [data-hour] {
+  --sky-1: #ffd9a6;
+  --sky-2: #f6b582;
+  --sky-3: #ee9f75;
+  color: #141a26;
+}
+
+/* Something to complete: said in words, never by colour alone. */
+.admin-gap {
+  margin: 0.35rem 0;
+  color: #7a3b00;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-nav-item--first {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--admin-panel-alt);
+}
+
+.admin-badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--admin-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.admin-message header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.admin-message h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.admin-message--new {
+  background: var(--admin-panel);
+  outline: 2px solid var(--admin-primary);
+}
+
+.admin-message--text {
+  max-width: 65ch;
+  margin: 0.75rem 0;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.admin-files {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-files li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--admin-panel-alt);
+}
+
+.admin-files li > span:nth-child(2) {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.admin-history li {
+  flex-wrap: wrap;
+}
+
+.admin-changes {
+  flex: 1 0 100%;
+  padding: 0.75rem 1rem;
+  background: var(--admin-panel-alt);
+}
+
+.admin-changes dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.admin-changes dt {
+  font-weight: 600;
+}
+
+.admin-changes dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.admin-changes ins {
+  text-decoration-thickness: 1px;
+}
+
+/* The preview borrows a public component; the admin does not load globals.css. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

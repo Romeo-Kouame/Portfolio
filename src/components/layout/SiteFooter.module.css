@@ -1,140 +1,95 @@
 .footer {
-  background: var(--kiosk-night);
-  color: var(--on-kiosk-soft);
+  position: relative;
   padding-block: var(--space-xl) var(--space-l);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-  gap: var(--space-l);
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-l) var(--space-xl);
 }
 
 .name {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  color: var(--on-kiosk);
   font-size: var(--step-1);
-  font-weight: 750;
+  font-weight: 680;
+  font-stretch: 115%;
   letter-spacing: -0.02em;
 }
 
 .role {
-  text-wrap: balance;
-  margin-top: var(--space-xs);
-  max-width: 36ch;
-}
-
-.list {
-  display: grid;
-  gap: var(--space-2xs);
-}
-
-.list a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  color: var(--on-kiosk);
-  text-decoration: none;
-}
-
-.list a:hover {
-  text-decoration: underline;
-}
-
-.bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-s);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-m);
-  border-top: 1px dashed var(--kiosk-line);
-  font-size: var(--step--1);
-}
-
-.top {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  color: var(--on-kiosk);
-  text-decoration: none;
-}
-
-.top:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .about {
-    grid-column: 1 / -1;
-  }
+  margin-top: var(--space-2xs);
+  color: var(--fg-soft);
 }
 
 .mail {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--space-2xs) var(--space-s);
   margin-top: var(--space-s);
+  overflow-wrap: anywhere;
 }
 
-.mail a {
-  color: var(--on-kiosk);
+.list {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2rem;
+  text-decoration: none;
+}
+
+.list a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .settings {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-2xs);
-  margin-top: var(--space-l);
+  margin-top: var(--space-xl);
 }
 
-/* The name, set huge across the bottom of every page, rising as the footer arrives */
-.wordmark {
-  overflow: hidden;
-  margin: var(--space-l) 0 calc(var(--space-l) * -1);
-  padding-inline: var(--gutter);
-  color: var(--kiosk);
-  font-size: clamp(2.25rem, 7.2vw, 8.5rem);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  text-align: center;
-  user-select: none;
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+  font-size: var(--step--1);
 }
 
-.wordmark::before {
-  content: attr(data-name);
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: var(--fg);
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='off']) .wordmark {
-      animation: wordmark linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
+@media (max-width: 46rem) {
+  .list a {
+    min-height: 2.75rem;
   }
-}
 
-@keyframes wordmark {
-  from {
-    opacity: 0;
-    transform: translateY(45%);
-    letter-spacing: 0.04em;
+  .grid {
+    grid-template-columns: 1fr 1fr;
   }
-  to {
-    opacity: 1;
-    transform: none;
-    letter-spacing: -0.03em;
+
+  .about {
+    grid-column: 1 / -1;
   }
 }

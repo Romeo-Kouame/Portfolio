@@ -53,7 +53,7 @@ const socialsData = {
   github: 'https://github.com/Romeo-Kouame',
   facebook: '',
   linkedIn: 'https://www.linkedin.com/in/adjoussou-romeo',
-  whatsapp: 'https://wa.me/225798419730',
+  whatsapp: 'https://wa.me/2250798419730',
   instagram: '',
   codepen: '',
   twitter: '',

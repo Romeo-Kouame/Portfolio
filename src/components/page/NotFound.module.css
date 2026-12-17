@@ -1,62 +1,81 @@
-.wrap {
+.page {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  min-height: 92svh;
+  margin-top: calc(var(--bar) * -1);
+  padding-block: calc(var(--bar) + var(--space-l)) var(--space-xl);
+  background: linear-gradient(to top, var(--sky-1), var(--sky-2) 45%, var(--sky-3));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: var(--space-xl);
   align-items: center;
-  min-height: 70svh;
-  padding-block: var(--space-2xl);
 }
 
 .title {
   font-size: var(--step-5);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  line-height: 0.95;
 }
 
 .text {
   margin-top: var(--space-m);
-  color: var(--on-kiosk-soft);
   font-size: var(--step-1);
 }
 
-.action {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
   margin-top: var(--space-l);
 }
 
-.receipt {
-  transform: rotate(2deg);
-}
-
-@media (max-width: 800px) {
-  .wrap {
-    grid-template-columns: 1fr;
-  }
+.figure {
+  width: 100%;
+  height: auto;
 }
 
 .suggestions {
-  margin-top: var(--space-l);
+  margin-top: var(--space-xl);
 }
 
 .suggestionsTitle {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--on-kiosk-soft);
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
 }
 
-.suggestions ul {
-  display: grid;
-  gap: var(--space-2xs);
-  margin-top: var(--space-xs);
+.suggestions li {
+  border-top: 1px solid var(--line);
 }
 
 .suggestions a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: var(--step-1);
-  font-weight: 700;
-  text-decoration-color: var(--lime);
+  justify-content: space-between;
+  min-height: 3rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.suggestions a:hover {
+  text-decoration: underline;
+}
+
+.ref {
+  margin-top: var(--space-s);
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+}
+
+@media (max-width: 56rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .figure {
+    grid-row: 1;
+    max-width: 24rem;
+  }
 }

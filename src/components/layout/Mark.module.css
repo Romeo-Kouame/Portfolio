@@ -1,0 +1,27 @@
+.mark {
+  flex: none;
+}
+
+.sun {
+  fill: var(--sun);
+}
+
+:global([data-hour='sunrise']) .sun {
+  fill: #fff0d8;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:root:not([data-motion='off'])) .sun {
+      animation: day linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes day {
+  45%,
+  60% {
+    transform: translateY(21px);
+  }
+}

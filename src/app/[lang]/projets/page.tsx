@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/page/PageHead';
+import { PageTransition } from '@/components/page/PageTransition';
+import body from '@/components/page/Body.module.css';
 import { ProjectFilter } from '@/components/project/ProjectFilter';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
@@ -31,11 +33,13 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
   const content = await getContent();
 
   return (
-    <>
-      <PageHead title={copy.projects.title} intro={copy.projects.intro} />
-      <div className="container page-body">
-        <ProjectFilter lang={lang} featured={content.featured} others={content.others} archived={content.archived} />
+    <PageTransition>
+      <PageHead hour="night" title={copy.projects.title} intro={copy.projects.intro} />
+      <div className={body.body} data-hour="night">
+        <div className="container">
+          <ProjectFilter lang={lang} featured={content.featured} others={content.others} archived={content.archived} />
+        </div>
       </div>
-    </>
+    </PageTransition>
   );
 }

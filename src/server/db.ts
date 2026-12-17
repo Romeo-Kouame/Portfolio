@@ -55,13 +55,22 @@ export async function getSection<T = unknown>(sectionKey: string): Promise<T | n
   return rows.length > 0 ? (rows[0].data as T) : null;
 }
 
-export async function getAllSections(): Promise<{ sections: Record<string, unknown>; updatedAt: string | null }> {
+export interface AllSections {
+  sections: Record<string, unknown>;
+  /** Version of each section, to notice a save made from another tab. */
+  versions: Record<string, string>;
+  updatedAt: string | null;
+}
+
+export async function getAllSections(): Promise<AllSections> {
   await ensureSchema();
-  const rows = await getSql()`SELECT section_key, data, updated_at FROM content_sections`;
+  const rows = await getSql()`SELECT section_key, data, updated_at, updated_at::text AS version FROM content_sections`;
   const sections: Record<string, unknown> = {};
+  const versions: Record<string, string> = {};
   let latest: Date | null = null;
   for (const row of rows) {
     sections[row.section_key as string] = row.data;
+    versions[row.section_key as string] = row.version as string;
     // The visit counter and the drafts share the table but are not published content.
     const key = row.section_key as string;
     if (key !== 'stats' && !key.startsWith('draft:') && row.updated_at) {
@@ -69,48 +78,72 @@ export async function getAllSections(): Promise<{ sections: Record<string, unkno
       if (!latest || date > latest) latest = date;
     }
   }
-  return { sections, updatedAt: latest ? latest.toISOString() : null };
+  return { sections, versions, updatedAt: latest ? latest.toISOString() : null };
 }
 
 const HISTORY_KEPT = 30;
 
-export async function setSection(sectionKey: string, data: unknown, { keepHistory = true } = {}): Promise<void> {
+/** The section was saved from somewhere else since this editor loaded it. */
+export class ConflictError extends Error {}
+
+/**
+ * Saves a section and returns its new version. History and content are written
+ * by a single statement, so one never goes without the other. `base` is the
+ * version the editor started from ('' when nothing was saved yet): if another
+ * tab saved in between, nothing is written and a ConflictError is thrown.
+ */
+export async function setSection(
+  sectionKey: string,
+  data: unknown,
+  { keepHistory = true, base = null }: { keepHistory?: boolean; base?: string | null } = {},
+): Promise<string> {
   await ensureSchema();
   const json = JSON.stringify(data);
   const sql = getSql();
-  if (keepHistory) {
-    // The version being replaced goes to the history first; only the latest ones are kept.
-    await sql`
+  const rows = await sql`
+    WITH current AS (
+      SELECT data, updated_at FROM content_sections WHERE section_key = ${sectionKey} FOR UPDATE
+    ),
+    allowed AS (
+      SELECT 1 WHERE ${base}::text IS NULL OR COALESCE((SELECT updated_at::text FROM current), '') = ${base}::text
+    ),
+    archived AS (
       INSERT INTO content_history (section_key, data)
-      SELECT section_key, data FROM content_sections WHERE section_key = ${sectionKey}
-    `;
+      SELECT ${sectionKey}, data FROM current WHERE ${keepHistory}::boolean AND EXISTS (SELECT 1 FROM allowed)
+    )
+    INSERT INTO content_sections (section_key, data, updated_at)
+    SELECT ${sectionKey}, ${json}::jsonb, now() WHERE EXISTS (SELECT 1 FROM allowed)
+    ON CONFLICT (section_key)
+    DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at
+    RETURNING updated_at::text AS version
+  `;
+  if (rows.length === 0) throw new ConflictError();
+  if (keepHistory) {
+    // Only the latest versions are kept.
     await sql`
       DELETE FROM content_history
       WHERE section_key = ${sectionKey}
         AND id NOT IN (SELECT id FROM content_history WHERE section_key = ${sectionKey} ORDER BY saved_at DESC, id DESC LIMIT ${HISTORY_KEPT})
     `;
   }
-  await sql`
-    INSERT INTO content_sections (section_key, data, updated_at)
-    VALUES (${sectionKey}, ${json}::jsonb, now())
-    ON CONFLICT (section_key)
-    DO UPDATE SET data = ${json}::jsonb, updated_at = now()
-  `;
+  return rows[0].version as string;
 }
 
 // Atomic increment, so concurrent visits never lose a count to a race between
 // two read-then-write requests.
-export async function incrementVisitCount(): Promise<void> {
+export type StatKey = 'visitCount' | 'cvCount';
+
+export async function incrementStat(key: StatKey): Promise<void> {
   await ensureSchema();
   await getSql()`
     INSERT INTO content_sections (section_key, data, updated_at)
-    VALUES ('stats', jsonb_build_object('visitCount', 1), now())
+    VALUES ('stats', jsonb_build_object(${key}::text, 1), now())
     ON CONFLICT (section_key)
     DO UPDATE SET
       data = jsonb_set(
         content_sections.data,
-        '{visitCount}',
-        to_jsonb(COALESCE((content_sections.data->>'visitCount')::int, 0) + 1)
+        ARRAY[${key}::text],
+        to_jsonb(COALESCE((content_sections.data->>${key}::text)::int, 0) + 1)
       ),
       updated_at = content_sections.updated_at
   `;
@@ -139,4 +172,13 @@ export async function getHistoryEntry(sectionKey: string, id: number): Promise<u
   await ensureSchema();
   const rows = await getSql()`SELECT data FROM content_history WHERE section_key = ${sectionKey} AND id = ${id}`;
   return rows.length > 0 ? rows[0].data : null;
+}
+
+/** Everything the weekly backup holds, for a copy taken by hand from /admin. */
+export async function exportContent(): Promise<{ takenAt: string; sections: unknown[]; history: unknown[] }> {
+  await ensureSchema();
+  const sql = getSql();
+  const sections = await sql`SELECT section_key, data, updated_at FROM content_sections ORDER BY section_key`;
+  const history = await sql`SELECT id, section_key, data, saved_at FROM content_history ORDER BY saved_at DESC`;
+  return { takenAt: new Date().toISOString(), sections, history };
 }

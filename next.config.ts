@@ -16,7 +16,8 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
+  // Only where the site is served over HTTPS: Safari would also upgrade http://localhost.
+  ...(process.env.VERCEL ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
 const securityHeaders = [
@@ -39,9 +40,8 @@ const nextConfig: NextConfig = {
     const week = 'public, max-age=604800, stale-while-revalidate=86400';
     return [
       { source: '/:path*', headers: securityHeaders },
-      // Pictures and textures rarely change; the CV may, so it is kept a day.
+      // Pictures rarely change; the CV may, so it is kept a day.
       { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: week }] },
-      { source: '/textures/:path*', headers: [{ key: 'Cache-Control', value: week }] },
       { source: '/files/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     ];
   },

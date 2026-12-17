@@ -1,43 +1,62 @@
 'use client';
 
 import { useState } from 'react';
-import { fetchHistory, restoreVersion, type HistoryEntry } from './adminApi';
+import { fetchHistory, fetchVersion, restoreVersion, type HistoryEntry } from './adminApi';
+import { compareVersions, type Change } from './checks';
+import type { SectionConfig } from './types';
+import { errorText, when } from './when';
 
-const format = (iso: string) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+interface Props {
+  section: string;
+  config: SectionConfig;
+  /** What the editor shows now, to compare with. */
+  current: unknown;
+  onRestored: (data: unknown, version: string) => void;
+}
 
-/** Earlier versions of a section; one click puts one back online. */
-export function History({ section, onRestored }: { section: string; onRestored: (data: unknown) => void }) {
+const SHOWN = 30;
+
+/** Earlier versions of a section: look at the differences, then put one back online. */
+export function History({ section, config, current, onRestored }: Props) {
   const [open, setOpen] = useState(false);
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [looked, setLooked] = useState<{ id: number; changes: Change[] } | null>(null);
 
-  const toggle = async () => {
-    const next = !open;
-    setOpen(next);
-    if (next) {
-      setError('');
-      try {
-        setEntries(await fetchHistory(section));
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Historique indisponible.');
-      }
-    }
-  };
-
-  const restore = async (entry: HistoryEntry) => {
-    if (!window.confirm(`Remettre en ligne la version du ${format(entry.savedAt)} ? La version actuelle restera dans l’historique.`)) return;
-    setBusy(entry.id);
+  const attempt = async (task: () => Promise<void>, fallback: string) => {
+    setBusy(true);
     setError('');
     try {
-      onRestored(await restoreVersion(section, entry.id));
-      setEntries(await fetchHistory(section));
+      await task();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Restauration impossible.');
+      setError(errorText(err, fallback));
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
+
+  const toggle = () => {
+    setOpen(!open);
+    if (!open) void attempt(async () => setEntries(await fetchHistory(section)), 'Historique indisponible.');
+  };
+
+  const compare = (entry: HistoryEntry) =>
+    attempt(async () => {
+      const earlier = await fetchVersion(section, entry.id);
+      const name = (item: Parameters<NonNullable<typeof config.summarize>>[0]) =>
+        String(item.projectName || (config.summarize ? config.summarize(item) : item.id)).split(/ — | · /)[0];
+      setLooked({ id: entry.id, changes: compareVersions(current, earlier, config.fields, name) });
+    }, 'Version introuvable.');
+
+  const restore = (entry: HistoryEntry) =>
+    attempt(async () => {
+      if (!window.confirm(`Remettre en ligne la version du ${when(entry.savedAt)} ? La version actuelle restera dans l’historique.`)) return;
+      const { data, version } = await restoreVersion(section, entry.id);
+      onRestored(data, version);
+      setLooked(null);
+      setEntries(await fetchHistory(section));
+    }, 'Restauration impossible.');
 
   return (
     <div className="admin-history">
@@ -52,10 +71,35 @@ export function History({ section, onRestored }: { section: string; onRestored: 
             <ul>
               {entries.map((entry) => (
                 <li key={entry.id}>
-                  <span>{format(entry.savedAt)}</span>
-                  <button type="button" className="admin-link-btn" onClick={() => restore(entry)} disabled={busy !== null}>
-                    {busy === entry.id ? 'Restauration…' : 'Restaurer'}
-                  </button>
+                  <span>{when(entry.savedAt)}</span>
+                  {looked?.id === entry.id ? (
+                    <button type="button" className="admin-btn" onClick={() => restore(entry)} disabled={busy}>
+                      Remettre en ligne
+                    </button>
+                  ) : (
+                    <button type="button" className="admin-link-btn" onClick={() => compare(entry)} disabled={busy}>
+                      Comparer
+                    </button>
+                  )}
+                  {looked?.id === entry.id ? (
+                    <div className="admin-changes">
+                      {looked.changes.length === 0 ? <p>Aucune différence avec ce qui est affiché ici.</p> : <p>Ce qui changerait sur le site :</p>}
+                      <dl>
+                        {looked.changes.slice(0, SHOWN).map((change, i) => (
+                          <div key={`${change.where}-${i}`}>
+                            <dt>{change.where}</dt>
+                            <dd>
+                              <del>{change.before}</del>
+                            </dd>
+                            <dd>
+                              <ins>{change.after}</ins>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                      {looked.changes.length > SHOWN ? <p>Et {looked.changes.length - SHOWN} autres différences.</p> : null}
+                    </div>
+                  ) : null}
                 </li>
               ))}
             </ul>

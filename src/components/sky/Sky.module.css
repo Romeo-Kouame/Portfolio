@@ -1,0 +1,93 @@
+/* The sky painted by CSS: what shows first, and what stays without WebGL. */
+.sky {
+  --disc: #ff5a2a;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--sky-1) 8%, var(--sky-2) 48%, var(--sky-3) 96%);
+}
+
+.sky[data-sun='night'] {
+  --disc: #ff7a4a;
+}
+
+.sky[data-sun='dawn'] {
+  --disc: #ff9a6c;
+}
+
+.sky[data-sun='sunrise'] {
+  --disc: #fff0d8;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.sun {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--disc) 35%, color-mix(in oklab, var(--disc) 55%, var(--sky-1)));
+  aspect-ratio: 1;
+}
+
+/* Behind a page title */
+.head .sun {
+  top: 27.5%;
+  left: 80%;
+  height: 50%;
+  transform: translateX(-50%);
+}
+
+.head {
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .head .sun {
+    top: 8%;
+    left: 75%;
+    width: 50vw;
+    height: auto;
+  }
+}
+
+/* Behind the closing section */
+.sunrise .sun {
+  top: 37%;
+  left: 76%;
+  height: 46%;
+  transform: translateX(-50%);
+}
+
+.horizon {
+  --mass: #0f1a2b;
+  position: absolute;
+  inset: auto 0 -1px;
+}
+
+:global(:root[data-theme='dark']) .horizon {
+  --mass: #0a121f;
+}
+
+.horizonLine {
+  height: clamp(8rem, 26svh, 18rem);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sunrise .sun {
+    top: 45%;
+    left: 66%;
+    width: 55vw;
+    height: auto;
+  }
+}

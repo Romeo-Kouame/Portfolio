@@ -1,75 +1,62 @@
 .head {
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-xl);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 64svh, 42rem);
+  margin-top: calc(var(--bar) * -1);
+  padding-block: calc(var(--bar) + var(--space-l)) var(--space-l);
 }
 
-.crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: var(--space-m);
-  color: var(--on-kiosk-soft);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.crumb:hover {
-  color: var(--on-kiosk);
-  text-decoration: underline;
+.inner {
+  position: relative;
 }
 
 .title {
-  font-size: var(--step-5);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  max-width: 11em;
+  font-size: clamp(2.75rem, 1rem + 8.2vw, 9rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  overflow-wrap: break-word;
 }
 
 .intro {
+  max-width: 38rem;
   margin-top: var(--space-m);
-  max-width: 58ch;
-  color: var(--on-kiosk-soft);
   font-size: var(--step-1);
-  animation: head-in 0.9s var(--ease-out) 0.08s both;
+  line-height: 1.45;
 }
 
-@keyframes head-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.6em);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
+.trail {
+  margin-bottom: var(--space-s);
+  font-size: var(--step--1);
 }
 
 .trail ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: var(--space-m);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--on-kiosk-soft);
+  gap: 0.25rem 0.5rem;
 }
 
 .trail li + li::before {
-  content: '/';
-  margin-right: 0.35rem;
-  opacity: 0.6;
+  content: '/' / '';
+  margin-right: 0.5rem;
+}
+
+.trail li {
+  display: inline-flex;
+  align-items: center;
 }
 
 .trail a {
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
-.trail a:hover {
-  color: var(--on-kiosk);
-  text-decoration: underline;
-}
-
-.trail [aria-current] {
-  color: var(--on-kiosk);
+/* Between a phone and a wide screen, the words keep clear of the flight. */
+@media (min-width: 46rem) and (max-width: 75rem) {
+  .intro {
+    max-width: 54vw;
+  }
 }

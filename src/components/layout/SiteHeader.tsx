@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { ButtonLink } from '@/components/ui/Button';
 import { getCopy } from '@/lib/copy';
@@ -11,7 +11,8 @@ import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import { Clock } from './Clock';
 import { Mark } from './Mark';
-import { Preferences } from './Preferences';
+import { MotionSwitch, paintBrowserBar, Preferences } from './Preferences';
+import { useHour } from './useHour';
 import styles from './SiteHeader.module.css';
 
 interface Props {
@@ -24,9 +25,10 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const copy = getCopy(lang);
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+  const { hour, overSky } = useHour(pathname);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   // Closing the menu when the page changes: adjust state while rendering.
   if (openedAt !== pathname) {
@@ -43,19 +45,13 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const home = localePath(lang, '/');
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Number keys open the pages, like the numbered menu of a USSD code.
+  // Number keys open the pages.
   useEffect(() => {
     const targets: Record<string, string> = { '0': home };
     for (const item of items) targets[item.key] = item.href;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (document.documentElement.dataset.keys === 'off') return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       const href = targets[event.key];
@@ -66,13 +62,24 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, router]);
 
+  useEffect(paintBrowserBar, [pathname]);
+
+  // While the menu is open, the page behind can be neither scrolled nor reached.
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    const button = menuButton.current;
+    const behind = document.querySelectorAll<HTMLElement>('body > main, body > footer');
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      button?.focus();
+    };
     document.body.style.overflow = 'hidden';
+    behind.forEach((el) => (el.inert = true));
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      behind.forEach((el) => (el.inert = false));
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -87,11 +94,11 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
 
   return (
     <>
-      <header className={styles.header} data-scrolled={scrolled || open} data-print="hide">
+      <header className={styles.header} data-hour={open ? 'night' : hour} data-clear={overSky && !open} data-print="hide">
         <div className={`container ${styles.inner}`}>
           <Link href={home} className={styles.brand} aria-current={pathname === home ? 'page' : undefined}>
             <Mark />
-            <span>{name}</span>
+            <span className={styles.name}>{name}</span>
           </Link>
 
           <nav className={styles.nav} aria-label={copy.nav.label}>
@@ -103,16 +110,14 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 aria-keyshortcuts={item.key}
               >
-                <span className={styles.key} aria-hidden="true">
-                  {item.key}
-                </span>
-                {item.label}
+                <span data-label={item.label}>{item.label}</span>
               </Link>
             ))}
           </nav>
 
           <div className={styles.tools}>
             <Clock label={copy.clock} className={styles.clock} />
+            <MotionSwitch lang={lang} className={styles.motion} />
             {langLink}
             {resumeUrl ? (
               <ButtonLink
@@ -127,7 +132,20 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                 {copy.cvShort}
               </ButtonLink>
             ) : null}
+            {resumeUrl ? (
+              <a
+                href={resumeUrl}
+                download={copy.cvFile}
+                className={styles.cvMobile}
+                aria-label={copy.cv}
+                onClick={() => track('cv_download', { from: 'header-mobile' })}
+              >
+                <Icon name="download" size={16} />
+                {copy.cvShort}
+              </a>
+            ) : null}
             <button
+              ref={menuButton}
               type="button"
               className={styles.menuButton}
               aria-expanded={open}
@@ -142,7 +160,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
       </header>
 
       {open ? (
-        <div id="site-menu" className={styles.sheet} role="dialog" aria-modal="true" aria-label={copy.menu.title}>
+        <div id="site-menu" className={styles.sheet} data-hour="night" role="dialog" aria-modal="true" aria-label={copy.menu.title}>
           <ul className={styles.sheetList}>
             {[{ key: '0', href: home, label: copy.nav.home }, ...items].map((item) => (
               <li key={item.href}>
@@ -151,9 +169,6 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                   className={styles.sheetLink}
                   aria-current={(item.href === home ? pathname === home : isActive(item.href)) ? 'page' : undefined}
                 >
-                  <span className={styles.key} aria-hidden="true">
-                    {item.key}
-                  </span>
                   {item.label}
                 </Link>
               </li>

@@ -30,7 +30,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer} data-print="hide">
+    <footer className={styles.footer} data-hour="night" data-print="hide">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>
@@ -71,6 +71,9 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               <li>
                 <Link href={localePath(lang, '/cv')}>{copy.cvPage.title}</Link>
               </li>
+              <li>
+                <Link href={localePath(lang, '/accessibilite')}>{copy.accessibility.title}</Link>
+              </li>
             </ul>
           </nav>
           <ul className={styles.list} aria-label={copy.contact.channels}>
@@ -85,7 +88,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           </ul>
         </div>
         <div className={styles.settings}>
-          <Preferences lang={lang} />
+          <Preferences lang={lang} withKeys />
           <ShortcutsButton label={copy.shortcuts.open} />
         </div>
         <div className={styles.bottom}>
@@ -103,8 +106,6 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           </a>
         </div>
       </div>
-      {/* Tone-on-tone decoration: drawn by CSS from data-name, so it is not page text. */}
-      <div className={styles.wordmark} data-name={content.header.name} aria-hidden="true" />
     </footer>
   );
 }

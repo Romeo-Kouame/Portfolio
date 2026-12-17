@@ -43,6 +43,7 @@ export interface SectionConfig {
 
 export interface GalleryImage {
   url: string;
+  blur?: string;
   alt?: Bilingual;
   caption?: Bilingual;
 }

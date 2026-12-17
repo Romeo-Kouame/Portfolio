@@ -60,11 +60,6 @@ export function firstSentence(text: string): string {
   return (match ? match[1] : text).trim();
 }
 
-/** Receipt reference built from the project id: "PRJ-0010". */
-export function receiptRef(project: Pick<Project, 'id'>): string {
-  return `PRJ-${String(project.id).padStart(4, '0')}`;
-}
-
 export function displayUrl(url: string): string {
   return url
     .trim()

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState, type ChangeEvent } from 'react';
 import { uploadFile } from './adminApi';
+import { prepareImage } from './prepareImage';
 import { translateFrToEn } from './translate';
 import type { Bilingual, FieldConfig, FieldOption, GalleryImage } from './types';
 
@@ -94,7 +95,7 @@ function useUpload(onDone: (url: string) => void) {
     setUploading(true);
     setError('');
     try {
-      onDone(await uploadFile(file));
+      onDone(await uploadFile((await prepareImage(file)).file));
     } catch (err) {
       setError(message(err));
     } finally {
@@ -177,22 +178,26 @@ function MonthField({ label, value, onChange, allowPresent }: Props<string | und
   );
 }
 
+const split = (text: string) =>
+  text
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+
 function TagsField({ label, value, onChange }: Props<string[] | undefined>) {
   // Typed as text and split on save, so a trailing comma doesn't vanish while typing.
-  const [text, setText] = useState(Array.isArray(value) ? value.join(', ') : '');
+  const joined = Array.isArray(value) ? value.join(', ') : '';
+  const [text, setText] = useState(joined);
+  const typed = split(text).join(', ');
+  const shown = typed === joined ? text : joined;
   return (
     <label className="admin-field">
       <span>{label}</span>
       <input
-        value={text}
+        value={shown}
         onChange={(e) => {
           setText(e.target.value);
-          onChange(
-            e.target.value
-              .split(',')
-              .map((tag) => tag.trim())
-              .filter(Boolean),
-          );
+          onChange(split(e.target.value));
         }}
       />
     </label>
@@ -225,7 +230,10 @@ function GalleryField({ label, value, onChange }: Props<GalleryImage[] | undefin
     setError('');
     try {
       const added: GalleryImage[] = [];
-      for (const file of files) added.push({ url: await uploadFile(file), alt: { fr: '', en: '' }, caption: { fr: '', en: '' } });
+      for (const picked of files) {
+        const { file, blur } = await prepareImage(picked);
+        added.push({ url: await uploadFile(file), blur, alt: { fr: '', en: '' }, caption: { fr: '', en: '' } });
+      }
       onChange([...items, ...added]);
     } catch (err) {
       setError(message(err));
@@ -266,6 +274,7 @@ function GalleryField({ label, value, onChange }: Props<GalleryImage[] | undefin
         <div className="admin-field--image-row" key={`${item.url}-${index}`}>
           <Preview src={item.url} />
           <div>
+            {item.alt?.fr?.trim() ? null : <p className="admin-gap">Décrivez cette image en une phrase, pour qui ne la voit pas.</p>}
             {pair(item, index, 'alt', ['Texte alternatif : ce qu’on voit', 'Alt text: what it shows'])}
             {pair(item, index, 'caption', ['Légende (facultatif)', 'Caption (optional)'])}
           </div>

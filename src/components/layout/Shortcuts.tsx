@@ -5,14 +5,14 @@ import { getCopy } from '@/lib/copy';
 import type { Lang } from '@/lib/types';
 import styles from './Shortcuts.module.css';
 
-/** "?" opens the list of keyboard shortcuts, printed as a small receipt. */
+/** "?" opens the list of keyboard shortcuts. */
 export function Shortcuts({ lang }: { lang: Lang }) {
   const copy = getCopy(lang).shortcuts;
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey || document.documentElement.dataset.keys === 'off') return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       event.preventDefault();
@@ -34,7 +34,7 @@ export function Shortcuts({ lang }: { lang: Lang }) {
       className={styles.dialog}
       aria-labelledby="shortcuts-title"
       onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-      data-surface="paper"
+      data-hour="dawn"
     >
       <h2 id="shortcuts-title" className={styles.title}>
         {copy.title}

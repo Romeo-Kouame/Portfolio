@@ -8,10 +8,11 @@ export const dynamic = 'force-dynamic';
 // null: the admin then shows the defaults.
 export async function GET() {
   try {
-    const { sections } = await getAllSections();
+    const { sections, versions } = await getAllSections();
     const data: Record<string, unknown> = {};
     for (const key of Object.keys(SECTIONS)) data[key] = key in sections ? sections[key] : null;
-    return Response.json({ data }, { headers: { 'Cache-Control': 'no-store' } });
+    const known = Object.fromEntries(Object.keys(SECTIONS).map((key) => [key, versions[key] ?? '']));
+    return Response.json({ data, versions: known }, { headers: { 'Cache-Control': 'no-store' } });
   } catch {
     return jsonError(500, 'Erreur serveur.');
   }

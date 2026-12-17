@@ -3,28 +3,21 @@
   align-items: center;
   gap: 0.35rem;
   flex: none;
-  min-height: 2.25rem;
-  padding: 0.3rem 0.65rem;
-  border: 1.5px solid currentColor;
-  border-radius: 7px;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   background: transparent;
-  /* Takes the colour of its surroundings: ink on paper, paper on the kiosk. */
   color: inherit;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--step--1);
+  font-weight: 550;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 
-.copy:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
+.copy:hover,
 .copy[data-done='true'] {
-  border-color: var(--stamp);
-  background: var(--stamp);
-  color: var(--paper);
+  background: var(--fg);
+  color: var(--ground);
 }
