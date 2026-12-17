@@ -4,8 +4,7 @@
       "startServerCommand": "npx next start -p 3300",
       "startServerReadyPattern": "Ready",
       "url": ["http://localhost:3300/", "http://localhost:3300/projets", "http://localhost:3300/projets/polo-esatic", "http://localhost:3300/contact"],
-      "numberOfRuns": 2,
-      "settings": { "preset": "perf" }
+      "numberOfRuns": 2
     },
     "assert": {
       "assertions": {

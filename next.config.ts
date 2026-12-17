@@ -16,7 +16,8 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
+  // Only where the site is served over HTTPS: Safari would also upgrade http://localhost.
+  ...(process.env.VERCEL ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
 const securityHeaders = [
