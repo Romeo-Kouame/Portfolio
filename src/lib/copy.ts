@@ -47,11 +47,6 @@ const fr = {
   writeMe: 'Écrire un message',
   available: 'Disponible',
   busy: 'Non disponible',
-  hero: {
-    receiptLabel: 'Reçu du projet phare',
-    readCase: 'Lire l’étude de cas',
-    issuedIn: 'Abidjan',
-  },
   ticker: [
     'Domaines : paiement mobile money, marketplace, santé, éducation, médias',
     'Master 2 Big Data & IA, ESATIC',
@@ -59,9 +54,7 @@ const fr = {
     'Web et mobile, du back-end à l’interface',
   ],
   method: {
-    title: 'Une transaction en quatre étapes',
-    intro:
-      'Je ne commence pas par le code. Chaque projet suit le même chemin, du besoin de la personne qui l’utilisera jusqu’au logiciel qui tourne en production.',
+    title: 'Ma méthode, en quatre temps',
     example: (name: string) => `Sur ${name}`,
     step: (n: number, total: number) => `Étape ${n} sur ${total}`,
     steps: [
@@ -74,7 +67,8 @@ const fr = {
   projects: {
     title: 'Projets',
     intro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré. Survolez un projet pour l’essentiel, ouvrez-le pour toute l’histoire.',
-    homeTitle: 'Les reçus choisis',
+    homeTitle: 'Projets choisis',
+    homeIntro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré.',
     all: 'Tous les projets',
     featured: 'Projets phares',
     others: 'Autres projets',
@@ -85,7 +79,6 @@ const fr = {
     count: (n: number) => (n > 1 ? `${n} projets` : `${n} projet`),
     view: 'Affichage',
     viewGallery: 'Galerie',
-    viewReceipts: 'Reçus',
     viewList: 'Liste',
     sortLabel: 'Ordre',
     sortFeatured: 'Sélection',
@@ -104,7 +97,6 @@ const fr = {
     reset: 'Effacer les filtres',
   },
   status: { delivered: 'Livré', 'in-progress': 'En cours', prototype: 'Prototype', concept: 'Concept' } as Record<string, string>,
-  receipt: { ref: 'Réf.', date: 'Date', domain: 'Domaine', stack: 'Technologies', proof: 'Preuve', total: 'Statut' },
   project: {
     back: 'Tous les projets',
     facts: 'Fiche du projet',
@@ -132,7 +124,6 @@ const fr = {
     breadcrumb: 'Fil d’Ariane',
     home: 'Accueil',
     progress: 'Progression de la lecture',
-    coupon: 'Coupon à détacher',
     toc: 'Dans cette étude de cas',
     flow: 'Le parcours',
     gallery: 'Captures',
@@ -147,7 +138,8 @@ const fr = {
   career: {
     title: 'Parcours',
     intro: 'Mes expériences, ma formation et les technologies que j’utilise.',
-    homeTitle: 'Le relevé',
+    homeTitle: 'Mon parcours',
+    timeline: 'Expériences et formation',
     homeIntro: 'Mes expériences et ma formation, en bref. Les technologies sont détaillées sur la page Parcours.',
     experiences: 'Expériences',
     education: 'Formation',
@@ -171,6 +163,8 @@ const fr = {
   },
   about: {
     title: 'À propos',
+    homeTitle: 'Qui je suis',
+    more: 'En savoir plus sur moi',
     intro: 'Qui je suis, ce que je cherche et ce qui m’intéresse en dehors du code.',
     seeking: 'Ce que je cherche',
     availableFrom: 'Disponible à partir de',
@@ -239,13 +233,13 @@ const fr = {
     contact: 'Coordonnées',
   },
   notFound: {
-    title: 'Ce reçu n’existe pas.',
+    title: 'Cette page s’est envolée.',
     text: 'La page demandée n’existe pas ou a changé d’adresse.',
     home: 'Revenir à l’accueil',
-    suggestions: 'Quelques reçus à consulter',
+    suggestions: 'Quelques projets à regarder',
   },
   error: {
-    title: 'Le guichet a eu un souci.',
+    title: 'Quelque chose a mal tourné.',
     text: 'Une erreur inattendue s’est produite. Elle a été signalée.',
     retry: 'Réessayer',
     home: 'Revenir à l’accueil',
@@ -295,7 +289,6 @@ const en: Copy = {
   writeMe: 'Send a message',
   available: 'Available',
   busy: 'Not available',
-  hero: { receiptLabel: 'Receipt of the lead project', readCase: 'Read the case study', issuedIn: 'Abidjan' },
   ticker: [
     'Domains: mobile money payments, marketplace, healthcare, education, media',
     'Master’s in Big Data & AI, ESATIC',
@@ -303,8 +296,7 @@ const en: Copy = {
     'Web and mobile, from back end to interface',
   ],
   method: {
-    title: 'One transaction, four steps',
-    intro: 'I don’t start with code. Every project follows the same path, from the needs of the people who will use it to software running in production.',
+    title: 'How I work, in four steps',
     example: (name: string) => `On ${name}`,
     step: (n: number, total: number) => `Step ${n} of ${total}`,
     steps: [
@@ -317,7 +309,8 @@ const en: Copy = {
   projects: {
     title: 'Projects',
     intro: 'What I designed and built, from business need to shipped code. Hover a project for the essentials, open it for the whole story.',
-    homeTitle: 'Selected receipts',
+    homeTitle: 'Selected projects',
+    homeIntro: 'What I designed and built, from business need to shipped code.',
     all: 'All projects',
     featured: 'Featured projects',
     others: 'Other projects',
@@ -327,7 +320,6 @@ const en: Copy = {
     filterEmpty: 'No project matches this filter.',
     count: (n: number) => (n > 1 ? `${n} projects` : `${n} project`),
     view: 'View',
-    viewReceipts: 'Receipts',
     viewList: 'List',
     viewGallery: 'Gallery',
     sortLabel: 'Order',
@@ -347,7 +339,6 @@ const en: Copy = {
     reset: 'Clear filters',
   },
   status: { delivered: 'Delivered', 'in-progress': 'In progress', prototype: 'Prototype', concept: 'Concept' },
-  receipt: { ref: 'Ref.', date: 'Date', domain: 'Domain', stack: 'Stack', proof: 'Proof', total: 'Status' },
   project: {
     back: 'All projects',
     facts: 'Project facts',
@@ -375,7 +366,6 @@ const en: Copy = {
     breadcrumb: 'Breadcrumb',
     home: 'Home',
     progress: 'Reading progress',
-    coupon: 'Tear-off coupon',
     toc: 'In this case study',
     flow: 'The journey',
     gallery: 'Screenshots',
@@ -390,7 +380,8 @@ const en: Copy = {
   career: {
     title: 'Career',
     intro: 'My experience, my education and the technologies I use.',
-    homeTitle: 'The statement',
+    homeTitle: 'My career so far',
+    timeline: 'Experience and education',
     homeIntro: 'My experience and education at a glance. The technologies are listed on the Career page.',
     experiences: 'Experience',
     education: 'Education',
@@ -414,6 +405,8 @@ const en: Copy = {
   },
   about: {
     title: 'About',
+    homeTitle: 'Who I am',
+    more: 'More about me',
     intro: 'Who I am, what I am looking for and what interests me beyond code.',
     seeking: 'What I am looking for',
     availableFrom: 'Available from',
@@ -468,14 +461,14 @@ const en: Copy = {
     contact: 'Contact details',
   },
   notFound: {
-    title: 'This receipt does not exist.',
+    title: 'This page has flown away.',
     text: 'The page you asked for does not exist or has moved.',
     home: 'Back to the home page',
-    suggestions: 'A few receipts to look at',
+    suggestions: 'A few projects to look at',
   },
   error: {
-    title: 'The counter hit a snag.',
-    text: 'Something unexpected went wrong. It has been reported.',
+    title: 'Something went wrong.',
+    text: 'An unexpected error occurred. It has been reported.',
     retry: 'Try again',
     home: 'Back to the home page',
   },

@@ -1,4 +1,4 @@
-import { Receipt, ReceiptRule } from '@/components/receipt/Receipt';
+import { Bat } from '@/components/sky/Bat';
 import type { Content } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { pick } from '@/lib/i18n';
@@ -8,7 +8,7 @@ import styles from './StackBoard.module.css';
 
 const ORDER = ['backend', 'frontend', 'database', 'devops', 'design', 'other'];
 
-/** The stack, one receipt per area; no gauges, only how many projects use each tool. */
+/** The stack by area. No gauges: one bat per project of this portfolio that uses the tool. */
 export function StackBoard({ lang, content }: { lang: Lang; content: Content }) {
   const copy = getCopy(lang).career;
   const groups = ORDER.map((category) => ({
@@ -19,30 +19,31 @@ export function StackBoard({ lang, content }: { lang: Lang; content: Content }) 
   return (
     <div className={styles.board}>
       {groups.map((group) => (
-        <Receipt key={group.category}>
-          <h3 className={styles.title}>{copy.categories[group.category] || group.category}</h3>
-          <ReceiptRule />
+        <section key={group.category} className={styles.group} aria-labelledby={`stack-${group.category}`}>
+          <h3 id={`stack-${group.category}`} className={styles.title}>
+            {copy.categories[group.category] || group.category}
+          </h3>
           <ul className={styles.list}>
             {group.skills.map((skill) => {
               const used = content.projects.filter((project) => usesSkill(project.tags, skill.name)).length;
               const desc = pick(skill.description, lang);
               return (
                 <li key={skill.id} className={styles.item}>
-                  <span>
-                    <span className={styles.name}>{skill.name}</span>
-                    {desc ? <span className={styles.desc}>{desc}</span> : null}
-                  </span>
+                  <span className={styles.name}>{skill.name}</span>
+                  {desc ? <span className={styles.desc}>{desc}</span> : null}
                   {used > 0 ? (
-                    <>
-                      <span className={styles.leader} aria-hidden="true" />
-                      <span className={styles.count}>{copy.usedIn(used)}</span>
-                    </>
+                    <span className={styles.used}>
+                      {Array.from({ length: used }, (_, i) => (
+                        <Bat key={i} />
+                      ))}
+                      <span>{copy.usedIn(used)}</span>
+                    </span>
                   ) : null}
                 </li>
               );
             })}
           </ul>
-        </Receipt>
+        </section>
       ))}
     </div>
   );

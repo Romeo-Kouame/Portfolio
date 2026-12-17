@@ -4,8 +4,9 @@ import { Suspense } from 'react';
 import { Channels } from '@/components/contact/Channels';
 import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
 import styles from '@/components/home/Sections.module.css';
+import body from '@/components/page/Body.module.css';
 import { PageHead } from '@/components/page/PageHead';
-import { Receipt, ReceiptRule } from '@/components/receipt/Receipt';
+import { PageTransition } from '@/components/page/PageTransition';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { shortName } from '@/lib/format';
@@ -37,20 +38,21 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
   const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
 
   return (
-    <>
-      <PageHead title={copy.contact.title} intro={copy.contact.intro} />
-      <div className={`container page-body ${styles.contactGrid}`}>
-        <Receipt>
+    <PageTransition>
+      <PageHead hour="sunrise" title={copy.contact.title} intro={copy.contact.intro} />
+      <div className={body.body} data-hour="sunrise">
+        <div className={`container ${styles.contactGrid}`}>
           <Suspense fallback={<ContactForm lang={lang} />}>
             <ContactFormFromLink lang={lang} projects={projects} />
           </Suspense>
-        </Receipt>
-        <Receipt>
-          <h2 className={styles.channelsTitle}>{copy.contact.channels}</h2>
-          <ReceiptRule />
-          <Channels lang={lang} content={content} withAddress />
-        </Receipt>
+          <section aria-labelledby="channels-title">
+            <h2 id="channels-title" className={styles.channelsTitle}>
+              {copy.contact.channels}
+            </h2>
+            <Channels lang={lang} content={content} withAddress />
+          </section>
+        </div>
       </div>
-    </>
+    </PageTransition>
   );
 }

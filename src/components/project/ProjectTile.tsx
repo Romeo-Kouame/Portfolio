@@ -2,11 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useId, useState, type CSSProperties } from 'react';
+import { useId, useState, ViewTransition, type CSSProperties } from 'react';
+import { FlockFigure } from '@/components/sky/FlockFigure';
 import { Icon } from '@/components/ui/Icon';
 import type { SluggedProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { externalUrl, formatMonth, isoMonth, receiptRef, shortName, truncate } from '@/lib/format';
+import { externalUrl, formatMonth, isoMonth, shortName, truncate } from '@/lib/format';
+import { figureFor } from '@/lib/flight/figures';
 import { coverImage, projectSummary, toneFor } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
@@ -24,8 +26,8 @@ interface Props {
 }
 
 /**
- * A gallery tile: the picture (or a typographic cover) and the name. Hovering,
- * focusing or tapping "+" slides up the essentials: what it does, for whom,
+ * A gallery tile: the picture (or a small flight shaped after the sector) and
+ * the name. Hovering, focusing or tapping "+" brings up the essentials: what it does, for whom,
  * how long, with what, and the two ways in.
  */
 export function ProjectTile({ project, lang, size = 'regular', headingLevel: Heading = 'h3', inert = false }: Props) {
@@ -51,21 +53,22 @@ export function ProjectTile({ project, lang, size = 'regular', headingLevel: Hea
   const rise = () => ({ '--i': line++ }) as CSSProperties;
 
   return (
-    <article className={styles.tile} data-size={size} data-open={open} data-tone={toneFor(sector || name)}>
+    <article className={styles.tile} data-size={size} data-open={open}>
       <div className={styles.media}>
         {image ? (
-          <Image
-            className={styles.image}
-            src={image.url}
-            alt={image.alt}
-            fill
-            sizes={size === 'large' ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw'}
-            unoptimized={!canOptimize(image.url)}
-          />
+          <ViewTransition name={inert ? undefined : `project-${project.slug}`} share="project" default="none">
+            <Image
+              className={styles.image}
+              src={image.url}
+              alt={image.alt}
+              fill
+              sizes={size === 'large' ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 45vw, 100vw'}
+              unoptimized={!canOptimize(image.url)}
+            />
+          </ViewTransition>
         ) : (
-          <div className={styles.cover} aria-hidden="true">
-            <span className={styles.coverRef}>{receiptRef(project)}</span>
-            <span className={styles.coverName}>{name}</span>
+          <div className={styles.cover} data-hour={toneFor(sector || name)} data-scatter="" aria-hidden="true">
+            <FlockFigure name={figureFor(`${sector} ${pick(project.domain, lang)} ${project.projectName}`)} className={styles.figure} />
           </div>
         )}
 
@@ -98,7 +101,7 @@ export function ProjectTile({ project, lang, size = 'regular', headingLevel: Hea
             </dl>
           ) : null}
           {tags.length > 0 ? (
-            <ul className={styles.tech} aria-label={copy.receipt.stack} style={rise()}>
+            <ul className={styles.tech} aria-label={copy.project.stack} style={rise()}>
               {tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}

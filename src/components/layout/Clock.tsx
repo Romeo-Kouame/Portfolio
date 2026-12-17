@@ -19,10 +19,8 @@ export function Clock({ label, className }: { label: string; className?: string 
   return (
     <span className={className}>
       <span className="visually-hidden">{label} : </span>
-      <span aria-hidden="true">ABJ </span>
-      <time className="mono" dateTime={now ? now.toISOString() : undefined}>
-        {now ? formatter.format(now) : '--:--'}
-      </time>
+      <span aria-hidden="true">Abidjan </span>
+      <time dateTime={now ? now.toISOString() : undefined}>{now ? formatter.format(now) : '--:--'}</time>
     </span>
   );
 }

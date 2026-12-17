@@ -1,20 +1,20 @@
 :root {
-  /* The back-office in the site's own world: thermal paper, ink, kiosk green. */
-  --admin-primary: #0f6b4c;
-  --admin-primary-hover: #0a4a35;
-  --admin-bg: #f6f7f4;
+  /* The back-office in the site's own world: night ink on a pale dawn. */
+  --admin-primary: #a8320f;
+  --admin-primary-hover: #7f240a;
+  --admin-bg: #eef3f4;
   --admin-panel: #ffffff;
-  --admin-panel-alt: #e9ebe5;
-  --admin-border: #1c1a27;
-  --admin-text: #1c1a27;
-  --admin-text-dim: #55526a;
+  --admin-panel-alt: #dde8ea;
+  --admin-border: #141a26;
+  --admin-text: #141a26;
+  --admin-text-dim: #46535f;
   --admin-danger: #b42318;
   --admin-success: #0f6b4c;
 }
 
 .admin-login,
 .admin-shell {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-mona), system-ui, sans-serif;
 }
 
 .admin-login {
@@ -490,22 +490,21 @@
 }
 
 .admin-tile-preview--stage {
-  --kiosk: #0f6b4c;
-  --kiosk-night: #073727;
-  --kiosk-line: rgb(198 227 211 / 0.28);
-  --on-kiosk: #f3f7f1;
-  --on-kiosk-soft: #c6e3d3;
-  --paper: #f6f7f4;
-  --paper-shade: #e9ebe5;
-  --ink: #1c1a27;
-  --ink-soft: #55526a;
-  --stamp: #5b35d5;
-  --lime: #d8f36a;
-  --lime-press: #c4e24a;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ink: #141a26;
+  --glow: #fbe9d7;
+  --sun: #ff6a3a;
+  --sun-hover: #ff855c;
+  --fg: #fbe9d7;
+  --fg-soft: #b6c2d1;
+  --raise: #192941;
+  --mark: #8f2206;
+  --focus: #ffc9a3;
   --step--1: 0.875rem;
   --step-1: 1.25rem;
   --step-2: 1.75rem;
+  --step-3: 2rem;
+  --space-s: 1rem;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
@@ -515,5 +514,14 @@
   max-width: 24rem;
   padding: 1.25rem;
   border-radius: 12px;
-  background: var(--kiosk);
+  background: #0f1a2b;
+  color: var(--fg);
+}
+
+/* The sky of a tile without a picture. */
+.admin-tile-preview--stage [data-hour] {
+  --sky-1: #ffd9a6;
+  --sky-2: #f6b582;
+  --sky-3: #ee9f75;
+  color: #141a26;
 }

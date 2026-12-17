@@ -1,0 +1,126 @@
+.timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+}
+
+.side {
+  position: relative;
+}
+
+.year {
+  position: sticky;
+  top: calc(50svh - 0.5em);
+  display: flex;
+  height: 1em;
+  overflow: hidden;
+  font-size: clamp(5rem, 1.5rem + 12.5vw, 14.5rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Each digit is a wheel of ten that turns to its place. */
+.wheel {
+  display: block;
+  height: 10em;
+  transform: translateY(calc(var(--digit) * -1em));
+  transition: transform 0.9s var(--ease-in-out);
+}
+
+.wheel:nth-child(3) {
+  transition-delay: 60ms;
+}
+
+.wheel:nth-child(4) {
+  transition-delay: 120ms;
+}
+
+.digits,
+.digits > span {
+  display: block;
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-s);
+  color: var(--mark);
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+}
+
+.entry {
+  position: relative;
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+/* The entry being read is underlined by the day. */
+.entry::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  background: var(--sun);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.entry[data-active='true']::before {
+  transform: scaleX(1);
+}
+
+.period {
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-size: var(--step-2);
+  line-height: 1.08;
+}
+
+.place {
+  margin-top: 0.5rem;
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+.detail {
+  max-width: 62ch;
+  margin-top: var(--space-xs);
+}
+
+.tech {
+  margin-top: var(--space-xs);
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+}
+
+@media (max-width: 60rem) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--bar);
+    z-index: 2;
+    padding-block: var(--space-2xs);
+    background: var(--ground);
+  }
+
+  .year {
+    position: static;
+    font-size: clamp(3.5rem, 18vw, 6rem);
+  }
+}

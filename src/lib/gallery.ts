@@ -1,8 +1,8 @@
 import { pick } from './i18n';
 import type { Lang, Project } from './types';
 
-/** The colour family of a tile without a picture. One per sector, so the same sector always looks the same. */
-export const TONES = ['paper', 'lime', 'stamp', 'night'] as const;
+/** The hour of a tile without a picture. One per sector, so the same sector always looks the same. */
+export const TONES = ['dusk', 'dawn', 'sunrise'] as const;
 export type Tone = (typeof TONES)[number];
 
 export function toneFor(key: string): Tone {

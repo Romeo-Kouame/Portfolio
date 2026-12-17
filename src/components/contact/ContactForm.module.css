@@ -5,8 +5,6 @@
 
 .title {
   font-size: var(--step-2);
-  font-weight: 800;
-  letter-spacing: -0.03em;
 }
 
 .row {
@@ -21,65 +19,51 @@
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .optional {
-  color: var(--ink-soft);
-  opacity: 0.85;
+  color: var(--fg-soft);
+  font-weight: 400;
 }
 
-/* Fill-in lines of a thermal form: a label above a dotted baseline */
+/* A line of horizon to write on */
 .input {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.1rem;
+  min-height: 3rem;
+  padding: 0.45rem 0;
   border: 0;
-  border-bottom: 2px dotted var(--ink-soft);
+  border-bottom: 2px solid var(--fg);
   border-radius: 0;
-  background: transparent;
-  color: var(--ink);
+  background: linear-gradient(var(--raise), var(--raise)) no-repeat 0 100% / 100% 0;
+  color: var(--fg);
   font-size: var(--step-1);
   line-height: 1.45;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    background-size 0.35s var(--ease-out),
+    padding 0.35s var(--ease-out);
 }
 
 .input::placeholder {
-  color: #6f6c82;
+  color: var(--fg-soft);
+  opacity: 1;
 }
 
-.input:hover {
-  border-bottom-color: var(--stamp);
-}
-
+/* The field fills with light from its own horizon. */
 .input:focus-visible {
   outline: none;
-  border-bottom-style: solid;
-  border-bottom-color: var(--stamp);
-  background: rgb(91 53 213 / 0.05);
+  padding-inline: 0.85rem;
+  border-bottom-width: 4px;
+  background-size: 100% 100%;
 }
 
 .input[aria-invalid='true'] {
-  border-bottom-color: var(--danger);
-  border-bottom-style: solid;
+  border-bottom-style: dashed;
 }
 
-/* Ruled lines to write on */
 textarea.input {
   min-height: 11rem;
-  padding-top: 0.2rem;
-  border: 0;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.45em - 1px), var(--rule) calc(1.45em - 1px), var(--rule) 1.45em);
-  background-attachment: local;
   resize: vertical;
-}
-
-textarea.input:focus-visible {
-  background-color: rgb(91 53 213 / 0.05);
 }
 
 .captcha {
@@ -87,9 +71,8 @@ textarea.input:focus-visible {
 }
 
 .error {
-  color: var(--danger);
   font-size: var(--step--1);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .honeypot {
@@ -109,13 +92,13 @@ textarea.input:focus-visible {
 
 .status {
   padding: var(--space-s) var(--space-m);
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-weight: 600;
 }
 
 .status[data-kind='error'] {
-  background: #fde8e6;
-  color: var(--danger);
+  background: #141a26;
+  color: #ffd9c9;
 }
 
 .sent {

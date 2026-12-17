@@ -5,7 +5,7 @@ import { getCopy } from '@/lib/copy';
 import type { Lang } from '@/lib/types';
 import styles from './Shortcuts.module.css';
 
-/** "?" opens the list of keyboard shortcuts, printed as a small receipt. */
+/** "?" opens the list of keyboard shortcuts. */
 export function Shortcuts({ lang }: { lang: Lang }) {
   const copy = getCopy(lang).shortcuts;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,7 +34,7 @@ export function Shortcuts({ lang }: { lang: Lang }) {
       className={styles.dialog}
       aria-labelledby="shortcuts-title"
       onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-      data-surface="paper"
+      data-hour="dawn"
     >
       <h2 id="shortcuts-title" className={styles.title}>
         {copy.title}

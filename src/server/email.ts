@@ -2,10 +2,9 @@ import 'server-only';
 import { SITE_HOST, SITE_URL, TIME_ZONE } from '@/lib/site';
 
 // The site's palette written out for email clients (no CSS variables there):
-// a thermal receipt on the kiosk green.
-const C = { kiosk: '#0f6b4c', paper: '#f6f7f4', ink: '#1c1a27', soft: '#55526a', rule: '#c9cbc4', stamp: '#5b35d5', lime: '#d8f36a' };
+// a white sheet in the night of the Plateau.
+const C = { night: '#0f1a2b', paper: '#ffffff', ink: '#141a26', soft: '#46535f', rule: '#c3cbd2', mark: '#a8320f', sun: '#ff6a3a' };
 const SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif";
-const MONO = "'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace";
 
 export interface ContactMessage {
   name: string;
@@ -26,16 +25,16 @@ function receivedAt(): string {
   }
 }
 
-// One labelled line of the receipt, separated by a dotted rule.
+// One labelled line, separated by a rule.
 function row(label: string, valueHtml: string): string {
   return `<tr>
-    <td style="padding:12px 0;border-top:1px dashed ${C.rule};width:104px;vertical-align:top;font-family:${MONO};font-size:12px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:${C.soft};">${label}</td>
-    <td style="padding:12px 0;border-top:1px dashed ${C.rule};vertical-align:top;font-family:${SANS};font-size:16px;line-height:1.5;color:${C.ink};word-break:break-word;">${valueHtml}</td>
+    <td style="padding:12px 0;border-top:1px solid ${C.rule};width:104px;vertical-align:top;font-family:${SANS};font-size:12px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:${C.soft};">${label}</td>
+    <td style="padding:12px 0;border-top:1px solid ${C.rule};vertical-align:top;font-family:${SANS};font-size:16px;line-height:1.5;color:${C.ink};word-break:break-word;">${valueHtml}</td>
   </tr>`;
 }
 
 function button(href: string, label: string, primary: boolean): string {
-  const bg = primary ? C.lime : C.paper;
+  const bg = primary ? C.sun : C.paper;
   return `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:14px 22px;background:${bg};border:2px solid ${C.ink};border-radius:8px;color:${C.ink};font-family:${SANS};font-size:15px;line-height:1;font-weight:700;text-decoration:none;">${label}</a>`;
 }
 
@@ -71,19 +70,14 @@ export function buildEmail({ name, email, phone, message }: ContactMessage): { h
     <meta name="color-scheme" content="light only">
     <title>Nouveau message de ${safeName}</title>
   </head>
-  <body style="margin:0;padding:0;background:${C.kiosk};">
+  <body style="margin:0;padding:0;background:${C.night};">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${safeName} vous a écrit depuis votre portfolio : ${escapeHtml(message.slice(0, 120))}</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.kiosk};">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.night};">
       <tr>
         <td align="center" style="padding:32px 12px;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:${C.paper};">
             <tr>
-              <td style="padding:28px 32px 4px;font-family:${MONO};font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:${C.soft};">
-                Portfolio · formulaire de contact
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:6px 32px 0;">
+              <td style="padding:30px 32px 0;">
                 <h1 style="margin:0;font-family:${SANS};font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:${C.ink};">Nouveau message de ${safeName}</h1>
               </td>
             </tr>
@@ -95,13 +89,13 @@ export function buildEmail({ name, email, phone, message }: ContactMessage): { h
             <tr><td style="padding:22px 32px 6px;">${buttons}</td></tr>
             <tr>
               <td style="padding:14px 32px 28px;">
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-bottom:1px dashed ${C.rule};">${rows}</table>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-bottom:1px solid ${C.rule};">${rows}</table>
               </td>
             </tr>
             <tr>
-              <td style="padding:16px 32px 24px;font-family:${MONO};font-size:12px;line-height:1.6;color:${C.soft};">
+              <td style="padding:16px 32px 24px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.soft};">
                 Répondre à cet e-mail écrit directement à ${safeFirst}.<br>
-                <a href="${SITE_URL}" style="color:${C.stamp};text-decoration:underline;">${SITE_HOST}</a>
+                <a href="${SITE_URL}" style="color:${C.mark};text-decoration:underline;">${SITE_HOST}</a>
               </td>
             </tr>
           </table>
@@ -132,7 +126,7 @@ export function buildEmail({ name, email, phone, message }: ContactMessage): { h
 }
 
 /**
- * The receipt sent back to the visitor. It never repeats what they typed (not
+ * The acknowledgement sent back to the visitor. It never repeats what they typed (not
  * even their name), so the form can't be used to send text to someone else.
  */
 export function buildAutoReply(lang: 'fr' | 'en', ownerName: string): { subject: string; html: string; text: string } {
@@ -145,16 +139,14 @@ export function buildAutoReply(lang: 'fr' | 'en', ownerName: string): { subject:
   const html = `<!doctype html>
 <html lang="${lang}">
   <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${subject}</title></head>
-  <body style="margin:0;padding:0;background:${C.kiosk};">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.kiosk};">
+  <body style="margin:0;padding:0;background:${C.night};">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.night};">
       <tr>
         <td align="center" style="padding:32px 12px;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:${C.paper};">
-            <tr><td style="padding:28px 32px 4px;font-family:${MONO};font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${C.soft};">${fr ? 'Accusé de réception' : 'Receipt'}</td></tr>
-            <tr><td style="padding:6px 32px 0;"><h1 style="margin:0;font-family:${SANS};font-size:28px;line-height:1.1;font-weight:800;color:${C.ink};">${subject}</h1></td></tr>
+            <tr><td style="padding:30px 32px 0;"><h1 style="margin:0;font-family:${SANS};font-size:28px;line-height:1.1;font-weight:800;color:${C.ink};">${subject}</h1></td></tr>
             <tr><td style="padding:20px 32px 8px;font-family:${SANS};font-size:17px;line-height:1.6;color:${C.ink};">${escapeHtml(lines[0])}<br><br>${escapeHtml(lines[1])}</td></tr>
-            <tr><td style="padding:8px 32px 0;"><span style="display:inline-block;padding:6px 14px;border:3px solid ${C.stamp};border-radius:6px;color:${C.stamp};font-family:${SANS};font-weight:800;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg);">${fr ? 'Reçu' : 'Received'}</span></td></tr>
-            <tr><td style="padding:22px 32px 28px;font-family:${MONO};font-size:12px;line-height:1.6;color:${C.soft};border-top:1px dashed ${C.rule};">${owner}<br><a href="${SITE_URL}" style="color:${C.stamp};">${SITE_HOST}</a></td></tr>
+            <tr><td style="padding:22px 32px 28px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.soft};border-top:1px solid ${C.rule};">${owner}<br><a href="${SITE_URL}" style="color:${C.mark};">${SITE_HOST}</a></td></tr>
           </table>
         </td>
       </tr>

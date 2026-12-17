@@ -6,13 +6,12 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Shortcuts } from '@/components/layout/Shortcuts';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
-import { StampInk } from '@/components/receipt/StampInk';
 import { VisitPing } from '@/components/site/VisitPing';
 import { getContent, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { isLang, LANGS } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
-import { bricolage, geistMono } from '../fonts';
+import { mona } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -23,14 +22,14 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0a4a35' },
-    { media: '(prefers-color-scheme: dark)', color: '#08281c' },
+    { media: '(prefers-color-scheme: light)', color: '#ee9f75' },
+    { media: '(prefers-color-scheme: dark)', color: '#2c2230' },
   ],
   colorScheme: 'light dark',
 };
 
 // Runs before the first paint, so the chosen theme and motion setting never flash.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off'}catch(e){}`;
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off'}catch(e){}`;
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -68,7 +67,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
   const content = await getContent();
 
   return (
-    <html lang={lang} className={`${bricolage.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
@@ -83,7 +82,6 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
-        <StampInk />
         <Shortcuts lang={lang} />
         <VisitPing />
         <Analytics />

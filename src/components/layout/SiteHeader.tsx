@@ -12,6 +12,7 @@ import type { Lang } from '@/lib/types';
 import { Clock } from './Clock';
 import { Mark } from './Mark';
 import { Preferences } from './Preferences';
+import { useHour } from './useHour';
 import styles from './SiteHeader.module.css';
 
 interface Props {
@@ -24,7 +25,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const copy = getCopy(lang);
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+  const { hour, overSky } = useHour(pathname);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
 
@@ -43,14 +44,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const home = localePath(lang, '/');
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Number keys open the pages, like the numbered menu of a USSD code.
+  // Number keys open the pages.
   useEffect(() => {
     const targets: Record<string, string> = { '0': home };
     for (const item of items) targets[item.key] = item.href;
@@ -87,11 +81,11 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
 
   return (
     <>
-      <header className={styles.header} data-scrolled={scrolled || open} data-print="hide">
+      <header className={styles.header} data-hour={open ? 'night' : hour} data-clear={overSky && !open} data-print="hide">
         <div className={`container ${styles.inner}`}>
           <Link href={home} className={styles.brand} aria-current={pathname === home ? 'page' : undefined}>
             <Mark />
-            <span>{name}</span>
+            <span className={styles.name}>{name}</span>
           </Link>
 
           <nav className={styles.nav} aria-label={copy.nav.label}>
@@ -103,10 +97,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 aria-keyshortcuts={item.key}
               >
-                <span className={styles.key} aria-hidden="true">
-                  {item.key}
-                </span>
-                {item.label}
+                <span data-label={item.label}>{item.label}</span>
               </Link>
             ))}
           </nav>
@@ -142,7 +133,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
       </header>
 
       {open ? (
-        <div id="site-menu" className={styles.sheet} role="dialog" aria-modal="true" aria-label={copy.menu.title}>
+        <div id="site-menu" className={styles.sheet} data-hour="night" role="dialog" aria-modal="true" aria-label={copy.menu.title}>
           <ul className={styles.sheetList}>
             {[{ key: '0', href: home, label: copy.nav.home }, ...items].map((item) => (
               <li key={item.href}>
@@ -151,9 +142,6 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                   className={styles.sheetLink}
                   aria-current={(item.href === home ? pathname === home : isActive(item.href)) ? 'page' : undefined}
                 >
-                  <span className={styles.key} aria-hidden="true">
-                    {item.key}
-                  </span>
                   {item.label}
                 </Link>
               </li>

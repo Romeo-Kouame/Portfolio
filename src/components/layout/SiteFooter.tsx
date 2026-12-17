@@ -30,7 +30,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer} data-print="hide">
+    <footer className={styles.footer} data-hour="night" data-print="hide">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>
@@ -103,8 +103,6 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           </a>
         </div>
       </div>
-      {/* Tone-on-tone decoration: drawn by CSS from data-name, so it is not page text. */}
-      <div className={styles.wordmark} data-name={content.header.name} aria-hidden="true" />
     </footer>
   );
 }

@@ -5,17 +5,15 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 import wallStyles from '@/components/home/Sections.module.css';
 import type { SluggedProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { formatMonth, isoMonth, receiptRef, shortName } from '@/lib/format';
+import { formatMonth, isoMonth, shortName } from '@/lib/format';
 import { localePath, pick } from '@/lib/i18n';
 import { byRecent } from '@/lib/gallery';
 import { allTags } from '@/lib/tech';
 import type { Lang } from '@/lib/types';
-import { ProjectReceipt } from './ProjectReceipt';
 import { ProjectTile } from './ProjectTile';
 import styles from './ProjectFilter.module.css';
 
-const TILTS = [-1.2, 0.8, -0.5, 1.1, -0.9, 0.6];
-const VIEWS = ['gallery', 'receipts', 'list'] as const;
+const VIEWS = ['gallery', 'list'] as const;
 type View = (typeof VIEWS)[number];
 type Order = 'featured' | 'recent';
 
@@ -51,7 +49,7 @@ const viewStore = {
   },
 };
 
-/** Projects as a gallery, a wall of receipts or a compact list, narrowed by sector and technology. */
+/** Projects as a gallery or a compact list, narrowed by sector and technology. */
 export function ProjectFilter({ lang, featured, others, archived }: Props) {
   const copy = getCopy(lang);
   const [tag, setTag] = useState<string | null>(null);
@@ -80,19 +78,18 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
           <ProjectTile key={project.slug} project={project} lang={lang} size={lead && i === 0 ? 'large' : 'regular'} />
         ))}
       </div>
-    ) : view === 'list' ? (
+    ) : (
       <ol className={styles.list}>
         {list.map((project) => {
           const date = formatMonth(project.date, lang, copy.career.present);
           const status = project.status ? copy.status[project.status] : '';
           return (
             <li key={project.slug} className={styles.row}>
-              <span className={`mono ${styles.ref}`}>{receiptRef(project)}</span>
               <Link className={styles.rowName} href={localePath(lang, `/projets/${project.slug}`)}>
                 {shortName(project)}
               </Link>
               <span className={styles.rowSector}>{sectorOf(project)}</span>
-              <span className={`mono ${styles.rowMeta}`}>
+              <span className={styles.rowMeta}>
                 {status ? <span className={styles.rowStatus}>{status}</span> : null}
                 {date ? <time dateTime={isoMonth(project.date)}>{date}</time> : null}
               </span>
@@ -100,12 +97,6 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
           );
         })}
       </ol>
-    ) : (
-      <div className={styles.masonry}>
-        {list.map((project, i) => (
-          <ProjectReceipt key={project.slug} project={project} lang={lang} tilt={TILTS[i % TILTS.length]} />
-        ))}
-      </div>
     );
 
   return (
@@ -136,7 +127,7 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
         <div className={styles.views} role="group" aria-label={copy.projects.view}>
           {VIEWS.map((name) => (
             <button key={name} type="button" className={styles.chip} aria-pressed={view === name} onClick={() => viewStore.set(name)}>
-              {name === 'list' ? copy.projects.viewList : name === 'gallery' ? copy.projects.viewGallery : copy.projects.viewReceipts}
+              {name === 'list' ? copy.projects.viewList : copy.projects.viewGallery}
             </button>
           ))}
         </div>
@@ -195,17 +186,18 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
       {archived.length > 0 && !filtered ? (
         <details className={styles.archives}>
           <summary className={styles.subhead}>
-            {copy.projects.archives} <span className="mono">({archived.length})</span>
+            {copy.projects.archives} ({archived.length})
           </summary>
           <p className={styles.legend}>{copy.projects.archivesIntro}</p>
-          <ul className={wallStyles.ledger}>
+          <ul className={wallStyles.lines}>
             {archived.map((project) => (
-              <li key={project.slug} className={wallStyles.entry}>
-                <span className={wallStyles.period}>{formatMonth(project.date, lang, copy.career.present)}</span>
-                <Link className={wallStyles.entryTitle} href={localePath(lang, `/projets/${project.slug}`)}>
+              <li key={project.slug} className={wallStyles.line}>
+                <Link className={wallStyles.lineMain} href={localePath(lang, `/projets/${project.slug}`)}>
                   {shortName(project)}
                 </Link>
-                <span className={wallStyles.place}>{sectorOf(project)}</span>
+                <span className={wallStyles.lineSide}>
+                  {[sectorOf(project), formatMonth(project.date, lang, copy.career.present)].filter(Boolean).join(' · ')}
+                </span>
               </li>
             ))}
           </ul>

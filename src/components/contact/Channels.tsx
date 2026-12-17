@@ -8,7 +8,7 @@ import type { Lang } from '@/lib/types';
 import styles from '../home/Sections.module.css';
 import { CopyButton } from './CopyButton';
 
-/** Direct ways to reach Roméo, printed as receipt lines. */
+/** Direct ways to reach Roméo. */
 export function Channels({ lang, content, withAddress = false }: { lang: Lang; content: Content; withAddress?: boolean }) {
   const copy = getCopy(lang);
   const { email, phone } = content.contact;

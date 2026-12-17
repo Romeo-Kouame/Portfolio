@@ -1,71 +1,80 @@
 .bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s);
+  align-items: flex-end;
+  gap: var(--space-s) var(--space-l);
   margin-bottom: var(--space-m);
+}
+
+.select {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.select select {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--fg);
+  border-radius: 0;
+  background: var(--ground);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.legend {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+}
+
+.views {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--raise);
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font-size: var(--step--1);
+  font-weight: 550;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2xs);
-  margin-bottom: var(--space-xl);
+  gap: 0.15rem;
+  margin-bottom: var(--space-l);
 }
 
-.views {
-  display: flex;
-  gap: var(--space-2xs);
-}
-
-.select {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-.select select {
-  min-height: 2.5rem;
-  padding: 0.4rem 2rem 0.4rem 0.9rem;
-  border: 1.5px solid rgb(198 227 211 / 0.45);
-  border-radius: 999px;
-  background: var(--kiosk-deep);
-  color: var(--on-kiosk);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-}
-
-.legend {
+.tags .legend {
   margin-right: var(--space-2xs);
-  color: var(--on-kiosk-soft);
-  font-size: var(--step--1);
 }
 
-.chip {
-  min-height: 2.5rem;
-  padding: 0.45rem 0.9rem;
-  border: 1.5px solid rgb(198 227 211 / 0.45);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--on-kiosk);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+.tags .chip {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
 }
 
 .chip:hover {
-  border-color: var(--on-kiosk);
+  background: var(--raise);
 }
 
 .chip[aria-pressed='true'] {
-  border-color: var(--lime);
-  background: var(--lime);
+  background: var(--sun);
   color: var(--ink);
+  font-weight: 650;
 }
 
 .count {
@@ -73,21 +82,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-s);
-  margin-bottom: var(--space-m);
-  color: var(--on-kiosk-soft);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+  color: var(--fg-soft);
 }
 
-.subhead {
-  margin-block: var(--space-2xl) var(--space-l);
-  font-size: var(--step-3);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.first {
-  margin-top: var(--space-l);
+.reset {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .empty {
@@ -95,90 +100,92 @@
   font-size: var(--step-1);
 }
 
-.reset {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--on-kiosk);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.subhead {
+  margin-block: var(--space-2xl) var(--space-l);
+  font-size: var(--step-3);
 }
 
-/* Receipts pinned in columns of uneven height, like a board of saved pins */
-.masonry {
-  columns: 3 19rem;
-  column-gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+.first {
+  margin-top: var(--space-l);
 }
 
-.masonry > * {
-  break-inside: avoid;
-  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-}
-
-/* The gallery: pictures first, the essentials on hover. */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(2.5rem, 2rem + 2.5vw, 5rem) clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
 }
 
-@media (min-width: 60rem) {
-  .gallery > [data-size='large'] {
-    grid-column: span 2;
-  }
+/* A lead with the next one beside it, then pairs; a tile left alone takes the row. */
+.gallery > * {
+  grid-column: span 3;
 }
 
-/* While one tile is hovered, the others step back. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion='off']) .gallery:has(> :hover) > :not(:hover) {
-    opacity: 0.55;
+.gallery > [data-size='large'] {
+  grid-column: span 4;
+}
+
+.gallery > [data-size='large'] + * {
+  grid-column: span 2;
+}
+
+.gallery > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 60rem) {
+  .gallery > :nth-child(n) {
+    grid-column: 1 / -1;
   }
 }
 
 /* The compact list: one line per project */
 .list {
-  border-top: 1px dashed var(--kiosk-line);
+  border-top: 1px solid var(--line);
 }
 
 .row {
+  position: relative;
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--space-2xs) var(--space-m);
   padding-block: var(--space-s);
-  border-bottom: 1px dashed var(--kiosk-line);
-}
-
-.ref {
-  color: var(--on-kiosk-soft);
-  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .rowName {
-  font-size: var(--step-1);
-  font-weight: 750;
-  letter-spacing: -0.01em;
+  font-size: var(--step-3);
+  font-weight: 680;
+  font-stretch: 100%;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-decoration: none;
+  transition: font-stretch 0.45s var(--ease-out);
 }
 
-.rowName:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--lime);
+.rowName::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-.rowSector {
-  color: var(--on-kiosk-soft);
+.row:hover .rowName,
+.rowName:focus-visible {
+  font-stretch: 125%;
+}
+
+.rowSector,
+.rowMeta {
+  color: var(--fg-soft);
 }
 
 .rowMeta {
   display: inline-flex;
   gap: var(--space-s);
-  color: var(--on-kiosk-soft);
-  font-size: 0.8125rem;
 }
 
 .rowStatus {
-  color: var(--lime);
+  color: var(--mark);
 }
 
 .archives {
@@ -186,16 +193,24 @@
 }
 
 .archives summary {
+  margin-block: 0 var(--space-xs);
   cursor: pointer;
 }
 
-@media (max-width: 720px) {
+.archives ul {
+  margin-top: var(--space-m);
+}
+
+@media (max-width: 46rem) {
   .row {
     grid-template-columns: 1fr auto;
   }
 
-  .ref,
   .rowSector {
     display: none;
+  }
+
+  .views {
+    margin-left: 0;
   }
 }

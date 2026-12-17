@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'primary' | 'outline' | 'ink' | 'inkOutline';
+export type ButtonVariant = 'primary' | 'outline';
 
 interface Common {
   variant?: ButtonVariant;

@@ -3,7 +3,6 @@
 import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useId, useRef, useState } from 'react';
-import { Stamp } from '@/components/receipt/Receipt';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
@@ -26,7 +25,7 @@ interface Props {
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
 export function ContactFormFromLink({ lang, projects }: Props) {
-  const slug = useSearchParams().get('projet') || '';
+  const slug = useSearchParams()?.get('projet') || '';
   return <ContactForm lang={lang} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
 }
 
@@ -89,9 +88,9 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
   if (status === 'sent') {
     return (
       <div className={styles.sent} role="status">
-        <Stamp angle={-6}>{copy.status.delivered}</Stamp>
+        <Icon name="check" size={40} />
         <p className={styles.sentText}>{t.sent}</p>
-        <Button variant="inkOutline" onClick={() => setStatus('idle')}>
+        <Button variant="outline" onClick={() => setStatus('idle')}>
           {t.again}
         </Button>
       </div>
@@ -201,7 +200,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       ) : null}
 
       <div className={styles.actions}>
-        <Button type="submit" variant="ink" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
+        <Button type="submit" variant="primary" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
           {status === 'sending' ? <span className={styles.spinner} aria-hidden="true" /> : <Icon name="arrowRight" data-motion="right" />}
           {status === 'sending' ? t.sending : t.send}
         </Button>

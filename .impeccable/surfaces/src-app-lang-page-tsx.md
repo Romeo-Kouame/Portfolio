@@ -2,27 +2,29 @@
 version: 1
 slug: "src-app-lang-page-tsx"
 primary_target: "src/app/[lang]/page.tsx"
-related_targets: ["src/app/[lang]/projets/page.tsx","src/app/[lang]/projets/[slug]/page.tsx","src/app/[lang]/parcours/page.tsx","src/app/[lang]/contact/page.tsx","src/app/[lang]/cv/page.tsx"]
+related_targets: ["src/app/[lang]/projets/page.tsx","src/app/[lang]/projets/[slug]/page.tsx","src/app/[lang]/parcours/page.tsx","src/app/[lang]/a-propos/page.tsx","src/app/[lang]/contact/page.tsx","src/app/[lang]/cv/page.tsx"]
 ---
 
-# Site portfolio public, Next.js (/, /projets, /projets/[slug], /parcours, /contact, /cv ; /en/...)
+# Site portfolio public, Next.js (/, /projets, /projets/[slug], /parcours, /a-propos, /contact, /cv ; /en/...)
 
 Mode: Persuade. Visiteur : recruteur / CTO arrivé depuis LinkedIn ou un CV, 30 à 60 s, ordinateur ou mobile. Action principale : télécharger le CV. Secondaires : lire l'étude de cas Polo ESATIC, puis écrire (formulaire /api/contact).
 
 Contenu : lu côté serveur dans la base (sections éditables dans /admin), secours dans src/data. Statuts, preuves, captures et témoignages affichés seulement quand saisis ; rien d'inventé.
 
-Décision du 08/12/2026 (propriétaire) : refonte complète, « design venant de toi », Next.js, animations marquantes, construction directe sans validation intermédiaire. Remplace le monde « mur d'affiches suisses ».
+Décision du 16/12/2026 (propriétaire) : refaire le projet complet dans un style très joli, avec du motion design et des animations fortes, construction directe (« tu connais, vas-y »). Remplace le monde « le guichet ». La page de décision n'a pas été ouverte : le propriétaire a demandé d'avancer sans validation intermédiaire.
 
 ## Direction contract
 
-THESIS: Le portfolio est un guichet de mobile money abidjanais : chaque projet est un reçu de transaction imprimé, daté, référencé et tamponné selon son vrai statut, et la méthode « du besoin au logiciel en production » se lit comme une transaction qui passe d'étape en étape. Il refuse le portfolio sombre à effets et le héros centré plus rangée de cartes égales.
+THESIS: Le portfolio est une soirée au-dessus du Plateau, à Abidjan : des milliers de roussettes s'envolent au crépuscule, et ce même vol, d'abord en désordre, s'assemble en plan, en ville, puis en orbite régulière. C'est la méthode de Roméo rendue visible, du besoin au logiciel en production. Il refuse le héros coupé en deux et la rangée de cartes égales.
 
-OWN-WORLD: Fond vert kiosque saturé (#0F6B4C, profond #0A4A35) qui couvre chaque page bord à bord ; reçus en papier thermique blanc froid (#F6F7F4) aux bords dentelés, imprimés à l'encre thermique (#1C1A27) ; tampon violet (#5B35D5) en capitales encadrées, posé seulement sur un statut saisi ; vert-jaune vif (#D8F36A) pour l'action principale. Bricolage Grotesque large et grasse pour la voix, Geist Mono uniquement pour les données du reçu (références, dates, montants de preuve). Filets pointillés de reçu, aucune ombre floue décorative, aucun dégradé.
+OWN-WORLD: La couleur de page est l'heure qu'il est. Crépuscule d'harmattan (abricot brumeux #F3B483, encre #141A26), nuit (#0F1A2B, texte #FBE9D7), petit matin (bleu de brume #C9D7DB), lever (orange soleil #FF8150). Chaque section est peinte bord à bord dans son heure. Un seul disque : le soleil. Une seule masse : la ligne de toits du Plateau, sur laquelle se posent les actions. Mona Sans seule, dont l'axe de largeur est la voix : très étendue pour les titres, normale pour lire.
 
-STORY: Le visiteur lit qui est Roméo et ce qu'il apporte, voit un reçu s'imprimer avec la preuve chiffrée de Polo ESATIC et son tampon LIVRÉ, suit la transaction de la méthode en quatre étapes, parcourt les autres reçus, puis télécharge le CV ou écrit.
+STORY: Le visiteur lit la promesse dans le ciel, télécharge le CV ou descend ; il voit le vol prendre forme en quatre temps illustrés par un vrai projet ; il découvre qui parle, les projets réels en grands panneaux, la trajectoire par années, puis le soleil se lève sur l'invitation à écrire.
 
-FIRST VIEWPORT: Barre du guichet en haut (nom, menu à touches 1-2-3, langue, heure d'Abidjan). À gauche sur le vert : statut de disponibilité, accroche géante en Bricolage, rôle, boutons « Télécharger le CV » (vert-jaune) et « Écrire un message ». À droite : une fente d'imprimante d'où sort le reçu Polo ESATIC, lignes imprimées une à une, chiffres, puis tampon LIVRÉ ; lien vers l'étude de cas en pied de reçu.
+FIRST VIEWPORT: Ciel plein écran (WebGL), grand soleil à droite du centre, le vol qui le traverse en diagonale. L'accroche, très étendue, occupe la largeur du ciel en haut à gauche sur trois lignes. En bas, la ligne de toits sombre porte le nom, le rôle, la disponibilité et, à droite, « Télécharger le CV » (soleil) et « Écrire un message ». Menu en une ligne au-dessus du ciel.
 
-FORM: Reçu de transaction mobile money (guichet de kiosque), candidat 5 de la liste ordonnée. Relevés nommés : discipline d'adressage numérique de la télétexte (touches 1-3 pour naviguer), couleur unique poussée bord à bord du programme monochrome, heure locale de la ville endormie, traçabilité motif → instruction du jacquard (chaque reçu porte une référence reliée à sa page). seed:ccc33bd57206dc6c
+SIGNATURE: le vol est vivant : il s'écarte autour du pointeur, s'affole au clic, et change de formation avec le défilement.
+
+FORM: Le vol du soir sur le Plateau, candidat 6 de la liste ordonnée (tirage). Relevés nommés : une page réglée par un seul arc (pli courbe) ; des masses avec inertie, jamais de valeur instantanée (pont de vumètres) ; l'ordre d'importance fait la navigation (affiche de bal). seed:69e7f6b12a806c8f
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
