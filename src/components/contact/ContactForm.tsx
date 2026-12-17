@@ -6,7 +6,7 @@ import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { TOPICS, topicName, whatsappWith } from '@/lib/contact';
-import { getCopy } from '@/lib/copy';
+import type { Copy } from '@/lib/copy';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import styles from './ContactForm.module.css';
@@ -23,8 +23,15 @@ interface Direct {
   whatsapp?: string;
 }
 
+/** The form's wording, in the page's language: `{name}` in `aboutProject` is the project's name. */
+export interface ContactFormCopy {
+  form: Copy['contact']['form'];
+  aboutProject: string;
+}
+
 interface Props {
   lang: Lang;
+  copy: ContactFormCopy;
   /** Project names by slug, to start the message when coming from a case study. */
   projects: Record<string, string>;
   /** Other ways to send the same text, offered if the form fails. */
@@ -32,9 +39,9 @@ interface Props {
 }
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
-export function ContactFormFromLink({ lang, projects, direct }: Props) {
+export function ContactFormFromLink({ lang, copy, projects, direct }: Props) {
   const slug = useSearchParams()?.get('projet') || '';
-  return <ContactForm lang={lang} direct={direct} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
+  return <ContactForm lang={lang} copy={copy} direct={direct} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
 }
 
 const KEPT = ['name', 'email', 'phone', 'message'] as const;
@@ -63,9 +70,18 @@ function writeDraft(key: string, form: HTMLFormElement | null) {
   }
 }
 
-export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct?: Direct; project?: { slug: string; name: string } }) {
-  const copy = getCopy(lang);
-  const t = copy.contact.form;
+export function ContactForm({
+  lang,
+  copy,
+  direct = {},
+  project,
+}: {
+  lang: Lang;
+  copy: ContactFormCopy;
+  direct?: Direct;
+  project?: { slug: string; name: string };
+}) {
+  const t = copy.form;
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const fromProject = project?.name;
@@ -237,7 +253,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
           maxLength={5000}
           required
           placeholder={t.messagePlaceholder}
-          defaultValue={fromProject ? copy.project.aboutProject(fromProject) : undefined}
+          defaultValue={fromProject ? copy.aboutProject.replace('{name}', fromProject) : undefined}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy('message')}
         />

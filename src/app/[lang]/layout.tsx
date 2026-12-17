@@ -27,7 +27,9 @@ export const viewport: Viewport = {
 };
 
 // Runs before the first paint, so the chosen theme and motion setting never flash.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='dark')t='light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}`;
+// It also answers the number keys until the header has taken over (data-keys-ready):
+// a key pressed while the page is still loading opens the page it names.
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='dark')t='light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('header a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;

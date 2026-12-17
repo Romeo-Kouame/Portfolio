@@ -457,12 +457,12 @@ kbd {
 }
 
 ::view-transition-old(.page) {
-  animation: page-out 0.3s var(--ease-in-out) both;
+  animation: page-out 0.2s var(--ease-in-out) both;
 }
 
 ::view-transition-new(.page) {
   mix-blend-mode: normal;
-  animation: page-in 0.45s var(--ease-out) both;
+  animation: page-in 0.3s var(--ease-out) both;
 }
 
 ::view-transition-group(.project) {
@@ -524,5 +524,36 @@ kbd {
   [data-print='hide'],
   .skip-link {
     display: none !important;
+  }
+}
+
+/* ---------- When the visitor asks for more contrast ---------- */
+
+/* The soft greys become ink, the keylines thicker, the stud dots go quiet. */
+@media (prefers-contrast: more) {
+  :root {
+    --keyline: 3.5px;
+  }
+
+  :root,
+  [data-field] {
+    --fg-soft: var(--fg) !important;
+    --panel-soft: var(--panel-fg) !important;
+  }
+
+  [data-studs] {
+    background-image: none !important;
+  }
+}
+
+/* Windows contrast themes: the system colours take over, keylines stay drawn. */
+@media (forced-colors: active) {
+  [data-studs] {
+    background-image: none !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
   }
 }

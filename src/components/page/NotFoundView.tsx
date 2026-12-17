@@ -6,15 +6,15 @@ import { Model } from '@/components/brick/Model';
 import { HEAD_SCENES } from '@/components/brick/scenes';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { getCopy } from '@/lib/copy';
+import { langOfPath, NOT_FOUND } from '@/lib/fallbackCopy';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import styles from './NotFound.module.css';
 
 export function NotFoundView({ suggestions = [] }: { suggestions?: { slug: string; name: string }[] }) {
   const pathname = usePathname() || '/';
-  const lang: Lang = /^\/en(\/|$)/.test(pathname) ? 'en' : 'fr';
-  const copy = getCopy(lang);
+  const lang: Lang = langOfPath(pathname);
+  const copy = { notFound: NOT_FOUND[lang] };
 
   return (
     <div className={styles.page} data-field="sky" data-studs="">

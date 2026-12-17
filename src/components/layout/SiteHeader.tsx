@@ -42,22 +42,21 @@ export function SiteHeader({ lang, copy, name, resumeUrl }: Props) {
   const home = localePath(lang, '/');
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  // Number keys open the pages.
+  // Number keys open the pages: each key is the one the header link declares (aria-keyshortcuts).
   useEffect(() => {
-    const targets: Record<string, string> = { '0': home };
-    for (const item of items) targets[item.key] = item.href;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (document.documentElement.dataset.keys === 'off') return;
+      if (document.documentElement.dataset.keys === 'off' || !/^[0-4]$/.test(event.key)) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-      const href = targets[event.key];
-      if (href) router.push(href);
+      const link = document.querySelector<HTMLAnchorElement>(`header a[aria-keyshortcuts="${event.key}"]`);
+      if (link) router.push(link.pathname + link.search);
     };
     window.addEventListener('keydown', onKey);
+    // From now on the header answers the keys, not the early script in the layout.
+    document.documentElement.dataset.keysReady = '';
     return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, router]);
+  }, [router]);
 
   useEffect(paintBrowserBar, [pathname]);
 
@@ -94,7 +93,7 @@ export function SiteHeader({ lang, copy, name, resumeUrl }: Props) {
     <>
       <header className={styles.header} data-field="sky" data-print="hide">
         <div className={`container ${styles.inner}`}>
-          <Link href={home} className={styles.brand} aria-current={pathname === home ? 'page' : undefined}>
+          <Link href={home} className={styles.brand} aria-current={pathname === home ? 'page' : undefined} aria-keyshortcuts="0">
             <Mark />
             <span className={styles.name}>{name}</span>
           </Link>

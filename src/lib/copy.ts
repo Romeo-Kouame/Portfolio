@@ -1,3 +1,4 @@
+import { ERROR, NOT_FOUND } from './fallbackCopy';
 import type { Lang } from './types';
 
 // Interface wording in both languages. Content itself (projects, career,
@@ -304,18 +305,8 @@ const fr = {
     report: 'Signaler un problème',
     reportText: 'Quelque chose vous bloque ? Dites-moi sur quelle page et avec quel outil, je corrigerai.',
   },
-  notFound: {
-    title: 'Il manque une pièce.',
-    text: 'La page demandée n’existe pas ou a changé d’adresse.',
-    home: 'Revenir à l’accueil',
-    suggestions: 'Quelques projets à regarder',
-  },
-  error: {
-    title: 'Quelque chose a mal tourné.',
-    text: 'Une erreur inattendue s’est produite. Elle a été signalée.',
-    retry: 'Réessayer',
-    home: 'Revenir à l’accueil',
-  },
+  notFound: NOT_FOUND.fr,
+  error: ERROR.fr,
   meta: {
     homeTitle: 'Adjoussou Roméo Kouamé · Développeur Full-Stack, Big Data & IA',
     description:
@@ -611,18 +602,8 @@ const en: Copy = {
     report: 'Report a problem',
     reportText: 'Is something in your way? Tell me which page and which tool, and I will fix it.',
   },
-  notFound: {
-    title: 'A piece is missing.',
-    text: 'The page you asked for does not exist or has moved.',
-    home: 'Back to the home page',
-    suggestions: 'A few projects to look at',
-  },
-  error: {
-    title: 'Something went wrong.',
-    text: 'An unexpected error occurred. It has been reported.',
-    retry: 'Try again',
-    home: 'Back to the home page',
-  },
+  notFound: NOT_FOUND.en,
+  error: ERROR.en,
   meta: {
     homeTitle: 'Adjoussou Roméo Kouamé · Full-Stack Developer, Big Data & AI',
     description:

@@ -166,3 +166,10 @@
     transform: translateY(calc(var(--drop) * -0.08));
   }
 }
+
+/* A drawing is a picture: Windows contrast themes keep its colours (the page around it follows the system). */
+@media (forced-colors: active) {
+  .model {
+    forced-color-adjust: none;
+  }
+}

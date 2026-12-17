@@ -38,14 +38,16 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
   const content = await getContent();
   const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
   const direct = { email: content.contact.email, whatsapp: content.contact.whatsapp };
+  // Only the form's own wording travels to the browser.
+  const formCopy = { form: copy.contact.form, aboutProject: copy.project.aboutProject('{name}') };
 
   return (
     <PageTransition>
       <PageHead title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
       <div className={body.body} data-field="paper">
         <div className={`container ${styles.contactGrid}`}>
-          <Suspense fallback={<ContactForm lang={lang} direct={direct} />}>
-            <ContactFormFromLink lang={lang} direct={direct} projects={projects} />
+          <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} />}>
+            <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} />
           </Suspense>
           <section aria-labelledby="channels-title">
             <h2 id="channels-title" className={styles.channelsTitle}>

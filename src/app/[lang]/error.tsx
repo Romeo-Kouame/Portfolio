@@ -6,14 +6,14 @@ import { Model } from '@/components/brick/Model';
 import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/page/NotFound.module.css';
 import { Button, ButtonLink } from '@/components/ui/Button';
-import { getCopy } from '@/lib/copy';
+import { ERROR, langOfPath } from '@/lib/fallbackCopy';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const pathname = usePathname() || '/';
-  const lang: Lang = /^\/en(\/|$)/.test(pathname) ? 'en' : 'fr';
-  const copy = getCopy(lang).error;
+  const lang: Lang = langOfPath(pathname);
+  const copy = ERROR[lang];
 
   useEffect(() => {
     void fetch('/api/log', {
