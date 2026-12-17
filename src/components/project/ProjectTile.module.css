@@ -38,8 +38,8 @@
 }
 
 @media (min-width: 60rem) {
-  .tile[data-size='large'],
-  .tile[data-size='wide'] {
+  .tile:is([data-size='large'], [data-size='wide']),
+  :is([data-size='large'], [data-size='wide']) > .tile {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-l);
@@ -128,7 +128,7 @@
   line-height: 1.05;
 }
 
-.tile[data-size='large'] .name {
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .name {
   font-size: var(--step-3);
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -181,7 +181,7 @@
   line-height: 1.5;
 }
 
-.tile[data-size='large'] .summary {
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .summary {
   font-size: var(--step-1);
   line-height: 1.45;
 }

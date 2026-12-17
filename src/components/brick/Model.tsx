@@ -1,7 +1,7 @@
+'use client';
+
 import type { CSSProperties } from 'react';
 import { arrowPaths, brickShape, HEIGHT, seatPath, sortBricks, viewBox, type BrickColor, type BrickSpec } from './geometry';
-
-export { modelFor } from './geometry';
 import styles from './Model.module.css';
 
 /**
@@ -37,6 +37,11 @@ const SHADES: Record<BrickColor, [top: string, left: string, right: string]> = {
  * The drawing is written as markup, not as React elements: hundreds of faces
  * and studs would otherwise be hydrated one by one for a picture that never
  * changes. Every value comes from the geometry, never from content.
+ *
+ * It is a client component on purpose. The server still sends the finished
+ * drawing in the HTML, but React's payload then carries only the few bricks it
+ * is made of, not a second copy of the markup: the browser redraws the same
+ * string from them in a fraction of a millisecond instead of decoding ~100 KB.
  */
 function brick(b: BrickSpec, u: number): string {
   const [top, left, right] = SHADES[b.color];

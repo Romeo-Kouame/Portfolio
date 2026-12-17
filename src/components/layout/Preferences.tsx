@@ -2,8 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { Icon } from '@/components/ui/Icon';
-import { getCopy } from '@/lib/copy';
-import type { Lang } from '@/lib/types';
+import type { Copy } from '@/lib/copy';
 import styles from './Preferences.module.css';
 
 type Key = 'theme' | 'motion' | 'keys';
@@ -49,8 +48,8 @@ function usePreference(key: Key, initial: string): string {
 }
 
 /** The animation switch alone, within reach at the top of every page. */
-export function MotionSwitch({ lang, className }: { lang: Lang; className?: string }) {
-  const copy = getCopy(lang).prefs;
+// The wording comes in as props: importing the dictionary here would send both languages to every page.
+export function MotionSwitch({ copy, className }: { copy: Copy['prefs']; className?: string }) {
   const still = usePreference('motion', 'on') === 'off';
   return (
     <button
@@ -66,8 +65,7 @@ export function MotionSwitch({ lang, className }: { lang: Lang; className?: stri
   );
 }
 
-export function Preferences({ lang, className, withKeys = false }: { lang: Lang; className?: string; withKeys?: boolean }) {
-  const copy = getCopy(lang).prefs;
+export function Preferences({ copy, className, withKeys = false }: { copy: Copy['prefs']; className?: string; withKeys?: boolean }) {
   const theme = usePreference('theme', 'light');
   const motion = usePreference('motion', 'on');
   const keys = usePreference('keys', 'on');

@@ -632,6 +632,17 @@ const en: Copy = {
 
 const dictionaries: Record<Lang, Copy> = { fr, en };
 
+/**
+ * Only the wording the site header shows. Client components get their strings
+ * as props: importing this dictionary there would send both languages to the browser.
+ */
+export type HeaderCopy = Pick<Copy, 'nav' | 'menu' | 'lang' | 'prefs' | 'cv' | 'cvShort' | 'cvFile'>;
+
+export function headerCopy(copy: Copy): HeaderCopy {
+  const { nav, menu, lang, prefs, cv, cvShort, cvFile } = copy;
+  return { nav, menu, lang, prefs, cv, cvShort, cvFile };
+}
+
 export function getCopy(lang: Lang): Copy {
   return dictionaries[lang];
 }

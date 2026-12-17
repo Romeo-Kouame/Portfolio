@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { ButtonLink } from '@/components/ui/Button';
-import { getCopy } from '@/lib/copy';
+import type { HeaderCopy } from '@/lib/copy';
 import { localePath, switchLangPath } from '@/lib/i18n';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
@@ -15,12 +15,12 @@ import styles from './SiteHeader.module.css';
 
 interface Props {
   lang: Lang;
+  copy: HeaderCopy;
   name: string;
   resumeUrl?: string;
 }
 
-export function SiteHeader({ lang, name, resumeUrl }: Props) {
-  const copy = getCopy(lang);
+export function SiteHeader({ lang, copy, name, resumeUrl }: Props) {
   const pathname = usePathname() || '/';
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -115,7 +115,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
           </nav>
 
           <div className={styles.tools}>
-            <MotionSwitch lang={lang} className={styles.square} />
+            <MotionSwitch copy={copy.prefs} className={styles.square} />
             {langLink}
             {resumeUrl ? (
               <ButtonLink
@@ -171,7 +171,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
             ) : null}
             {langLink}
           </div>
-          <Preferences lang={lang} className={styles.sheetPrefs} />
+          <Preferences copy={copy.prefs} className={styles.sheetPrefs} />
         </div>
       ) : null}
     </>

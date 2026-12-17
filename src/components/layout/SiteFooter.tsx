@@ -88,7 +88,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           </ul>
         </div>
         <div className={styles.settings}>
-          <Preferences lang={lang} withKeys />
+          <Preferences copy={copy.prefs} withKeys />
           <ShortcutsButton label={copy.shortcuts.open} />
         </div>
         <div className={styles.bottom}>

@@ -8,7 +8,7 @@ import { Shortcuts } from '@/components/layout/Shortcuts';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { VisitPing } from '@/components/site/VisitPing';
 import { getContent, resumeFor } from '@/lib/content';
-import { getCopy } from '@/lib/copy';
+import { getCopy, headerCopy } from '@/lib/copy';
 import { isLang, LANGS } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
 import { archivo } from '../fonts';
@@ -75,12 +75,12 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           {copy.skip}
         </a>
         <div id="top" />
-        <SiteHeader lang={lang} name={content.header.name} resumeUrl={resumeFor(content, lang)} />
+        <SiteHeader lang={lang} copy={headerCopy(copy)} name={content.header.name} resumeUrl={resumeFor(content, lang)} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
-        <Shortcuts lang={lang} />
+        <Shortcuts copy={copy.shortcuts} />
         <VisitPing />
         <Analytics />
         <SpeedInsights />

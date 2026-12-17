@@ -188,6 +188,11 @@
   gap: var(--space-l);
 }
 
+/* A cell holds one card drawn on the server and gives it its size. */
+.cell {
+  display: grid;
+}
+
 @media (min-width: 48rem) {
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));

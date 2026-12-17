@@ -1,9 +1,8 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
-import { Model, modelFor } from '@/components/brick/Model';
+import { modelFor } from '@/components/brick/geometry';
+import { Model } from '@/components/brick/Model';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
 import { firstSentence, shortName } from '@/lib/format';
@@ -19,7 +18,10 @@ const TECH = 3;
 interface Props {
   project: CardProject;
   lang: Lang;
-  /** The lead project opens the gallery large; a card alone on its row is wide. */
+  /**
+   * The lead project opens the gallery large; a card alone on its row is wide.
+   * Without one, the card takes the size of the cell it is placed in ([data-size] around it).
+   */
   size?: 'large' | 'wide' | 'regular';
   headingLevel?: 'h2' | 'h3';
   /** In /admin, links lead nowhere: the card is only a preview. */
@@ -31,7 +33,7 @@ interface Props {
  * sentence, three of its parts. Delivered sets show their piece clicked
  * flush; the others still have it hovering. The whole box leads to the study.
  */
-export function ProjectTile({ project, lang, size = 'regular', headingLevel: Heading = 'h3', inert = false }: Props) {
+export function ProjectTile({ project, lang, size, headingLevel: Heading = 'h3', inert = false }: Props) {
   const copy = getCopy(lang);
   const name = shortName(project);
   const sector = pick(project.sector, lang) || pick(project.domain, lang);
