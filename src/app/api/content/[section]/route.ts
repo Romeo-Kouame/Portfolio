@@ -1,7 +1,8 @@
 import { revalidateTag } from 'next/cache';
 import { requireAuth } from '@/server/auth';
-import { deleteSection, getSection, setSection } from '@/server/db';
+import { ConflictError, deleteSection, getSection, setSection } from '@/server/db';
 import { jsonError, readJson } from '@/server/http';
+import { note } from '@/server/journal';
 import { validateSection } from '@/server/schemas';
 import { CONTENT_TAG, isValidSection } from '@/server/sections';
 
@@ -29,7 +30,7 @@ export async function PUT(request: Request, ctx: RouteContext<'/api/content/[sec
   const denied = await requireAuth(request);
   if (denied) return denied;
 
-  const body = await readJson<{ data: unknown }>(request);
+  const body = await readJson<{ data: unknown; base: string }>(request);
   if (body?.data === undefined) return jsonError(400, 'Champ "data" manquant.');
   const checked = validateSection(section, body.data);
   if (!checked.ok) return jsonError(400, checked.error);
@@ -40,11 +41,15 @@ export async function PUT(request: Request, ctx: RouteContext<'/api/content/[sec
       await setSection(`draft:${section}`, checked.data, { keepHistory: false });
       return Response.json({ ok: true, draft: true });
     }
-    await setSection(section, checked.data);
+    const version = await setSection(section, checked.data, { base: typeof body.base === 'string' ? body.base : null });
     await deleteSection(`draft:${section}`);
     revalidateTag(CONTENT_TAG, 'max');
-    return Response.json({ ok: true });
-  } catch {
+    await note('publish', section);
+    return Response.json({ ok: true, version });
+  } catch (error) {
+    if (error instanceof ConflictError) {
+      return jsonError(409, 'Cette section a été modifiée dans un autre onglet. Copiez vos changements, puis rechargez la page.');
+    }
     return jsonError(500, 'Erreur serveur.');
   }
 }

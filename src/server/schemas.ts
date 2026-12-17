@@ -48,9 +48,14 @@ const contactInfo = z.looseObject({
   github: optionalLink,
   linkedIn: optionalLink,
   whatsapp: optionalLink,
+  booking: optionalLink,
 });
 
-const image = z.looseObject({ url: link, alt: localized.optional(), caption: localized.optional() });
+const blur = z
+  .string()
+  .max(4_000)
+  .regex(/^(data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+)?$/, 'Aperçu d’image invalide.');
+const image = z.looseObject({ url: link, blur: blur.optional(), alt: localized.optional(), caption: localized.optional() });
 
 const project = z.looseObject({
   id,
@@ -81,6 +86,10 @@ const project = z.looseObject({
   solution: localized.optional(),
   difficulties: localized.optional(),
   result: localized.optional(),
+  lessons: localized.optional(),
+  codeNote: localized.optional(),
+  snippet: optionalText,
+  snippetNote: localized.optional(),
   flowTitle: localized.optional(),
   flow: localized.optional(),
 });
