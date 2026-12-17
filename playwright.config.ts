@@ -16,6 +16,18 @@ export default defineConfig({
     channel: process.env.CI ? undefined : 'chrome',
   },
   projects: [
+    // The other engines only read the pages: what they could break is layout.
+    ...(process.env.CI
+      ? [
+          { name: 'firefox', testMatch: 'pages.spec.ts', use: { ...devices['Desktop Firefox'] } },
+          { name: 'webkit', testMatch: 'pages.spec.ts', use: { ...devices['iPhone 14'] } },
+        ]
+      : []),
+    {
+      name: 'sans-webgl',
+      testMatch: 'sky.spec.ts',
+      use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'chrome', launchOptions: { args: ['--disable-3d-apis'] } },
+    },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'chrome' } },
     { name: 'mobile', use: { ...devices['Pixel 7'], channel: process.env.CI ? undefined : 'chrome' } },
   ],

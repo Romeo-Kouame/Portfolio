@@ -75,3 +75,41 @@ test('the admin asks for a password', async ({ page }) => {
   await page.goto('/admin');
   await expect(page.getByLabel('Mot de passe')).toBeVisible();
 });
+
+test('the keyboard shortcuts can be turned off', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
+  await page.goto('/contact');
+  await page.getByRole('button', { name: /^Raccourcis clavier/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-keys', 'off');
+  await page.keyboard.press('1');
+  await page.waitForTimeout(600);
+  await expect(page).toHaveURL(/\/contact$/);
+});
+
+test('the phone menu keeps the keyboard inside and gives it back', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The menu button exists on small screens only.');
+  await page.goto('/projets');
+  const button = page.getByRole('button', { name: 'Ouvrir le menu' });
+  await button.click();
+  await expect(page.locator('body > main')).toHaveAttribute('inert', '');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body > main')).not.toHaveAttribute('inert', '');
+  await expect(button).toBeFocused();
+});
+
+test('a message survives a reload, and a failed send offers other ways', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({ status: 502, json: { error: 'Le message n’a pas pu être envoyé.' } }));
+  await page.goto('/contact');
+  const form = page.locator('main form');
+  await form.getByText('Une mission').click();
+  await form.getByLabel('Nom', { exact: true }).fill('Awa');
+  await form.getByLabel('E-mail', { exact: true }).fill('awa@example.com');
+  await form.getByLabel('Message', { exact: true }).fill('Bonjour depuis le test');
+  await page.reload();
+  await expect(form.getByLabel('Message', { exact: true })).toHaveValue('Bonjour depuis le test');
+  await expect(form.getByRole('radio', { name: 'Une mission' })).toBeChecked();
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Le message n’a pas pu être envoyé.');
+  await expect(form.getByRole('link', { name: 'Par e-mail' })).toHaveAttribute('href', /^mailto:.*Bonjour%20depuis%20le%20test/);
+  await expect(form.getByLabel('Message', { exact: true })).toHaveValue('Bonjour depuis le test');
+});

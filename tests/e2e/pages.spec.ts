@@ -1,7 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/projets', '/projets/polo-esatic', '/parcours', '/a-propos', '/contact', '/cv', '/en', '/en/projets/polo-esatic'];
+// Kilobytes of compressed JavaScript the home page may load, sky included.
+const JS_BUDGET = 320;
+
+const PAGES = ['/', '/projets', '/projets/polo-esatic', '/parcours', '/a-propos', '/contact', '/cv', '/accessibilite', '/en', '/en/projets/polo-esatic'];
 
 // Animations off, so what is checked is the settled page.
 test.beforeEach(async ({ page }) => {
@@ -47,4 +50,29 @@ test('a project page tells problem, solution, stack and why, duration and link',
   await expect(page.getByText('Durée').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Voir le projet/ })).toHaveAttribute('href', /^https:\/\//);
   await expect(page.getByRole('navigation', { name: 'Fil d’Ariane' })).toBeVisible();
+});
+
+test('the addresses made for machines answer', async ({ request }) => {
+  const card = await request.get('/contact.vcf');
+  expect(card.headers()['content-type']).toContain('text/vcard');
+  expect(await card.text()).toContain('BEGIN:VCARD');
+  expect((await request.get('/cv.pdf', { maxRedirects: 0 })).status()).toBe(302);
+  expect((await request.get('/llms.txt')).status()).toBe(200);
+  expect((await request.get('/.well-known/security.txt')).status()).toBe(200);
+  expect(await (await request.get('/sitemap.xml')).text()).toContain('/en/accessibilite');
+});
+
+test('the home page stays light', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Sizes are read the same way once.');
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const kilobytes = await page.evaluate(() =>
+    Math.round(
+      performance
+        .getEntriesByType('resource')
+        .filter((entry) => /\.js(\?|$)/.test(entry.name))
+        .reduce((sum, entry) => sum + (entry as PerformanceResourceTiming).encodedBodySize, 0) / 1024,
+    ),
+  );
+  expect(kilobytes, `${kilobytes} KB of JavaScript`).toBeLessThan(JS_BUDGET);
 });

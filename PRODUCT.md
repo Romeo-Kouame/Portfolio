@@ -33,16 +33,16 @@ Le terme « Product Designer » est volontairement abandonné.
 - Basé à Abidjan, Côte d'Ivoire. Contexte local à respecter dans les projets, par exemple le paiement mobile money (Wave, Orange, MTN, Moov).
 - Le site est bilingue français / anglais : le français par défaut, une bascule de langue, et chaque contenu saisi dans les deux langues.
 - Les visiteurs arrivent surtout depuis LinkedIn (`https://www.linkedin.com/in/adjoussou-romeo`), un CV ou GitHub (`https://github.com/Romeo-Kouame`).
-- Parcours : page d'accueil en une seule page (sections), plus une page détail par projet (`/projects/:id`).
+- Pages : accueil, projets et une étude de cas par projet (`/projets/:nom`), parcours, à propos, contact, CV, accessibilité ; les mêmes en anglais sous `/en`.
 
 ## Capabilities and Constraints
 
-- **Socle conservé :** React (Create React App) pour le site public ; API serverless Vercel dans `api/` ; base Postgres Neon ; fichiers sur Vercel Blob ; back-office maison sur `/admin`. La refonte porte sur le site public. L'API, la base et l'admin sont conservés. Une migration vers Vite + React 18 est possible, Astro + Sanity est écarté.
-- **Le contenu vient de la base :** le site public lit chaque section via `/api/content/:section`. Les fichiers de `src/data/` servent de secours quand la base est vide ou injoignable. Toute nouvelle structure de contenu doit rester éditable depuis `/admin`.
-- Sections éditables aujourd'hui : en-tête, à propos, compétences, expériences, formations, projets, services, réalisations / certifications, coordonnées.
-- Formulaire de contact avec envoi réel d'e-mail (`api/contact.js`, nodemailer) et compteur de visites.
+- **Socle :** Next.js 16 (App Router, TypeScript strict) pour le site, l'API et le back-office `/admin` ; base Postgres Neon ; fichiers sur Vercel Blob. Astro + Sanity est écarté.
+- **Le contenu vient de la base :** les pages lisent les sections côté serveur. `src/data/defaults.ts` sert de secours quand la base est vide ou injoignable. Toute nouvelle structure de contenu doit rester éditable depuis `/admin`.
+- Sections éditables : en-tête et à propos, projets, expériences, formation, certifications, stack technique, langues, témoignages, coordonnées, outils.
+- Formulaire de contact avec envoi réel d'e-mail et copie des messages dans `/admin` ; compteurs de visites et de CV téléchargés.
 - Hébergement Vercel. Le site public est actuellement servi sur `romeo-kouame.vercel.app` (pas encore de nom de domaine propre).
-- Points non décidés : nom de domaine définitif ; ordre et regroupement des sections ; affichage ou non d'une section Expérience distincte (le composant existe mais n'est pas monté).
+- Points non décidés : nom de domaine définitif.
 
 ## Brand Commitments
 
@@ -50,7 +50,7 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Ton** (partout, micro-textes et messages d'erreur compris) : professionnel, calme, sobre, confiant, authentique, humain. Le métier d'abord (pourquoi le produit existe, à qui il sert), la technique ensuite. Jamais arrogant, aucun buzzword creux, aucune exagération.
 - Ne jamais inventer de chiffres, d'utilisateurs, de clients, de résultats ou de témoignages.
 - **Animation ambitieuse (décision du 23/11/2026) :** le site doit être animé de façon marquante. Référence citée : motionsites.ai (sites cinématiques, fonds animés, 3D, défilement scénarisé). Cette référence fixe le niveau d'ambition visuelle, pas l'univers. Le ton des textes, lui, reste calme et factuel.
-- **Monde visuel (décision du 08/12/2026, remplace celle du 28/11/2026) :** refonte complète en Next.js, librement imaginée et sans reprendre l'ancien style, avec des animations marquantes. Le monde retenu est « le guichet » : le reçu de transaction mobile money. Un comptoir vert kiosque couvre chaque page d'un bord à l'autre ; les projets s'impriment en reçus sur papier thermique, à l'encre violet-noir. Un tampon violet n'apparaît que lorsqu'un statut a réellement été saisi. Le vert-citron est réservé à l'action principale. Bricolage Grotesque porte la voix et Geist Mono les données des reçus. Le mouvement est marquant (impression du reçu, section Méthode épinglée au défilement, apparitions au défilement) mais respecte toujours `prefers-reduced-motion`.
+- **Monde visuel (décembre 2026, remplace « le guichet ») :** « Le vol du soir ». Un soir sur le Plateau, à Abidjan : les chauves-souris quittent la ville au coucher du soleil. Chaque section se tient à une heure (crépuscule, nuit, aube, lever du soleil) et prend ses couleurs. Le vol va du désordre à un plan, à une ville, à une orbite régulière : la méthode de Roméo, racontée au défilement. Une seule famille de caractères, Mona Sans, dont la largeur fait la voix. Le mouvement respecte toujours `prefers-reduced-motion` et se coupe d'un bouton.
 - Ne jamais présenter les projets comme des exercices scolaires.
 - Pas de jauges ni de pourcentages de compétences.
 - Assets existants : photo de profil (`public/images/profil.jpeg`, `Mes_infos/profil.jpeg`), CV (`public/files/CV-Adjoussou-Romeo-Kouame.pdf`, `Mes_infos/CV_Romeo_Kouame.pdf`), icône (`src/app/icon.svg`).
@@ -62,8 +62,8 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Langues :** français (professionnel), anglais (intermédiaire).
 - **Compétences :** Laravel, PHP, Django, Node.js, Python ; React, Angular, Tailwind CSS, Vite ; MySQL, PostgreSQL, SQL Server ; Git, Docker, GitHub Actions, Vercel.
 - **Projet documenté en détail : Polo ESATIC** (API de vente et paiement mobile money vérifié, novembre 2026), avec problème, architecture, solution, difficultés et résultats (138 tests, livraison en 3 jours, travail en binôme). C'est le modèle à suivre pour les études de cas.
-- **Autres projets, description courte seulement :** AUKAZ (marketplace automobile), ERP / CRM multi-tenant (SaaS), ELEPHANT Santé (healthtech), DocOnline, EDU-CI (edtech), CINEDROME (streaming), SIRAWAY (GED / GEC), Portfolio Full Stack v2, site institutionnel Mission Les Amis du Christ.
-- **Absences à ne pas combler en inventant :** pas de captures d'écran réelles des projets (les visuels actuels sont des illustrations génériques) ; pas de liens de démo ni de dépôts par projet (les liens pointent vers le profil GitHub) ; aucun témoignage ; problème, rôle, fonctionnalités et résultats non rédigés pour les projets autres que Polo ESATIC.
+- **Autres projets, description courte seulement :** AUKAZ (marketplace automobile), DocOnline, EDU-CI (edtech), CINEDROME (streaming), SIRAWAY (GED / GEC), site institutionnel Mission Les Amis du Christ, IT Gala. ERP / CRM et ELEPHANT Santé ont été retirés à la demande de Roméo.
+- **Absences à ne pas combler en inventant :** aucun témoignage ; problème, rôle et résultats non rédigés pour les projets autres que Polo ESATIC ; pas de capture pour certains projets (un vol dessiné les remplace).
 - Ancien brief de référence : `Mes_infos/prompt-claude-code-portfolio.md`. Le positionnement et le ton y restent valables avec les ajustements ci-dessus. Sa stack (Astro + Sanity) est écartée.
 
 ## Product Principles

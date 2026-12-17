@@ -1,2 +1,5 @@
+# The same line endings on every machine.
+* text=auto eol=lf
+
 # Shell launcher for the Impeccable skill: must keep LF line endings to run.
 .claude/skills/impeccable/scripts/impeccable text eol=lf

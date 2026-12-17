@@ -1,83 +1,77 @@
 ---
 name: Adjoussou Roméo Kouamé — Portfolio
-description: Le guichet — un comptoir vert kiosque où chaque projet s'imprime en reçu de transaction mobile money.
+description: Le vol du soir — un soir sur le Plateau, à Abidjan, du crépuscule au lever du soleil ; les chauves-souris passent du désordre à la forme.
 colors:
-  kiosk: '#0f6b4c'
-  kiosk-deep: '#0a4a35'
-  kiosk-night: '#073727'
-  kiosk-line: 'rgb(198 227 211 / 0.28)'
-  on-kiosk: '#f3f7f1'
-  on-kiosk-soft: '#c6e3d3'
-  paper: '#f6f7f4'
-  paper-shade: '#e9ebe5'
-  ink: '#1c1a27'
-  ink-soft: '#55526a'
-  rule: '#c9cbc4'
-  stamp: '#5b35d5'
-  lime: '#d8f36a'
-  lime-hover: '#e4fa86'
-  danger: '#b42318'
+  ink: '#141a26'
+  glow: '#fbe9d7'
+  sun: '#ff6a3a'
+  sun-hover: '#ff855c'
+  danger: '#9c1c0c'
+  dusk-ground: '#f3b483'
+  dusk-raise: '#f9cda6'
+  dusk-fg-soft: '#4b3128'
+  night-ground: '#0f1a2b'
+  night-raise: '#192941'
+  night-fg-soft: '#b6c2d1'
+  dawn-ground: '#c9d7db'
+  dawn-raise: '#dde8ea'
+  dawn-fg-soft: '#3b4a58'
+  sunrise-ground: '#ff8150'
+  sunrise-raise: '#ffa27c'
+  sunrise-fg-soft: '#3f170b'
+  ember: '#8f2206'
+  ember-light: '#ff9d78'
 typography:
   display:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(2.6rem, 1.5rem + 4.6vw, 5.5rem)'
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: '-0.03em'
-    fontVariation: "'opsz' 96"
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(2.75rem, 1.1rem + min(6.6vw, 9.5svh), 8rem)'
+    fontWeight: 700
+    lineHeight: 0.92
+    letterSpacing: '-0.04em'
   page-title:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(2.75rem, 1.6rem + 5vw, 6rem)'
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: '-0.03em'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(2.75rem, 1rem + 8.2vw, 9rem)'
+    fontWeight: 700
+    lineHeight: 0.92
+    letterSpacing: '-0.04em'
   headline:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem)'
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: '-0.03em'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(2.375rem, 1.05rem + 5.9vw, 7rem)'
+    fontWeight: 680
+    lineHeight: 1
+    letterSpacing: '-0.035em'
   title:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(2rem, 1.6rem + 1.8vw, 3rem)'
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: '-0.03em'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(1.875rem, 1.4rem + 2vw, 3.125rem)'
+    fontWeight: 680
+    lineHeight: 1
+    letterSpacing: '-0.035em'
   title-s:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(1.5rem, 1.3rem + 0.9vw, 2rem)'
-    fontWeight: 750
-    lineHeight: 1.15
-    letterSpacing: '-0.025em'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(1.5rem, 1.25rem + 1.05vw, 2.125rem)'
+    fontWeight: 680
+    lineHeight: 1
+    letterSpacing: '-0.035em'
   lead:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
-    fontSize: 'clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
+    fontSize: 'clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem)'
     fontWeight: 400
     lineHeight: 1.45
+    letterSpacing: '0'
   body:
-    fontFamily: 'Bricolage Grotesque, system-ui, sans-serif'
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
     fontSize: 'clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)'
     fontWeight: 400
-    lineHeight: 1.55
-  figure:
-    fontFamily: 'Geist Mono, ui-monospace, Menlo, Consolas, monospace'
-    fontSize: 'clamp(1.5rem, 1.3rem + 0.9vw, 2rem)'
-    fontWeight: 600
-    lineHeight: 1.1
-    fontFeature: "'tnum'"
-  label:
-    fontFamily: 'Geist Mono, ui-monospace, Menlo, Consolas, monospace'
+    lineHeight: 1.6
+    letterSpacing: '0'
+  small:
+    fontFamily: 'Mona Sans, system-ui, sans-serif'
     fontSize: 'clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem)'
     fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: '0em'
-    fontFeature: "'tnum'"
+    letterSpacing: '0'
 rounded:
-  slip: '4px'
-  stamp: '6px'
-  control: '8px'
-  base: '10px'
-  panel: '18px'
+  default: '14px'
   pill: '999px'
 spacing:
   3xs: '0.25rem'
@@ -87,234 +81,144 @@ spacing:
   m: '1.5rem'
   l: '2.5rem'
   xl: 'clamp(3rem, 2rem + 4vw, 5.5rem)'
-  2xl: 'clamp(4.5rem, 3rem + 6vw, 8.5rem)'
-  gutter: 'clamp(1.25rem, 0.75rem + 2.4vw, 3rem)'
+  2xl: 'clamp(5rem, 3rem + 8vw, 10rem)'
 components:
   button-primary:
-    backgroundColor: '{colors.lime}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.base}'
-    padding: '0.8rem 1.35rem'
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.glow}'
+    rounded: '{rounded.pill}'
+    padding: '0.8rem 1.6rem'
     height: '3.25rem'
-  button-primary-hover:
-    backgroundColor: '{colors.lime-hover}'
+  button-primary-night:
+    backgroundColor: '{colors.sun}'
     textColor: '{colors.ink}'
+    rounded: '{rounded.pill}'
+    padding: '0.8rem 1.6rem'
+    height: '3.25rem'
   button-outline:
     backgroundColor: 'transparent'
-    textColor: '{colors.on-kiosk}'
-    rounded: '{rounded.base}'
-    padding: '0.8rem 1.35rem'
-    height: '3.25rem'
-  button-outline-hover:
-    backgroundColor: '{colors.on-kiosk}'
-    textColor: '{colors.kiosk-deep}'
-  button-ink:
-    backgroundColor: '{colors.ink}'
-    textColor: '{colors.paper}'
-    rounded: '{rounded.base}'
-    padding: '0.8rem 1.35rem'
-  button-ink-hover:
-    backgroundColor: '{colors.stamp}'
-    textColor: '{colors.paper}'
-  chip-filter:
-    backgroundColor: 'transparent'
-    textColor: '{colors.on-kiosk}'
+    textColor: '{colors.ink}'
     rounded: '{rounded.pill}'
-    padding: '0.45rem 0.9rem'
-    height: '2.5rem'
-  chip-filter-selected:
-    backgroundColor: '{colors.lime}'
-    textColor: '{colors.ink}'
-  input-field:
-    backgroundColor: '#ffffff'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.control}'
-    padding: '0.7rem 0.9rem'
-    height: '3rem'
-  receipt:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
-    typography: '{typography.label}'
-    padding: 'calc(7px + 1.5rem) clamp(1.25rem, 0.9rem + 1.4vw, 2rem)'
-  stamp:
-    textColor: '{colors.stamp}'
-    rounded: '{rounded.stamp}'
-    padding: '0.35em 0.7em 0.3em'
+    padding: '0.8rem 1.6rem'
+    height: '3.25rem'
 ---
 
-# Design System: Adjoussou Roméo Kouamé — Portfolio
+# Design System: Le vol du soir
 
 ## Overview
 
-**Creative North Star: "Le guichet"**
+**North star: an evening over the Plateau.** In Abidjan, at sunset, thousands of fruit bats leave the business district. The site is that evening. It opens at dusk above the city's skyline, goes through the night, and ends at sunrise on the question that matters: a role, a project?
 
-The site is a mobile-money counter. A saturated kiosk green covers every page edge to edge, in three depths (counter, deep, night) that separate bands of the page without a single card or border box. Everything that is evidence, a project, a case-study fact sheet, the contact channels, a CV, comes out of the till as a thermal-paper receipt: off-white paper, serrated top and bottom, printed in violet-black ink, with dotted leaders between a label and its value and a barcode at the foot. The counter speaks; the paper proves.
+The flight is not decoration. It starts in disorder, draws a plan, then a city, then a steady orbit: the four steps of Roméo's method, told by scrolling.
 
-Two voices carry the type. Bricolage Grotesque, heavy and slightly wide at display sizes, is the person speaking across the counter. Geist Mono is the till printer and only prints receipt data: references, dates, figures, technology lists, step codes, field labels. A violet rubber stamp is slammed onto a receipt only when a status was actually entered in the content (today only Polo ESATIC carries "LIVRÉ"). One acid lime marks the single primary action and the keyboard focus on the counter.
+Key characteristics:
 
-Motion is the transaction happening: the lead receipt feeds out of a printer slot line by line, receipts print into view as they scroll in, the Method section pins at ≥900px and its four stations slide past horizontally, the career "relevé" entries slide in like statement lines. All of it stands down under `prefers-reduced-motion`.
-
-**Key Characteristics:**
-
-- Kiosk green ground on every page, banded in kiosk / deep / night; no white page anywhere.
-- Evidence lives on serrated thermal-paper receipts; the paper drop-shadow is the one shadow.
-- Bricolage Grotesque for the voice, Geist Mono for receipt data only.
-- Violet stamp only for an entered status; lime only for the one primary action and focus.
-- Display tracking never tighter than -0.03em.
-- Lines, not boxes: stations, statement rows and dashed rules structure the counter.
+- The colour of a section is the time of day it stands in, full width, never a card on a neutral page.
+- One typeface whose width does the work: fully extended for titles, normal for reading.
+- One picture per screen: a sky, a screenshot, a face. The rest is type and space.
+- Calm, factual words over an ambitious scene. Nothing is claimed that the content does not prove.
 
 ## Colors
 
-A saturated green counter, pale thermal paper, violet-black ink, and two sparingly used signals: a violet rubber stamp and an acid lime.
+Components never name a colour. They read the tokens of the hour they stand in: `--ground`, `--raise`, `--fg`, `--fg-soft`, `--line`, `--mark`, `--action`, `--on-action`, `--focus`, set by `data-hour`.
 
-### Primary
+| Hour                | Ground    | Raise     | Text      | Soft text | Mark      |
+| ------------------- | --------- | --------- | --------- | --------- | --------- |
+| Dusk (`dusk`)       | `#f3b483` | `#f9cda6` | `#141a26` | `#4b3128` | `#8f2206` |
+| Night (`night`)     | `#0f1a2b` | `#192941` | `#fbe9d7` | `#b6c2d1` | `#ff9d78` |
+| Dawn (`dawn`)       | `#c9d7db` | `#dde8ea` | `#141a26` | `#3b4a58` | `#8f2206` |
+| Sunrise (`sunrise`) | `#ff8150` | `#ffa27c` | `#141a26` | `#3f170b` | `#141a26` |
 
-- **Kiosk Green** (kiosk): the ground of every page, header when transparent, hero, receipt walls, case-study body. Body text on it is Counter White.
-- **Kiosk Deep** (kiosk-deep): alternate bands (Method, "Le relevé"), the scrolled sticky header, the mobile menu sheet, the case-study call panel, the scrollbar track.
-- **Kiosk Night** (kiosk-night): the darkest band: ticker strip and footer.
+Fixed pigments: **Ink** `#141a26`, **Glow** `#fbe9d7`, **Sun** `#ff6a3a` (hover `#ff855c`).
 
-### Secondary
-
-- **Ticket Lime** (lime): the one primary action per screen ("Télécharger le CV", "Écrire à propos de ce projet", header CV), the selected filter chip, the current nav keycap, the Method rail fill and current-station rule, step codes, the hero availability dot, link underlines on the counter, text selection and the focus outline on green. Hover lightens to Lime Hover (lime-hover).
-
-### Tertiary
-
-- **Stamp Violet** (stamp): the rubber stamp on an entered status. On paper it is also the ink accent: project domain line, the "+" before tags, the receipt link underline, stack counts, the final node of the order journey, the input hover/focus border, the copied state, the ink button hover, the focus outline and caret on paper. It never appears on the green counter.
-
-### Neutral
-
-- **Counter White** (on-kiosk): primary text and outlines on green.
-- **Counter Mist** (on-kiosk-soft): secondary text on green: intros, periods, places, inactive nav.
-- **Counter Line** (kiosk-line): translucent mist for every rule on green: dashed statement rows, station rules, header and ticker borders.
-- **Thermal Paper** (paper) and **Paper Shade** (paper-shade): receipt and CV sheet surfaces; shade is the unprinted state of a journey node.
-- **Receipt Ink** (ink): text on paper, the printer slot body, the ink button.
-- **Faded Ink** (ink-soft): receipt labels, reference numbers, figure captions.
-- **Perforation** (rule): dashed rules inside a receipt and dotted leaders.
-- **Refusal Red** (danger): form errors only.
+The dark theme is the same evening an hour later: every hour keeps its place and gets darker (see `globals.css`). It is not a separate palette.
 
 ### Named Rules
 
-**The Entered Status Rule.** The stamp component appears only when a status exists in the content. No status, no stamp; never a placeholder or a decorative stamp.
-
-**The One Lime Rule.** One lime-filled action per screen; every other action is an outline (on green) or ink (on paper).
-
-**The Counter and Paper Rule.** Green surfaces use the on-kiosk family; paper surfaces use the ink family. Violet stays on paper; lime stays on the counter (and on the lime button itself).
+- **The Hour Rule.** A new section chooses an hour; it never sets its own colours. If none fits, the section is in the wrong place.
+- **The One Sun Rule.** Sun orange is the sun, the main action at night, and the line that measures progress. Nowhere else.
+- **The Plum Rule.** Dusk never fades straight into navy, which turns grey: it goes through plum, as in the real sky (`AFTERGLOW` in `skies.ts`).
+- **The AA Rule.** Every text token reaches 4.5:1 on its own ground, in both themes.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque (with 'Bricolage Grotesque Fallback', system-ui), variable on opsz and wdth
-**Body Font:** Bricolage Grotesque
-**Label/Mono Font:** Geist Mono 400/600 (with ui-monospace, SFMono-Regular, Menlo, Consolas)
-
-**Character:** A grotesque with ink traps, heavy and tight at display sizes and calm at reading sizes, paired with a till-printer mono that only ever prints data.
+**Mona Sans**, variable, with its width axis. Titles at `font-stretch: 125%`, reading text at normal width. The width may animate (the next project's name opens on hover); the typeface never changes.
 
 ### Hierarchy
 
-- **Display** (800, clamp 2.6rem→5.5rem, 0.98, opsz 96): the hero statement, words rising once.
-- **Page Title** (800, step-5 clamp 2.75rem→6rem, 0.98): page openings, 404 and closing call.
-- **Headline** (800, step-4 clamp 2.5rem→4.5rem): section titles on the counter.
-- **Title** (800, step-3 clamp 2rem→3rem): Method stations, case-study parts, receipt lead name, call panel.
-- **Title S** (750, step-2 clamp 1.5rem→2rem, -0.025em): statement entries, receipt names, subheads, pager.
-- **Lead** (400, step-1): intros (52–58ch), case-study text (68ch at 1.6 line-height).
-- **Body** (400, step-0, 1.55): running text.
-- **Figure** (Geist Mono 600, step-2, tabular): the numbers on a receipt (138, 3 jours, 6 300).
-- **Label** (Geist Mono 400, step--1 or 0.75–0.8125rem, tabular, no tracking): references, periods, field labels, tags, step codes.
+| Role       | Size                                                | Weight | Use                                       |
+| ---------- | --------------------------------------------------- | ------ | ----------------------------------------- |
+| display    | `clamp(2.75rem, 1.1rem + min(6.6vw, 9.5svh), 8rem)` | 700    | The opening sentence of the home page.    |
+| page-title | `clamp(2.75rem, 1rem + 8.2vw, 9rem)`                | 700    | One per page, over its own sky.           |
+| headline   | `clamp(2.375rem, 1.05rem + 5.9vw, 7rem)`            | 680    | Section titles that carry a moment.       |
+| title      | `clamp(1.875rem, 1.4rem + 2vw, 3.125rem)`           | 680    | Parts of a case study, method steps.      |
+| title-s    | `clamp(1.5rem, 1.25rem + 1.05vw, 2.125rem)`         | 680    | Groups, form titles.                      |
+| lead       | `clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem)`      | 400    | Introductions and important names.        |
+| body       | `clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)`           | 400    | Running text, 60 to 68 characters a line. |
+| small      | `clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem)`      | 400    | Labels, dates, technical detail.          |
 
 ### Named Rules
 
-**The Tracking Floor Rule.** Headings track at -0.03em; no display text goes tighter than that.
-
-**The Till Printer Rule.** Geist Mono prints data (references, dates, figures, technologies, field labels, step codes). Sentences, headings and buttons are always Bricolage.
+- **The Width Rule.** Emphasis comes from width and size, not from colour, capitals or a second typeface.
+- **The Bare Title Rule.** No small label above a title. The title says it.
+- Figures that line up use tabular numerals. A figure is always shown at its true value: digits may rise into place, they never count up through false ones.
 
 ## Layout
 
-A centered container (max 82rem, fluid gutter 1.25rem→3rem) on full-bleed colored bands. Sections breathe on a 2xl vertical rhythm (4.5rem→8.5rem); the sticky header is 4rem tall and transparent until scroll. The hero is a 1.15fr / 0.85fr split: the voice left, the printer with its lead receipt right; it stacks under 960px with actions moved above the role line. Receipts sit on a "wall": two columns with every other receipt dropped by xl, three columns from 1180px with staggered drops, one column under 720px. Receipts carry a slight per-card tilt that straightens on hover. The statement ("Le relevé") is a three-column ledger (period / title / place) under a 2px counter-white rule with dashed row dividers. Case studies use a reading column plus a sticky 18–24rem receipt aside, the aside moving first under 960px. Breakpoints in use: 1180, 960, 900, 780, 760, 720, 640, 560px.
+Width `92rem` at most, gutters `clamp(1.25rem, 0.75rem + 2.6vw, 3.5rem)`. Space follows one scale, with `2xl` between sections and `xl` inside them. Columns are uneven on purpose (4/8, 7/4): a name on the left, the matter on the right. Lists are lines separated by a hairline, not grids of cards.
+
+Below `56rem` everything is one column. Below `33rem` of height (a phone held sideways) the opening scene is no longer pinned and takes the height it needs.
 
 ## Elevation & Depth
 
-Depth comes from the stack of greens (kiosk → deep → night) and from paper lifted off the counter. The only shadow is the receipt's: a double drop-shadow filter on the receipt wrapper so it follows the serrated silhouette.
-
-### Shadow Vocabulary
-
-- **Paper lift** (`filter: drop-shadow(0 22px 26px rgb(3 32 22 / 0.34)) drop-shadow(0 2px 3px rgb(3 32 22 / 0.22))`): every receipt; the lead receipt under the printer runs slightly deeper (`0 26px 30px / 0.4`).
-
-### Named Rules
-
-**The Paper Only Rule.** Only paper casts a shadow. No blurred decorative shadows on buttons, panels, chips or header.
+No shadows. Depth comes from the scene: bats in front of and behind the sun, the skyline in two planes, project sheets that slide over one another while the one below steps back into the dark.
 
 ## Shapes
 
-Soft, functional corners (10px) on buttons and screenshots, 8px on small controls and inputs, pills for filter chips and the case-study table of contents, 18px for the one call panel. The signature silhouette is the receipt: a CSS conic-gradient mask cuts 14px teeth along top and bottom edges. Inside receipts, structure is drawn with 2px dashed perforations and 2px dotted leaders. The stamp is a 6px-radius double-ruled box, rotated about -7° to -9°, multiplied onto the paper through a grain mask. Keycaps in the nav carry a thicker 3px bottom border like a physical key.
+Buttons and choices are pills. Pictures and panels have a `14px` radius. The circle belongs to the sun: the portrait, and the page that rises from the bottom of the screen.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** gently rounded (10px), 2px border, min-height 3.25rem, 700 weight, -0.01em.
-- **Primary:** lime fill, ink text; hover lifts 1px and lightens; icons nudge (down for downloads, right for links).
-- **Outline (on green):** counter-white text, 60% white border; hover fills counter-white with kiosk-deep text.
-- **Ink (on paper):** ink fill, paper text; hover turns stamp violet. **Ink outline** fills with ink on hover.
-- **Small:** 2.5rem, 8px radius, step--1. Active presses down 1px.
-
-### Chips
-
-- **Filter:** mono 0.8125rem pill with a 1.5px translucent mist border on green; selected fills lime with ink text.
-- **Table of contents:** pill with counter-line border, mist text; hover brightens to counter-white.
-
-### Cards / Containers
-
-There are no cards on the counter. Content containers are receipts (below) or the single call panel (kiosk-deep, 18px, 1px counter-line border). Method steps are stations, not cards.
+Two kinds. Primary: `--action` on `--on-action`. Outline: a `1.5px` inner line of `--fg`. On hover a round sun rises from below the button. Height `3.25rem`, or `2.75rem` when small; every target is at least `44px` high.
 
 ### Inputs / Fields
 
-- **Style:** white field, 1.5px ink border, 8px radius, min-height 3rem; mono field labels in faded ink.
-- **Focus:** border turns stamp violet with a 3px 25% violet ring; hover also turns the border violet.
-- **Error:** refusal-red border and 600-weight message.
+A field is a line of horizon to write on: `2px` bottom border, no box. On focus it fills with light from that line. Errors are written under the field, in words.
 
 ### Navigation
 
-Brand mark and name left; numbered links whose keycaps (1, 2, 3) answer the number keys like a USSD menu; the current page's keycap fills lime. Then an "ABJ hh:mm" clock (hidden under 960px), a mono FR/EN key and the lime CV button. Under 780px a menu button opens a full kiosk-deep sheet that wipes down with large titles and keycaps on dashed rows.
+Name on the left, four pages, the Abidjan time, the animation switch, the language, the CV. On a phone, once the page moves, the CV button takes the place of the name.
 
-### Receipt (signature)
+### Sky (signature)
 
-Thermal paper with serrated edges and the paper lift. A mono header line (reference "Réf. PRJ-0010", date), the name in Bricolage, the domain in violet mono, dashed perforations between blocks, label-leader-value rows in mono, "+ " tags, an underlined link, and a barcode with the reference spaced beneath. The whole receipt is one link target; focus outlines the receipt in lime with a 6px offset. Receipts print in on scroll (clip reveal from the top, 2.5rem drop).
+`SkyCanvas` draws the sky and the bats in WebGL2; `Sky.module.css` draws the same sky in CSS underneath, and is enough on its own. It loads when the browser is idle, aims for 30 images a second on small screens, lowers its quality on slow machines, then holds still. It pauses out of sight, during typing, and after a minute without a sign of life. With data saving on, or no graphics card, it only redraws when the page scrolls.
 
-### Lead receipt and printer
+### Opening scene
 
-In the hero, a rounded ink printer slot ("Abidjan" with a blinking lime LED, the date) feeds the lead receipt line by line (stepped clip reveal, 1.9s). When the project has an entered status, the stamp slams onto the status row after printing.
+Pinned while one scrolls through `640vh`: title, then the four steps. It can be skipped with a link, reached step by step with buttons, and becomes a plain list without motion.
 
-### Rubber stamp
+### Project sheets and tiles
 
-Uppercase Bricolage 800 at 85% width, 0.08em tracking, violet, double-ruled 6px box, rotated, multiplied through a grain texture. Only for an entered status.
+On the home page, full-height sheets, each a little closer to dawn. In the gallery, a picture and a name; the essentials open over the picture on hover, focus or tap. A project without a picture shows a small flight drawing its sector.
 
-### Transaction rail (Method)
+### Page transition
 
-Four stations on a rail: each station is a 2px top rule (lime when current) with a lime mono step code (01–04), a Title, text, and a small paper "slip" showing what the step looked like on a real project. A rail line with lime fill and a mono counter tracks progress. At ≥900px the section pins for 3.2 viewports and the stations slide horizontally, non-current ones at 55% opacity.
-
-### Statement and ticker
-
-"Le relevé" lists experience and education as statement rows that slide in with scroll. A kiosk-night ticker runs lime mono facts at 46s per loop, pausing on hover and wrapping static under reduced motion.
-
-### Order journey
-
-On paper, numbered mono nodes on a dashed vertical line; each node switches from shade to ink as it scrolls into view, and the final node is filled violet.
+The next page rises like a sun from the bottom of the screen; a project's picture travels from its tile to its case study.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep every page on kiosk green, using deep and night bands to separate sections.
-- **Do** put evidence (projects, figures, contact channels, the CV) on thermal paper with the serrated mask and the paper lift.
-- **Do** print references, dates, figures and technologies in Geist Mono with tabular numbers.
-- **Do** keep one lime action per screen and use lime for focus on the counter (3px, 3px offset); use violet for focus on paper.
-- **Do** structure the counter with rules and rows (station rules, dashed statement lines) instead of boxes.
-- **Do** give every animation a `prefers-reduced-motion` fallback that shows the final state.
+- Keep one main action per screen: the CV first, then the message.
+- Give every animation a still version that says the same thing.
+- Write what a thing does, with real figures only.
+- Check at 390, 1440 and 2200 pixels wide, and at 844 by 390.
 
 ### Don't:
 
-- **Don't** add blurred decorative shadows; only paper casts a shadow.
-- **Don't** stamp a status that was not entered in the content, or use the stamp as decoration.
-- **Don't** track display type tighter than -0.03em.
-- **Don't** put Method steps or other counter content in cards.
-- **Don't** set sentences, headings or buttons in Geist Mono.
-- **Don't** show skill gauges, percentages or invented figures; a receipt prints only real data.
+- Add cards, shadows, gradients on text, or a badge above a title.
+- Put text over the flight without keeping the flight to the side.
+- Use a colour outside the hour's tokens.
+- Show skill gauges, client logos or testimonials that are not real.

@@ -1,7 +1,8 @@
 name: Lighthouse
 
 # Mesure performance, accessibilité, bonnes pratiques et SEO sur les pages
-# principales, en conditions mobiles. Les seuils avertissent sans bloquer.
+# principales. Performance, accessibilité, SEO et stabilité de la mise en page
+# bloquent sous leur seuil ; les autres mesures avertissent (lighthouserc.json).
 on:
   pull_request:
   workflow_dispatch:

@@ -25,6 +25,7 @@
     "backup": "node scripts/backup.mts",
     "restore": "node scripts/restore.mts",
     "totp:setup": "node scripts/totp-setup.mts",
+    "links": "node scripts/links.mts",
     "cv:pdf": "node scripts/cv-pdf.mjs",
     "prepare": "husky"
   },
