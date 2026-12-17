@@ -7,7 +7,9 @@ import opening from '@/components/home/Opening.module.css';
 import { ProjectStack } from '@/components/home/ProjectStack';
 import styles from '@/components/home/Sections.module.css';
 import { Stage } from '@/components/home/Stage';
+import { TechMarquee } from '@/components/home/TechMarquee';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { RiseWords } from '@/components/motion/RiseWords';
 import { SplitTitle } from '@/components/motion/SplitTitle';
 import { PageTransition } from '@/components/page/PageTransition';
 import { CvButton } from '@/components/site/CvButton';
@@ -15,7 +17,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getContent, leadProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { firstSentence, parseFigures, shortName, subtitle, truncate } from '@/lib/format';
+import { shortName, subtitle, tellingSentence, truncate } from '@/lib/format';
 import { coverImage, projectSummary } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { personSchema } from '@/lib/person';
@@ -65,17 +67,17 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           subtitle: subtitle(project) || pick(project.sector, lang) || pick(project.domain, lang),
           summary: projectSummary(project, lang),
           image,
-          figures: parseFigures(project.figures, lang).slice(0, 3),
         },
       ];
     })
     .slice(0, STACKED);
   const { header } = content;
+  const techs = [...new Set(content.skills.map((skill) => skill.name.trim()).filter(Boolean))];
   const busy = header.availabilityStatus === 'busy';
   const availability = pick(header.availabilityLabel, lang) || (busy ? copy.busy : copy.available);
 
   // Each method step, as it happened on the lead project (its own case study).
-  const examples = lead ? [lead.problem, lead.architecture, lead.solution, lead.result].map((field) => truncate(firstSentence(pick(field, lang)), 190)) : [];
+  const examples = lead ? [lead.problem, lead.architecture, lead.solution, lead.result].map((field) => truncate(tellingSentence(pick(field, lang)), 190)) : [];
   const steps = copy.method.steps.map((step, i) => ({ ...step, position: copy.method.step(i + 1, copy.method.steps.length), example: examples[i] }));
 
   return (
@@ -126,7 +128,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <div className={`container ${styles.head}`}>
           <div>
             <h2 id="projects-title" className={styles.title}>
-              {copy.projects.homeTitle}
+              <RiseWords text={copy.projects.homeTitle} />
             </h2>
             <p className={styles.intro}>{copy.projects.homeIntro}</p>
           </div>
@@ -138,12 +140,14 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         {stacked.length > 0 ? <ProjectStack projects={stacked} readLabel={copy.projects.readCase} /> : null}
       </section>
 
+      {techs.length > 3 ? <TechMarquee names={techs} label={copy.project.stack} /> : null}
+
       <section className={styles.section} data-hour="dawn" aria-labelledby="career-title">
         <div className="container">
           <div className={styles.head}>
             <div>
               <h2 id="career-title" className={styles.title}>
-                {copy.career.homeTitle}
+                <RiseWords text={copy.career.homeTitle} />
               </h2>
               <p className={styles.intro}>{copy.career.homeIntro}</p>
             </div>
@@ -160,7 +164,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <section className={styles.section} data-hour="dawn" aria-labelledby="quotes-title">
           <div className="container">
             <h2 id="quotes-title" className={`${styles.title} ${styles.head}`}>
-              {copy.testimonials}
+              <RiseWords text={copy.testimonials} />
             </h2>
             <div className={styles.quotes}>
               {content.testimonials.map((item) => (

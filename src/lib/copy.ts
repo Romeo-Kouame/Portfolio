@@ -75,7 +75,7 @@ const fr = {
   },
   projects: {
     title: 'Projets',
-    intro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré. Survolez un projet pour l’essentiel, ouvrez-le pour toute l’histoire.',
+    intro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré. Chaque fiche raconte le problème, la solution et le résultat.',
     homeTitle: 'Projets choisis',
     homeIntro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré.',
     all: 'Tous les projets',
@@ -143,6 +143,7 @@ const fr = {
     toc: 'Dans cette étude de cas',
     flow: 'Le parcours',
     gallery: 'Captures',
+    deeper: 'Comment je l’ai construit',
     summaryOnly: 'L’étude de cas détaillée de ce projet est en cours de rédaction. En attendant, écrivez-moi pour en parler.',
     next: 'Projet suivant',
     prev: 'Projet précédent',
@@ -381,7 +382,7 @@ const en: Copy = {
   },
   projects: {
     title: 'Projects',
-    intro: 'What I designed and built, from business need to shipped code. Hover a project for the essentials, open it for the whole story.',
+    intro: 'What I designed and built, from business need to shipped code. Each case study tells the problem, the solution and the result.',
     homeTitle: 'Selected projects',
     homeIntro: 'What I designed and built, from business need to shipped code.',
     all: 'All projects',
@@ -449,6 +450,7 @@ const en: Copy = {
     toc: 'In this case study',
     flow: 'The journey',
     gallery: 'Screenshots',
+    deeper: 'How I built it',
     summaryOnly: 'The detailed case study for this project is being written. In the meantime, write to me to talk about it.',
     next: 'Next project',
     prev: 'Previous project',

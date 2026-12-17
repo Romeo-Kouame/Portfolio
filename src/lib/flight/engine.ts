@@ -68,6 +68,7 @@ const wing = (side: number) => FAN.flat().flatMap(([x, y, beat]) => [x * side, y
 const BODY = [-0.1, 0.18, 0, 0.1, 0.18, 0, 0, -0.34, 0, -0.1, 0.16, 0, -0.07, 0.34, 0, 0, 0.18, 0, 0.1, 0.16, 0, 0.07, 0.34, 0, 0, 0.18, 0];
 const BAT = new Float32Array([...BODY, ...wing(1), ...wing(-1)]);
 
+/** Starts compiling and linking; the driver may finish later, see `linked`. */
 function program(gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram | null {
   const prog = gl.createProgram();
   for (const [type, source] of [
@@ -81,13 +82,30 @@ function program(gl: WebGL2RenderingContext, vertex: string, fragment: string): 
     gl.attachShader(prog, shader);
   }
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    if (process.env.NODE_ENV !== 'production') {
-      for (const shader of gl.getAttachedShaders(prog) || []) console.error(gl.getShaderInfoLog(shader));
-    }
-    return null;
-  }
   return prog;
+}
+
+/** A pause long enough for the page to paint a frame or answer a tap. */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 16));
+
+/**
+ * Waits until the driver has finished a program. Asking for the result
+ * straight away freezes the page while the graphics driver compiles (a third
+ * of a second on a modest phone), so where the browser can say when it is
+ * done, ask that instead, between frames.
+ */
+async function linked(gl: WebGL2RenderingContext, prog: WebGLProgram, parallel: { COMPLETION_STATUS_KHR: number } | null): Promise<boolean> {
+  if (parallel) {
+    while (!gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+      if (gl.isContextLost()) return false;
+      await breathe();
+    }
+  }
+  if (gl.getProgramParameter(prog, gl.LINK_STATUS)) return true;
+  if (process.env.NODE_ENV !== 'production') {
+    for (const shader of gl.getAttachedShaders(prog) || []) console.error(gl.getShaderInfoLog(shader));
+  }
+  return false;
 }
 
 function uniforms(gl: WebGL2RenderingContext, prog: WebGLProgram) {
@@ -113,6 +131,8 @@ interface Options {
   band?: boolean;
   /** Frames per second to aim for; the screen's own rate when left out. */
   fps?: number;
+  /** A phone or a modest computer: no antialiasing and fewer pixels from the start. */
+  lowPower?: boolean;
   /** Read every frame, so scroll and theme never need a re-render. */
   state: () => FlightState;
   /** The machine can't follow even at the lowest quality: a still picture is kinder. */
@@ -125,12 +145,20 @@ export function isSoftwareRenderer(name: string): boolean {
 }
 
 /** Draws the sky and the flight. Returns null when WebGL 2 is missing; the CSS sky stays. */
-export function createFlight(canvas: HTMLCanvasElement, { count, band = false, fps, state, onGiveUp }: Options): Flight | null {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
+export async function createFlight(
+  canvas: HTMLCanvasElement,
+  { count, band = false, fps, lowPower = false, state, onGiveUp }: Options,
+): Promise<Flight | null> {
+  const gl = canvas.getContext('webgl2', { antialias: !lowPower, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
   if (!gl) return null;
+  // Both programs compile side by side while the page goes on.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
   const sky = program(gl, SKY_VERTEX, SKY_FRAGMENT);
   const bats = program(gl, BAT_VERTEX, BAT_FRAGMENT);
   if (!sky || !bats) return null;
+  if (!(await linked(gl, sky, parallel)) || !(await linked(gl, bats, parallel))) return null;
+  await breathe();
+  if (gl.isContextLost()) return null;
 
   const skyVao = gl.createVertexArray();
   gl.bindVertexArray(skyVao);
@@ -162,7 +190,7 @@ export function createFlight(canvas: HTMLCanvasElement, { count, band = false, f
   const setBats = uniforms(gl, bats);
 
   let shown = count;
-  let density = Math.min(window.devicePixelRatio || 1, 1.75);
+  let density = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.75);
   let width = 1;
   let height = 1;
   let frame = 0;

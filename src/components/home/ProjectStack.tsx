@@ -4,10 +4,8 @@ import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, ViewTransition, type CSSProperties } from 'react';
-import { CountUp } from '@/components/motion/CountUp';
 import { useMotionAllowed } from '@/components/motion/useMotionAllowed';
 import { Icon } from '@/components/ui/Icon';
-import type { Figure } from '@/lib/format';
 import { blurProps, canOptimize } from '@/lib/image';
 import styles from './ProjectStack.module.css';
 
@@ -18,7 +16,6 @@ export interface StackedProject {
   subtitle: string;
   summary: string;
   image: { url: string; alt: string; blur?: string };
-  figures: Figure[];
 }
 
 interface Props {
@@ -79,18 +76,6 @@ function Sheet({ project, index, total, progress, live, readLabel }: SheetProps)
           </h3>
           {project.subtitle ? <p className={styles.subtitle}>{project.subtitle}</p> : null}
           <p className={styles.summary}>{project.summary}</p>
-          {project.figures.length > 0 ? (
-            <dl className={styles.figures}>
-              {project.figures.map((figure) => (
-                <div key={figure.label}>
-                  <dt>{figure.label}</dt>
-                  <dd>
-                    <CountUp value={figure.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
           <span className={styles.read} aria-hidden="true">
             {readLabel}
             <Icon name="arrowRight" size={20} />

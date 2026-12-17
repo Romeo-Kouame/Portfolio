@@ -23,10 +23,10 @@ const LIGHT: Record<Hour, SkyColors> = {
 };
 
 const DARK: Record<Hour, SkyColors> = {
-  dusk: toSky(['#b85a38', '#65383a', '#2c2230', '#ff7a4a', '#ffe3c8', '#ffb08a', 0.35]),
-  night: toSky(['#2b3b55', '#132238', '#0a121f', '#ff7a4a', '#fbe9d7', '#ff7a4a', 1]),
-  dawn: toSky(['#6d5a59', '#2f4855', '#1b2f3b', '#ff9a6c', '#eef3f2', '#ffb392', 0.25]),
-  sunrise: toSky(['#d9693a', '#a3421f', '#7d2c15', '#ffd9a6', '#ffeede', '#ffc487', 0]),
+  dusk: toSky(['#9c4630', '#3f2741', '#171427', '#ff7a4a', '#ffe3c8', '#ffb08a', 0.45]),
+  night: toSky(['#2b3b55', '#132238', '#0b1220', '#ff7a4a', '#fbe9d7', '#ff7a4a', 1]),
+  dawn: toSky(['#5e4a5a', '#1f3444', '#0f1b26', '#ff9a6c', '#eef3f2', '#ffb392', 0.4]),
+  sunrise: toSky(['#c2552c', '#5a2a26', '#1f1418', '#ffd9a6', '#ffeede', '#ffc487', 0.15]),
 };
 
 // Orange fading straight into navy turns grey; the real sky goes through plum.

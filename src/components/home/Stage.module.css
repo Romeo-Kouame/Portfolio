@@ -204,7 +204,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 33rem) {
   :global(:root[data-js]:not([data-motion='off'])) {
     .stage {
-      height: 640vh;
+      height: 420vh;
     }
 
     .sticky {
@@ -266,24 +266,32 @@
       font-weight: 600;
     }
 
-    /* Standing on the roofline, over the middle of the page. */
+    /* A small round arrow on the roofline, over the middle of the page. */
     .hint {
       position: absolute;
-      bottom: calc(var(--mass-h) - 1.4rem);
+      bottom: calc(var(--mass-h) - 1.5rem);
       left: 50%;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 2.75rem;
-      padding-inline: 1.1rem;
-      border: 0;
-      border-radius: 999px;
-      background: var(--glow);
-      color: var(--ink);
-      font-size: var(--step--1);
-      font-weight: 650;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      border: 1.5px solid rgb(251 233 215 / 0.6);
+      border-radius: 50%;
+      background: rgb(20 26 38 / 0.45);
+      color: var(--glow);
       translate: -50% 0;
-      transition: opacity 0.3s ease;
+      transition:
+        opacity 0.3s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .hint:hover {
+      border-color: var(--sun);
+      background: var(--sun);
+      color: var(--ink);
     }
 
     .hint svg {

@@ -26,11 +26,25 @@ function savesData(): boolean {
 /** Once the page has nothing more urgent to do. Returns a way to call it off. */
 function whenIdle(task: () => void): () => void {
   if (typeof window.requestIdleCallback === 'function') {
-    const id = window.requestIdleCallback(task, { timeout: 1200 });
+    const id = window.requestIdleCallback(task, { timeout: 2000 });
     return () => window.cancelIdleCallback(id);
   }
-  const id = window.setTimeout(task, 200);
+  const id = window.setTimeout(task, 300);
   return () => window.clearTimeout(id);
+}
+
+/** After the page has loaded, then once it is idle: the words come first, the sky after. */
+function afterLoad(task: () => void): () => void {
+  let cancel: () => void = () => undefined;
+  const go = () => {
+    cancel = whenIdle(task);
+  };
+  if (document.readyState === 'complete') go();
+  else {
+    window.addEventListener('load', go, { once: true });
+    cancel = () => window.removeEventListener('load', go);
+  }
+  return () => cancel();
 }
 
 /**
@@ -65,6 +79,8 @@ export function SkyCanvas({ count, band = false, state }: Props) {
       const [{ createFlight }, skies] = await Promise.all([import('@/lib/flight/engine'), import('@/lib/flight/skies')]);
       if (cancelled) return;
       const small = window.innerWidth < 800;
+      // A phone, or a computer with few cores: fewer bats and fewer pixels from the start.
+      const modest = small || (navigator.hardwareConcurrency || 8) <= 4;
       let still = savesData();
       let typing = false;
       let idle = false;
@@ -77,24 +93,31 @@ export function SkyCanvas({ count, band = false, state }: Props) {
         flight.setRunning(run);
         if (!run) flight.draw();
       };
-      const open = () => {
-        flight = createFlight(canvas, {
-          count: small ? Math.round(count * 0.42) : count,
+      const open = async () => {
+        const made = await createFlight(canvas, {
+          count: Math.round(count * (small ? 0.35 : modest ? 0.7 : 1)),
           band,
           fps: small ? 30 : undefined,
+          lowPower: modest,
           state: () => stateRef.current(skies),
           onGiveUp: () => {
             still = true;
           },
         });
-        if (!flight) return;
+        if (!made) return false;
+        if (cancelled) {
+          made.destroy();
+          return false;
+        }
+        flight = made;
         if (flight.software) still = true;
         update();
         canvas.dataset.ready = '';
+        return true;
       };
-      open();
-      if (!flight) return;
+      if (!(await open())) return;
       refresh.current = update;
+      const onRestored = () => void open();
 
       // Someone who stops moving for a minute is reading, or gone.
       const awake = () => {
@@ -170,7 +193,7 @@ export function SkyCanvas({ count, band = false, state }: Props) {
       window.addEventListener('pointerdown', onDown, { passive: true });
       root.addEventListener('pointerleave', onLeave);
       canvas.addEventListener('webglcontextlost', onLost);
-      canvas.addEventListener('webglcontextrestored', open);
+      canvas.addEventListener('webglcontextrestored', onRestored);
       cleanup.push(() => {
         window.clearTimeout(asleep);
         size.disconnect();
@@ -185,7 +208,7 @@ export function SkyCanvas({ count, band = false, state }: Props) {
         window.removeEventListener('pointerdown', onDown);
         root.removeEventListener('pointerleave', onLeave);
         canvas.removeEventListener('webglcontextlost', onLost);
-        canvas.removeEventListener('webglcontextrestored', open);
+        canvas.removeEventListener('webglcontextrestored', onRestored);
         refresh.current = () => undefined;
         flight?.destroy();
         flight = null;
@@ -197,7 +220,7 @@ export function SkyCanvas({ count, band = false, state }: Props) {
         visible = entry.isIntersecting;
         if (visible && !started) {
           started = true;
-          cleanup.push(whenIdle(() => void start().catch(() => undefined)));
+          cleanup.push(afterLoad(() => void start().catch(() => undefined)));
         }
         refresh.current();
       },

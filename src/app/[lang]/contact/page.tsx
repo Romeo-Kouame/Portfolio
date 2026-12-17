@@ -50,7 +50,7 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
             <h2 id="channels-title" className={styles.channelsTitle}>
               {copy.contact.channels}
             </h2>
-            <Channels lang={lang} content={content} withAddress />
+            <Channels lang={lang} content={content} />
           </section>
         </div>
       </div>

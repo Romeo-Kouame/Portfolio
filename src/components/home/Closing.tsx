@@ -1,3 +1,4 @@
+import { RiseWords } from '@/components/motion/RiseWords';
 import { CopyButton } from '@/components/contact/CopyButton';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { CvButton } from '@/components/site/CvButton';
@@ -19,7 +20,7 @@ export function Closing({ lang, content }: { lang: Lang; content: Content }) {
       <SunriseSky />
       <div className={`container ${styles.inner}`}>
         <h2 id="close-title" className={styles.title}>
-          {copy.contact.homeTitle}
+          <RiseWords text={copy.contact.homeTitle} />
         </h2>
         <p className={styles.text}>{copy.contact.homeText}</p>
         <div className={styles.actions}>

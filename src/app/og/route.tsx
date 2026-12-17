@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { LANDMARKS } from '@/components/sky/Skyline';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { parseFigures, shortName } from '@/lib/format';
+import { shortName } from '@/lib/format';
 import { isLang, pick } from '@/lib/i18n';
 import { SITE_HOST } from '@/lib/site';
 import type { Lang } from '@/lib/types';
@@ -27,9 +27,8 @@ export async function GET(request: Request) {
   const pageTitle = pages[params.get('page') || ''];
   const title = project ? shortName(project) : pageTitle || pick(content.header.tagline, lang);
   const line = project ? pick(project.sector, lang) || pick(project.domain, lang) : pick(content.header.title, lang);
-  const figures = project ? parseFigures(project.figures, lang).slice(0, 3) : [];
 
-  const text = `${content.header.name}${title}${line}${figures.map((f) => f.value + f.label).join('')}${SITE_HOST}`;
+  const text = `${content.header.name}${title}${line}${SITE_HOST}`;
   const [bold, regular] = await Promise.all([loadGoogleFont('Mona Sans', 700, 125, text), loadGoogleFont('Mona Sans', 500, 100, text)]);
   const fonts = [
     ...(bold ? [{ name: 'Mona', data: bold, weight: 700 as const, style: 'normal' as const }] : []),
@@ -92,7 +91,7 @@ export async function GET(request: Request) {
           <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: -1 }}>{content.header.name}</div>
           <div style={{ marginTop: 4, fontSize: 21, color: '#b6c2d1' }}>{line}</div>
         </div>
-        <div style={{ fontSize: 22, color: '#ff9d78' }}>{figures.length ? figures.map((f) => `${f.value} ${f.label}`).slice(0, 1) : SITE_HOST}</div>
+        <div style={{ fontSize: 22, color: '#ff9d78' }}>{SITE_HOST}</div>
       </div>
     </div>,
     { width: 1200, height: 630, fonts: fonts.length ? fonts : undefined, headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=86400' } },

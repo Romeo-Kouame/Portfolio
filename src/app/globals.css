@@ -111,66 +111,69 @@
   --sky-3: #ff8150;
 }
 
-/* Dark theme: the same evening, an hour later. */
+/* Dark theme. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
 
+/* One night over the city. The hours only tint it (plum at dusk, blue at
+   night, slate before dawn, embers at sunrise) and the sun stays the one
+   bright colour, so no section turns muddy brown or brick. */
 :root[data-theme='dark'],
 :root[data-theme='dark'] [data-hour='dusk'] {
-  --ground: #3a2226;
-  --raise: #4e2f31;
+  --ground: #171427;
+  --raise: #231d38;
   --fg: #fbe9d7;
-  --fg-soft: #dcbfad;
-  --line: rgb(251 233 215 / 0.24);
+  --fg-soft: #d4c5cc;
+  --line: rgb(251 233 215 / 0.18);
   --mark: #ff9d78;
   --action: #ff6a3a;
   --on-action: #141a26;
   --action-hover: #ff855c;
   --focus: #ffc9a3;
-  --sky-1: #b85a38;
-  --sky-2: #65383a;
-  --sky-3: #2c2230;
+  --sky-1: #9c4630;
+  --sky-2: #3f2741;
+  --sky-3: #171427;
 }
 
 :root[data-theme='dark'] [data-hour='night'] {
-  --ground: #0a121f;
-  --raise: #142136;
+  --ground: #0b1220;
+  --raise: #16213a;
   --sky-1: #2b3f57;
   --sky-2: #132238;
-  --sky-3: #0a121f;
+  --sky-3: #0b1220;
 }
 
 :root[data-theme='dark'] [data-hour='dawn'] {
-  --ground: #1b2f3b;
-  --raise: #27404e;
+  --ground: #0f1b26;
+  --raise: #182a38;
   --fg: #eef3f2;
-  --fg-soft: #b9cad1;
-  --line: rgb(238 243 242 / 0.24);
+  --fg-soft: #b4c3cc;
+  --line: rgb(238 243 242 / 0.18);
   --mark: #ffb392;
   --action: #ff6a3a;
   --on-action: #141a26;
   --action-hover: #ff855c;
   --focus: #ffc9a3;
-  --sky-1: #6d5a59;
-  --sky-2: #2f4855;
-  --sky-3: #1b2f3b;
+  --sky-1: #5e4a5a;
+  --sky-2: #1f3444;
+  --sky-3: #0f1b26;
 }
 
 :root[data-theme='dark'] [data-hour='sunrise'] {
-  --ground: #7d2c15;
-  --raise: #97391f;
+  --ground: #1f1418;
+  --raise: #2e1c21;
   --fg: #ffeede;
-  --fg-soft: #f7cdb6;
-  --line: rgb(255 238 222 / 0.3);
-  --mark: #ffeede;
-  --action: #ffeede;
+  --fg-soft: #e8c9ba;
+  --line: rgb(255 238 222 / 0.2);
+  --mark: #ff9d78;
+  --action: #ff6a3a;
   --on-action: #141a26;
-  --action-hover: #fff;
-  --focus: #ffeede;
-  --sky-1: #d9693a;
-  --sky-2: #a3421f;
-  --sky-3: #7d2c15;
+  --action-hover: #ff855c;
+  --focus: #ffc9a3;
+  --sky-1: #c2552c;
+  --sky-2: #5a2a26;
+  --sky-3: #1f1418;
 }
 
 [data-hour] {
@@ -368,19 +371,51 @@ dd {
   scroll-behavior: auto !important;
 }
 
-/* ---------- Between pages: the next page rises like a sun ---------- */
+/* ---------- Screenshots ---------- */
+
+/* A screenshot shown in a browser window: three lights on a dark bar. */
+:root {
+  --browser-bar: 1.75rem;
+  --browser:
+    radial-gradient(circle at 1.1rem 0.875rem, #ff6a3a 0.22rem, transparent 0.26rem),
+    radial-gradient(circle at 1.85rem 0.875rem, #ffc9a3 0.22rem, transparent 0.26rem),
+    radial-gradient(circle at 2.6rem 0.875rem, rgb(251 233 215 / 0.5) 0.22rem, transparent 0.26rem), #0a121f;
+}
+
+/* Uncovered from the top, like a curtain going up, as it comes into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) [data-reveal] {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100% round var(--radius));
+  }
+  to {
+    clip-path: inset(0 0 0 round var(--radius));
+  }
+}
+
+/* ---------- Between pages: the old page slips up, the next one fades in over it ---------- */
 
 ::view-transition {
   pointer-events: none;
-  background: var(--sun);
 }
 
 ::view-transition-old(.page) {
-  animation: page-set 0.5s var(--ease-in-out) both;
+  animation: page-out 0.55s var(--ease-in-out) both;
 }
 
 ::view-transition-new(.page) {
-  animation: page-rise 0.95s cubic-bezier(0.5, 0, 0.1, 1) 0.08s both;
+  /* Laid over the old page, not added to it: no flash of light halfway. */
+  mix-blend-mode: normal;
+  animation: page-in 0.6s var(--ease-out) 0.05s both;
 }
 
 ::view-transition-group(.project) {
@@ -400,18 +435,16 @@ dd {
   z-index: 10;
 }
 
-@keyframes page-set {
+@keyframes page-out {
   to {
-    filter: brightness(0.55);
+    transform: translateY(-2.5rem);
   }
 }
 
-@keyframes page-rise {
+@keyframes page-in {
   from {
-    clip-path: circle(0 at 50vw 100vh);
-  }
-  to {
-    clip-path: circle(150vmax at 50vw 100vh);
+    opacity: 0;
+    transform: translateY(3rem);
   }
 }
 

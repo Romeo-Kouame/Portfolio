@@ -114,8 +114,8 @@ export function Stage({ title, identity, methodTitle, scrollLabel, skipLabel, sk
             <div className={`container ${styles.identityInner}`}>{identity}</div>
           </motion.div>
           <button type="button" className={styles.hint} onClick={() => goTo(0)}>
-            {scrollLabel}
-            <Icon name="arrowUp" size={16} />
+            <span className="visually-hidden">{scrollLabel}</span>
+            <Icon name="arrowUp" size={20} />
           </button>
         </section>
 

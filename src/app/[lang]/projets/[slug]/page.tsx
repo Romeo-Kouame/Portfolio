@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
-import { CountUp } from '@/components/motion/CountUp';
+import { RiseWords } from '@/components/motion/RiseWords';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import styles from '@/components/project/CaseStudy.module.css';
@@ -15,29 +15,18 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import {
-  displayUrl,
-  externalUrl,
-  formatMonth,
-  isoMonth,
-  parseFigures,
-  parseLines,
-  parseStack,
-  readingMinutes,
-  shortName,
-  subtitle,
-  truncate,
-} from '@/lib/format';
+import { displayUrl, externalUrl, formatMonth, isoMonth, parseLines, parseStack, shortName, subtitle, truncate } from '@/lib/format';
 import { whatsappWith } from '@/lib/contact';
-import { coverImage, inBrief, relatedProjects } from '@/lib/gallery';
+import { coverImage, relatedProjects } from '@/lib/gallery';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
 import type { Lang } from '@/lib/types';
 
-// What every project page tells, in this order; the others are extras.
-const CORE = ['problem', 'solution'] as const;
-const EXTRA = ['architecture', 'difficulties', 'result', 'lessons'] as const;
+// Told in full on every project page, in this order.
+const CORE = ['problem', 'solution', 'result'] as const;
+// For whoever wants to know how it was built, behind one button.
+const EXTRA = ['architecture', 'difficulties', 'lessons'] as const;
 
 export async function generateStaticParams() {
   const { projects } = await getContent();
@@ -77,7 +66,6 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   if (!project) notFound();
 
   const name = shortName(project);
-  const figures = parseFigures(project.figures, lang);
   const flow = parseLines(project.flow, lang);
   const stack = parseStack(project.stackWhy, lang);
   const tags = project.tags || [];
@@ -90,7 +78,6 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const core = CORE.map(toPart).filter((part) => part.text);
   const extra = EXTRA.map(toPart).filter((part) => part.text);
   const hasStack = stack.length > 0;
-  const brief = inBrief([...core, ...extra.filter((part) => part.key === 'result')]);
   const snippet = (project.snippet || '').replace(/\s+$/, '');
   const status = project.status ? copy.status[project.status] : '';
   const date = formatMonth(project.date, lang, copy.career.present);
@@ -114,20 +101,14 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const video = externalUrl(project.video);
   const code = externalUrl(project.code);
   const contactHref = `${localePath(lang, '/contact')}?projet=${encodeURIComponent(project.slug)}`;
-  const minutes = readingMinutes([
-    pick(project.projectDesc, lang),
-    ...core.map((p) => p.text),
-    ...extra.map((p) => p.text),
-    ...stack.map((s) => s.why),
-    ...flow,
-  ]);
   const pageUrl = absoluteUrl(localePath(lang, `/projets/${project.slug}`));
 
-  const toc = [
-    ...core.map((part) => ({ id: part.key, title: part.title })),
-    ...(hasStack ? [{ id: 'stack', title: copy.project.sections.stack }] : []),
-    ...(flow.length > 0 ? [{ id: 'flow', title: pick(project.flowTitle, lang) || copy.project.flow }] : []),
-    ...extra.map((part) => ({ id: part.key, title: part.title })),
+  // What waits behind « Comment je l’ai construit », named on the button itself.
+  const deeper = [
+    ...(hasStack ? [copy.project.sections.stack] : []),
+    ...(flow.length > 0 ? [pick(project.flowTitle, lang) || copy.project.flow] : []),
+    ...extra.map((part) => part.title),
+    ...(snippet ? [copy.project.snippet] : []),
   ];
 
   const schema = [
@@ -158,21 +139,8 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <div className={styles.progress} aria-hidden="true" />
-      <PageHead
-        crumbs={{
-          label: copy.project.breadcrumb,
-          items: [
-            { href: localePath(lang, '/'), label: copy.project.home },
-            { href: localePath(lang, '/projets'), label: copy.projects.title },
-            { label: name },
-          ],
-        }}
-        hour="night"
-        title={name}
-        intro={subtitle(project) || pick(project.domain, lang)}
-      >
+      <PageHead hour="night" title={name} intro={subtitle(project) || pick(project.domain, lang)}>
         <p className={styles.meta}>
-          <span>{copy.project.readingTime(minutes)}</span>
           {duration ? (
             <span>
               {copy.project.duration} · {duration}
@@ -183,37 +151,23 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         </p>
       </PageHead>
 
-      {cover || figures.length > 0 ? (
+      {cover ? (
         <div className={styles.opening} data-hour="night">
-          {cover ? (
-            <div className={styles.cover}>
-              <ViewTransition name={`project-${project.slug}`} share="project" default="none">
-                <Image
-                  src={cover.url}
-                  alt={cover.alt || name}
-                  width={1440}
-                  height={1000}
-                  sizes="100vw"
-                  priority
-                  className={styles.coverImage}
-                  unoptimized={!canOptimize(cover.url)}
-                  {...blurProps(cover.blur)}
-                />
-              </ViewTransition>
-            </div>
-          ) : null}
-          {figures.length > 0 ? (
-            <dl className={`container ${styles.figures}`} aria-label={copy.project.figures}>
-              {figures.map((figure) => (
-                <div key={figure.label} className={styles.figure}>
-                  <dt>{figure.label}</dt>
-                  <dd>
-                    <CountUp value={figure.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
+          <div className={styles.cover}>
+            <ViewTransition name={`project-${project.slug}`} share="project" default="none">
+              <Image
+                src={cover.url}
+                alt={cover.alt || name}
+                width={1440}
+                height={1000}
+                sizes="100vw"
+                priority
+                className={styles.coverImage}
+                unoptimized={!canOptimize(cover.url)}
+                {...blurProps(cover.blur)}
+              />
+            </ViewTransition>
+          </div>
         </div>
       ) : null}
 
@@ -226,109 +180,38 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
               </p>
             ) : null}
 
-            {brief.length > 0 ? (
-              <section className={styles.brief} aria-labelledby="brief-title">
-                <h2 id="brief-title">{copy.project.brief}</h2>
-                <dl>
-                  {brief.map((part) => (
-                    <div key={part.title}>
-                      <dt>{part.title}</dt>
-                      <dd>{part.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ) : null}
-
-            {toc.length > 1 ? (
-              <nav aria-label={copy.project.toc} className={styles.toc}>
-                {toc.map((item) => (
-                  <a key={item.id} href={`#${item.id}`}>
-                    {item.title}
-                  </a>
-                ))}
-              </nav>
-            ) : null}
-
             {core.length === 0 && !hasStack ? <p className={styles.note}>{copy.project.summaryOnly}</p> : null}
 
             {core.map((part) => (
               <section key={part.key} id={part.key} className={styles.part} aria-labelledby={`${part.key}-title`}>
                 <h2 id={`${part.key}-title`} className={styles.partTitle}>
-                  {part.title}
+                  <RiseWords text={part.title} />
                 </h2>
                 <p className={styles.text} lang={part.lang}>
                   {part.text}
                 </p>
               </section>
             ))}
-
-            {hasStack ? (
-              <section id="stack" className={styles.part} aria-labelledby="stack-title">
-                <h2 id="stack-title" className={styles.partTitle}>
-                  {copy.project.sections.stack}
-                </h2>
-                <dl className={styles.stack} lang={shownLang(project.stackWhy, lang)}>
-                  {stack.map((line) => (
-                    <div key={line.name} className={styles.stackLine}>
-                      <dt>{line.name}</dt>
-                      {line.why ? <dd>{line.why}</dd> : null}
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ) : null}
-
-            {flow.length > 0 ? (
-              <section id="flow" className={styles.part} aria-labelledby="flow-title">
-                <h2 id="flow-title" className={styles.partTitle}>
-                  {pick(project.flowTitle, lang) || copy.project.flow}
-                </h2>
-                <Flow steps={flow} />
-              </section>
-            ) : null}
-
-            {extra.map((part) => (
-              <section key={part.key} id={part.key} className={styles.part} aria-labelledby={`${part.key}-title`}>
-                <h2 id={`${part.key}-title`} className={styles.partTitle}>
-                  {part.title}
-                </h2>
-                <p className={styles.text} lang={part.lang}>
-                  {part.text}
-                </p>
-              </section>
-            ))}
-
-            {snippet ? (
-              <section className={styles.part} aria-labelledby="snippet-title">
-                <h2 id="snippet-title" className={styles.partTitle}>
-                  {copy.project.snippet}
-                </h2>
-                {/* Scrolls sideways on its own, so it must be reachable by keyboard. */}
-                <pre className={styles.snippet} tabIndex={0} role="region" aria-labelledby="snippet-title">
-                  <code>{snippet}</code>
-                </pre>
-                {pick(project.snippetNote, lang) ? <p className={styles.text}>{pick(project.snippetNote, lang)}</p> : null}
-              </section>
-            ) : null}
 
             {gallery.length > 0 ? (
               <section className={styles.part} aria-labelledby="gallery-title">
                 <h2 id="gallery-title" className={styles.partTitle}>
-                  {copy.project.gallery}
+                  <RiseWords text={copy.project.gallery} />
                 </h2>
                 <div className={styles.gallery}>
                   {gallery.map((image) => (
                     <figure key={image.url} className={styles.shot}>
-                      <Image
-                        src={image.url}
-                        alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
-                        width={1600}
-                        height={1000}
-                        sizes="(max-width: 960px) 100vw, 60vw"
-                        unoptimized={!canOptimize(image.url)}
-                        {...blurProps(image.blur)}
-                      />
+                      <div className={styles.frame} data-reveal="">
+                        <Image
+                          src={image.url}
+                          alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
+                          width={1600}
+                          height={1000}
+                          sizes="(max-width: 960px) 100vw, 60vw"
+                          unoptimized={!canOptimize(image.url)}
+                          {...blurProps(image.blur)}
+                        />
+                      </div>
                       {image.caption ? <figcaption>{pick(image.caption, lang)}</figcaption> : null}
                     </figure>
                   ))}
@@ -336,10 +219,72 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
               </section>
             ) : null}
 
+            {deeper.length > 0 ? (
+              <details className={styles.deeper}>
+                <summary className={styles.deeperSummary}>
+                  <span className={styles.deeperText}>
+                    <span className={styles.deeperTitle}>{copy.project.deeper}</span>
+                    <span className={styles.deeperTopics}>{deeper.join(' · ')}</span>
+                  </span>
+                  <span className={styles.deeperIcon} aria-hidden="true" />
+                </summary>
+                <div className={styles.deeperBody}>
+                  {hasStack ? (
+                    <section id="stack" className={styles.part} aria-labelledby="stack-title">
+                      <h2 id="stack-title" className={styles.partTitle}>
+                        {copy.project.sections.stack}
+                      </h2>
+                      <dl className={styles.stack} lang={shownLang(project.stackWhy, lang)}>
+                        {stack.map((line) => (
+                          <div key={line.name} className={styles.stackLine}>
+                            <dt>{line.name}</dt>
+                            {line.why ? <dd>{line.why}</dd> : null}
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                  ) : null}
+
+                  {flow.length > 0 ? (
+                    <section id="flow" className={styles.part} aria-labelledby="flow-title">
+                      <h2 id="flow-title" className={styles.partTitle}>
+                        {pick(project.flowTitle, lang) || copy.project.flow}
+                      </h2>
+                      <Flow steps={flow} />
+                    </section>
+                  ) : null}
+
+                  {extra.map((part) => (
+                    <section key={part.key} id={part.key} className={styles.part} aria-labelledby={`${part.key}-title`}>
+                      <h2 id={`${part.key}-title`} className={styles.partTitle}>
+                        {part.title}
+                      </h2>
+                      <p className={styles.text} lang={part.lang}>
+                        {part.text}
+                      </p>
+                    </section>
+                  ))}
+
+                  {snippet ? (
+                    <section className={styles.part} aria-labelledby="snippet-title">
+                      <h2 id="snippet-title" className={styles.partTitle}>
+                        {copy.project.snippet}
+                      </h2>
+                      {/* Scrolls sideways on its own, so it must be reachable by keyboard. */}
+                      <pre className={styles.snippet} tabIndex={0} role="region" aria-labelledby="snippet-title">
+                        <code>{snippet}</code>
+                      </pre>
+                      {pick(project.snippetNote, lang) ? <p className={styles.text}>{pick(project.snippetNote, lang)}</p> : null}
+                    </section>
+                  ) : null}
+                </div>
+              </details>
+            ) : null}
+
             {related.length > 0 ? (
               <section className={styles.part} aria-labelledby="related-title">
                 <h2 id="related-title" className={styles.partTitle}>
-                  {copy.project.related}
+                  <RiseWords text={copy.project.related} />
                 </h2>
                 <div className={styles.related}>
                   {related.map((item) => (
