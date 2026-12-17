@@ -1,10 +1,19 @@
+/* The form is a call-out of the notice: paper, keyline, fields drawn as slots. */
 .form {
   display: grid;
   gap: var(--space-m);
+  padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  border: var(--keyline) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
 }
 
 .title {
   font-size: var(--step-2);
+  font-weight: 900;
+  font-stretch: 110%;
+  letter-spacing: -0.03em;
 }
 
 .row {
@@ -43,26 +52,39 @@
   cursor: pointer;
 }
 
+/* A small brick: pressed, it turns blue and sits flush. */
 .topic span {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0.4rem 1.15rem;
-  border: 2px solid var(--fg);
-  border-radius: 999px;
-  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 4px 0 0 var(--white-side),
+    0 4px 0 2px var(--ink);
+  font-weight: 700;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    transform 0.25s var(--ease-click),
+    box-shadow 0.25s var(--ease-click);
 }
 
 .topic input:hover + span {
-  background: var(--raise);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 0 var(--white-side),
+    0 6px 0 2px var(--ink);
 }
 
 .topic input:checked + span {
-  background: var(--fg);
-  color: var(--ground);
+  background: var(--active);
+  color: #fff;
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 0 var(--blue-side),
+    0 0 0 2px var(--ink);
 }
 
 .topic input:focus-visible + span {
@@ -76,46 +98,46 @@
 }
 
 .label {
-  font-weight: 600;
+  font-weight: 750;
 }
 
 .optional {
-  color: var(--fg-soft);
+  color: var(--panel-soft);
   font-weight: 400;
 }
 
-/* A line of horizon to write on */
+/* A slot to fill: keyline box; the active one is outlined in blue. */
 .input {
   width: 100%;
   min-height: 3rem;
-  padding: 0.45rem 0;
-  border: 0;
-  border-bottom: 2px solid var(--fg);
-  border-radius: 0;
-  background: linear-gradient(var(--raise), var(--raise)) no-repeat 0 100% / 100% 0;
-  color: var(--fg);
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink);
   font-size: var(--step-1);
   line-height: 1.45;
-  transition:
-    background-size 0.35s var(--ease-out),
-    padding 0.35s var(--ease-out);
+  transition: box-shadow 0.2s ease;
 }
 
 .input::placeholder {
-  color: var(--fg-soft);
+  color: #5b6670;
   opacity: 1;
 }
 
-/* The field fills with light from its own horizon. */
+.input:hover {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--active) 35%, transparent);
+}
+
 .input:focus-visible {
   outline: none;
-  padding-inline: 0.85rem;
-  border-bottom-width: 4px;
-  background-size: 100% 100%;
+  border-color: var(--active);
+  box-shadow: 0 0 0 3px var(--active);
 }
 
 .input[aria-invalid='true'] {
-  border-bottom-style: dashed;
+  border-style: dashed;
+  border-color: var(--danger);
 }
 
 textarea.input {
@@ -128,6 +150,7 @@ textarea.input {
 }
 
 .error {
+  color: var(--danger);
   font-size: var(--step--1);
   font-weight: 700;
 }
@@ -149,13 +172,17 @@ textarea.input {
 
 .status {
   padding: var(--space-s) var(--space-m);
-  border-radius: var(--radius);
-  font-weight: 600;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-s);
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .status[data-kind='error'] {
-  background: #141a26;
-  color: #ffd9c9;
+  border-style: dashed;
+  background: #fde3e1;
+  color: var(--danger);
 }
 
 .fallback {
@@ -176,7 +203,7 @@ textarea.input {
 
 .privacy {
   flex: 1 1 18rem;
-  color: var(--fg-soft);
+  color: var(--panel-soft);
   font-size: var(--step--1);
 }
 

@@ -38,7 +38,7 @@ export default async function CvPage({ params }: PageProps<'/[lang]/cv'>) {
 
   return (
     <PageTransition>
-      <div className={styles.page} data-hour="dawn">
+      <div className={styles.page} data-field="sky" data-studs="">
         <div className="container">
           <div className={styles.toolbar}>
             <Link href={localePath(lang, '/')} className={styles.back}>

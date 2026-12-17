@@ -3,16 +3,14 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { ButtonLink } from '@/components/ui/Button';
 import { getCopy } from '@/lib/copy';
 import { localePath, switchLangPath } from '@/lib/i18n';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
-import { Clock } from './Clock';
 import { Mark } from './Mark';
 import { MotionSwitch, paintBrowserBar, Preferences } from './Preferences';
-import { useHour } from './useHour';
 import styles from './SiteHeader.module.css';
 
 interface Props {
@@ -25,7 +23,6 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const copy = getCopy(lang);
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const { hour, overSky } = useHour(pathname);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -36,11 +33,11 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
     setOpen(false);
   }
 
-  const items = [
-    { key: '1', href: localePath(lang, '/projets'), label: copy.nav.projects },
-    { key: '2', href: localePath(lang, '/parcours'), label: copy.nav.career },
-    { key: '3', href: localePath(lang, '/a-propos'), label: copy.nav.about },
-    { key: '4', href: localePath(lang, '/contact'), label: copy.nav.contact },
+  const items: { key: string; href: string; label: string; icon: IconName }[] = [
+    { key: '1', href: localePath(lang, '/projets'), label: copy.nav.projects, icon: 'set' },
+    { key: '2', href: localePath(lang, '/parcours'), label: copy.nav.career, icon: 'stack' },
+    { key: '3', href: localePath(lang, '/a-propos'), label: copy.nav.about, icon: 'person' },
+    { key: '4', href: localePath(lang, '/contact'), label: copy.nav.contact, icon: 'mail' },
   ];
   const home = localePath(lang, '/');
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -87,6 +84,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
   const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
   const langLink = (
     <Link className={styles.lang} href={switchLangPath(pathname, otherLang)} hrefLang={otherLang} lang={otherLang}>
+      <Icon name="language" size={18} />
       {copy.lang.short}
       <span className="visually-hidden"> — {copy.lang.switchTo}</span>
     </Link>
@@ -94,7 +92,7 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
 
   return (
     <>
-      <header className={styles.header} data-hour={open ? 'night' : hour} data-clear={overSky && !open} data-print="hide">
+      <header className={styles.header} data-field="sky" data-print="hide">
         <div className={`container ${styles.inner}`}>
           <Link href={home} className={styles.brand} aria-current={pathname === home ? 'page' : undefined}>
             <Mark />
@@ -110,44 +108,33 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 aria-keyshortcuts={item.key}
               >
-                <span data-label={item.label}>{item.label}</span>
+                <Icon name={item.icon} size={20} />
+                {item.label}
               </Link>
             ))}
           </nav>
 
           <div className={styles.tools}>
-            <Clock label={copy.clock} className={styles.clock} />
-            <MotionSwitch lang={lang} className={styles.motion} />
+            <MotionSwitch lang={lang} className={styles.square} />
             {langLink}
             {resumeUrl ? (
               <ButtonLink
                 href={resumeUrl}
                 variant="primary"
                 size="small"
-                className={styles.cvDesktop}
+                className={styles.cv}
                 download={copy.cvFile}
+                aria-label={copy.cv}
                 onClick={() => track('cv_download', { from: 'header' })}
               >
-                <Icon name="download" size={16} data-motion="down" />
+                <Icon name="download" size={18} data-motion="down" />
                 {copy.cvShort}
               </ButtonLink>
-            ) : null}
-            {resumeUrl ? (
-              <a
-                href={resumeUrl}
-                download={copy.cvFile}
-                className={styles.cvMobile}
-                aria-label={copy.cv}
-                onClick={() => track('cv_download', { from: 'header-mobile' })}
-              >
-                <Icon name="download" size={16} />
-                {copy.cvShort}
-              </a>
             ) : null}
             <button
               ref={menuButton}
               type="button"
-              className={styles.menuButton}
+              className={`${styles.square} ${styles.menuButton}`}
               aria-expanded={open}
               aria-controls="site-menu"
               aria-label={open ? copy.menu.close : copy.menu.open}
@@ -160,15 +147,16 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
       </header>
 
       {open ? (
-        <div id="site-menu" className={styles.sheet} data-hour="night" role="dialog" aria-modal="true" aria-label={copy.menu.title}>
+        <div id="site-menu" className={styles.sheet} data-field="yellow" data-studs="" role="dialog" aria-modal="true" aria-label={copy.menu.title}>
           <ul className={styles.sheetList}>
-            {[{ key: '0', href: home, label: copy.nav.home }, ...items].map((item) => (
+            {[{ key: '0', href: home, label: copy.nav.home, icon: 'home' as IconName }, ...items].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   className={styles.sheetLink}
                   aria-current={(item.href === home ? pathname === home : isActive(item.href)) ? 'page' : undefined}
                 >
+                  <Icon name={item.icon} size={28} />
                   {item.label}
                 </Link>
               </li>
@@ -177,12 +165,11 @@ export function SiteHeader({ lang, name, resumeUrl }: Props) {
           <div className={styles.sheetFoot}>
             {resumeUrl ? (
               <ButtonLink href={resumeUrl} variant="primary" download={copy.cvFile} onClick={() => track('cv_download', { from: 'menu' })}>
-                <Icon name="download" size={18} data-motion="down" />
+                <Icon name="download" size={20} data-motion="down" />
                 {copy.cv}
               </ButtonLink>
             ) : null}
             {langLink}
-            <Clock label={copy.clock} />
           </div>
           <Preferences lang={lang} className={styles.sheetPrefs} />
         </div>

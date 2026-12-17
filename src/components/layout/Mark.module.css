@@ -2,26 +2,36 @@
   flex: none;
 }
 
-.sun {
-  fill: var(--sun);
+.body {
+  fill: var(--brick);
 }
 
-:global([data-hour='sunrise']) .sun {
-  fill: #fff0d8;
+.side {
+  fill: var(--brick-side);
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :global(:root:not([data-motion='off'])) .sun {
-      animation: day linear both;
-      animation-timeline: scroll(root);
-    }
+.line {
+  fill: none;
+  stroke: #111111;
+  stroke-width: 2.5;
+}
+
+.stud circle {
+  fill: var(--brick-top);
+  stroke: #111111;
+  stroke-width: 1.8;
+}
+
+.stud .studSide {
+  fill: var(--brick-side);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stud {
+    transition: transform 0.3s var(--ease-click);
   }
-}
 
-@keyframes day {
-  45%,
-  60% {
-    transform: translateY(21px);
+  a:hover > .mark .stud {
+    transform: translateY(1.2px);
   }
 }

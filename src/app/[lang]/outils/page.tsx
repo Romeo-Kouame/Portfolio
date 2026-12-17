@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/home/Sections.module.css';
 import body from '@/components/page/Body.module.css';
 import { PageHead } from '@/components/page/PageHead';
@@ -37,8 +38,8 @@ export default async function UsesPage({ params }: PageProps<'/[lang]/outils'>) 
 
   return (
     <PageTransition>
-      <PageHead hour="dawn" title={copy.uses.title} intro={copy.uses.intro} />
-      <div className={body.body} data-hour="dawn">
+      <PageHead title={copy.uses.title} intro={copy.uses.intro} scene={HEAD_SCENES.tools} />
+      <div className={body.body} data-field="paper">
         <div className="container">
           {[...groups.entries()].map(([group, items]) => (
             <section key={group} aria-label={group}>

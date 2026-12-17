@@ -3,16 +3,37 @@
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: var(--space-s) var(--space-xl);
   padding-block: var(--space-l);
-  border-top: 1px solid var(--line);
+  border-top: var(--keyline) solid var(--line);
 }
 
 .part h2 {
   font-size: var(--step-2);
+  font-weight: 900;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
 }
 
 .part ul {
   display: grid;
   gap: var(--space-s);
+}
+
+/* Each point is checked off with a yellow stud. */
+.part li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.part li::before {
+  content: '';
+  position: absolute;
+  top: 0.3em;
+  left: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
 }
 
 .part li,

@@ -1,10 +1,12 @@
-import { Mona_Sans } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 
-// One family; its width axis is the voice. Fully extended for titles, normal
-// for reading, so a title can open or close without changing typeface.
-export const mona = Mona_Sans({
+// One family, as in a build-instruction book: black and slightly wide for the
+// step numbers and titles, regular for reading. Variable, so one file.
+// The back-office face lives in admin/fonts.ts: declared here, it would be
+// preloaded on every public page too.
+export const archivo = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
-  variable: '--font-mona',
+  variable: '--font-archivo',
   display: 'swap',
 });

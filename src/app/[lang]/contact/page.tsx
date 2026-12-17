@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { Channels } from '@/components/contact/Channels';
 import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
 import styles from '@/components/home/Sections.module.css';
@@ -40,8 +41,8 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
 
   return (
     <PageTransition>
-      <PageHead hour="sunrise" flight={550} title={copy.contact.title} intro={copy.contact.intro} />
-      <div className={body.body} data-hour="sunrise">
+      <PageHead title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
+      <div className={body.body} data-field="paper">
         <div className={`container ${styles.contactGrid}`}>
           <Suspense fallback={<ContactForm lang={lang} direct={direct} />}>
             <ContactFormFromLink lang={lang} direct={direct} projects={projects} />

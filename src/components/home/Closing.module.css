@@ -1,23 +1,32 @@
-.closing[data-hour] {
-  position: relative;
-  overflow: clip;
-  min-height: 112svh;
-  padding-block: clamp(5rem, 14svh, 10rem) clamp(14rem, 42svh, 26rem);
+.closing {
+  padding-block: var(--space-2xl);
+  border-bottom: var(--keyline) solid var(--ink);
 }
 
 .inner {
-  position: relative;
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 1fr);
+  }
 }
 
 .title {
-  max-width: 9em;
-  font-size: clamp(3rem, 1rem + 9vw, 10.5rem);
-  line-height: 0.9;
+  max-width: 12em;
+  font-size: var(--step-5);
+  font-weight: 900;
+  font-stretch: 108%;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
 }
 
 .text {
-  max-width: 34rem;
-  margin-top: var(--space-l);
+  max-width: 40rem;
+  margin-top: var(--space-m);
   font-size: var(--step-1);
   line-height: 1.45;
 }
@@ -25,7 +34,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-s);
+  gap: var(--space-xs) var(--space-s);
   margin-top: var(--space-l);
 }
 
@@ -33,8 +42,32 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs) var(--space-s);
-  margin-top: var(--space-l);
-  font-weight: 600;
+  gap: var(--space-xs);
+  margin-top: var(--space-m);
+  font-size: var(--step-1);
+  font-weight: 750;
   overflow-wrap: anywhere;
+}
+
+.figure {
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+
+/* The finished model turns slowly into place as the last step arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .model {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(2.5rem) scale(0.92);
+    opacity: 0.2;
+  }
 }

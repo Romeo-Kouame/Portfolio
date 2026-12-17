@@ -11,7 +11,7 @@ import { getContent, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { isLang, LANGS } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
-import { mona } from '../fonts';
+import { archivo } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -21,15 +21,13 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ee9f75' },
-    { media: '(prefers-color-scheme: dark)', color: '#171427' },
-  ],
+  // The book opens on its sky-blue page; the blueprint night is a choice made in the preferences.
+  themeColor: '#aee1ff',
   colorScheme: 'light dark',
 };
 
 // Runs before the first paint, so the chosen theme and motion setting never flash.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}`;
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='dark')t='light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}`;
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -67,7 +65,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
   const content = await getContent();
 
   return (
-    <html lang={lang} className={mona.variable} suppressHydrationWarning>
+    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>

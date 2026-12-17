@@ -3,7 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
-import { RiseWords } from '@/components/motion/RiseWords';
+import { stagesFor } from '@/components/brick/geometry';
+import { Model, modelFor, Piece } from '@/components/brick/Model';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import styles from '@/components/project/CaseStudy.module.css';
@@ -18,6 +19,8 @@ import { getCopy } from '@/lib/copy';
 import { displayUrl, externalUrl, formatMonth, isoMonth, parseLines, parseStack, shortName, subtitle, truncate } from '@/lib/format';
 import { whatsappWith } from '@/lib/contact';
 import { coverImage, relatedProjects } from '@/lib/gallery';
+import { colorOf } from '@/lib/parts';
+import { usesSkill } from '@/lib/tech';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
@@ -69,6 +72,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const flow = parseLines(project.flow, lang);
   const stack = parseStack(project.stackWhy, lang);
   const tags = project.tags || [];
+  // The set's pieces: each technology in the colour of its area.
+  const pieces = tags.map((tag) => {
+    const skill = content.skills.find((item) => item.name && usesSkill([tag], item.name));
+    return { name: tag, color: skill ? colorOf(skill) : ('plate' as const) };
+  });
+  const stages = stagesFor(project.slug);
   const toPart = (key: (typeof CORE)[number] | (typeof EXTRA)[number]) => ({
     key,
     title: copy.project.sections[key],
@@ -139,7 +148,19 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <div className={styles.progress} aria-hidden="true" />
-      <PageHead hour="night" title={name} intro={subtitle(project) || pick(project.domain, lang)}>
+      <PageHead
+        title={name}
+        intro={subtitle(project) || pick(project.domain, lang)}
+        scene={cover ? undefined : modelFor(project.slug)}
+        crumbs={{
+          label: copy.project.breadcrumb,
+          items: [
+            { href: localePath(lang, '/'), label: copy.project.home },
+            { href: localePath(lang, '/projets'), label: copy.projects.title },
+            { label: name },
+          ],
+        }}
+      >
         <p className={styles.meta}>
           {duration ? (
             <span>
@@ -152,7 +173,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
       </PageHead>
 
       {cover ? (
-        <div className={styles.opening} data-hour="night">
+        <div className={styles.opening} data-field="paper">
           <div className={styles.cover}>
             <ViewTransition name={`project-${project.slug}`} share="project" default="none">
               <Image
@@ -171,7 +192,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         </div>
       ) : null}
 
-      <div className={styles.story} data-hour="dawn">
+      <div className={styles.story} data-field="paper">
         <div className={`container ${styles.layout}`}>
           <div className={styles.body}>
             {project.projectDesc ? (
@@ -182,10 +203,16 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
 
             {core.length === 0 && !hasStack ? <p className={styles.note}>{copy.project.summaryOnly}</p> : null}
 
-            {core.map((part) => (
-              <section key={part.key} id={part.key} className={styles.part} aria-labelledby={`${part.key}-title`}>
+            {core.map((part, i) => (
+              <section key={part.key} id={part.key} className={`${styles.part} ${styles.step}`} aria-labelledby={`${part.key}-title`}>
+                <div className={styles.stepHead} aria-hidden="true">
+                  <span className={styles.numeral}>{i + 1}</span>
+                  <div className={styles.stepFrame}>
+                    <Model bricks={stages[i] || stages[2]} unit={14} lift={1.8} play="scroll" />
+                  </div>
+                </div>
                 <h2 id={`${part.key}-title`} className={styles.partTitle}>
-                  <RiseWords text={part.title} />
+                  {part.title}
                 </h2>
                 <p className={styles.text} lang={part.lang}>
                   {part.text}
@@ -196,12 +223,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             {gallery.length > 0 ? (
               <section className={styles.part} aria-labelledby="gallery-title">
                 <h2 id="gallery-title" className={styles.partTitle}>
-                  <RiseWords text={copy.project.gallery} />
+                  {copy.project.gallery}
                 </h2>
                 <div className={styles.gallery}>
                   {gallery.map((image) => (
                     <figure key={image.url} className={styles.shot}>
-                      <div className={styles.frame} data-reveal="">
+                      <div className={styles.frame}>
                         <Image
                           src={image.url}
                           alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
@@ -284,7 +311,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             {related.length > 0 ? (
               <section className={styles.part} aria-labelledby="related-title">
                 <h2 id="related-title" className={styles.partTitle}>
-                  <RiseWords text={copy.project.related} />
+                  {copy.project.related}
                 </h2>
                 <div className={styles.related}>
                   {related.map((item) => (
@@ -335,13 +362,21 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                   <dd lang={shownLang(project.role, lang)}>{role}</dd>
                 </div>
               ) : null}
-              {tags.length > 0 ? (
-                <div className={styles.fact}>
-                  <dt>{copy.project.stack}</dt>
-                  <dd>{tags.join(', ')}</dd>
-                </div>
-              ) : null}
             </dl>
+
+            {pieces.length > 0 ? (
+              <>
+                <h3 className={styles.factsTitle}>{copy.build.parts}</h3>
+                <ul className={styles.pieces}>
+                  {pieces.map((piece) => (
+                    <li key={piece.name}>
+                      <Piece color={piece.color} className={styles.piece} />
+                      {piece.name}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
 
             <div className={styles.links}>
               {demo ? (
@@ -374,7 +409,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         </div>
       </div>
 
-      <section className={styles.cta} data-hour="sunrise" aria-labelledby="cta-title">
+      <section className={styles.cta} data-field="yellow" data-studs="" aria-labelledby="cta-title">
         <div className={`container ${styles.ctaInner}`}>
           <div>
             <h2 id="cta-title" className={styles.ctaTitle}>
@@ -406,13 +441,13 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
       </section>
 
       {pool.length > 1 ? (
-        <nav className={styles.pager} data-hour="night" aria-label={copy.projects.title}>
+        <nav className={styles.pager} data-field="sky" aria-label={copy.projects.title}>
           <div className={`container ${styles.pagerInner}`}>
             <Link className={styles.next} href={localePath(lang, `/projets/${next.slug}`)}>
               <span className={styles.pagerLabel}>{copy.project.next}</span>
               <span className={styles.nextName}>
                 {shortName(next)}
-                <Icon name="arrowRight" size={64} strokeWidth={1.4} />
+                <Icon name="arrowRight" size={64} />
               </span>
             </Link>
             <Link className={styles.prev} href={localePath(lang, `/projets/${prev.slug}`)}>

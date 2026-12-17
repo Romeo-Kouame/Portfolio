@@ -30,7 +30,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer} data-hour="night" data-print="hide">
+    <footer className={styles.footer} data-field="blue" data-studs="" data-defer="" data-print="hide">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>

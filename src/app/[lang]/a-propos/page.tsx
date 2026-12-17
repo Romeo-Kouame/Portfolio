@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/page/About.module.css';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
@@ -65,9 +66,9 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
-      <PageHead hour="dusk" title={copy.about.title} intro={copy.about.intro} />
+      <PageHead title={copy.about.title} intro={copy.about.intro} scene={HEAD_SCENES.about} />
 
-      <div className={styles.page} data-hour="dusk">
+      <div className={styles.page} data-field="paper">
         <div className={`container ${styles.layout}`}>
           {header.photoUrl ? (
             <div className={styles.portrait}>
@@ -93,7 +94,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
         </div>
       </div>
 
-      <section className={styles.seekingBand} data-hour="night" aria-labelledby="seeking-title">
+      <section className={styles.seekingBand} data-field="yellow" data-studs="" aria-labelledby="seeking-title">
         <div className={`container ${styles.seekingGrid}`}>
           <div>
             <h2 id="seeking-title" className={styles.title}>
@@ -120,7 +121,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
       </section>
 
       {interests.length > 0 ? (
-        <section className={styles.interestsBand} data-hour="dawn" aria-labelledby="interests-title">
+        <section className={styles.interestsBand} data-field="sky" data-studs="" aria-labelledby="interests-title">
           <div className="container">
             <h2 id="interests-title" className={styles.subtitle}>
               {copy.about.interests}

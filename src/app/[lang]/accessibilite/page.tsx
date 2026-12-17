@@ -23,8 +23,8 @@ export default async function AccessibilityPage({ params }: PageProps<'/[lang]/a
   const copy = getCopy(lang).accessibility;
   return (
     <PageTransition>
-      <PageHead hour="dawn" flight={550} title={copy.title} intro={copy.intro} />
-      <div className={body.body} data-hour="dawn">
+      <PageHead title={copy.title} intro={copy.intro} />
+      <div className={body.body} data-field="paper">
         <div className={`container ${styles.parts}`}>
           {copy.sections.map((section) => (
             <section key={section.title} className={styles.part}>

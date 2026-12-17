@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { careerGroups } from '@/components/career/entries';
 import { Timeline } from '@/components/career/Timeline';
 import styles from '@/components/home/Sections.module.css';
@@ -39,9 +40,9 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
 
   return (
     <PageTransition>
-      <PageHead hour="dawn" title={copy.career.title} intro={pick(content.header.description, lang) || copy.career.intro} />
+      <PageHead title={copy.career.title} intro={pick(content.header.description, lang) || copy.career.intro} scene={HEAD_SCENES.career} />
 
-      <div className={body.body} data-hour="dawn">
+      <div className={body.body} data-field="paper">
         <div className="container">
           <h2 className="visually-hidden">{copy.career.timeline}</h2>
           <Timeline groups={careerGroups(lang, content)} />
@@ -89,7 +90,7 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
         </div>
       </div>
 
-      <section id="stack" className={styles.section} data-hour="night" aria-labelledby="stack-title">
+      <section id="stack" className={styles.section} data-field="blue" data-studs="" aria-labelledby="stack-title">
         <div className="container">
           <div className={styles.head}>
             <div>

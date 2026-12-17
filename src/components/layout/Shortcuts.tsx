@@ -34,7 +34,7 @@ export function Shortcuts({ lang }: { lang: Lang }) {
       className={styles.dialog}
       aria-labelledby="shortcuts-title"
       onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-      data-hour="dawn"
+      data-field="paper"
     >
       <h2 id="shortcuts-title" className={styles.title}>
         {copy.title}

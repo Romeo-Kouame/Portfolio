@@ -1,107 +1,151 @@
-/* A gallery card: the screen, the name, one sentence, three technologies.
-   The whole card is the link; under a mouse it leans toward the pointer. */
-
+/* A set box: a paper panel keyed in ink, the screen framed inside it. */
 .tile {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  min-width: 0;
-  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+  padding: var(--space-s);
+  border: var(--keyline) solid var(--ink);
   border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+  box-shadow:
+    0 0 0 0 var(--plate-side),
+    0 0 0 0 var(--ink);
+  transition:
+    transform 0.3s var(--ease-click),
+    box-shadow 0.3s var(--ease-click),
+    opacity 0.3s var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-within,
+.tile[data-lit] {
+  transform: translateY(-6px);
+  box-shadow:
+    0 6px 0 0 var(--plate-side),
+    0 6px 0 var(--keyline) var(--ink);
+}
+
+.tile[data-lit] {
+  outline: 3px solid var(--active);
+  outline-offset: 3px;
+}
+
+/* While a part of the inventory is pointed at, the sets without it step back. */
+:root[data-lighting] .tile:not([data-lit]) {
+  opacity: 0.38;
+}
+
+@media (min-width: 60rem) {
+  .tile[data-size='large'],
+  .tile[data-size='wide'] {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-m);
+  }
 }
 
 .media {
   position: relative;
-  isolation: isolate;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  background: var(--raise);
-}
-
-/* The screenshot in a browser window */
-.media[data-frame] {
-  background: var(--browser);
+  border: 2px solid var(--ink);
+  border-radius: calc(var(--radius) - 5px);
+  background: var(--sky);
 }
 
 .screen {
   position: absolute;
-  inset: var(--browser-bar) 0 0;
-  overflow: hidden;
+  inset: 0;
 }
 
 .image {
   object-fit: cover;
-  /* Screenshots of websites: keep the top left, where the logo and title sit. */
   object-position: left top;
-  transition: transform 0.9s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
 }
 
-/* No picture yet: a small flight holding a shape, in its own sky. */
+.tile:hover .image {
+  transform: scale(1.035);
+}
+
+/* Without a screenshot, the set's own model on the stud grid. */
 .cover {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(to top, var(--sky-1), var(--sky-2) 55%, var(--sky-3));
+  background-image: radial-gradient(circle, #8fcbef 0 1.6px, transparent 2.2px);
+  background-size: var(--stud) var(--stud);
 }
 
-.figure {
-  width: 74%;
-  height: auto;
+.model {
+  width: min(58%, 15rem);
 }
 
-@media (min-width: 60rem) {
-  /* Alone on its row: a wide frame instead of a huge one. */
-  .tile[data-size='wide'] .media {
-    aspect-ratio: 21 / 9;
-  }
+/* Delivered: a filled stud. Anything else: a dashed outline, still being built. */
+.status {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 750;
+  line-height: 1.2;
+}
 
-  .tile[data-size='wide'] .figure {
-    width: auto;
-    height: 82%;
-  }
+.stud {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+}
 
-  /* The lead project: the screen large, the words beside it. */
-  .tile[data-size='large'] {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
-    align-items: end;
-    gap: var(--space-l);
-  }
-
-  .tile[data-size='large'] .media {
-    aspect-ratio: 16 / 10;
-  }
+.status[data-done='true'] .stud {
+  border-style: solid;
+  background: var(--yellow);
 }
 
 .caption {
   display: grid;
   gap: var(--space-2xs);
-  justify-items: start;
+  padding-inline: 0.25rem;
+  padding-bottom: 0.25rem;
 }
 
 .name {
   font-size: var(--step-2);
+  font-weight: 850;
   line-height: 1.05;
 }
 
 .tile[data-size='large'] .name {
-  font-size: var(--step-4);
+  font-size: var(--step-3);
+  font-weight: 900;
+  letter-spacing: -0.04em;
 }
 
 .link {
-  color: inherit;
+  --icon-tone: var(--yellow);
+  --icon-tone-opacity: 1;
+  display: inline;
   text-decoration: none;
 }
 
-/* The whole card answers the click. */
+/* The whole box is the link. */
 .link::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 2;
   border-radius: var(--radius);
 }
 
@@ -109,72 +153,64 @@
   outline: none;
 }
 
-.tile:has(.link:focus-visible) {
-  outline: 2px solid var(--focus);
-  outline-offset: 6px;
+.link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 
-/* Follows the last word, even when the name wraps. */
 .arrow {
   display: inline-block;
-  margin-left: 0.3em;
-  color: var(--mark);
-  vertical-align: -0.08em;
-  transition: transform 0.35s var(--ease-out);
+  margin-left: 0.35em;
+  vertical-align: -0.12em;
+  transition: transform 0.3s var(--ease-click);
+}
+
+.tile:hover .arrow {
+  transform: translateX(5px);
+}
+
+.sector {
+  color: var(--panel-soft);
+  font-size: var(--step--1);
+  font-weight: 650;
 }
 
 .summary {
-  display: -webkit-box;
-  overflow: hidden;
-  max-width: 46ch;
-  color: var(--fg-soft);
+  max-width: 48ch;
+  margin-top: var(--space-3xs);
   line-height: 1.5;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
 }
 
 .tile[data-size='large'] .summary {
   font-size: var(--step-1);
-  line-height: 1.4;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
+  line-height: 1.45;
 }
 
 .tech {
   display: flex;
   flex-wrap: wrap;
-  color: var(--mark);
+  gap: 0.4rem;
+  margin-top: var(--space-xs);
+}
+
+.tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
   font-size: var(--step--1);
-  font-weight: 600;
+  font-weight: 650;
 }
 
-.tech li + li::before {
-  content: '·';
-  margin-inline: 0.55em;
-  color: var(--fg-soft);
-}
-
-@media (hover: hover) {
-  .tile:hover .arrow {
-    transform: translateX(6px);
-  }
-
-  .tile:hover .link {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
-  }
-}
-
-/* Under a mouse, the card leans toward the pointer and the screen slides a little in its frame. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion='off'])) .tile {
-    transform: perspective(1400px) rotateX(calc(var(--y, 0) * -2.5deg)) rotateY(calc(var(--x, 0) * 3.5deg));
-    transition: transform 0.6s var(--ease-out);
-  }
-
-  :global(:root:not([data-motion='off'])) .tile:hover .image {
-    transform: scale(1.06) translate(calc(var(--x, 0) * -1.6%), calc(var(--y, 0) * -1.6%));
-  }
+.tech li::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sky);
 }

@@ -143,14 +143,16 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
       {tags.length > 0 ? (
         <div className={styles.tags} role="group" aria-label={copy.projects.filterLabel}>
           <span className={styles.legend}>{copy.projects.filterLabel}</span>
-          <button type="button" className={styles.chip} aria-pressed={tag === null} onClick={() => setTag(null)}>
-            {copy.projects.filterAll}
-          </button>
-          {tags.map((t) => (
-            <button key={t} type="button" className={styles.chip} aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
-              {t}
+          <div className={styles.tagRow}>
+            <button type="button" className={styles.chip} aria-pressed={tag === null} onClick={() => setTag(null)}>
+              {copy.projects.filterAll}
             </button>
-          ))}
+            {tags.map((t) => (
+              <button key={t} type="button" className={styles.chip} aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 

@@ -1,6 +1,4 @@
-'use client';
-
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Icon } from '@/components/ui/Icon';
 import styles from './Timeline.module.css';
 
 export interface TimelineEntry {
@@ -19,53 +17,42 @@ export interface TimelineGroup {
   entries: TimelineEntry[];
 }
 
-/** Experience and education, with the year of the entry being read rolling alongside. */
-export function Timeline({ groups }: { groups: TimelineGroup[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const first = groups[0]?.entries[0]?.id || '';
-  const [active, setActive] = useState(first);
-
-  useEffect(() => {
-    const items = ref.current?.querySelectorAll<HTMLElement>('[data-entry]');
-    if (!items) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive((entry.target as HTMLElement).dataset.entry || '');
-      },
-      // A thin line a little above the middle of the screen.
-      { rootMargin: '-42% 0px -57% 0px' },
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-
-  const year = groups.flatMap((group) => group.entries).find((entry) => entry.id === active)?.year || '';
-
+/** A row of studs seen from the front, across the top of a brick. */
+function Studs({ id }: { id: string }) {
   return (
-    <div ref={ref} className={styles.timeline}>
-      <div className={styles.side} aria-hidden="true">
-        <div className={styles.year}>
-          {Array.from(year).map((digit, i) => (
-            <span key={i} className={styles.wheel} style={{ '--digit': Number(digit) || 0 } as CSSProperties}>
-              <span className={styles.digits}>
-                {Array.from({ length: 10 }, (_, n) => (
-                  <span key={n}>{n}</span>
-                ))}
-              </span>
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className={styles.groups}>
-        {groups.map((group) => (
-          <section key={group.id} aria-labelledby={`${group.id}-title`}>
-            <h3 id={`${group.id}-title`} className={styles.groupTitle}>
-              {group.title}
-            </h3>
-            <ol>
-              {group.entries.map((entry) => (
-                <li key={entry.id} className={styles.entry} data-entry={entry.id} data-active={entry.id === active}>
+    <svg className={styles.studs} width="100%" height="11" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id={id} width="30" height="11" patternUnits="userSpaceOnUse" x="7">
+          <rect x="1.5" y="1.5" width="17" height="11" rx="2.5" className={styles.stud} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="11" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
+/**
+ * The career as a tower: each role or diploma is a brick laid on the one
+ * before it, the most recent on top. Experience bricks are blue, schooling
+ * yellow; the period is printed on the brick.
+ */
+export function Timeline({ groups }: { groups: TimelineGroup[] }) {
+  return (
+    <div className={styles.timeline}>
+      {groups.map((group) => (
+        <section key={group.id} className={styles.group} data-kind={group.id} aria-labelledby={`${group.id}-title`}>
+          <h3 id={`${group.id}-title`} className={styles.groupTitle}>
+            <Icon name={group.id === 'education' ? 'school' : 'briefcase'} size={28} />
+            {group.title}
+          </h3>
+          <ol className={styles.tower}>
+            {group.entries.map((entry) => (
+              <li key={entry.id} className={styles.entry}>
+                <div className={styles.brick}>
+                  <Studs id={`studs-${group.id}-${entry.id}`} />
                   <p className={styles.period}>{entry.period}</p>
+                </div>
+                <div className={styles.body}>
                   <h4 className={styles.title}>{entry.title}</h4>
                   <p className={styles.place}>{entry.place}</p>
                   {entry.details?.map((line) => (
@@ -74,12 +61,12 @@ export function Timeline({ groups }: { groups: TimelineGroup[] }) {
                     </p>
                   ))}
                   {entry.tech?.length ? <p className={styles.tech}>{entry.tech.join(', ')}</p> : null}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-      </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   );
 }

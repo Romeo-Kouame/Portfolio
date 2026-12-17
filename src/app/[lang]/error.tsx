@@ -2,7 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { FlockFigure } from '@/components/sky/FlockFigure';
+import { Model } from '@/components/brick/Model';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/page/NotFound.module.css';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { getCopy } from '@/lib/copy';
@@ -24,7 +25,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error, pathname]);
 
   return (
-    <div className={styles.page} data-hour="night" data-sky="">
+    <div className={styles.page} data-field="sky" data-studs="">
       <div className={`container ${styles.grid}`}>
         <div>
           <h1 className={styles.title}>{copy.title}</h1>
@@ -39,7 +40,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           </div>
           {error.digest ? <p className={styles.ref}>{error.digest}</p> : null}
         </div>
-        <FlockFigure name="ring" count={320} className={styles.figure} />
+        <Model bricks={HEAD_SCENES.missing} unit={40} lift={0} className={styles.figure} />
       </div>
     </div>
   );

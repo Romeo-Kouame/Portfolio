@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import body from '@/components/page/Body.module.css';
@@ -33,12 +34,12 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
   const copy = getCopy(lang);
   const content = await getContent();
   // Only what the cards show travels to the browser, in this page's language.
-  const cards = (list: typeof content.featured) => list.map((project) => toCard(project, lang));
+  const cards = (list: typeof content.featured) => list.map((project) => toCard(project, lang, content.skills));
 
   return (
     <PageTransition>
-      <PageHead hour="night" title={copy.projects.title} intro={copy.projects.intro} />
-      <div className={body.body} data-hour="night">
+      <PageHead title={copy.projects.title} intro={copy.projects.intro} scene={HEAD_SCENES.projects} />
+      <div className={body.body} data-field="paper">
         <div className="container">
           <ProjectFilter lang={lang} featured={cards(content.featured)} others={cards(content.others)} archived={cards(content.archived)} />
         </div>

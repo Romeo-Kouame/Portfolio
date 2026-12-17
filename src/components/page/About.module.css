@@ -1,5 +1,5 @@
 .page {
-  padding-block: var(--space-l) var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
 }
 
 .layout {
@@ -9,20 +9,26 @@
   align-items: center;
 }
 
-/* The face fills the sun of this page. */
+/* The portrait, framed like a call-out of the notice and set on a brick. */
 .portrait {
   position: relative;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--sun);
+  justify-self: center;
+  width: min(100%, 26rem);
+  padding: 0.6rem;
+  border: var(--keyline) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow:
+    0 8px 0 0 var(--yellow-side),
+    0 8px 0 var(--keyline) var(--ink);
 }
 
 .photo {
-  position: absolute;
-  inset: 4%;
-  width: 92%;
-  height: 92%;
-  border-radius: 50%;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-s);
   object-fit: cover;
   object-position: 50% 12%;
 }
@@ -39,6 +45,7 @@
 
 .seekingBand {
   padding-block: var(--space-2xl);
+  border-block: var(--keyline) solid var(--ink);
 }
 
 .seekingGrid {
@@ -49,12 +56,17 @@
 }
 
 .title {
+  max-width: 14em;
   font-size: var(--step-4);
+  font-weight: 900;
+  font-stretch: 110%;
+  letter-spacing: -0.04em;
 }
 
 .seeking {
   max-width: 32em;
   margin-top: var(--space-m);
+  color: var(--fg-soft);
   font-size: var(--step-1);
   line-height: 1.5;
 }
@@ -66,20 +78,32 @@
   margin-top: var(--space-l);
 }
 
+/* The facts as a parts call-out. */
+.facts {
+  padding: var(--space-xs) var(--space-m);
+  border: var(--keyline) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
 .facts > div {
   display: flex;
   justify-content: space-between;
   gap: var(--space-s);
   padding-block: var(--space-xs);
-  border-top: 1px solid var(--line);
+}
+
+.facts > div + div {
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 .facts dt {
-  color: var(--fg-soft);
+  color: var(--panel-soft);
 }
 
 .facts dd {
-  font-weight: 600;
+  font-weight: 700;
   text-align: right;
 }
 
@@ -88,40 +112,83 @@
 }
 
 .subtitle {
-  font-size: var(--step-1);
-  letter-spacing: -0.02em;
+  font-size: var(--step-3);
+  font-weight: 900;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
 }
 
+/* Each interest is a brick, set down one after the other. */
 .interests {
-  margin-top: var(--space-m);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
 }
 
 .interests li {
-  font-size: var(--step-4);
-  font-weight: 680;
-  font-stretch: 85%;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  transition: font-stretch 0.6s var(--ease-out);
+  --face: var(--paper);
+  --side: var(--white-side);
+  position: relative;
+  padding: 1.35rem 1.25rem 0.85rem;
+  border: var(--keyline) solid var(--ink);
+  border-radius: var(--radius-s);
+  background: var(--face);
+  color: var(--ink);
+  box-shadow:
+    0 6px 0 0 var(--side),
+    0 6px 0 var(--keyline) var(--ink);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-/* Each line opens as it reaches the middle of the screen. */
+/* Studs along the top edge of the brick. */
+.interests li::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 1rem;
+  right: 1rem;
+  height: 0.5rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 30%, transparent) 0 0.2rem, transparent 0.24rem) 0 0 / 1.1rem 0.5rem repeat-x;
+}
+
+.interests li:nth-child(4n + 1) {
+  --face: var(--yellow);
+  --side: var(--yellow-side);
+}
+
+.interests li:nth-child(4n + 2) {
+  --face: var(--paper);
+  --side: var(--white-side);
+}
+
+.interests li:nth-child(4n + 3) {
+  --face: #cfe9fb;
+  --side: var(--blue-side);
+}
+
+.interests li:nth-child(4n + 4) {
+  --face: var(--plate);
+  --side: var(--plate-side);
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     :global(:root:not([data-motion='off'])) .interests li {
-      animation: widen linear both;
+      animation: set-down linear both;
       animation-timeline: view();
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 10% cover 30%;
     }
   }
 }
 
-@keyframes widen {
+@keyframes set-down {
   from {
-    font-stretch: 75%;
-  }
-  to {
-    font-stretch: 115%;
+    opacity: 0;
+    transform: translateY(-1.25rem);
   }
 }
 
@@ -132,10 +199,10 @@
   }
 
   .portrait {
-    width: min(80vw, 24rem);
+    width: min(80vw, 22rem);
   }
 
   .interests li {
-    font-size: var(--step-3);
+    font-size: var(--step-1);
   }
 }

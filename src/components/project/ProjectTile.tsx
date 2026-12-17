@@ -2,13 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, ViewTransition, type PointerEvent } from 'react';
-import { FlockFigure } from '@/components/sky/FlockFigure';
+import { ViewTransition } from 'react';
+import { Model, modelFor } from '@/components/brick/Model';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
 import { firstSentence, shortName } from '@/lib/format';
-import { figureFor } from '@/lib/flight/figures';
-import { type CardProject, coverImage, projectSummary, toneFor } from '@/lib/gallery';
+import { type CardProject, coverImage, projectSummary } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import type { Lang } from '@/lib/types';
@@ -28,35 +27,24 @@ interface Props {
 }
 
 /**
- * A gallery card: the screen, the name, one sentence and three technologies.
- * The whole card leads to the case study.
+ * A set box: the screen (or, without one, the set's model), the name, one
+ * sentence, three of its parts. Delivered sets show their piece clicked
+ * flush; the others still have it hovering. The whole box leads to the study.
  */
 export function ProjectTile({ project, lang, size = 'regular', headingLevel: Heading = 'h3', inert = false }: Props) {
   const copy = getCopy(lang);
-  const ref = useRef<HTMLElement>(null);
   const name = shortName(project);
   const sector = pick(project.sector, lang) || pick(project.domain, lang);
   const summary = firstSentence(projectSummary(project, lang));
   const image = coverImage(project, lang);
   const href = inert ? '#' : localePath(lang, `/projets/${project.slug}`);
   const tags = (project.tags || []).slice(0, TECH);
-
-  // Where the mouse is on the card, from -1 to 1 on each axis; the CSS leans the card.
-  const lean = (event: PointerEvent<HTMLElement>) => {
-    const card = ref.current;
-    if (!card || event.pointerType !== 'mouse') return;
-    const box = card.getBoundingClientRect();
-    card.style.setProperty('--x', (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3));
-    card.style.setProperty('--y', (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
-  };
-  const rest = () => {
-    ref.current?.style.removeProperty('--x');
-    ref.current?.style.removeProperty('--y');
-  };
+  const status = project.status ? copy.status[project.status] : '';
+  const delivered = project.status === 'delivered';
 
   return (
-    <article ref={ref} className={styles.tile} data-size={size} onPointerMove={lean} onPointerLeave={rest}>
-      <div className={styles.media} data-frame={image ? '' : undefined} data-reveal="">
+    <article className={styles.tile} data-size={size} data-parts={project.parts || undefined} data-seat-host="">
+      <div className={styles.media}>
         {image ? (
           <div className={styles.screen}>
             <ViewTransition name={inert ? undefined : `project-${project.slug}`} share="project" default="none">
@@ -65,26 +53,33 @@ export function ProjectTile({ project, lang, size = 'regular', headingLevel: Hea
                 src={image.url}
                 alt={image.alt}
                 fill
-                sizes={size === 'regular' ? '(min-width: 60rem) 45vw, 100vw' : '(min-width: 60rem) 66vw, 100vw'}
+                sizes={size === 'regular' ? '(min-width: 60rem) 45vw, 100vw' : '(min-width: 60rem) 60vw, 100vw'}
                 unoptimized={!canOptimize(image.url)}
                 {...blurProps(image.blur)}
               />
             </ViewTransition>
           </div>
         ) : (
-          <div className={styles.cover} data-hour={toneFor(sector || name)} data-scatter="" aria-hidden="true">
-            <FlockFigure name={figureFor(`${sector} ${pick(project.domain, lang)} ${project.projectName}`)} className={styles.figure} />
+          <div className={styles.cover} aria-hidden="true">
+            <Model bricks={modelFor(`${sector} ${project.projectName}`)} unit={20} lift={1.8} className={styles.model} />
           </div>
         )}
+        {status ? (
+          <span className={styles.status} data-done={delivered}>
+            <span className={styles.stud} aria-hidden="true" />
+            {status}
+          </span>
+        ) : null}
       </div>
 
       <div className={styles.caption}>
         <Heading className={styles.name}>
-          <Link className={styles.link} href={href} tabIndex={inert ? -1 : undefined}>
+          <Link className={styles.link} href={href} tabIndex={inert ? -1 : undefined} data-seat-trigger="">
             {name}
-            <Icon name="arrowRight" size={22} className={styles.arrow} />
+            <Icon name="arrowRight" size={26} className={styles.arrow} />
           </Link>
         </Heading>
+        {sector ? <p className={styles.sector}>{sector}</p> : null}
         {summary ? <p className={styles.summary}>{summary}</p> : null}
         {tags.length > 0 ? (
           <ul className={styles.tech} aria-label={copy.project.stack}>

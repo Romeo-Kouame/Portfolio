@@ -1,33 +1,32 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { PartLight } from '@/components/brick/PartLight';
 import { careerGroups } from '@/components/career/entries';
 import { Timeline } from '@/components/career/Timeline';
 import { Closing } from '@/components/home/Closing';
+import { Hero } from '@/components/home/Hero';
 import { Identity } from '@/components/home/Identity';
-import opening from '@/components/home/Opening.module.css';
-import { ProjectStack } from '@/components/home/ProjectStack';
+import { Inventory } from '@/components/home/Inventory';
+import { Method } from '@/components/home/Method';
 import styles from '@/components/home/Sections.module.css';
-import { Stage } from '@/components/home/Stage';
-import { TechMarquee } from '@/components/home/TechMarquee';
-import { Magnetic } from '@/components/motion/Magnetic';
-import { RiseWords } from '@/components/motion/RiseWords';
-import { SplitTitle } from '@/components/motion/SplitTitle';
 import { PageTransition } from '@/components/page/PageTransition';
+import { ProjectTile } from '@/components/project/ProjectTile';
 import { CvButton } from '@/components/site/CvButton';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getContent, leadProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { shortName, subtitle, tellingSentence, truncate } from '@/lib/format';
-import { coverImage, projectSummary } from '@/lib/gallery';
+import { shortName, tellingSentence, truncate } from '@/lib/format';
+import { toCard } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
+import { inventory } from '@/lib/parts';
 import { personSchema } from '@/lib/person';
 import { alternates, jsonLd } from '@/lib/seo';
 import type { Lang } from '@/lib/types';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
 
-/** Projects shown in full on the home page: the ones with a picture. */
-const STACKED = 4;
+/** Parts named in the opening call-out. */
+const CALLOUT_PARTS = 6;
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -47,113 +46,101 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
   };
 }
 
+/** The lead opens large; then pairs, and a set left alone takes the whole row. */
+function setSize(index: number, count: number): 'large' | 'wide' | 'regular' {
+  if (index === 0) return 'large';
+  const paired = count - 1;
+  return paired % 2 === 1 && index === count - 1 ? 'wide' : 'regular';
+}
+
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const { lang: raw } = await params;
   if (!isLang(raw)) notFound();
   const lang: Lang = raw;
   const copy = getCopy(lang);
   const content = await getContent();
+  const { header } = content;
   const lead = leadProject(content);
   const listed = [...content.featured, ...content.others];
-  const stacked = listed
-    .flatMap((project) => {
-      const image = coverImage(project, lang);
-      if (!image) return [];
-      return [
-        {
-          slug: project.slug,
-          href: localePath(lang, `/projets/${project.slug}`),
-          name: shortName(project),
-          subtitle: subtitle(project) || pick(project.sector, lang) || pick(project.domain, lang),
-          summary: projectSummary(project, lang),
-          image,
-        },
-      ];
-    })
-    .slice(0, STACKED);
-  const { header } = content;
-  const techs = [...new Set(content.skills.map((skill) => skill.name.trim()).filter(Boolean))];
+  const parts = inventory(
+    content.skills,
+    listed.map((project) => ({ tags: project.tags, name: shortName(project) })),
+  );
+  const sets = content.featured.map((project) => toCard(project, lang, content.skills));
   const busy = header.availabilityStatus === 'busy';
   const availability = pick(header.availabilityLabel, lang) || (busy ? copy.busy : copy.available);
 
   // Each method step, as it happened on the lead project (its own case study).
   const examples = lead ? [lead.problem, lead.architecture, lead.solution, lead.result].map((field) => truncate(tellingSentence(pick(field, lang)), 190)) : [];
-  const steps = copy.method.steps.map((step, i) => ({ ...step, position: copy.method.step(i + 1, copy.method.steps.length), example: examples[i] }));
+  const total = copy.method.steps.length;
+  const steps = copy.method.steps.map((step, i) => ({ ...step, position: copy.method.step(i + 1, total), example: examples[i] }));
 
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(content, lang))} />
-      <Stage
-        title={
-          <h1 id="hero-title" className={opening.title}>
-            <SplitTitle text={pick(header.tagline, lang) || pick(header.title, lang)} />
-          </h1>
+      <PartLight />
+
+      <Hero
+        tagline={pick(header.tagline, lang) || pick(header.title, lang)}
+        name={header.name}
+        role={pick(header.title, lang)}
+        availability={availability}
+        busy={busy}
+        cv={<CvButton lang={lang} content={content} from="hero" />}
+        write={
+          <ButtonLink href={localePath(lang, '/contact')} variant="outline">
+            {copy.writeMe}
+            <Icon name="arrowRight" data-motion="right" />
+          </ButtonLink>
         }
-        identity={
-          <>
-            <div>
-              <p className={opening.name}>{header.name}</p>
-              <p className={opening.role}>{pick(header.title, lang)}</p>
-              <p className={opening.status}>
-                <span className={opening.lamp} data-busy={busy} aria-hidden="true" />
-                {availability}
-              </p>
-            </div>
-            <div className={opening.actions}>
-              <Magnetic>
-                <CvButton lang={lang} content={content} from="hero" />
-              </Magnetic>
-              <Magnetic>
-                <ButtonLink href={localePath(lang, '/contact')} variant="outline">
-                  {copy.writeMe}
-                  <Icon name="arrowRight" data-motion="right" />
-                </ButtonLink>
-              </Magnetic>
-            </div>
-          </>
-        }
-        methodTitle={copy.method.title}
-        scrollLabel={copy.scroll}
-        skipLabel={copy.skipScene}
-        skipTo="apres-scene"
-        exampleLabel={lead ? copy.method.example(shortName(lead)) : undefined}
-        steps={steps}
+        parts={parts.filter((part) => part.count > 0).slice(0, CALLOUT_PARTS)}
+        partsTitle={copy.build.parts}
+        partsHint={copy.build.partsHint}
+        allParts={{ href: '#inventory-title', label: copy.build.allParts }}
+        steps={steps.map((step, i) => ({ href: `#etape-${i + 1}`, label: copy.build.stepLink(i + 1, total, step.title) }))}
+        stepsLabel={copy.build.steps}
       />
 
-      <div id="apres-scene">
-        <Identity lang={lang} content={content} />
-      </div>
+      <Method title={copy.method.title} exampleLabel={lead ? copy.method.example(shortName(lead)) : undefined} steps={steps} />
 
-      <section className={`${styles.section} ${styles.flushBottom}`} data-hour="night" aria-labelledby="projects-title">
-        <div className={`container ${styles.head}`}>
-          <div>
-            <h2 id="projects-title" className={styles.title}>
-              <RiseWords text={copy.projects.homeTitle} />
-            </h2>
-            <p className={styles.intro}>{copy.projects.homeIntro}</p>
+      <Identity lang={lang} content={content} />
+
+      <section className={styles.section} data-field="paper" data-defer="" aria-labelledby="projects-title">
+        <div className="container">
+          <div className={styles.head}>
+            <div>
+              <h2 id="projects-title" className={styles.title}>
+                {copy.projects.homeTitle}
+              </h2>
+              <p className={styles.intro}>{copy.projects.homeIntro}</p>
+            </div>
+            <Link className={styles.more} href={localePath(lang, '/projets')}>
+              {copy.projects.all} ({listed.length})
+              <Icon name="arrowRight" size={20} />
+            </Link>
           </div>
-          <Link className={styles.more} href={localePath(lang, '/projets')}>
-            {copy.projects.all} ({listed.length})
-            <Icon name="arrowRight" size={18} />
-          </Link>
+          <div className={styles.sets}>
+            {sets.map((project, i) => (
+              <ProjectTile key={project.slug} project={project} lang={lang} size={setSize(i, sets.length)} />
+            ))}
+          </div>
         </div>
-        {stacked.length > 0 ? <ProjectStack projects={stacked} readLabel={copy.projects.readCase} /> : null}
       </section>
 
-      {techs.length > 3 ? <TechMarquee names={techs} label={copy.project.stack} /> : null}
+      <Inventory lang={lang} parts={parts} />
 
-      <section className={styles.section} data-hour="dawn" aria-labelledby="career-title">
+      <section className={styles.section} data-field="sky" data-studs="" data-defer="" aria-labelledby="career-title">
         <div className="container">
           <div className={styles.head}>
             <div>
               <h2 id="career-title" className={styles.title}>
-                <RiseWords text={copy.career.homeTitle} />
+                {copy.career.homeTitle}
               </h2>
               <p className={styles.intro}>{copy.career.homeIntro}</p>
             </div>
             <Link className={styles.more} href={localePath(lang, '/parcours')}>
               {copy.career.full}
-              <Icon name="arrowRight" size={18} />
+              <Icon name="arrowRight" size={20} />
             </Link>
           </div>
           <Timeline groups={careerGroups(lang, content, true)} />
@@ -161,10 +148,10 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       </section>
 
       {content.testimonials.length > 0 ? (
-        <section className={styles.section} data-hour="dawn" aria-labelledby="quotes-title">
+        <section className={styles.section} data-field="paper" data-defer="" aria-labelledby="quotes-title">
           <div className="container">
             <h2 id="quotes-title" className={`${styles.title} ${styles.head}`}>
-              <RiseWords text={copy.testimonials} />
+              {copy.testimonials}
             </h2>
             <div className={styles.quotes}>
               {content.testimonials.map((item) => (

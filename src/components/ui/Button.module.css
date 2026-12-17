@@ -1,91 +1,117 @@
+/*
+ * A button is a brick seen from the front: its face, its darker side below,
+ * an ink keyline round both. Pressed, it clicks down flush.
+ */
 .button {
+  --face: var(--paper);
+  --on-face: var(--ink);
+  --side: #b7c7d4;
+  --depth: 5px;
+  --icon-tone: var(--sky);
+  --icon-tone-opacity: 1;
+
   position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6em;
-  overflow: hidden;
   min-height: 3.25rem;
-  padding: 0.8rem 1.6rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--fg);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  padding: 0.55rem 1.35rem;
+  margin-bottom: var(--depth);
+  border: var(--keyline) solid var(--ink);
+  border-radius: var(--radius-s);
+  background: var(--face);
+  color: var(--on-face);
+  font-size: var(--step-0);
+  font-weight: 750;
+  font-stretch: 104%;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
   text-decoration: none;
-  white-space: nowrap;
+  text-align: left;
+  box-shadow:
+    0 var(--depth) 0 0 var(--side),
+    0 var(--depth) 0 var(--keyline) var(--ink);
   transition:
-    transform 0.25s var(--ease-out),
-    color 0.3s ease;
+    transform 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* The hover colour rises from below, round like the sun. */
-.button::before {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  z-index: -1;
-  width: 115%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--rise);
-  transform: translate(-50%, 0);
-  transition: transform 0.55s var(--ease-out);
-}
-
-.button:hover::before {
-  transform: translate(-50%, -62%);
-}
-
-.button svg {
-  flex: none;
-  transition: transform 0.3s var(--ease-out);
-}
-
-.button:hover svg[data-motion='down'] {
-  transform: translateY(2px);
-}
-
-.button:hover svg[data-motion='right'] {
-  transform: translateX(4px);
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 calc(var(--depth) + 2px) 0 0 var(--side),
+    0 calc(var(--depth) + 2px) 0 var(--keyline) var(--ink);
 }
 
 .button:active {
-  transform: scale(0.97);
+  transform: translateY(var(--depth));
+  box-shadow:
+    0 0 0 0 var(--side),
+    0 0 0 var(--keyline) var(--ink);
 }
 
-.button[aria-disabled='true'],
-.button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: calc(var(--depth) + 4px);
 }
 
-/* The one main action */
+.button[disabled],
+.button[aria-disabled='true'] {
+  cursor: progress;
+  transform: translateY(var(--depth));
+  box-shadow:
+    0 0 0 0 var(--side),
+    0 0 0 var(--keyline) var(--ink);
+  opacity: 0.85;
+}
+
 .primary {
-  --rise: var(--action-hover);
-  background: var(--action);
-  color: var(--on-action);
+  --face: var(--action);
+  --on-face: #ffffff;
+  --side: var(--action-side);
+  --icon-tone: var(--yellow);
+}
+
+.primary:hover {
+  --face: #dc3532;
 }
 
 .outline {
-  --rise: var(--fg);
-  box-shadow: inset 0 0 0 1.5px var(--fg);
+  --face: var(--paper);
+  --on-face: var(--ink);
 }
 
 .outline:hover {
-  color: var(--ground);
+  --face: #f4fbff;
 }
 
 .small {
-  min-height: 2.75rem;
-  padding: 0.5rem 1.15rem;
+  --depth: 4px;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
   font-size: var(--step--1);
+  gap: 0.45em;
 }
 
 .block {
+  display: flex;
   width: 100%;
+}
+
+/* Icons that move with the hand: the arrow goes on, the download comes down. */
+@media (prefers-reduced-motion: no-preference) {
+  .button [data-motion] {
+    transition: transform 0.25s var(--ease-click);
+  }
+
+  .button:hover [data-motion='right'] {
+    transform: translateX(4px);
+  }
+
+  .button:hover [data-motion='down'] {
+    transform: translateY(3px);
+  }
 }

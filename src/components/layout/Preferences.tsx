@@ -9,9 +9,9 @@ import styles from './Preferences.module.css';
 type Key = 'theme' | 'motion' | 'keys';
 
 // The colour of the browser's own bar, for each theme (see viewport in the layout).
-const BAR = { light: '#ee9f75', dark: '#2c2230' };
+const BAR = { light: '#aee1ff', dark: '#0e2236' };
 
-/** Once a theme is chosen by hand, the system's preference no longer decides the bar. */
+/** The browser's own bar takes the colour of the theme in use (sky by default). */
 export function paintBrowserBar() {
   const dark = document.documentElement.dataset.theme === 'dark';
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = dark ? BAR.dark : BAR.light;

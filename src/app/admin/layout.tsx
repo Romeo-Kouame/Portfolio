@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { mona } from '../fonts';
+import { mona } from './fonts';
 
 export const metadata: Metadata = {
   title: 'Admin · Roméo Kouamé',
