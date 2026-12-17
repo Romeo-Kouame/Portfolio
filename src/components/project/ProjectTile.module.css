@@ -1,28 +1,34 @@
-/* A gallery tile: picture above, name below, and a sheet of essentials that
-   opens over the picture on hover, focus or tap. */
+/* A gallery card: the screen, the name, one sentence, three technologies.
+   The whole card is the link; under a mouse it leans toward the pointer. */
 
 .tile {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
-  height: 100%;
   min-width: 0;
+  height: 100%;
+  border-radius: var(--radius);
 }
 
 .media {
   position: relative;
   isolation: isolate;
-  /* Grows to match a taller neighbour in the same row. */
-  flex: 1 0 auto;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   background: var(--raise);
 }
 
-.tile[data-size='large'] .media {
-  aspect-ratio: 16 / 9;
+/* The screenshot in a browser window */
+.media[data-frame] {
+  background: var(--browser);
+}
+
+.screen {
+  position: absolute;
+  inset: var(--browser-bar) 0 0;
+  overflow: hidden;
 }
 
 .image {
@@ -46,182 +52,34 @@
   height: auto;
 }
 
-/* Alone on its row: a wide frame instead of a huge one. */
 @media (min-width: 60rem) {
-  .tile:last-child:nth-child(odd) .media {
+  /* Alone on its row: a wide frame instead of a huge one. */
+  .tile[data-size='wide'] .media {
     aspect-ratio: 21 / 9;
   }
 
-  .tile:last-child:nth-child(odd) .figure {
+  .tile[data-size='wide'] .figure {
     width: auto;
     height: 82%;
   }
-}
 
-/* The essentials, opening like night from a corner */
-.sheet {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  overflow-y: auto;
-  padding: var(--space-m);
-  background: #0a121f;
-  color: var(--glow);
-  opacity: 0;
-  clip-path: circle(0 at 92% 100%);
-  pointer-events: none;
-  transition:
-    clip-path 0.65s var(--ease-in-out),
-    opacity 0.2s ease 0.45s;
-}
-
-/* Content sits at the bottom, but stays reachable when it is taller than the picture. */
-.sheet > :first-child {
-  margin-top: auto;
-}
-
-.sheet > * {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .tile:hover .sheet {
-    opacity: 1;
-    clip-path: circle(150% at 92% 100%);
-    pointer-events: auto;
-    transition-delay: 0s;
+  /* The lead project: the screen large, the words beside it. */
+  .tile[data-size='large'] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    align-items: end;
+    gap: var(--space-l);
   }
 
-  .tile:hover .sheet > * {
-    opacity: 1;
-    transform: none;
-    transition-delay: calc(140ms + var(--i, 0) * 50ms);
-  }
-
-  .tile:hover .image {
-    transform: scale(1.05);
+  .tile[data-size='large'] .media {
+    aspect-ratio: 16 / 10;
   }
 }
 
-/* Keyboard focus on the name or inside the sheet opens it; a click on "×" closes it. */
-.tile:has(.nameLink:focus-visible) .sheet,
-.tile:has(.sheet :focus-visible) .sheet,
-.tile[data-open='true'] .sheet {
-  opacity: 1;
-  clip-path: circle(150% at 92% 100%);
-  pointer-events: auto;
-  transition-delay: 0s;
-}
-
-.tile:has(.nameLink:focus-visible) .sheet > *,
-.tile:has(.sheet :focus-visible) .sheet > *,
-.tile[data-open='true'] .sheet > * {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(140ms + var(--i, 0) * 50ms);
-}
-
-.summary {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: var(--step-1);
-  font-weight: 600;
-  line-height: 1.25;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  text-wrap: pretty;
-}
-
-.facts {
-  display: grid;
-  gap: 0.35rem;
-  font-size: var(--step--1);
-  line-height: 1.45;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: var(--space-2xs);
-}
-
-.facts dt {
-  color: #b6c2d1;
-}
-
-.facts dd {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-.tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.9rem;
-  color: #ff9d78;
-  font-size: var(--step--1);
-  font-weight: 600;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin-top: var(--space-3xs);
-}
-
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.45rem 1.1rem;
-  border-radius: 999px;
-  font-size: var(--step--1);
-  font-weight: 650;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.primary {
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.primary:hover {
-  background: var(--sun-hover);
-}
-
-.secondary {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-  color: var(--glow);
-}
-
-.secondary:hover {
-  background: var(--glow);
-  color: var(--ink);
-}
-
-/* Name and sector, always visible under the picture. */
 .caption {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xs);
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: start;
 }
 
 .name {
@@ -230,91 +88,93 @@
 }
 
 .tile[data-size='large'] .name {
-  font-size: var(--step-3);
+  font-size: var(--step-4);
 }
 
-.nameLink {
+.link {
   color: inherit;
   text-decoration: none;
 }
 
-.nameLink:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+/* The whole card answers the click. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--radius);
 }
 
-.meta {
+.link:focus-visible {
+  outline: none;
+}
+
+.tile:has(.link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+/* Follows the last word, even when the name wraps. */
+.arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--mark);
+  vertical-align: -0.08em;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.summary {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 46ch;
+  color: var(--fg-soft);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.tile[data-size='large'] .summary {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+.tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-s);
-  margin-top: 0.35rem;
+  color: var(--mark);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.tech li + li::before {
+  content: '·';
+  margin-inline: 0.55em;
   color: var(--fg-soft);
 }
 
-/* "+" that turns into "×": the way in on touch screens, and for anyone who prefers a click. */
-.peek {
-  position: relative;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--fg);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.plus::before,
-.plus::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.95rem;
-  height: 2px;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-  transition: transform 0.3s var(--ease-out);
-}
-
-.plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.peek:hover,
-.tile[data-open='true'] .peek {
-  border-color: var(--sun);
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.tile[data-open='true'] .plus::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.tile[data-open='true'] .plus::after {
-  transform: translate(-50%, -50%) rotate(135deg);
-}
-
-/* Touch screens: "+" swaps the picture for the essentials, at their natural height. */
-@media (hover: none) {
-  .tile[data-open='true'] .media {
-    aspect-ratio: auto;
+@media (hover: hover) {
+  .tile:hover .arrow {
+    transform: translateX(6px);
   }
 
-  .tile[data-open='true'] .image,
-  .tile[data-open='true'] .cover {
-    display: none;
+  .tile:hover .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+/* Under a mouse, the card leans toward the pointer and the screen slides a little in its frame. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .tile {
+    transform: perspective(1400px) rotateX(calc(var(--y, 0) * -2.5deg)) rotateY(calc(var(--x, 0) * 3.5deg));
+    transition: transform 0.6s var(--ease-out);
   }
 
-  .tile[data-open='true'] .sheet {
-    position: static;
-  }
-
-  .tile[data-open='true'] .sheet > :first-child {
-    margin-top: 0;
+  :global(:root:not([data-motion='off'])) .tile:hover .image {
+    transform: scale(1.06) translate(calc(var(--x, 0) * -1.6%), calc(var(--y, 0) * -1.6%));
   }
 }

@@ -74,35 +74,6 @@
   color: var(--fg-soft);
 }
 
-.figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s) var(--space-l);
-  margin-top: var(--space-m);
-}
-
-.figures > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  max-width: 10rem;
-}
-
-.figures dt {
-  color: var(--fg-soft);
-  font-size: var(--step--1);
-  line-height: 1.35;
-}
-
-.figures dd {
-  font-size: var(--step-2);
-  font-weight: 680;
-  font-stretch: 115%;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
 .read {
   display: inline-flex;
   align-items: center;
@@ -121,10 +92,12 @@
   transform: translateX(6px);
 }
 
+/* The screenshot in a browser window */
 .screen {
   overflow: hidden;
+  padding-top: var(--browser-bar);
   border-radius: var(--radius);
-  background: var(--raise);
+  background: var(--browser);
 }
 
 .screen img {

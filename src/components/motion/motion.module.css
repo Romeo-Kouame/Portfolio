@@ -14,14 +14,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion='off']) .char {
-    animation: rise 1s var(--ease-out) both;
-    animation-delay: calc(var(--d, 0ms) + var(--i) * 18ms);
+    animation: rise 0.8s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i) * 11ms);
   }
 }
 
+/* Already half in place on the first frame: the title can be read at once. */
 @keyframes rise {
   from {
-    transform: translateY(112%);
+    transform: translateY(60%);
   }
 }
 
@@ -64,5 +65,40 @@
   :root:not([data-motion='off']) .figure[data-seen] > span {
     animation: rise 0.9s var(--ease-out) both;
     animation-delay: calc(var(--i) * 45ms);
+  }
+}
+
+/* Section titles: each word rises out of its line as the title scrolls in */
+.rise {
+  display: block;
+  view-timeline: --rise block;
+}
+
+.riseWord {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.14em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+}
+
+.riseInner {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .riseInner {
+      animation: lift linear both;
+      animation-timeline: --rise;
+      animation-range: entry calc(var(--i) * 6%) cover calc(28% + var(--i) * 3%);
+    }
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(105%);
   }
 }

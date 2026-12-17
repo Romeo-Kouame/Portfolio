@@ -9,40 +9,20 @@ test.beforeEach(async ({ page }) => {
 
 type Page = import('@playwright/test').Page;
 const polo = (page: Page) => page.locator('article').filter({ has: page.getByRole('heading', { name: 'Polo ESATIC' }) });
-const sheetOf = async (page: Page) => {
-  const id = await polo(page)
-    .getByRole('button', { name: /L’essentiel de/ })
-    .getAttribute('aria-controls');
-  return page.locator(`[id="${id}"]`);
-};
 
-test('the gallery is the default view and shows the essentials on hover', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'No hover on touch screens.');
+test('the gallery is the default view; a card shows one sentence and three technologies', async ({ page }) => {
   await page.goto('/projets');
   await expect(page.getByRole('button', { name: 'Galerie' })).toHaveAttribute('aria-pressed', 'true');
   const tile = polo(page);
-  const sheet = await sheetOf(page);
-  await expect(sheet).toHaveCSS('opacity', '0');
-  await tile.hover();
-  await expect(sheet).toHaveCSS('opacity', '1');
-  await expect(sheet.getByText(/sans créer de compte/)).toBeVisible();
-  await expect(sheet.getByText('Pour qui')).toBeVisible();
-  await sheet.getByRole('link', { name: 'Lire l’étude de cas' }).click();
-  await expect(page).toHaveURL(/\/projets\/polo-esatic$/, { timeout: 15_000 });
+  await expect(tile.getByText(/sans créer de compte/)).toBeVisible();
+  await expect(tile.getByRole('list', { name: 'Technologies' }).getByRole('listitem')).toHaveCount(3);
+  await expect(tile.getByText(/tests automatisés/)).toHaveCount(0);
 });
 
-test('the + button opens and closes the essentials (touch and keyboard)', async ({ page }) => {
+test('the whole card leads to the case study', async ({ page }) => {
   await page.goto('/projets');
-  const tile = polo(page);
-  const peek = tile.getByRole('button', { name: /L’essentiel de Polo ESATIC/ });
-  await expect(peek).toHaveAttribute('aria-expanded', 'false');
-  const sheet = await sheetOf(page);
-  await peek.click();
-  await expect(peek).toHaveAttribute('aria-expanded', 'true');
-  await expect(sheet).toHaveCSS('opacity', '1');
-  await expect(sheet.getByRole('link', { name: 'Lire l’étude de cas' })).toBeVisible();
-  await peek.click();
-  await expect(peek).toHaveAttribute('aria-expanded', 'false');
+  await polo(page).getByRole('link', { name: 'Polo ESATIC' }).click();
+  await expect(page).toHaveURL(/\/projets\/polo-esatic$/, { timeout: 15_000 });
 });
 
 test('projects can be ordered by date', async ({ page }) => {

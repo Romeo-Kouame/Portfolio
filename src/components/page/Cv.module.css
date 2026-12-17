@@ -17,6 +17,7 @@
   gap: var(--space-xs);
 }
 
+/* The CV as a sheet of paper laid on the page */
 .sheet {
   max-width: 52rem;
   margin: 0 auto;
@@ -26,6 +27,28 @@
   border-radius: var(--radius);
   font-size: 0.95rem;
   line-height: 1.5;
+  box-shadow:
+    0 1px 2px rgb(10 18 31 / 0.08),
+    0 30px 60px -28px rgb(10 18 31 / 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .sheet {
+    animation: paper-in 0.9s var(--ease-out) both;
+  }
+}
+
+@keyframes paper-in {
+  from {
+    transform: translateY(1.5rem) rotate(-0.5deg);
+  }
+}
+
+@media print {
+  .sheet {
+    box-shadow: none;
+    animation: none;
+  }
 }
 
 .top {

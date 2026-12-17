@@ -131,7 +131,16 @@ Components never name a colour. They read the tokens of the hour they stand in: 
 
 Fixed pigments: **Ink** `#141a26`, **Glow** `#fbe9d7`, **Sun** `#ff6a3a` (hover `#ff855c`).
 
-The dark theme is the same evening an hour later: every hour keeps its place and gets darker (see `globals.css`). It is not a separate palette.
+The dark theme is one night over the city. Each hour keeps its place but only tints that night, and the sun stays the one bright colour:
+
+| Hour (dark)         | Ground    | Raised    | Text      | Soft text | Mark      |
+| ------------------- | --------- | --------- | --------- | --------- | --------- |
+| Dusk (`dusk`)       | `#171427` | `#231d38` | `#fbe9d7` | `#d4c5cc` | `#ff9d78` |
+| Night (`night`)     | `#0b1220` | `#16213a` | `#fbe9d7` | `#b6c2d1` | `#ff9d78` |
+| Dawn (`dawn`)       | `#0f1b26` | `#182a38` | `#eef3f2` | `#b4c3cc` | `#ffb392` |
+| Sunrise (`sunrise`) | `#1f1418` | `#2e1c21` | `#ffeede` | `#e8c9ba` | `#ff9d78` |
+
+Plum at dusk, blue at night, slate before dawn, embers at sunrise: never brown or brick, which turned muddy in the dark. Buttons stay `--sun` with ink text.
 
 ### Named Rules
 
@@ -171,7 +180,7 @@ Below `56rem` everything is one column. Below `33rem` of height (a phone held si
 
 ## Elevation & Depth
 
-No shadows. Depth comes from the scene: bats in front of and behind the sun, the skyline in two planes, project sheets that slide over one another while the one below steps back into the dark.
+No shadows, except the CV, laid on the page like a sheet of paper. Depth comes from the scene: bats in front of and behind the sun, the skyline in two planes, project sheets that slide over one another while the one below steps back into the dark.
 
 ## Shapes
 
@@ -193,19 +202,33 @@ Name on the left, four pages, the Abidjan time, the animation switch, the langua
 
 ### Sky (signature)
 
-`SkyCanvas` draws the sky and the bats in WebGL2; `Sky.module.css` draws the same sky in CSS underneath, and is enough on its own. It loads when the browser is idle, aims for 30 images a second on small screens, lowers its quality on slow machines, then holds still. It pauses out of sight, during typing, and after a minute without a sign of life. With data saving on, or no graphics card, it only redraws when the page scrolls.
+`SkyCanvas` draws the sky and the bats in WebGL2; `Sky.module.css` draws the same sky in CSS underneath, and is enough on its own. It starts after the page has loaded, once the browser is idle, and compiles its shaders without blocking the page (`KHR_parallel_shader_compile`). Phones and computers with four cores or fewer get fewer bats, fewer pixels and no antialiasing. It aims for 30 images a second on small screens, lowers its quality on slow machines, then holds still. It pauses out of sight, during typing, and after a minute without a sign of life. With data saving on, or no graphics card, it only redraws when the page scrolls.
 
 ### Opening scene
 
-Pinned while one scrolls through `640vh`: title, then the four steps. It can be skipped with a link, reached step by step with buttons, and becomes a plain list without motion.
+Pinned while one scrolls through `420vh`: title, then the four steps. A small round arrow on the roofline invites the scroll. It can be skipped with a link, reached step by step with buttons, and becomes a plain list without motion.
 
 ### Project sheets and tiles
 
-On the home page, full-height sheets, each a little closer to dawn. In the gallery, a picture and a name; the essentials open over the picture on hover, focus or tap. A project without a picture shows a small flight drawing its sector.
+On the home page, full-height sheets, each a little closer to dawn. In the gallery, a card is the screenshot in a browser window (three lights on a dark bar), the name with an arrow, one sentence and three technologies at most; the whole card is the link. The lead project opens the gallery large, its words beside the screen; a card alone on its row is wide. Under a mouse the card leans toward the pointer and the screen slides a little in its frame. A project without a picture shows a small flight drawing its sector.
+
+No counts of tests or lines of code on cards, sheets or summaries: they are true but tell a visitor nothing.
+
+### Case study
+
+The problem, the solution and the result, then the screenshots. Everything else (stack and why, the journey, architecture, difficulties, lessons, a piece of code) waits behind one « Comment je l’ai construit » button that names what it holds.
+
+### Scroll reveals
+
+Section titles rise out of their line word after word as they scroll in; screenshots are uncovered from the top like a curtain going up. Both are CSS scroll timelines, so browsers without them simply show everything.
+
+### Technologies band
+
+Between the projects and the career, the technologies drift slowly across a band, paused under the mouse; without motion they simply wrap.
 
 ### Page transition
 
-The next page rises like a sun from the bottom of the screen; a project's picture travels from its tile to its case study.
+The old page slips up while the next one fades in over it; the header stays put. A project's picture travels from its card to its case study.
 
 ## Do's and Don'ts
 

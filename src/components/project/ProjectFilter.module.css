@@ -115,20 +115,13 @@
   gap: clamp(2.5rem, 2rem + 2.5vw, 5rem) clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
 }
 
-/* A lead with the next one beside it, then pairs; a tile left alone takes the row. */
+/* The lead takes the whole row, then pairs; a card left alone takes the row too. */
 .gallery > * {
   grid-column: span 3;
 }
 
-.gallery > [data-size='large'] {
-  grid-column: span 4;
-}
-
-.gallery > [data-size='large'] + * {
-  grid-column: span 2;
-}
-
-.gallery > :last-child:nth-child(odd) {
+.gallery > [data-size='large'],
+.gallery > [data-size='wide'] {
   grid-column: 1 / -1;
 }
 

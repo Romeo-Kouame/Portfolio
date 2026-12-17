@@ -50,6 +50,14 @@ const viewStore = {
 };
 
 /** Projects as a gallery or a compact list, narrowed by sector and technology. */
+/** The lead opens large; then pairs, and a card left alone takes the whole row. */
+function tileSize(index: number, count: number, lead: boolean): 'large' | 'wide' | 'regular' {
+  if (lead && index === 0) return 'large';
+  const paired = lead ? count - 1 : count;
+  const at = lead ? index - 1 : index;
+  return paired % 2 === 1 && at === paired - 1 ? 'wide' : 'regular';
+}
+
 export function ProjectFilter({ lang, featured, others, archived }: Props) {
   const copy = getCopy(lang);
   const [tag, setTag] = useState<string | null>(null);
@@ -75,7 +83,7 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
     view === 'gallery' ? (
       <div className={styles.gallery}>
         {list.map((project, i) => (
-          <ProjectTile key={project.slug} project={project} lang={lang} size={lead && i === 0 ? 'large' : 'regular'} />
+          <ProjectTile key={project.slug} project={project} lang={lang} size={tileSize(i, list.length, lead)} />
         ))}
       </div>
     ) : (

@@ -1,0 +1,77 @@
+/* The technologies on a band between the projects and the career. */
+
+.band {
+  overflow: clip;
+  padding-block: var(--space-l);
+  border-block: 1px solid var(--line);
+}
+
+.track {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 0;
+  font-size: var(--step-3);
+  font-weight: 680;
+  font-stretch: 125%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+}
+
+/* A small sun between two names */
+.list li::after {
+  content: '';
+  width: 0.3em;
+  height: 0.3em;
+  margin-inline: 0.7em;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.again {
+  display: none;
+}
+
+/* With motion: one long line drifting left, paused under the mouse. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .band {
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  :global(:root:not([data-motion='off'])) .track {
+    justify-content: flex-start;
+    width: max-content;
+    padding-inline: 0;
+    animation: drift calc(var(--n) * 2.6s) linear infinite;
+  }
+
+  :global(:root:not([data-motion='off'])) .list {
+    flex-wrap: nowrap;
+  }
+
+  :global(:root:not([data-motion='off'])) .again {
+    display: flex;
+  }
+
+  .band:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
