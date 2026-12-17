@@ -202,7 +202,7 @@ Name on the left, four pages, the Abidjan time, the animation switch, the langua
 
 ### Sky (signature)
 
-`SkyCanvas` draws the sky and the bats in WebGL2; `Sky.module.css` draws the same sky in CSS underneath, and is enough on its own. It starts after the page has loaded, once the browser is idle, and compiles its shaders without blocking the page (`KHR_parallel_shader_compile`). Phones and computers with four cores or fewer get fewer bats, fewer pixels and no antialiasing. It aims for 30 images a second on small screens, lowers its quality on slow machines, then holds still. It pauses out of sight, during typing, and after a minute without a sign of life. With data saving on, or no graphics card, it only redraws when the page scrolls.
+`SkyCanvas` draws the sky and the bats in WebGL2; `Sky.module.css` draws the same sky in CSS underneath, and is enough on its own. It starts after the page has loaded, once the browser is idle. Where the browser allows it, a worker draws it on an `OffscreenCanvas`: compiling, animating and drawing never touch the page's own thread, which only sends the scroll, the theme, the size and the pointer. Elsewhere it draws on the page and compiles its shaders without blocking (`KHR_parallel_shader_compile`). Phones and computers with four cores or fewer get fewer bats, fewer pixels and no antialiasing. It aims for 30 images a second on small screens, lowers its quality on slow machines, then holds still. It pauses out of sight, during typing, and after a minute without a sign of life. With data saving on, or no graphics card, it only redraws when the page scrolls.
 
 ### Opening scene
 
