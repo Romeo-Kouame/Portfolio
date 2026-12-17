@@ -105,6 +105,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       { key: 'medium', label: 'Medium', type: 'text' },
       { key: 'stackOverflow', label: 'Stack Overflow', type: 'text' },
       { key: 'gitlab', label: 'GitLab', type: 'text' },
+      { key: 'booking', label: 'Prise de rendez-vous : lien de votre agenda en ligne (Cal.com, Google Agenda… facultatif)', type: 'text' },
     ],
   },
   projects: {
@@ -163,6 +164,10 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       { key: 'architecture', label: 'Pour aller plus loin : l’architecture (facultatif)', type: 'bilingual-textarea' },
       { key: 'difficulties', label: 'Pour aller plus loin : les difficultés (facultatif)', type: 'bilingual-textarea' },
       { key: 'result', label: 'Pour aller plus loin : le résultat (facultatif)', type: 'bilingual-textarea' },
+      { key: 'lessons', label: 'Pour aller plus loin : ce que vous feriez autrement aujourd’hui (facultatif)', type: 'bilingual-textarea' },
+      { key: 'codeNote', label: 'Pourquoi le code n’est pas public (affiché seulement sans lien vers le code)', type: 'bilingual-text' },
+      { key: 'snippet', label: 'Un extrait de code dont vous êtes fier (facultatif, aucune donnée secrète)', type: 'textarea' },
+      { key: 'snippetNote', label: 'Ce que montre l’extrait de code (facultatif)', type: 'bilingual-textarea' },
       { key: 'flowTitle', label: 'Titre du schéma (facultatif, ex : Le parcours d’une commande)', type: 'bilingual-text' },
       { key: 'flow', label: 'Schéma (facultatif) : une étape par ligne', type: 'bilingual-textarea' },
     ],
