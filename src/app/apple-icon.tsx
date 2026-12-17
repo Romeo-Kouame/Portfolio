@@ -10,7 +10,6 @@ const ICON = `data:image/svg+xml,${encodeURIComponent(
 export default function AppleIcon() {
   return new ImageResponse(
     <div style={{ display: 'flex', width: '100%', height: '100%', background: '#0f1a2b' }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={ICON} width={180} height={180} alt="" />
     </div>,
     size,
