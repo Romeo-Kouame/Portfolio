@@ -347,6 +347,15 @@
         width: calc(100% - 2 * var(--gutter));
       }
 
+      /* Night thickens behind the words, so no wing crosses a letter. */
+      .step::before {
+        position: absolute;
+        inset: -4rem calc(var(--gutter) * -1) -2rem;
+        z-index: -1;
+        background: linear-gradient(to top, transparent, rgb(15 26 43 / 0.9) 2rem, rgb(15 26 43 / 0.9) calc(100% - 4rem), transparent);
+        content: '';
+      }
+
       .stepTitle {
         font-size: var(--step-4);
       }

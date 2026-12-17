@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // Kilobytes of compressed JavaScript the home page may load, sky included.
-const JS_BUDGET = 320;
+const JS_BUDGET = 280;
 
 const PAGES = ['/', '/projets', '/projets/polo-esatic', '/parcours', '/a-propos', '/contact', '/cv', '/accessibilite', '/en', '/en/projets/polo-esatic'];
 

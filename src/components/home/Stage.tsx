@@ -7,7 +7,7 @@ import skyStyles from '@/components/sky/Sky.module.css';
 import { SkyCanvas } from '@/components/sky/SkyCanvas';
 import { Icon } from '@/components/ui/Icon';
 import { Skyline } from '@/components/sky/Skyline';
-import { discAt, eveningAt, morphAt, STEP_RANGES, stepAt, stepCentre } from '@/lib/flight/timeline';
+import { discAt, eveningAt, isDark, morphAt, STEP_RANGES, stepAt, stepCentre } from '@/lib/flight/timeline';
 import styles from './Stage.module.css';
 
 interface Step {
@@ -56,9 +56,13 @@ export function Stage({ title, identity, methodTitle, scrollLabel, skipLabel, sk
   );
   const live = allowed && tall;
   const [step, setStep] = useState(-1);
+  const [dark, setDark] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  useMotionValueEvent(scrollYProgress, 'change', (p) => setStep(stepAt(p)));
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    setStep(stepAt(p));
+    setDark(isDark(p));
+  });
 
   const titleY = useTransform(scrollYProgress, [0, 0.1], [0, -160]);
   const titleOpacity = useTransform(scrollYProgress, [0.015, 0.075], [1, 0]);
@@ -91,7 +95,7 @@ export function Stage({ title, identity, methodTitle, scrollLabel, skipLabel, sk
 
   return (
     <div ref={ref} className={styles.stage}>
-      <div className={styles.sticky} data-hour={night ? 'night' : 'dusk'} data-sky={live ? 'pinned' : ''}>
+      <div className={styles.sticky} data-hour={live && dark ? 'night' : 'dusk'} data-sky={live ? 'pinned' : ''}>
         <div className={`${skyStyles.sky} ${styles.sky}`} aria-hidden="true">
           <span className={`${skyStyles.sun} ${styles.sun}`} />
           <SkyCanvas count={5200} state={sky} />

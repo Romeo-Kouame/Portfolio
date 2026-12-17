@@ -101,7 +101,7 @@ test('a message survives a reload, and a failed send offers other ways', async (
   await page.route('**/api/contact', (route) => route.fulfill({ status: 502, json: { error: 'Le message n’a pas pu être envoyé.' } }));
   await page.goto('/contact');
   const form = page.locator('main form');
-  await form.getByText('Une mission').click();
+  await form.getByRole('radio', { name: 'Une mission' }).check();
   await form.getByLabel('Nom', { exact: true }).fill('Awa');
   await form.getByLabel('E-mail', { exact: true }).fill('awa@example.com');
   await form.getByLabel('Message', { exact: true }).fill('Bonjour depuis le test');

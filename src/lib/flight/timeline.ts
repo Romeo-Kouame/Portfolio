@@ -24,6 +24,9 @@ export const STEP_RANGES: readonly (readonly [number, number])[] = [
 export const morphAt = (p: number) => track(p, [0.02, 0.13, 0.28, 0.4, 0.5, 0.61, 0.71, 0.82], [0, 1, 1, 2, 2, 3, 3, 4]);
 export const eveningAt = (p: number) => track(p, [0.015, 0.13], [0, 1]);
 
+/** The sky is already too dark for dark text, before the first step is up. */
+export const isDark = (p: number) => p >= 0.065;
+
 /** The step being told at `p`, or -1 while the opening title is up. */
 export function stepAt(p: number): number {
   if (p < 0.11) return -1;

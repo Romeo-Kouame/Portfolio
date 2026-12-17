@@ -243,6 +243,10 @@
   margin: 0.35rem 0 0;
 }
 
+p.admin-field--hint:not(:last-child) {
+  margin-bottom: 0.9rem;
+}
+
 .admin-field--hint a {
   color: var(--admin-primary);
 }
@@ -632,4 +636,15 @@
 
 .admin-changes ins {
   text-decoration-thickness: 1px;
+}
+
+/* The preview borrows a public component; the admin does not load globals.css. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

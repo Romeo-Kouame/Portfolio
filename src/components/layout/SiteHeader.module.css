@@ -13,6 +13,16 @@
   background-color: transparent;
 }
 
+/* At night the flight passes behind the name: darken what is under it. */
+.header[data-clear='true'][data-hour='night']::before {
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(15 26 43 / 0.92) 55%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
 .inner {
   display: flex;
   align-items: center;
@@ -228,8 +238,13 @@
 }
 
 @media (max-width: 34rem) {
+  /* Out of sight, still the link's name for screen readers. */
   .header[data-clear='false'] .name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
