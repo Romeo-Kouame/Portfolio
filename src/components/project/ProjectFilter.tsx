@@ -3,11 +3,10 @@
 import Link from 'next/link';
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import wallStyles from '@/components/home/Sections.module.css';
-import type { SluggedProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { formatMonth, isoMonth, shortName } from '@/lib/format';
 import { localePath, pick } from '@/lib/i18n';
-import { byRecent } from '@/lib/gallery';
+import { byRecent, type CardProject } from '@/lib/gallery';
 import { allTags } from '@/lib/tech';
 import type { Lang } from '@/lib/types';
 import { ProjectTile } from './ProjectTile';
@@ -19,9 +18,9 @@ type Order = 'featured' | 'recent';
 
 interface Props {
   lang: Lang;
-  featured: SluggedProject[];
-  others: SluggedProject[];
-  archived: SluggedProject[];
+  featured: CardProject[];
+  others: CardProject[];
+  archived: CardProject[];
 }
 
 // The chosen view is remembered between visits.
@@ -65,12 +64,12 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
   const [order, setOrder] = useState<Order>('featured');
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => 'gallery' as View);
 
-  const sectorOf = (project: SluggedProject) => pick(project.sector, lang) || pick(project.domain, lang);
+  const sectorOf = (project: CardProject) => pick(project.sector, lang) || pick(project.domain, lang);
   const live = useMemo(() => [...featured, ...others], [featured, others]);
   const tags = useMemo(() => allTags(live.map((project) => project.tags)), [live]);
   const sectors = [...new Set(live.map(sectorOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
 
-  const keep = (project: SluggedProject) =>
+  const keep = (project: CardProject) =>
     (!tag || (project.tags || []).some((t) => t.toLowerCase() === tag.toLowerCase())) && (!sector || sectorOf(project) === sector);
   const recent = order === 'recent';
   // "Most recent" puts every project in one run, newest first.
@@ -79,7 +78,7 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
   const total = shownFeatured.length + shownOthers.length;
   const filtered = Boolean(tag || sector);
 
-  const wall = (list: SluggedProject[], lead = false) =>
+  const wall = (list: CardProject[], lead = false) =>
     view === 'gallery' ? (
       <div className={styles.gallery}>
         {list.map((project, i) => (

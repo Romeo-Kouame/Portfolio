@@ -6,6 +6,7 @@ import body from '@/components/page/Body.module.css';
 import { ProjectFilter } from '@/components/project/ProjectFilter';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { toCard } from '@/lib/gallery';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 
@@ -31,13 +32,15 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
   if (!isLang(lang)) notFound();
   const copy = getCopy(lang);
   const content = await getContent();
+  // Only what the cards show travels to the browser, in this page's language.
+  const cards = (list: typeof content.featured) => list.map((project) => toCard(project, lang));
 
   return (
     <PageTransition>
       <PageHead hour="night" title={copy.projects.title} intro={copy.projects.intro} />
       <div className={body.body} data-hour="night">
         <div className="container">
-          <ProjectFilter lang={lang} featured={content.featured} others={content.others} archived={content.archived} />
+          <ProjectFilter lang={lang} featured={cards(content.featured)} others={cards(content.others)} archived={cards(content.archived)} />
         </div>
       </div>
     </PageTransition>

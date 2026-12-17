@@ -5,11 +5,10 @@ import Link from 'next/link';
 import { useRef, ViewTransition, type PointerEvent } from 'react';
 import { FlockFigure } from '@/components/sky/FlockFigure';
 import { Icon } from '@/components/ui/Icon';
-import type { SluggedProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { firstSentence, shortName } from '@/lib/format';
 import { figureFor } from '@/lib/flight/figures';
-import { coverImage, projectSummary, toneFor } from '@/lib/gallery';
+import { type CardProject, coverImage, projectSummary, toneFor } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import type { Lang } from '@/lib/types';
@@ -19,7 +18,7 @@ import styles from './ProjectTile.module.css';
 const TECH = 3;
 
 interface Props {
-  project: SluggedProject;
+  project: CardProject;
   lang: Lang;
   /** The lead project opens the gallery large; a card alone on its row is wide. */
   size?: 'large' | 'wide' | 'regular';
