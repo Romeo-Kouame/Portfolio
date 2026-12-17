@@ -6,7 +6,7 @@ import styles from './Sky.module.css';
 import { SkyCanvas } from './SkyCanvas';
 
 /** The strip of sky behind a page title: the flight follows you from page to page. */
-export function HeadSky({ hour, count = 1500 }: { hour: Hour; count?: number }) {
+export function HeadSky({ hour, count = 1000 }: { hour: Hour; count?: number }) {
   const state = useCallback(
     (skies: typeof import('@/lib/flight/skies')) => ({
       ...skies.skyAt(hour),

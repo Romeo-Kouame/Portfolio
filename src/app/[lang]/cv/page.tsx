@@ -5,9 +5,9 @@ import { notFound } from 'next/navigation';
 import styles from '@/components/page/Cv.module.css';
 import { PageTransition } from '@/components/page/PageTransition';
 import { PrintButton } from '@/components/page/PrintButton';
-import { TrackedLink } from '@/components/site/TrackedLink';
+import { CvButton } from '@/components/site/CvButton';
 import { Icon } from '@/components/ui/Icon';
-import { getContent, resumeFor } from '@/lib/content';
+import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { displayUrl, formatPeriod, formatPhone, shortName, telHref } from '@/lib/format';
 import { isLang, localePath, pick } from '@/lib/i18n';
@@ -47,18 +47,7 @@ export default async function CvPage({ params }: PageProps<'/[lang]/cv'>) {
             </Link>
             <div className={styles.toolbarActions}>
               <PrintButton label={copy.cvPage.print} />
-              {resumeFor(content, lang) ? (
-                <TrackedLink
-                  href={resumeFor(content, lang) || ''}
-                  event="cv_download"
-                  eventProps={{ from: 'cv-page' }}
-                  download={copy.cvFile}
-                  variant="primary"
-                >
-                  <Icon name="download" data-motion="down" />
-                  {copy.cvPage.download}
-                </TrackedLink>
-              ) : null}
+              <CvButton lang={lang} content={content} from="cv-page" label={copy.cvPage.download} />
             </div>
           </div>
 

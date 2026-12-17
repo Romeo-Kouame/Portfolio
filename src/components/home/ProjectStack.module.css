@@ -184,4 +184,23 @@
   :global(:root:not([data-motion='off'])) .sheet[data-hour] {
     min-height: calc(100svh - var(--bar));
   }
+
+  /* Nothing slides over the last sheet: it only takes the room it needs. */
+  :global(:root:not([data-motion='off'])) .item:last-child .sheet[data-hour] {
+    min-height: min(44rem, calc(100svh - var(--bar)));
+  }
+
+  /* On a phone the picture takes the height the text leaves. */
+  @media (max-width: 60rem) {
+    :global(:root:not([data-motion='off'])) .sheet[data-hour] {
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-content: stretch;
+    }
+
+    .screen img {
+      height: 100%;
+      min-height: 14rem;
+      aspect-ratio: auto;
+    }
+  }
 }

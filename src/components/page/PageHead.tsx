@@ -15,15 +15,17 @@ interface Props {
   intro?: ReactNode;
   /** The time of day this page stands in. */
   hour: Hour;
+  /** Bats in the sky; fewer where the page is there to be used. */
+  flight?: number;
   /** A breadcrumb trail; the last item is the current page. */
   crumbs?: { label: string; items: Crumb[] };
   children?: ReactNode;
 }
 
-export function PageHead({ title, intro, hour, crumbs, children }: Props) {
+export function PageHead({ title, intro, hour, flight, crumbs, children }: Props) {
   return (
     <header className={styles.head} data-hour={hour} data-sky="">
-      <HeadSky hour={hour} />
+      <HeadSky hour={hour} count={flight} />
       <div className={`container ${styles.inner}`}>
         {crumbs ? (
           <nav aria-label={crumbs.label} className={styles.trail}>

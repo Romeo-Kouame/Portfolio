@@ -5,6 +5,7 @@
 
 .sticky {
   --mass-h: 9.75rem;
+  --scene-h: 100svh;
   --mass: #141a26;
   position: relative;
   overflow: clip;
@@ -16,7 +17,7 @@
 
 .sky {
   bottom: auto;
-  height: 100svh;
+  height: var(--scene-h);
 }
 
 .sun {
@@ -32,7 +33,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 100svh;
+  height: var(--scene-h);
   pointer-events: none;
 }
 
@@ -54,7 +55,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 100svh;
+  min-height: var(--scene-h);
   padding-top: calc(var(--bar) + clamp(1.25rem, 5svh, 4rem));
 }
 
@@ -84,7 +85,8 @@
   font-size: var(--step-3);
 }
 
-.marks {
+.marks,
+.hint {
   display: none;
 }
 
@@ -157,6 +159,20 @@
   }
 }
 
+/* The two buttons go under the name. */
+@media (max-width: 64rem) {
+  .sticky {
+    --mass-h: 13rem;
+  }
+}
+
+/* A phone held sideways: the scene takes the height it needs. */
+@media (max-height: 33rem) {
+  .sticky {
+    --scene-h: max(100svh, 38rem);
+  }
+}
+
 @media (max-width: 46rem) {
   .sticky {
     --mass-h: 15.5rem;
@@ -171,6 +187,15 @@
 
   .skyline {
     height: clamp(6rem, 17svh, 11rem);
+  }
+}
+
+@keyframes nudge {
+  from {
+    translate: 0 -2px;
+  }
+  to {
+    translate: 0 3px;
   }
 }
 
@@ -230,6 +255,53 @@
       gap: var(--space-s);
     }
 
+    .skip {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + var(--space-2xs));
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: var(--step--1);
+      font-weight: 600;
+    }
+
+    /* Standing on the roofline, over the middle of the page. */
+    .hint {
+      position: absolute;
+      bottom: calc(var(--mass-h) - 1.4rem);
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding-inline: 1.1rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--glow);
+      color: var(--ink);
+      font-size: var(--step--1);
+      font-weight: 650;
+      translate: -50% 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .hint svg {
+      rotate: 180deg;
+      animation: nudge 1.8s var(--ease-in-out) infinite alternate;
+    }
+
+    .hero[data-away='true'] .hint {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (max-width: 56rem) {
+      .hint {
+        display: none;
+      }
+    }
+
     .marks[data-away='true'] {
       visibility: hidden;
     }
@@ -271,7 +343,7 @@
 
       .step {
         top: auto;
-        bottom: 8.5rem;
+        bottom: 10.5rem;
         width: calc(100% - 2 * var(--gutter));
       }
 
@@ -292,6 +364,14 @@
       .rail {
         grid-template-columns: 1fr;
         gap: var(--space-s);
+        padding-bottom: 3rem;
+      }
+
+      .skip {
+        top: 100%;
+        right: auto;
+        bottom: auto;
+        left: 0;
       }
 
       /* Four short marks; the step itself is named above them. */

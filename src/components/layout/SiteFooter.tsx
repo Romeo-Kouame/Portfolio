@@ -71,6 +71,9 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               <li>
                 <Link href={localePath(lang, '/cv')}>{copy.cvPage.title}</Link>
               </li>
+              <li>
+                <Link href={localePath(lang, '/accessibilite')}>{copy.accessibility.title}</Link>
+              </li>
             </ul>
           </nav>
           <ul className={styles.list} aria-label={copy.contact.channels}>
@@ -85,7 +88,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           </ul>
         </div>
         <div className={styles.settings}>
-          <Preferences lang={lang} />
+          <Preferences lang={lang} withKeys />
           <ShortcutsButton label={copy.shortcuts.open} />
         </div>
         <div className={styles.bottom}>

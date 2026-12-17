@@ -1,10 +1,10 @@
 import { CopyButton } from '@/components/contact/CopyButton';
 import { Magnetic } from '@/components/motion/Magnetic';
-import { TrackedLink } from '@/components/site/TrackedLink';
+import { CvButton } from '@/components/site/CvButton';
 import { SunriseSky } from '@/components/sky/SunriseSky';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { resumeFor, type Content } from '@/lib/content';
+import type { Content } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
@@ -13,7 +13,6 @@ import styles from './Closing.module.css';
 /** The night is over: the sun comes up behind the question, and the flight goes home. */
 export function Closing({ lang, content }: { lang: Lang; content: Content }) {
   const copy = getCopy(lang);
-  const resume = resumeFor(content, lang);
   const { email } = content.contact;
   return (
     <section className={styles.closing} data-hour="sunrise" aria-labelledby="close-title">
@@ -24,14 +23,9 @@ export function Closing({ lang, content }: { lang: Lang; content: Content }) {
         </h2>
         <p className={styles.text}>{copy.contact.homeText}</p>
         <div className={styles.actions}>
-          {resume ? (
-            <Magnetic>
-              <TrackedLink href={resume} event="cv_download" eventProps={{ from: 'closing' }} download={copy.cvFile} variant="primary">
-                <Icon name="download" data-motion="down" />
-                {copy.cv}
-              </TrackedLink>
-            </Magnetic>
-          ) : null}
+          <Magnetic>
+            <CvButton lang={lang} content={content} from="closing" />
+          </Magnetic>
           <Magnetic>
             <ButtonLink href={localePath(lang, '/contact')} variant="outline">
               {copy.writeMe}

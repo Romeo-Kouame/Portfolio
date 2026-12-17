@@ -10,16 +10,16 @@ import { Stage } from '@/components/home/Stage';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { SplitTitle } from '@/components/motion/SplitTitle';
 import { PageTransition } from '@/components/page/PageTransition';
-import { TrackedLink } from '@/components/site/TrackedLink';
+import { CvButton } from '@/components/site/CvButton';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { getContent, leadProject, resumeFor } from '@/lib/content';
+import { getContent, leadProject } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { firstSentence, parseFigures, shortName, subtitle, truncate } from '@/lib/format';
 import { coverImage, projectSummary } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
-import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
-import { SITE_URL } from '@/lib/site';
+import { personSchema } from '@/lib/person';
+import { alternates, jsonLd } from '@/lib/seo';
 import type { Lang } from '@/lib/types';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -71,7 +71,6 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
     })
     .slice(0, STACKED);
   const { header } = content;
-  const resume = resumeFor(content, lang);
   const busy = header.availabilityStatus === 'busy';
   const availability = pick(header.availabilityLabel, lang) || (busy ? copy.busy : copy.available);
 
@@ -79,36 +78,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const examples = lead ? [lead.problem, lead.architecture, lead.solution, lead.result].map((field) => truncate(firstSentence(pick(field, lang)), 190)) : [];
   const steps = copy.method.steps.map((step, i) => ({ ...step, position: copy.method.step(i + 1, copy.method.steps.length), example: examples[i] }));
 
-  const person = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: header.name,
-    jobTitle: pick(header.title, lang),
-    description: pick(header.description, lang),
-    url: absoluteUrl(localePath(lang, '/')),
-    image: header.photoUrl ? absoluteUrl(header.photoUrl) : undefined,
-    email: content.contact.email ? `mailto:${content.contact.email}` : undefined,
-    address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' },
-    alumniOf: [...new Set(content.education.map((item) => pick(item.institution, lang)).filter(Boolean))].map((name) => ({
-      '@type': 'EducationalOrganization',
-      name,
-    })),
-    worksFor: content.experiences.filter((item) => item.endYear === 'Present').map((item) => ({ '@type': 'Organization', name: item.company })),
-    hasOccupation: {
-      '@type': 'Occupation',
-      name: pick(header.title, lang),
-      occupationLocation: { '@type': 'City', name: 'Abidjan' },
-      skills: content.skills.map((skill) => skill.name).join(', '),
-    },
-    knowsLanguage: content.languages.map((item) => pick(item.name, lang)).filter(Boolean),
-    knowsAbout: content.skills.map((skill) => skill.name),
-    sameAs: [content.contact.linkedIn, content.contact.github].filter(Boolean),
-    mainEntityOfPage: SITE_URL,
-  };
-
   return (
     <PageTransition>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(person)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(content, lang))} />
       <Stage
         title={
           <h1 id="hero-title" className={opening.title}>
@@ -126,14 +98,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
               </p>
             </div>
             <div className={opening.actions}>
-              {resume ? (
-                <Magnetic>
-                  <TrackedLink href={resume} event="cv_download" eventProps={{ from: 'hero' }} download={copy.cvFile} variant="primary">
-                    <Icon name="download" data-motion="down" />
-                    {copy.cv}
-                  </TrackedLink>
-                </Magnetic>
-              ) : null}
+              <Magnetic>
+                <CvButton lang={lang} content={content} from="hero" />
+              </Magnetic>
               <Magnetic>
                 <ButtonLink href={localePath(lang, '/contact')} variant="outline">
                   {copy.writeMe}
@@ -144,11 +111,16 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           </>
         }
         methodTitle={copy.method.title}
+        scrollLabel={copy.scroll}
+        skipLabel={copy.skipScene}
+        skipTo="apres-scene"
         exampleLabel={lead ? copy.method.example(shortName(lead)) : undefined}
         steps={steps}
       />
 
-      <Identity lang={lang} content={content} />
+      <div id="apres-scene">
+        <Identity lang={lang} content={content} />
+      </div>
 
       <section className={`${styles.section} ${styles.flushBottom}`} data-hour="night" aria-labelledby="projects-title">
         <div className={`container ${styles.head}`}>

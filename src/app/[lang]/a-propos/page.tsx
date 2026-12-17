@@ -4,16 +4,17 @@ import { notFound } from 'next/navigation';
 import styles from '@/components/page/About.module.css';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
-import { TrackedLink } from '@/components/site/TrackedLink';
+import { CvButton } from '@/components/site/CvButton';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
-import { getContent, resumeFor } from '@/lib/content';
+import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { parseLines } from '@/lib/format';
 import { isLang, localePath, pick, shownLang } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
-import { alternates } from '@/lib/seo';
+import { personSchema } from '@/lib/person';
+import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/a-propos'>): Promise<Metadata> {
   const { lang } = await params;
@@ -45,7 +46,6 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
   const seeking = pick(header.seeking, lang);
   const availableFrom = pick(header.availableFrom, lang);
   const interests = parseLines(header.interests, lang);
-  const resume = resumeFor(content, lang);
 
   const facts = [
     ...(availableFrom ? [{ label: copy.about.availableFrom, value: availableFrom }] : []),
@@ -53,8 +53,18 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
     ...content.languages.map((item) => ({ label: pick(item.name, lang), value: getLanguageLevelLabel(item.level || '', lang) })),
   ];
 
+  const profile = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: absoluteUrl(localePath(lang, '/a-propos')),
+    inLanguage: lang,
+    dateModified: content.updatedAt || undefined,
+    mainEntity: personSchema(content, lang),
+  };
+
   return (
     <PageTransition>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
       <PageHead hour="dusk" title={copy.about.title} intro={copy.about.intro} />
 
       <div className={styles.page} data-hour="dusk">
@@ -91,12 +101,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
             </h2>
             {seeking ? <p className={styles.seeking}>{seeking}</p> : null}
             <div className={styles.actions}>
-              {resume ? (
-                <TrackedLink href={resume} event="cv_download" eventProps={{ from: 'about' }} download={copy.cvFile} variant="primary">
-                  <Icon name="download" data-motion="down" />
-                  {copy.cv}
-                </TrackedLink>
-              ) : null}
+              <CvButton lang={lang} content={content} from="about" />
               <ButtonLink href={localePath(lang, '/contact')} variant="outline">
                 {copy.writeMe}
                 <Icon name="arrowRight" data-motion="right" />

@@ -5,6 +5,8 @@ import type { Lang } from './types';
 
 const fr = {
   skip: 'Aller au contenu',
+  /** A space before the colon, in French only. */
+  colon: ' : ',
   nav: {
     home: 'Accueil',
     projects: 'Projets',
@@ -22,6 +24,9 @@ const fr = {
     motion: 'Animations',
     motionOn: 'Activées',
     motionOff: 'Réduites',
+    keys: 'Raccourcis clavier',
+    keysOn: 'Activés',
+    keysOff: 'Coupés',
   },
   shortcuts: {
     title: 'Raccourcis clavier',
@@ -43,6 +48,10 @@ const fr = {
   clock: 'Heure d’Abidjan',
   cv: 'Télécharger le CV',
   cvShort: 'CV',
+  share: 'Partager',
+  shared: 'Lien copié',
+  scroll: 'Faire défiler',
+  skipScene: 'Passer la scène',
   cvFile: 'CV-Adjoussou-Romeo-Kouame.pdf',
   writeMe: 'Écrire un message',
   available: 'Disponible',
@@ -115,7 +124,14 @@ const fr = {
       architecture: 'L’architecture',
       difficulties: 'Les difficultés',
       result: 'Le résultat',
+      lessons: 'Ce que je ferais autrement',
     },
+    brief: 'En bref',
+    related: 'Dans le même esprit',
+    snippet: 'Un extrait du code',
+    codePrivate: 'Code non public',
+    whatsapp: 'En parler sur WhatsApp',
+    whatsappText: (name: string) => `Bonjour Roméo, je vous écris à propos de ${name}. `,
     role: 'Rôle',
     duration: 'Durée',
     watch: 'Voir le projet',
@@ -186,8 +202,17 @@ const fr = {
     copy: 'Copier',
     copied: 'Copié',
     copyEmail: 'Copier l’adresse e-mail',
+    localTime: 'Heure locale',
+    saveCard: 'Enregistrer ma fiche contact',
+    booking: 'Réserver un créneau',
+    whatsappText: 'Bonjour Roméo, ',
     form: {
       title: 'Envoyer un message',
+      topic: 'Vous m’écrivez pour',
+      privacy: 'Votre message m’est envoyé et sert uniquement à vous répondre.',
+      fallback: 'Votre texte est conservé. Vous pouvez aussi l’envoyer autrement :',
+      byEmail: 'Par e-mail',
+      byWhatsapp: 'Par WhatsApp',
       name: 'Nom',
       email: 'E-mail',
       phone: 'Téléphone',
@@ -232,6 +257,38 @@ const fr = {
     projects: 'Projets choisis',
     contact: 'Coordonnées',
   },
+  accessibility: {
+    title: 'Accessibilité',
+    intro: 'Ce site doit pouvoir être lu et utilisé par tout le monde. Voici ce qui est fait, et ce qui ne l’est pas encore.',
+    sections: [
+      {
+        title: 'Ce qui est en place',
+        items: [
+          'Toutes les pages s’utilisent au clavier, avec un repère visible sur l’élément actif et un lien pour aller droit au contenu.',
+          'Les couleurs sont choisies pour atteindre le contraste du niveau AA des règles WCAG 2.2, en thème clair comme en thème sombre.',
+          'Les animations se coupent avec le bouton en haut de page, ou toutes seules si votre appareil demande moins de mouvement.',
+          'Les raccourcis clavier se coupent en bas de page, pour ne pas gêner un lecteur d’écran ou la commande vocale.',
+          'Le site reste lisible à 200 % de zoom et sur un petit écran, sans défilement horizontal.',
+        ],
+      },
+      {
+        title: 'Comment c’est vérifié',
+        items: [
+          'Un contrôle automatique (axe) passe sur les pages principales à chaque modification du code.',
+          'Aucun audit complet n’a été fait par un organisme extérieur : ce site ne revendique donc pas de conformité certifiée.',
+        ],
+      },
+      {
+        title: 'Les limites connues',
+        items: [
+          'Le CV en PDF n’a pas été contrôlé avec un lecteur d’écran. La page « Curriculum vitae » en donne une version web.',
+          'Les vidéos et les sites de démonstration ouverts depuis les projets ont leurs propres règles.',
+        ],
+      },
+    ],
+    report: 'Signaler un problème',
+    reportText: 'Quelque chose vous bloque ? Dites-moi sur quelle page et avec quel outil, je corrigerai.',
+  },
   notFound: {
     title: 'Cette page s’est envolée.',
     text: 'La page demandée n’existe pas ou a changé d’adresse.',
@@ -255,6 +312,7 @@ export type Copy = typeof fr;
 
 const en: Copy = {
   skip: 'Skip to content',
+  colon: ': ',
   nav: {
     home: 'Home',
     projects: 'Projects',
@@ -264,7 +322,18 @@ const en: Copy = {
     label: 'Main navigation',
     keysHint: 'Keys 0 to 4 navigate, ? shows help',
   },
-  prefs: { label: 'Display preferences', theme: 'Theme', light: 'Light', dark: 'Dark', motion: 'Animations', motionOn: 'On', motionOff: 'Reduced' },
+  prefs: {
+    label: 'Display preferences',
+    theme: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    motion: 'Animations',
+    motionOn: 'On',
+    motionOff: 'Reduced',
+    keys: 'Keyboard shortcuts',
+    keysOn: 'On',
+    keysOff: 'Off',
+  },
   shortcuts: {
     title: 'Keyboard shortcuts',
     close: 'Close',
@@ -285,6 +354,10 @@ const en: Copy = {
   clock: 'Abidjan time',
   cv: 'Download my CV',
   cvShort: 'CV',
+  share: 'Share',
+  shared: 'Link copied',
+  scroll: 'Scroll down',
+  skipScene: 'Skip this scene',
   cvFile: 'CV-Adjoussou-Romeo-Kouame-EN.pdf',
   writeMe: 'Send a message',
   available: 'Available',
@@ -357,7 +430,14 @@ const en: Copy = {
       architecture: 'The architecture',
       difficulties: 'The challenges',
       result: 'The result',
+      lessons: 'What I would do differently',
     },
+    brief: 'In short',
+    related: 'In the same spirit',
+    snippet: 'A piece of the code',
+    codePrivate: 'Code not public',
+    whatsapp: 'Talk about it on WhatsApp',
+    whatsappText: (name: string) => `Hello Roméo, I am writing about ${name}. `,
     role: 'Role',
     duration: 'Duration',
     watch: 'See the project',
@@ -428,8 +508,17 @@ const en: Copy = {
     copy: 'Copy',
     copied: 'Copied',
     copyEmail: 'Copy the email address',
+    localTime: 'Local time',
+    saveCard: 'Save my contact card',
+    booking: 'Book a slot',
+    whatsappText: 'Hello Roméo, ',
     form: {
       title: 'Send a message',
+      topic: 'You are writing about',
+      privacy: 'Your message is sent to me and only used to answer you.',
+      fallback: 'Your text is kept. You can also send it another way:',
+      byEmail: 'By email',
+      byWhatsapp: 'By WhatsApp',
       name: 'Name',
       email: 'Email',
       phone: 'Phone',
@@ -459,6 +548,38 @@ const en: Copy = {
     profile: 'Profile',
     projects: 'Selected projects',
     contact: 'Contact details',
+  },
+  accessibility: {
+    title: 'Accessibility',
+    intro: 'Everyone should be able to read and use this site. Here is what is done, and what is not done yet.',
+    sections: [
+      {
+        title: 'What is in place',
+        items: [
+          'Every page works with a keyboard, with a visible marker on the active element and a link straight to the content.',
+          'Colours are chosen to reach the AA contrast level of WCAG 2.2, in both the light and dark themes.',
+          'Animations can be turned off with the button at the top of the page, and stop by themselves if your device asks for less motion.',
+          'Keyboard shortcuts can be turned off at the bottom of the page, so they never get in the way of a screen reader or voice control.',
+          'The site stays readable at 200% zoom and on a small screen, without horizontal scrolling.',
+        ],
+      },
+      {
+        title: 'How it is checked',
+        items: [
+          'An automatic check (axe) runs on the main pages every time the code changes.',
+          'No full audit has been carried out by an outside body, so this site does not claim certified conformance.',
+        ],
+      },
+      {
+        title: 'Known limits',
+        items: [
+          'The PDF CV has not been tested with a screen reader. The “Curriculum vitae” page offers a web version.',
+          'Videos and demo sites opened from the projects follow their own rules.',
+        ],
+      },
+    ],
+    report: 'Report a problem',
+    reportText: 'Is something in your way? Tell me which page and which tool, and I will fix it.',
   },
   notFound: {
     title: 'This page has flown away.',

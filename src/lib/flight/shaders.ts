@@ -77,7 +77,7 @@ vec3 flightAt(vec4 s, float t) {
   float u = fract(s.x + t * (.011 + .007 * s.y));
   float A = max(uAspect, .75);
   vec2 a = vec2(-.62 * A, -.86), b = vec2(.06 * A, -.62), c = vec2(.22 * A, .42), d = vec2(1.22 * A, .52);
-  if (uAspect < 1.) { c = vec2(.2, .02); d = vec2(1.1, .2); }
+  if (uAspect < 1.) { c = vec2(.26, -.06); d = vec2(1.15, .08); }
   if (uBand > .5) { a = vec2(-.1 * A, -1.25); b = vec2(.35 * A, -.9); c = vec2(.25 * A, .55); d = vec2(1.25 * A, .5); }
   if (uBand > .5 && uAspect < 1.) { a = vec2(.95, -.12); b = vec2(.3, .22); c = vec2(.12, .6); d = vec2(1.1, .66); }
   float v = 1. - u;
@@ -92,7 +92,7 @@ vec3 flightAt(vec4 s, float t) {
 
 // 1. The need: everyone somewhere, nobody together.
 vec3 scatterAt(vec4 s, float t) {
-  vec2 half_ = uAspect > 1. ? vec2(uAspect * .5, .8) : vec2(uAspect * .95, .46);
+  vec2 half_ = uAspect > 1. ? vec2(uAspect * .5, .8) : vec2(uAspect * 1.1, .56);
   vec2 home = vec2(bell(s.x, fract(s.z * 5.7)), bell(s.y, fract(s.w * 8.3)));
   vec2 clump = floor(s.zw * 4.) / 4. - .375;
   vec2 p = uCenter + (home * 1. + clump * .85) * half_;

@@ -8,7 +8,7 @@ import { CountUp } from '@/components/motion/CountUp';
 import { useMotionAllowed } from '@/components/motion/useMotionAllowed';
 import { Icon } from '@/components/ui/Icon';
 import type { Figure } from '@/lib/format';
-import { canOptimize } from '@/lib/image';
+import { blurProps, canOptimize } from '@/lib/image';
 import styles from './ProjectStack.module.css';
 
 export interface StackedProject {
@@ -17,7 +17,7 @@ export interface StackedProject {
   name: string;
   subtitle: string;
   summary: string;
-  image: { url: string; alt: string };
+  image: { url: string; alt: string; blur?: string };
   figures: Figure[];
 }
 
@@ -105,6 +105,7 @@ function Sheet({ project, index, total, progress, live, readLabel }: SheetProps)
               height={1000}
               sizes="(max-width: 60rem) 92vw, 62vw"
               unoptimized={!canOptimize(project.image.url)}
+              {...blurProps(project.image.blur)}
             />
           </ViewTransition>
         </motion.div>

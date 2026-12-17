@@ -2,9 +2,10 @@
 
 import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
-import { type FormEvent, useId, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { TOPICS, topicName, whatsappWith } from '@/lib/contact';
 import { getCopy } from '@/lib/copy';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
@@ -17,27 +18,75 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Cloudflare Turnstile, only when its keys are configured.
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+interface Direct {
+  email?: string;
+  whatsapp?: string;
+}
+
 interface Props {
   lang: Lang;
   /** Project names by slug, to start the message when coming from a case study. */
   projects: Record<string, string>;
+  /** Other ways to send the same text, offered if the form fails. */
+  direct: Direct;
 }
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
-export function ContactFormFromLink({ lang, projects }: Props) {
+export function ContactFormFromLink({ lang, projects, direct }: Props) {
   const slug = useSearchParams()?.get('projet') || '';
-  return <ContactForm lang={lang} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
+  return <ContactForm lang={lang} direct={direct} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
 }
 
-export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: string; name: string } }) {
+const KEPT = ['name', 'email', 'phone', 'message'] as const;
+
+// What was typed survives a reload or a wrong turn, until the tab is closed.
+function readDraft(key: string): Record<string, string> {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) || '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function writeDraft(key: string, form: HTMLFormElement | null) {
+  try {
+    if (!form) sessionStorage.removeItem(key);
+    else
+      sessionStorage.setItem(
+        key,
+        JSON.stringify(
+          Object.fromEntries([...new FormData(form).entries()].filter(([name]) => name === 'topic' || (KEPT as readonly string[]).includes(name))),
+        ),
+      );
+  } catch {
+    // Private browsing: nothing is kept.
+  }
+}
+
+export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct?: Direct; project?: { slug: string; name: string } }) {
   const copy = getCopy(lang);
   const t = copy.contact.form;
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const fromProject = project?.name;
   const [status, setStatus] = useState<Status>('idle');
+  const [typedText, setTypedText] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+
+  const draftKey = `contact:${project?.slug || ''}`;
+
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form || status !== 'idle') return;
+    const draft = readDraft(draftKey);
+    for (const name of KEPT) {
+      const field = form.elements.namedItem(name);
+      if (draft[name] && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) field.value = draft[name];
+    }
+    const topic = form.elements.namedItem('topic');
+    if (draft.topic && topic instanceof RadioNodeList) topic.value = draft.topic;
+  }, [draftKey, status]);
 
   const validate = (data: FormData) => {
     const next: Partial<Record<Field, string>> = {};
@@ -63,6 +112,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       return;
     }
 
+    setTypedText(String(data.get('message') || ''));
     setStatus('sending');
     setServerError('');
     try {
@@ -74,9 +124,9 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       const json = (await res.json().catch(() => null)) as { error?: string } | null;
       if (res.status === 429) throw new Error(t.tooMany);
       if (!res.ok) throw new Error(json?.error || t.error);
+      writeDraft(draftKey, null);
       setStatus('sent');
       track('contact_sent', project ? { project: project.slug } : undefined);
-      form.reset();
     } catch (error) {
       setStatus('error');
       setServerError(error instanceof Error && error.message ? error.message : t.error);
@@ -100,10 +150,29 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
   const describedBy = (field: Field) => (errors[field] ? `${id}-${field}-error` : undefined);
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate aria-labelledby={`${id}-title`}>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={onSubmit}
+      onInput={(event) => writeDraft(draftKey, event.currentTarget)}
+      noValidate
+      aria-labelledby={`${id}-title`}
+    >
       <h2 id={`${id}-title`} className={styles.title}>
         {t.title}
       </h2>
+
+      <fieldset className={styles.topics}>
+        <legend className={styles.label}>
+          {t.topic} <span className={styles.optional}>({t.optional})</span>
+        </legend>
+        {TOPICS.map((topic) => (
+          <label key={topic} className={styles.topic}>
+            <input type="radio" name="topic" value={topic} />
+            <span>{topicName(topic, lang)}</span>
+          </label>
+        ))}
+      </fieldset>
 
       <div className={styles.row}>
         <div className={styles.field}>
@@ -194,9 +263,20 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       </div>
 
       {status === 'error' ? (
-        <p className={styles.status} data-kind="error" role="alert">
-          {serverError}
-        </p>
+        <div className={styles.status} data-kind="error">
+          <p role="alert">{serverError}</p>
+          {direct.email || direct.whatsapp ? (
+            <p className={styles.fallback}>
+              {t.fallback}
+              {direct.email ? <a href={`mailto:${direct.email}?body=${encodeURIComponent(typedText)}`}>{t.byEmail}</a> : null}
+              {direct.whatsapp ? (
+                <a href={whatsappWith(direct.whatsapp, typedText)} target="_blank" rel="noopener noreferrer">
+                  {t.byWhatsapp}
+                </a>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
       <div className={styles.actions}>
@@ -204,6 +284,10 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
           {status === 'sending' ? <span className={styles.spinner} aria-hidden="true" /> : <Icon name="arrowRight" data-motion="right" />}
           {status === 'sending' ? t.sending : t.send}
         </Button>
+        <p className={styles.privacy}>{t.privacy}</p>
+        <span className="visually-hidden" role="status">
+          {status === 'sending' ? t.sending : ''}
+        </span>
       </div>
     </form>
   );

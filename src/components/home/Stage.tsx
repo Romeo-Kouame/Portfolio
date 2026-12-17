@@ -5,6 +5,7 @@ import { useCallback, useRef, useState, useSyncExternalStore, type ReactNode } f
 import { useMotionAllowed } from '@/components/motion/useMotionAllowed';
 import skyStyles from '@/components/sky/Sky.module.css';
 import { SkyCanvas } from '@/components/sky/SkyCanvas';
+import { Icon } from '@/components/ui/Icon';
 import { Skyline } from '@/components/sky/Skyline';
 import { discAt, eveningAt, morphAt, STEP_RANGES, stepAt, stepCentre } from '@/lib/flight/timeline';
 import styles from './Stage.module.css';
@@ -22,6 +23,11 @@ interface Props {
   /** Name, role and the two actions, standing on the city. */
   identity: ReactNode;
   methodTitle: string;
+  /** "Scroll", and "Skip to the projects". */
+  scrollLabel: string;
+  skipLabel: string;
+  /** Id of what follows the scene. */
+  skipTo: string;
   exampleLabel?: string;
   steps: Step[];
 }
@@ -40,7 +46,7 @@ function subscribeTall(onChange: () => void): () => void {
  * goes from disorder to a plan, to a city, to a steady orbit, one shape per
  * step of the method. Without motion it is a still opening and a plain list.
  */
-export function Stage({ title, identity, methodTitle, exampleLabel, steps }: Props) {
+export function Stage({ title, identity, methodTitle, scrollLabel, skipLabel, skipTo, exampleLabel, steps }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const allowed = useMotionAllowed();
   const tall = useSyncExternalStore(
@@ -103,6 +109,10 @@ export function Stage({ title, identity, methodTitle, exampleLabel, steps }: Pro
           <motion.div className={styles.identity} data-hour="night" style={live ? { opacity: identityOpacity } : undefined} onFocus={onIdentityFocus}>
             <div className={`container ${styles.identityInner}`}>{identity}</div>
           </motion.div>
+          <button type="button" className={styles.hint} onClick={() => goTo(0)}>
+            {scrollLabel}
+            <Icon name="arrowUp" size={16} />
+          </button>
         </section>
 
         <section className={styles.method} aria-labelledby="method-title" data-hour="night">
@@ -119,6 +129,9 @@ export function Stage({ title, identity, methodTitle, exampleLabel, steps }: Pro
                   {item.title}
                 </button>
               ))}
+              <a href={`#${skipTo}`} className={styles.skip}>
+                {skipLabel}
+              </a>
             </div>
           </motion.div>
           <ol className={`container ${styles.steps}`}>

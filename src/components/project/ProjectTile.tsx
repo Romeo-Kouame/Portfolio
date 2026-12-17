@@ -11,7 +11,7 @@ import { externalUrl, formatMonth, isoMonth, shortName, truncate } from '@/lib/f
 import { figureFor } from '@/lib/flight/figures';
 import { coverImage, projectSummary, toneFor } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
-import { canOptimize } from '@/lib/image';
+import { blurProps, canOptimize } from '@/lib/image';
 import type { Lang } from '@/lib/types';
 import styles from './ProjectTile.module.css';
 
@@ -64,6 +64,7 @@ export function ProjectTile({ project, lang, size = 'regular', headingLevel: Hea
               fill
               sizes={size === 'large' ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 45vw, 100vw'}
               unoptimized={!canOptimize(image.url)}
+              {...blurProps(image.blur)}
             />
           </ViewTransition>
         ) : (

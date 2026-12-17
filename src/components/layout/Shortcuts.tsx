@@ -12,7 +12,7 @@ export function Shortcuts({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey || document.documentElement.dataset.keys === 'off') return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       event.preventDefault();

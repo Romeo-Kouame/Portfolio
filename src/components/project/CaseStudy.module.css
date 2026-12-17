@@ -126,7 +126,7 @@
 .toc a {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: 2.75rem;
   font-weight: 600;
 }
 
@@ -172,6 +172,84 @@
 
 .stackLine dd {
   max-width: 56ch;
+}
+
+/* The story in three sentences */
+.brief {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: var(--raise);
+}
+
+.brief h2 {
+  font-size: var(--step-1);
+}
+
+.brief dt {
+  font-weight: 650;
+}
+
+.brief dd {
+  max-width: 62ch;
+}
+
+.snippet {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: #141a26;
+  color: #f3ebe2;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.related {
+  display: grid;
+}
+
+.related a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem var(--space-m);
+  padding-block: var(--space-s);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.related strong {
+  font-size: var(--step-1);
+  font-weight: 650;
+}
+
+.related a:hover strong {
+  text-decoration: underline;
+}
+
+.related span {
+  color: var(--fg-soft);
+}
+
+.codeNote {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+}
+
+.codeNote strong {
+  display: block;
+  color: var(--fg);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
 }
 
 .gallery {

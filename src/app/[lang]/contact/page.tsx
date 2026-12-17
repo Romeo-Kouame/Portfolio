@@ -36,14 +36,15 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
   const copy = getCopy(lang);
   const content = await getContent();
   const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
+  const direct = { email: content.contact.email, whatsapp: content.contact.whatsapp };
 
   return (
     <PageTransition>
-      <PageHead hour="sunrise" title={copy.contact.title} intro={copy.contact.intro} />
+      <PageHead hour="sunrise" flight={550} title={copy.contact.title} intro={copy.contact.intro} />
       <div className={body.body} data-hour="sunrise">
         <div className={`container ${styles.contactGrid}`}>
-          <Suspense fallback={<ContactForm lang={lang} />}>
-            <ContactFormFromLink lang={lang} projects={projects} />
+          <Suspense fallback={<ContactForm lang={lang} direct={direct} />}>
+            <ContactFormFromLink lang={lang} direct={direct} projects={projects} />
           </Suspense>
           <section aria-labelledby="channels-title">
             <h2 id="channels-title" className={styles.channelsTitle}>

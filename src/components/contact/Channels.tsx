@@ -1,8 +1,10 @@
+import { Clock } from '@/components/layout/Clock';
 import { socialLinks } from '@/components/layout/SiteFooter';
 import { Icon } from '@/components/ui/Icon';
 import type { Content } from '@/lib/content';
+import { whatsappWith } from '@/lib/contact';
 import { getCopy } from '@/lib/copy';
-import { formatPhone, telHref } from '@/lib/format';
+import { externalUrl, formatPhone, telHref } from '@/lib/format';
 import { pick } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import styles from '../home/Sections.module.css';
@@ -13,6 +15,7 @@ export function Channels({ lang, content, withAddress = false }: { lang: Lang; c
   const copy = getCopy(lang);
   const { email, phone } = content.contact;
   const address = pick(content.contact.address, lang);
+  const booking = externalUrl(content.contact.booking);
   const socials = socialLinks(content, copy.socials);
 
   return (
@@ -45,17 +48,44 @@ export function Channels({ lang, content, withAddress = false }: { lang: Lang; c
             <Icon name="pin" />
             {address}
           </p>
+          <p className={styles.channelLabel}>
+            {copy.contact.localTime}
+            {copy.colon}
+            <Clock label={copy.clock} />
+          </p>
+        </li>
+      ) : null}
+      {withAddress && booking ? (
+        <li>
+          <a className={styles.channel} href={booking} target="_blank" rel="noopener noreferrer">
+            <Icon name="calendar" />
+            {copy.contact.booking}
+            <Icon name="arrowUpRight" size={16} />
+          </a>
         </li>
       ) : null}
       {socials.map((social) => (
         <li key={social.key}>
-          <a className={styles.channel} href={social.href} target="_blank" rel="noopener noreferrer">
+          <a
+            className={styles.channel}
+            href={social.key === 'whatsapp' ? whatsappWith(social.href, copy.contact.whatsappText) : social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Icon name={social.icon} />
             {social.label}
             <Icon name="arrowUpRight" size={16} />
           </a>
         </li>
       ))}
+      {withAddress ? (
+        <li>
+          <a className={styles.channel} href="/contact.vcf" download="romeo-kouame.vcf">
+            <Icon name="card" />
+            {copy.contact.saveCard}
+          </a>
+        </li>
+      ) : null}
     </ul>
   );
 }

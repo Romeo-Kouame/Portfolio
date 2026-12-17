@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { Bat } from '@/components/sky/Bat';
 import type { Content } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { pick } from '@/lib/i18n';
+import { shortName } from '@/lib/format';
+import { localePath, pick } from '@/lib/i18n';
 import { usesSkill } from '@/lib/tech';
 import type { Lang } from '@/lib/types';
 import styles from './StackBoard.module.css';
@@ -25,19 +27,29 @@ export function StackBoard({ lang, content }: { lang: Lang; content: Content }) 
           </h3>
           <ul className={styles.list}>
             {group.skills.map((skill) => {
-              const used = content.projects.filter((project) => usesSkill(project.tags, skill.name)).length;
+              const used = content.projects.filter((project) => usesSkill(project.tags, skill.name));
               const desc = pick(skill.description, lang);
               return (
                 <li key={skill.id} className={styles.item}>
                   <span className={styles.name}>{skill.name}</span>
                   {desc ? <span className={styles.desc}>{desc}</span> : null}
-                  {used > 0 ? (
-                    <span className={styles.used}>
-                      {Array.from({ length: used }, (_, i) => (
-                        <Bat key={i} />
-                      ))}
-                      <span>{copy.usedIn(used)}</span>
-                    </span>
+                  {used.length > 0 ? (
+                    <details className={styles.proof}>
+                      <summary className={styles.used}>
+                        {used.map((project) => (
+                          <Bat key={project.slug} />
+                        ))}
+                        <span>{copy.usedIn(used.length)}</span>
+                        <span className="visually-hidden">: {skill.name}</span>
+                      </summary>
+                      <ul>
+                        {used.map((project) => (
+                          <li key={project.slug}>
+                            <Link href={localePath(lang, `/projets/${project.slug}`)}>{shortName(project)}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
                   ) : null}
                 </li>
               );

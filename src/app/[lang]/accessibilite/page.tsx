@@ -1,0 +1,53 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import styles from '@/components/page/Accessibility.module.css';
+import body from '@/components/page/Body.module.css';
+import { PageHead } from '@/components/page/PageHead';
+import { PageTransition } from '@/components/page/PageTransition';
+import { ButtonLink } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
+import { getCopy } from '@/lib/copy';
+import { isLang, localePath } from '@/lib/i18n';
+import { alternates } from '@/lib/seo';
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/accessibilite'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const copy = getCopy(lang).accessibility;
+  return { title: copy.title, description: copy.intro, alternates: alternates(lang, '/accessibilite') };
+}
+
+export default async function AccessibilityPage({ params }: PageProps<'/[lang]/accessibilite'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const copy = getCopy(lang).accessibility;
+  return (
+    <PageTransition>
+      <PageHead hour="dawn" flight={550} title={copy.title} intro={copy.intro} />
+      <div className={body.body} data-hour="dawn">
+        <div className={`container ${styles.parts}`}>
+          {copy.sections.map((section) => (
+            <section key={section.title} className={styles.part}>
+              <h2>{section.title}</h2>
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section className={styles.part}>
+            <h2>{copy.report}</h2>
+            <div>
+              <p>{copy.reportText}</p>
+              <ButtonLink href={localePath(lang, '/contact')} variant="primary" className={styles.action}>
+                {getCopy(lang).writeMe}
+                <Icon name="arrowRight" data-motion="right" />
+              </ButtonLink>
+            </div>
+          </section>
+        </div>
+      </div>
+    </PageTransition>
+  );
+}

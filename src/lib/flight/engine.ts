@@ -30,6 +30,8 @@ export interface Flight {
   setRunning: (running: boolean) => void;
   draw: () => void;
   destroy: () => void;
+  /** No graphics card behind it: the caller should keep it still. */
+  software: boolean;
 }
 
 export function hex(value: string): RGB {
@@ -102,16 +104,28 @@ function uniforms(gl: WebGL2RenderingContext, prog: WebGLProgram) {
   };
 }
 
+/** Frames watched before each decision on quality. */
+const SAMPLE = 30;
+
 interface Options {
   count: number;
   /** A shallow page header: the flight crosses from side to side. */
   band?: boolean;
+  /** Frames per second to aim for; the screen's own rate when left out. */
+  fps?: number;
   /** Read every frame, so scroll and theme never need a re-render. */
   state: () => FlightState;
+  /** The machine can't follow even at the lowest quality: a still picture is kinder. */
+  onGiveUp?: () => void;
+}
+
+/** WebGL drawn by the processor, not by a graphics card: fine for one picture, not for sixty a second. */
+export function isSoftwareRenderer(name: string): boolean {
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
 /** Draws the sky and the flight. Returns null when WebGL 2 is missing; the CSS sky stays. */
-export function createFlight(canvas: HTMLCanvasElement, { count, band = false, state }: Options): Flight | null {
+export function createFlight(canvas: HTMLCanvasElement, { count, band = false, fps, state, onGiveUp }: Options): Flight | null {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
   if (!gl) return null;
   const sky = program(gl, SKY_VERTEX, SKY_FRAGMENT);
@@ -213,19 +227,30 @@ export function createFlight(canvas: HTMLCanvasElement, { count, band = false, s
 
   const tick = (now: number) => {
     if (!running) return;
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-    // A machine that can't keep up gets fewer bats and fewer pixels, not a slow page.
-    if (last && measured < 90) {
+    const gap = last ? now - last : 0;
+    // A small screen draws one frame in two: smooth enough, and half the battery.
+    if (fps && last && gap < 1000 / fps - 4) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    const dt = Math.min(0.05, last ? gap / 1000 : 0.016);
+    // A machine that can't keep up gets fewer bats and fewer pixels, then a
+    // still picture. Judged on short runs, so nobody waits for the relief.
+    if (last && measured < SAMPLE) {
       measured += 1;
-      if (now - last > 30) slow += 1;
-      if (measured === 90 && slow > 36) {
-        if (density > 1 || shown > count / 3) {
-          density = Math.max(0.75, density * 0.7);
-          shown = Math.max(Math.round(count / 3), Math.round(shown * 0.6));
-          resize();
-          measured = 0;
-          slow = 0;
+      if (gap > (fps ? 1500 / fps : 30)) slow += 1;
+      if (measured === SAMPLE && slow > SAMPLE * 0.4) {
+        if (density <= 0.75 && shown <= Math.round(count / 3)) {
+          running = false;
+          draw();
+          onGiveUp?.();
+          return;
         }
+        density = Math.max(0.75, density * 0.65);
+        shown = Math.max(Math.round(count / 3), Math.round(shown * 0.55));
+        resize();
+        measured = 0;
+        slow = 0;
       }
     }
     last = now;
@@ -238,8 +263,12 @@ export function createFlight(canvas: HTMLCanvasElement, { count, band = false, s
     frame = requestAnimationFrame(tick);
   };
 
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+
   resize();
   return {
+    software: isSoftwareRenderer(renderer),
     resize: () => {
       resize();
       if (!running) draw();

@@ -13,6 +13,63 @@
   gap: var(--space-m);
 }
 
+/* Why the visitor writes: three words to tap, none required */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.topics legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+.topic {
+  position: relative;
+}
+
+.topic input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.topic span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  border: 2px solid var(--fg);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.topic input:hover + span {
+  background: var(--raise);
+}
+
+.topic input:checked + span {
+  background: var(--fg);
+  color: var(--ground);
+}
+
+.topic input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .field {
   display: grid;
   gap: 0.4rem;
@@ -99,6 +156,28 @@ textarea.input {
 .status[data-kind='error'] {
   background: #141a26;
   color: #ffd9c9;
+}
+
+.fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-s);
+  margin-top: var(--space-2xs);
+  font-weight: 450;
+}
+
+.fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+.privacy {
+  flex: 1 1 18rem;
+  color: var(--fg-soft);
+  font-size: var(--step--1);
 }
 
 .sent {

@@ -51,5 +51,12 @@
 .trail a {
   display: inline-flex;
   align-items: center;
-  min-height: 1.75rem;
+  min-height: 2.75rem;
+}
+
+/* Between a phone and a wide screen, the words keep clear of the flight. */
+@media (min-width: 46rem) and (max-width: 75rem) {
+  .intro {
+    max-width: 54vw;
+  }
 }

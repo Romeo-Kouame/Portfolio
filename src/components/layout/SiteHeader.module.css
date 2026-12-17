@@ -102,6 +102,35 @@
   text-decoration-thickness: 2px;
 }
 
+.motion {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+
+.motion:hover {
+  background: var(--raise);
+}
+
+/* On a phone the CV takes the place of the name as soon as the page moves. */
+.cvMobile {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  margin-right: var(--space-2xs);
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .menuButton {
   display: none;
   align-items: center;
@@ -180,8 +209,13 @@
 
 @media (max-width: 60rem) {
   .nav,
+  .motion,
   .cvDesktop {
     display: none;
+  }
+
+  .header[data-clear='false'] .cvMobile {
+    display: inline-flex;
   }
 
   .menuButton {
@@ -190,6 +224,12 @@
 
   .inner {
     gap: var(--space-2xs);
+  }
+}
+
+@media (max-width: 34rem) {
+  .header[data-clear='false'] .name {
+    display: none;
   }
 }
 

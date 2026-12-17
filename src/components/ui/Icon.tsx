@@ -26,6 +26,22 @@ const PATHS = {
       <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
     </>
   ),
+  play: <path d="M8 5.5v13l10.5-6.5Z" />,
+  pause: <path d="M9 6v12M15 6v12" />,
+  share: <path d="M12 15V4m-4 4 4-4 4 4M6 11.5H5V20h14v-8.5h-1" />,
+  calendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+      <path d="M4 10h16M8.5 3.5v4m7-4v4" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <circle cx="9" cy="11" r="2" />
+      <path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M15 10h3m-3 4h3" />
+    </>
+  ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,

@@ -8,6 +8,8 @@ import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import styles from '@/components/project/CaseStudy.module.css';
 import { Flow } from '@/components/project/Flow';
+import { CvButton } from '@/components/site/CvButton';
+import { ShareButton } from '@/components/site/ShareButton';
 import { TrackedLink } from '@/components/site/TrackedLink';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -26,15 +28,16 @@ import {
   subtitle,
   truncate,
 } from '@/lib/format';
-import { coverImage } from '@/lib/gallery';
+import { whatsappWith } from '@/lib/contact';
+import { coverImage, inBrief, relatedProjects } from '@/lib/gallery';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
-import { canOptimize } from '@/lib/image';
+import { blurProps, canOptimize } from '@/lib/image';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
 import type { Lang } from '@/lib/types';
 
-// What every project page tells, in this order; the last three are extras.
+// What every project page tells, in this order; the others are extras.
 const CORE = ['problem', 'solution'] as const;
-const EXTRA = ['architecture', 'difficulties', 'result'] as const;
+const EXTRA = ['architecture', 'difficulties', 'result', 'lessons'] as const;
 
 export async function generateStaticParams() {
   const { projects } = await getContent();
@@ -87,6 +90,8 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const core = CORE.map(toPart).filter((part) => part.text);
   const extra = EXTRA.map(toPart).filter((part) => part.text);
   const hasStack = stack.length > 0;
+  const brief = inBrief([...core, ...extra.filter((part) => part.key === 'result')]);
+  const snippet = (project.snippet || '').replace(/\s+$/, '');
   const status = project.status ? copy.status[project.status] : '';
   const date = formatMonth(project.date, lang, copy.career.present);
   const role = pick(project.role, lang);
@@ -103,6 +108,8 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   );
   const prev = pool[(position - 1 + pool.length) % pool.length];
   const next = pool[(position + 1) % pool.length];
+  const related = relatedProjects(project, pool);
+  const { whatsapp } = content.contact;
   const demo = externalUrl(project.demo);
   const video = externalUrl(project.video);
   const code = externalUrl(project.code);
@@ -190,6 +197,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                   priority
                   className={styles.coverImage}
                   unoptimized={!canOptimize(cover.url)}
+                  {...blurProps(cover.blur)}
                 />
               </ViewTransition>
             </div>
@@ -216,6 +224,20 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
               <p className={styles.lead} lang={shownLang(project.projectDesc, lang)}>
                 {pick(project.projectDesc, lang)}
               </p>
+            ) : null}
+
+            {brief.length > 0 ? (
+              <section className={styles.brief} aria-labelledby="brief-title">
+                <h2 id="brief-title">{copy.project.brief}</h2>
+                <dl>
+                  {brief.map((part) => (
+                    <div key={part.title}>
+                      <dt>{part.title}</dt>
+                      <dd>{part.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
             ) : null}
 
             {toc.length > 1 ? (
@@ -277,6 +299,19 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
               </section>
             ))}
 
+            {snippet ? (
+              <section className={styles.part} aria-labelledby="snippet-title">
+                <h2 id="snippet-title" className={styles.partTitle}>
+                  {copy.project.snippet}
+                </h2>
+                {/* Scrolls sideways on its own, so it must be reachable by keyboard. */}
+                <pre className={styles.snippet} tabIndex={0} role="region" aria-labelledby="snippet-title">
+                  <code>{snippet}</code>
+                </pre>
+                {pick(project.snippetNote, lang) ? <p className={styles.text}>{pick(project.snippetNote, lang)}</p> : null}
+              </section>
+            ) : null}
+
             {gallery.length > 0 ? (
               <section className={styles.part} aria-labelledby="gallery-title">
                 <h2 id="gallery-title" className={styles.partTitle}>
@@ -292,9 +327,26 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                         height={1000}
                         sizes="(max-width: 960px) 100vw, 60vw"
                         unoptimized={!canOptimize(image.url)}
+                        {...blurProps(image.blur)}
                       />
                       {image.caption ? <figcaption>{pick(image.caption, lang)}</figcaption> : null}
                     </figure>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {related.length > 0 ? (
+              <section className={styles.part} aria-labelledby="related-title">
+                <h2 id="related-title" className={styles.partTitle}>
+                  {copy.project.related}
+                </h2>
+                <div className={styles.related}>
+                  {related.map((item) => (
+                    <Link key={item.slug} href={localePath(lang, `/projets/${item.slug}`)}>
+                      <strong>{shortName(item)}</strong>
+                      <span>{pick(item.sector, lang) || pick(item.domain, lang)}</span>
+                    </Link>
                   ))}
                 </div>
               </section>
@@ -346,28 +398,33 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
               ) : null}
             </dl>
 
-            {demo || video || code ? (
-              <div className={styles.links}>
-                {demo ? (
-                  <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
-                    {copy.project.watch}
-                    <Icon name="arrowUpRight" size={18} />
-                  </ButtonLink>
-                ) : null}
-                {video ? (
-                  <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
-                    {copy.project.video}
-                    <Icon name="arrowUpRight" size={18} />
-                  </ButtonLink>
-                ) : null}
-                {code ? (
-                  <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
-                    <Icon name="code" size={18} />
-                    {copy.project.code}
-                  </ButtonLink>
-                ) : null}
-              </div>
-            ) : null}
+            <div className={styles.links}>
+              {demo ? (
+                <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
+                  {copy.project.watch}
+                  <Icon name="arrowUpRight" size={18} />
+                </ButtonLink>
+              ) : null}
+              {video ? (
+                <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
+                  {copy.project.video}
+                  <Icon name="arrowUpRight" size={18} />
+                </ButtonLink>
+              ) : null}
+              {code ? (
+                <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
+                  <Icon name="code" size={18} />
+                  {copy.project.code}
+                </ButtonLink>
+              ) : null}
+              {!code && pick(project.codeNote, lang) ? (
+                <p className={styles.codeNote}>
+                  <strong>{copy.project.codePrivate}</strong>
+                  {pick(project.codeNote, lang)}
+                </p>
+              ) : null}
+              <ShareButton title={name} slug={project.slug} label={copy.share} doneLabel={copy.shared} />
+            </div>
           </aside>
         </div>
       </div>
@@ -380,10 +437,26 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             </h2>
             <p className={styles.ctaText}>{copy.project.ctaText}</p>
           </div>
-          <TrackedLink href={contactHref} event="case_study_cta" eventProps={{ project: project.slug }} variant="primary">
-            {copy.project.ctaButton}
-            <Icon name="arrowRight" data-motion="right" />
-          </TrackedLink>
+          <div className={styles.ctaActions}>
+            <TrackedLink href={contactHref} event="case_study_cta" eventProps={{ project: project.slug }} variant="primary">
+              {copy.project.ctaButton}
+              <Icon name="arrowRight" data-motion="right" />
+            </TrackedLink>
+            {whatsapp ? (
+              <TrackedLink
+                href={whatsappWith(whatsapp, copy.project.whatsappText(name))}
+                event="whatsapp"
+                eventProps={{ project: project.slug }}
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="whatsapp" size={18} />
+                {copy.project.whatsapp}
+              </TrackedLink>
+            ) : null}
+            <CvButton lang={lang} content={content} from="case-study" variant="outline" />
+          </div>
         </div>
       </section>
 
@@ -400,7 +473,9 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             <Link className={styles.prev} href={localePath(lang, `/projets/${prev.slug}`)}>
               <Icon name="arrowLeft" size={18} />
               <span>
-                {copy.project.prev} : {shortName(prev)}
+                {copy.project.prev}
+                {copy.colon}
+                {shortName(prev)}
               </span>
             </Link>
           </div>
