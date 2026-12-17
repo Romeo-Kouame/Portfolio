@@ -135,6 +135,8 @@ interface Options {
   lowPower?: boolean;
   /** Read every frame, so scroll and theme never need a re-render. */
   state: () => FlightState;
+  /** Size on screen in CSS pixels and the screen's density; read from the canvas when left out. */
+  measure?: () => { width: number; height: number; dpr: number };
   /** The machine can't follow even at the lowest quality: a still picture is kinder. */
   onGiveUp?: () => void;
 }
@@ -146,11 +148,28 @@ export function isSoftwareRenderer(name: string): boolean {
 
 /** Draws the sky and the flight. Returns null when WebGL 2 is missing; the CSS sky stays. */
 export async function createFlight(
-  canvas: HTMLCanvasElement,
-  { count, band = false, fps, lowPower = false, state, onGiveUp }: Options,
+  canvas: HTMLCanvasElement | OffscreenCanvas,
+  { count, band = false, fps, lowPower = false, state, measure, onGiveUp }: Options,
 ): Promise<Flight | null> {
-  const gl = canvas.getContext('webgl2', { antialias: !lowPower, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
+  const gl = canvas.getContext('webgl2', {
+    antialias: !lowPower,
+    alpha: false,
+    powerPreference: 'low-power',
+    failIfMajorPerformanceCaveat: false,
+  }) as WebGL2RenderingContext | null;
   if (!gl) return null;
+  // On the page or in a worker: both have frames, a worker may lack them.
+  const nextFrame: (run: FrameRequestCallback) => number =
+    typeof requestAnimationFrame === 'function'
+      ? (run) => requestAnimationFrame(run)
+      : (run) => setTimeout(() => run(performance.now()), 16) as unknown as number;
+  const cancelFrame = (id: number) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
+  const size =
+    measure ??
+    (() => {
+      const box = (canvas as HTMLCanvasElement).getBoundingClientRect();
+      return { width: box.width, height: box.height, dpr: window.devicePixelRatio || 1 };
+    });
   // Both programs compile side by side while the page goes on.
   const parallel = gl.getExtension('KHR_parallel_shader_compile');
   const sky = program(gl, SKY_VERTEX, SKY_FRAGMENT);
@@ -190,7 +209,7 @@ export async function createFlight(
   const setBats = uniforms(gl, bats);
 
   let shown = count;
-  let density = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.75);
+  let density = Math.min(size().dpr || 1, lowPower ? 1.25 : 1.75);
   let width = 1;
   let height = 1;
   let frame = 0;
@@ -205,7 +224,7 @@ export async function createFlight(
   const shock = { x: 0, y: 0, at: -100 };
 
   const resize = () => {
-    const box = canvas.getBoundingClientRect();
+    const box = size();
     width = Math.max(1, Math.round(box.width * density));
     height = Math.max(1, Math.round(box.height * density));
     if (canvas.width !== width || canvas.height !== height) {
@@ -258,7 +277,7 @@ export async function createFlight(
     const gap = last ? now - last : 0;
     // A small screen draws one frame in two: smooth enough, and half the battery.
     if (fps && last && gap < 1000 / fps - 4) {
-      frame = requestAnimationFrame(tick);
+      frame = nextFrame(tick);
       return;
     }
     const dt = Math.min(0.05, last ? gap / 1000 : 0.016);
@@ -288,7 +307,7 @@ export async function createFlight(
     eased.y += (target.y - eased.y) * k;
     eased.on += (target.on - eased.on) * (1 - Math.exp(-dt * 3));
     draw();
-    frame = requestAnimationFrame(tick);
+    frame = nextFrame(tick);
   };
 
   const info = gl.getExtension('WEBGL_debug_renderer_info');
@@ -318,13 +337,13 @@ export async function createFlight(
       if (next === running) return;
       running = next;
       last = 0;
-      cancelAnimationFrame(frame);
-      if (running) frame = requestAnimationFrame(tick);
+      cancelFrame(frame);
+      if (running) frame = nextFrame(tick);
     },
     draw,
     destroy: () => {
       running = false;
-      cancelAnimationFrame(frame);
+      cancelFrame(frame);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };

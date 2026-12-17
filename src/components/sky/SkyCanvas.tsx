@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useMotionAllowed } from '@/components/motion/useMotionAllowed';
 import type { Flight, FlightState } from '@/lib/flight/engine';
+import type { RemoteFlight } from '@/lib/flight/remote';
 import styles from './Sky.module.css';
 
 type Skies = typeof import('@/lib/flight/skies');
@@ -76,7 +77,7 @@ export function SkyCanvas({ count, band = false, state }: Props) {
     const cleanup: (() => void)[] = [];
 
     const start = async () => {
-      const [{ createFlight }, skies] = await Promise.all([import('@/lib/flight/engine'), import('@/lib/flight/skies')]);
+      const { canDrawAside, remoteFlight, skies } = await import('@/lib/flight/live');
       if (cancelled) return;
       const small = window.innerWidth < 800;
       // A phone, or a computer with few cores: fewer bats and fewer pixels from the start.
@@ -86,6 +87,9 @@ export function SkyCanvas({ count, band = false, state }: Props) {
       let idle = false;
       let asleep = 0;
       let flight: Flight | null = null;
+      // Drawn by a worker where the browser allows it: the page's thread stays free.
+      const aside = canDrawAside(canvas);
+      let remote: RemoteFlight | null = null;
 
       const update = () => {
         if (!flight) return;
@@ -93,8 +97,14 @@ export function SkyCanvas({ count, band = false, state }: Props) {
         flight.setRunning(run);
         if (!run) flight.draw();
       };
+      const ready = (made: Flight) => {
+        flight = made;
+        if (flight.software) still = true;
+        update();
+        canvas.dataset.ready = '';
+      };
       const open = async () => {
-        const made = await createFlight(canvas, {
+        const options = {
           count: Math.round(count * (small ? 0.35 : modest ? 0.7 : 1)),
           band,
           fps: small ? 30 : undefined,
@@ -103,21 +113,30 @@ export function SkyCanvas({ count, band = false, state }: Props) {
           onGiveUp: () => {
             still = true;
           },
-        });
+        };
+        const made = aside
+          ? (remote = await remoteFlight(canvas, {
+              ...options,
+              onLost: () => {
+                flight = null;
+                delete canvas.dataset.ready;
+              },
+              onRestored: () => {
+                if (remote) ready(remote);
+              },
+            }))
+          : await (await import('@/lib/flight/engine')).createFlight(canvas, options);
         if (!made) return false;
         if (cancelled) {
           made.destroy();
           return false;
         }
-        flight = made;
-        if (flight.software) still = true;
-        update();
-        canvas.dataset.ready = '';
+        ready(made);
         return true;
       };
       if (!(await open())) return;
       refresh.current = update;
-      const onRestored = () => void open();
+      const onRestored = () => void (aside ? undefined : open());
 
       // Someone who stops moving for a minute is reading, or gone.
       const awake = () => {
@@ -136,15 +155,23 @@ export function SkyCanvas({ count, band = false, state }: Props) {
       // Held still, the picture follows the scroll: the scene tells its story
       // frame by frame, and nothing is drawn in between.
       let queued = 0;
+      // A worker hears where the scroll stands once a frame.
       const onScroll = () => {
         awake();
-        if (!still || !visible || queued) return;
-        queued = requestAnimationFrame(() => {
+        if (!visible || queued) return;
+        if (still) {
+          queued = requestAnimationFrame(() => {
+            queued = requestAnimationFrame(() => {
+              queued = 0;
+              flight?.draw();
+            });
+          });
+        } else if (flight && remote) {
           queued = requestAnimationFrame(() => {
             queued = 0;
-            flight?.draw();
+            if (flight) remote?.sync();
           });
-        });
+        }
       };
 
       // While a field is being filled, the page belongs to the visitor.
@@ -210,7 +237,7 @@ export function SkyCanvas({ count, band = false, state }: Props) {
         canvas.removeEventListener('webglcontextlost', onLost);
         canvas.removeEventListener('webglcontextrestored', onRestored);
         refresh.current = () => undefined;
-        flight?.destroy();
+        (remote ?? flight)?.destroy();
         flight = null;
       });
     };

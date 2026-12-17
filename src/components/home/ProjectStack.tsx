@@ -1,10 +1,10 @@
 'use client';
 
-import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, ViewTransition, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, ViewTransition, type CSSProperties } from 'react';
 import { useMotionAllowed } from '@/components/motion/useMotionAllowed';
+import { between, useScrollProgress } from '@/components/motion/useScrollProgress';
 import { Icon } from '@/components/ui/Icon';
 import { blurProps, canOptimize } from '@/lib/image';
 import styles from './ProjectStack.module.css';
@@ -23,15 +23,59 @@ interface Props {
   readLabel: string;
 }
 
+interface Parts {
+  sheet: HTMLElement | null;
+  screen: HTMLElement | null;
+  shade: HTMLElement | null;
+}
+
 /** Full-height sheets that slide over one another, each a little closer to dawn. */
 export function ProjectStack({ projects, readLabel }: Props) {
   const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const parts = useRef<Parts[]>([]);
   const allowed = useMotionAllowed();
+  const liveRef = useRef(allowed);
+  const total = projects.length;
+
+  // Each frame of scroll moves the sheets directly: nothing re-renders.
+  const paint = useCallback(
+    (p: number) => {
+      const span = 1 / Math.max(1, total - 1);
+      parts.current.forEach(({ sheet, screen, shade }, index) => {
+        const on = liveRef.current;
+        const at = index * span;
+        const last = index === total - 1;
+        // While the next sheet climbs, this one steps back into the dark.
+        const leave = (to: number) => (last ? 0 : between(p, at, at + span, 0, to));
+        // The screen arrives tilted and settles flat when its sheet is in place.
+        const settle = index === 0 ? 0 : between(p, at - span, at - span * 0.12, 1, 0);
+        if (sheet) sheet.style.transform = on ? `scale(${1 - leave(0.1)})` : '';
+        if (shade) shade.style.opacity = on ? String(leave(0.6)) : '';
+        if (screen) screen.style.transform = on ? `perspective(1100px) translateY(${settle * 90}px) rotateX(${settle * 22}deg)` : '';
+      });
+    },
+    [total],
+  );
+  const progress = useScrollProgress(ref, paint);
+
+  useEffect(() => {
+    liveRef.current = allowed;
+    paint(progress.current);
+  }, [allowed, paint, progress]);
+
   return (
     <ol ref={ref} className={styles.stack}>
       {projects.map((project, i) => (
-        <Sheet key={project.slug} project={project} index={i} total={projects.length} progress={scrollYProgress} live={allowed} readLabel={readLabel} />
+        <Sheet
+          key={project.slug}
+          project={project}
+          index={i}
+          total={total}
+          readLabel={readLabel}
+          parts={(next) => {
+            parts.current[i] = { ...parts.current[i], ...next };
+          }}
+        />
       ))}
     </ol>
   );
@@ -41,33 +85,15 @@ interface SheetProps {
   project: StackedProject;
   index: number;
   total: number;
-  progress: MotionValue<number>;
-  live: boolean;
   readLabel: string;
+  parts: (next: Partial<Parts>) => void;
 }
 
-function Sheet({ project, index, total, progress, live, readLabel }: SheetProps) {
-  const span = 1 / Math.max(1, total - 1);
-  const at = index * span;
+function Sheet({ project, index, total, readLabel, parts }: SheetProps) {
   const last = index === total - 1;
-  // While the next sheet climbs, this one steps back into the dark.
-  // Stops must stay within 0–1, so the first and last sheets get a still pair.
-  const leave = last ? [0, 1] : [at, at + span];
-  const scale = useTransform(progress, leave, [1, last ? 1 : 0.9]);
-  const shade = useTransform(progress, leave, [0, last ? 0 : 0.6]);
-  // The screen arrives tilted and settles flat when its sheet is in place.
-  const settle = index === 0 ? [0, 1] : [at - span, at - span * 0.12];
-  const rotateX = useTransform(progress, settle, [index === 0 ? 0 : 22, 0]);
-  const lift = useTransform(progress, settle, [index === 0 ? 0 : 90, 0]);
-
   return (
     <li className={styles.item} style={{ '--step': index } as CSSProperties}>
-      <motion.article
-        className={styles.sheet}
-        data-hour={last && total > 2 ? 'dawn' : 'night'}
-        data-flip={index % 2 === 1}
-        style={live ? { scale } : undefined}
-      >
+      <article ref={(sheet) => parts({ sheet })} className={styles.sheet} data-hour={last && total > 2 ? 'dawn' : 'night'} data-flip={index % 2 === 1}>
         <div className={styles.copy}>
           <h3 className={styles.name}>
             <Link href={project.href} className={styles.link}>
@@ -81,7 +107,7 @@ function Sheet({ project, index, total, progress, live, readLabel }: SheetProps)
             <Icon name="arrowRight" size={20} />
           </span>
         </div>
-        <motion.div className={styles.screen} style={live ? { rotateX, y: lift, transformPerspective: 1100 } : undefined}>
+        <div ref={(screen) => parts({ screen })} className={styles.screen}>
           <ViewTransition name={`project-${project.slug}`} share="project" default="none">
             <Image
               src={project.image.url}
@@ -93,9 +119,9 @@ function Sheet({ project, index, total, progress, live, readLabel }: SheetProps)
               {...blurProps(project.image.blur)}
             />
           </ViewTransition>
-        </motion.div>
-        <motion.span className={styles.shade} style={live ? { opacity: shade } : undefined} aria-hidden="true" />
-      </motion.article>
+        </div>
+        <span ref={(shade) => parts({ shade })} className={styles.shade} aria-hidden="true" />
+      </article>
     </li>
   );
 }
