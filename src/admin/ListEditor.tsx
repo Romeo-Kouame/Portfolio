@@ -1,9 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
-import AdminField from './AdminField';
+import { Icon } from '@/components/ui/Icon';
+import { canOptimize } from '@/lib/image';
 import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
 import { DraftFound } from './DraftFound';
+import { Completeness, EntryFields, hasBilingual, LangSwitch, type FieldLang } from './EntryFields';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
 import { dropLocalDraft, readLocalDraft } from './localDraft';
@@ -26,14 +29,10 @@ function nextId(items: Entry[]): number {
   return items.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
 }
 
-function EntryForm({ fields, entry, onChange }: { fields: FieldConfig[]; entry: Entry; onChange: (key: string, value: unknown) => void }) {
-  return (
-    <>
-      {fields.map((field) => (
-        <AdminField key={field.key} field={field} value={entry[field.key]} onChange={(v) => onChange(field.key, v)} />
-      ))}
-    </>
-  );
+/** The picture that stands for an entry, or an empty frame of the same size. */
+function Thumb({ src }: { src?: string }) {
+  if (!src) return <span className="admin-thumb admin-thumb--empty" aria-hidden="true" />;
+  return <Image src={src} alt="" width={72} height={48} className="admin-thumb" unoptimized={!canOptimize(src)} />;
 }
 
 /** The entry being written: an existing one (id) or a new one. */
@@ -51,12 +50,17 @@ interface Props extends EditorLink {
   section: string;
   config: SectionConfig;
   initialValue: Entry[];
+  /** Opens straight on a new entry. */
+  startNew?: boolean;
+  /** Says when an entry is open, so the phone's back button can close it. */
+  onEditing?: (editing: boolean) => void;
 }
 
-export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty }: Props) {
+export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty, startNew, onEditing }: Props) {
   const { fields, summarize } = config;
   const [items, setItems] = useState<Entry[]>(initialValue || []);
-  const [work, setWork] = useState<Work | null>(null);
+  const [work, setWork] = useState<Work | null>(() => (startNew ? { id: null, entry: emptyEntryFor(fields) } : null));
+  const [lang, setLang] = useState<FieldLang>('fr');
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
@@ -64,6 +68,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
   useUnsaved(section, touched ? work : null, onDirty);
 
   const label = (item: Entry) => (summarize ? summarize(item) : String(item.id));
+  const shortName = (item: Entry) => String(item.projectName || '').split(' — ')[0] || label(item).split(' · ')[0];
   const pathFor = (item?: Entry) => (typeof config.previewPath === 'function' ? config.previewPath(item) : config.previewPath || '/');
 
   const persist = async (nextItems: Entry[]) => {
@@ -74,11 +79,22 @@ export default function ListEditor({ section, config, initialValue, version, onS
     return false;
   };
 
+  /** Back to the list, at the entry that was open. */
+  const close = (id: number | null) => {
+    setWork(null);
+    setTouched(false);
+    onEditing?.(false);
+    window.requestAnimationFrame(() => document.getElementById(`entry-${id}`)?.scrollIntoView({ block: 'center' }));
+  };
+
   const start = (next: Work | null, changed = false) => {
     if (touched && !window.confirm('Abandonner les modifications non publiées ?')) return;
     if (touched) dropLocalDraft(section);
+    if (!next) return close(work?.id ?? null);
     setWork(next);
     setTouched(changed);
+    onEditing?.(true);
+    window.scrollTo(0, 0);
   };
   const edit = (key: string, value: unknown) => {
     setWork((prev) => (prev ? { ...prev, entry: { ...prev.entry, [key]: value } } : prev));
@@ -94,10 +110,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
   };
 
   const saveWork = async () => {
-    if (await persist(withWork())) {
-      setWork(null);
-      setTouched(false);
-    }
+    if (await persist(withWork())) close(work?.id ?? nextId(items));
   };
 
   const duplicate = (item: Entry) => {
@@ -145,30 +158,44 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const links = linksOf(items);
   const saving = status === 'saving';
 
-  const form = work ? (
-    <>
-      {config.preview ? config.preview(work.entry) : null}
-      <EntryForm fields={fields} entry={work.entry} onChange={edit} />
-      <div className="admin-editor--actions admin-editor--sticky">
-        <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
-          {work.id === null ? 'Ajouter et publier' : 'Publier'}
-        </button>
-        <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} />
-        <button type="button" className="admin-link-btn" onClick={() => start(null)}>
-          Annuler
-        </button>
-        {touched && status === 'idle' ? <span className="admin-field--hint">Modifications non publiées</span> : null}
-        <StatusLine status={status} error={error} />
+  if (work) {
+    const english = missingEnglish(fields, work.entry).length;
+    return (
+      <div className="admin-editor admin-entry" data-lang={lang}>
+        <div className="admin-entry--head">
+          <button type="button" className="admin-back" onClick={() => start(null)}>
+            <Icon name="caretLeft" size={18} />
+            Retour à la liste
+          </button>
+          <h2>{work.id === null ? `Nouvelle entrée : ${config.title}` : shortName(work.entry)}</h2>
+        </div>
+        {config.preview ? <aside className="admin-entry--aside">{config.preview(work.entry)}</aside> : null}
+        <div className="admin-entry--main">
+          {config.checks ? <Completeness checks={config.checks} entry={work.entry} /> : null}
+          {hasBilingual(fields) ? <LangSwitch lang={lang} onChange={setLang} missing={english} /> : null}
+          <EntryFields fields={fields} entry={work.entry} checks={config.checks} onChange={edit} />
+          <div className="admin-editor--actions admin-editor--sticky">
+            <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
+              {work.id === null ? 'Ajouter et publier' : 'Publier'}
+            </button>
+            <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} />
+            <button type="button" className="admin-link-btn" onClick={() => start(null)}>
+              Annuler
+            </button>
+            {touched && status === 'idle' ? <span className="admin-field--hint">Modifications non publiées</span> : null}
+            <StatusLine status={status} error={error} />
+          </div>
+        </div>
       </div>
-    </>
-  ) : null;
+    );
+  }
 
   return (
     <div className="admin-editor">
       <h2>{config.title}</h2>
       {config.intro ? <p className="admin-field--hint">{config.intro}</p> : null}
 
-      {found && !work ? (
+      {found ? (
         <DraftFound
           at={found.at}
           what={label(found.value.entry) || 'nouvelle entrée'}
@@ -198,7 +225,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
       ) : null}
 
       {items.length >= SEARCH_FROM ? (
-        <label className="admin-field">
+        <label className="admin-field admin-search">
           <span>Chercher</span>
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Un nom, une technologie…" />
         </label>
@@ -208,49 +235,60 @@ export default function ListEditor({ section, config, initialValue, version, onS
         {shown.map(({ item, index }) => {
           const english = missingEnglish(fields, item);
           const alts = missingAlt(fields, item);
+          const missing = config.checks ? config.checks.filter((check) => !check.done(item)).map((check) => check.label) : [];
           return (
-            <div className="admin-list-item" key={String(item.id)}>
-              {work && work.id === item.id ? (
-                form
-              ) : (
-                <>
+            <div className="admin-list-item" key={String(item.id)} id={`entry-${item.id}`}>
+              <div className="admin-row">
+                {config.picture ? <Thumb src={config.picture(item)} /> : null}
+                <div className="admin-row--text">
                   <div className="admin-list-item--summary">{label(item)}</div>
+                  {config.checks ? (
+                    <p className="admin-row--meta">
+                      <span className="admin-score" data-complete={missing.length === 0 ? '' : undefined}>
+                        {config.checks.length - missing.length}/{config.checks.length}
+                        <span className="visually-hidden"> renseignés</span>
+                      </span>
+                      {missing.length > 0 ? ` · à compléter : ${missing.join(', ')}` : ' · complet'}
+                    </p>
+                  ) : null}
                   {english.length > 0 ? <p className="admin-gap">Anglais manquant : {english.join(', ')}</p> : null}
                   {alts > 0 ? <p className="admin-gap">{alts} image(s) sans description pour les non-voyants</p> : null}
                   {missingPicture(fields, item) ? (
                     <p className="admin-gap">Aucune capture : la carte et l’aperçu des liens partagés montreront un dessin à la place.</p>
                   ) : null}
-                  <div className="admin-list-item--actions">
-                    <button
-                      type="button"
-                      className="admin-icon-btn"
-                      onClick={() => moveItem(index, -1)}
-                      disabled={index === 0 || saving || Boolean(searching)}
-                      aria-label={`Monter ${label(item)}`}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="admin-icon-btn"
-                      onClick={() => moveItem(index, 1)}
-                      disabled={index === items.length - 1 || saving || Boolean(searching)}
-                      aria-label={`Descendre ${label(item)}`}
-                    >
-                      ↓
-                    </button>
-                    <button type="button" className="admin-link-btn" onClick={() => start({ id: Number(item.id), entry: { ...item } })}>
-                      Modifier
-                    </button>
-                    <button type="button" className="admin-link-btn" onClick={() => duplicate(item)}>
-                      Dupliquer
-                    </button>
-                    <button type="button" className="admin-link-btn admin-link-btn--danger" onClick={() => removeItem(item.id)} disabled={saving}>
-                      Supprimer
-                    </button>
-                  </div>
-                </>
-              )}
+                </div>
+                <div className="admin-row--move">
+                  <button
+                    type="button"
+                    className="admin-icon-btn"
+                    onClick={() => moveItem(index, -1)}
+                    disabled={index === 0 || saving || Boolean(searching)}
+                    aria-label={`Monter ${label(item)}`}
+                  >
+                    <Icon name="arrowUp" size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-icon-btn"
+                    onClick={() => moveItem(index, 1)}
+                    disabled={index === items.length - 1 || saving || Boolean(searching)}
+                    aria-label={`Descendre ${label(item)}`}
+                  >
+                    <Icon name="arrowUp" size={18} className="admin-flip" />
+                  </button>
+                </div>
+              </div>
+              <div className="admin-list-item--actions">
+                <button type="button" className="admin-btn admin-btn--quiet" onClick={() => start({ id: Number(item.id), entry: { ...item } })}>
+                  Modifier
+                </button>
+                <button type="button" className="admin-link-btn" onClick={() => duplicate(item)}>
+                  Dupliquer
+                </button>
+                <button type="button" className="admin-link-btn admin-link-btn--danger" onClick={() => removeItem(item.id)} disabled={saving}>
+                  Supprimer
+                </button>
+              </div>
             </div>
           );
         })}
@@ -258,19 +296,14 @@ export default function ListEditor({ section, config, initialValue, version, onS
         {items.length > 0 && shown.length === 0 ? <p className="admin-field--hint">Rien ne correspond à cette recherche.</p> : null}
       </div>
 
-      {work && work.id === null ? (
-        <div className="admin-list-item admin-list-item--new">{form}</div>
-      ) : (
-        <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
-          + Ajouter
-        </button>
-      )}
+      <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
+        <Icon name="plus" size={18} />
+        Ajouter
+      </button>
 
-      {work ? null : (
-        <div className="admin-editor--actions">
-          <StatusLine status={status} error={error} />
-        </div>
-      )}
+      <div className="admin-editor--actions">
+        <StatusLine status={status} error={error} />
+      </div>
       {links.length > 0 ? <LinkCheck urls={links} /> : null}
       <History
         section={section}

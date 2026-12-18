@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import AdminField from './AdminField';
 import { linksOf, missingEnglish } from './checks';
 import { DraftFound } from './DraftFound';
+import { Completeness, EntryFields, hasBilingual, LangSwitch, type FieldLang } from './EntryFields';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
 import { dropLocalDraft, readLocalDraft } from './localDraft';
@@ -21,6 +21,7 @@ export default function ObjectEditor({ section, config, initialValue, version, o
   const [values, setValues] = useState<Entry>(initialValue);
   const [touched, setTouched] = useState(false);
   const [found, setFound] = useState(() => readLocalDraft<Entry>(section));
+  const [lang, setLang] = useState<FieldLang>('fr');
   const { status, error, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? values : null, onDirty);
   const previewPath = typeof config.previewPath === 'function' ? config.previewPath(values) : config.previewPath || '/';
@@ -39,7 +40,7 @@ export default function ObjectEditor({ section, config, initialValue, version, o
   };
 
   return (
-    <form className="admin-editor" onSubmit={onSubmit}>
+    <form className="admin-editor" data-lang={lang} onSubmit={onSubmit}>
       <h2>{config.title}</h2>
       {config.intro ? <p className="admin-field--hint">{config.intro}</p> : null}
       {found ? (
@@ -54,10 +55,9 @@ export default function ObjectEditor({ section, config, initialValue, version, o
         />
       ) : null}
       {english.length > 0 ? <p className="admin-gap">Anglais manquant : {english.join(', ')}. Les pages anglaises montrent le texte français.</p> : null}
-      {config.fields.map((field) => (
-        // A draft taken back or a restored version must refill the fields that keep their own text.
-        <AdminField key={field.key} field={field} value={values[field.key]} onChange={(v) => change({ ...values, [field.key]: v })} />
-      ))}
+      {config.checks ? <Completeness checks={config.checks} entry={values} /> : null}
+      {hasBilingual(config.fields) ? <LangSwitch lang={lang} onChange={setLang} missing={english.length} /> : null}
+      <EntryFields fields={config.fields} entry={values} checks={config.checks} onChange={(key, value) => change({ ...values, [key]: value })} />
       <div className="admin-editor--actions admin-editor--sticky">
         <button type="submit" className="admin-btn" disabled={status === 'saving'} data-publish="" aria-keyshortcuts="Control+S Meta+S">
           Publier

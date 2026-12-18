@@ -15,7 +15,7 @@ import { languageLevels } from '../data/languageLevels';
 import { slugify } from '../lib/format';
 import { createElement } from 'react';
 import { ProjectTilePreview } from './ProjectTilePreview';
-import type { Bilingual, Entry, SectionConfig } from './types';
+import type { Bilingual, Check, Entry, GalleryImage, SectionConfig } from './types';
 
 const filled = (value: unknown): boolean => {
   if (!value) return false;
@@ -30,14 +30,18 @@ const fr = (value: unknown): string => (typeof value === 'string' ? value : (val
  * What every project page should tell, as decided with the owner: the problem,
  * the solution, the stack and why, how long it took, and a link to see it.
  */
-export const PROJECT_CHECKS = [
-  { label: 'ce que ça fait', done: (item: Entry) => filled(item.summary) },
-  { label: 'problème', done: (item: Entry) => filled(item.problem) },
-  { label: 'solution', done: (item: Entry) => filled(item.solution) },
-  { label: 'stack et pourquoi', done: (item: Entry) => filled(item.stackWhy) },
-  { label: 'durée', done: (item: Entry) => filled(item.duration) },
-  { label: 'lien de visionnage', done: (item: Entry) => filled(item.demo) || filled(item.video) },
-  { label: 'capture d’écran', done: (item: Entry) => (Array.isArray(item.images) && item.images.length > 0) || filled(item.imageUrl) },
+export const PROJECT_CHECKS: Check[] = [
+  { label: 'ce que ça fait', keys: ['summary'], done: (item) => filled(item.summary) },
+  { label: 'problème', keys: ['problem'], done: (item) => filled(item.problem) },
+  { label: 'solution', keys: ['solution'], done: (item) => filled(item.solution) },
+  { label: 'stack et pourquoi', keys: ['stackWhy'], done: (item) => filled(item.stackWhy) },
+  { label: 'durée', keys: ['duration'], done: (item) => filled(item.duration) },
+  { label: 'lien de visionnage', keys: ['demo', 'video'], done: (item) => filled(item.demo) || filled(item.video) },
+  {
+    label: 'capture d’écran',
+    keys: ['images'],
+    done: (item) => (Array.isArray(item.images) && item.images.length > 0) || filled(item.imageUrl),
+  },
 ];
 
 export function projectGaps(item: Entry): string[] {
@@ -59,23 +63,25 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     previewPath: '/',
     fallback: headerData,
     fields: [
-      { key: 'name', label: 'Nom affiché', type: 'text' },
+      { key: 'name', label: 'Nom affiché', type: 'text', group: 'L’essentiel' },
       { key: 'tagline', label: "Accroche (la phrase principale de l'accueil : ce que vous apportez, en une ligne)", type: 'bilingual-text' },
       { key: 'title', label: 'Titre / poste', type: 'bilingual-text' },
       { key: 'description', label: 'Description courte (page Parcours)', type: 'bilingual-textarea' },
       {
         key: 'about',
+        group: 'À propos et recherche',
         label: 'Texte de la page À propos (laisser vide pour reprendre la description). Une ligne vide sépare deux paragraphes.',
         type: 'bilingual-textarea',
       },
       { key: 'seeking', label: 'Ce que je cherche (type de poste, ville, télétravail)', type: 'bilingual-textarea' },
       { key: 'availableFrom', label: 'Disponible à partir de (ex : janvier 2027)', type: 'bilingual-text' },
       { key: 'interests', label: 'Centres d’intérêt : un par ligne', type: 'bilingual-textarea' },
-      { key: 'photoUrl', label: 'Photo de profil', type: 'image' },
+      { key: 'photoUrl', label: 'Photo de profil', type: 'image', group: 'Photo et CV' },
       { key: 'resumeUrl', label: 'CV en français (PDF)', type: 'file', accept: 'application/pdf' },
       { key: 'resumeUrlEn', label: 'CV en anglais (PDF, proposé sur les pages en anglais)', type: 'file', accept: 'application/pdf' },
       {
         key: 'availabilityStatus',
+        group: 'Disponibilité',
         label: 'Statut de disponibilité',
         type: 'select',
         options: [
@@ -92,12 +98,12 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     previewPath: '/contact',
     fallback: contactInfoData,
     fields: [
-      { key: 'email', label: 'E-mail', type: 'text' },
+      { key: 'email', label: 'E-mail', type: 'text', group: 'Pour vous joindre' },
       { key: 'phone', label: 'Téléphone', type: 'text' },
-      { key: 'address', label: 'Adresse', type: 'bilingual-text' },
-      { key: 'github', label: 'GitHub', type: 'text' },
-      { key: 'linkedIn', label: 'LinkedIn', type: 'text' },
       { key: 'whatsapp', label: 'WhatsApp (lien wa.me)', type: 'text' },
+      { key: 'address', label: 'Adresse', type: 'bilingual-text' },
+      { key: 'github', label: 'GitHub', type: 'text', group: 'Réseaux' },
+      { key: 'linkedIn', label: 'LinkedIn', type: 'text' },
       { key: 'facebook', label: 'Facebook', type: 'text' },
       { key: 'instagram', label: 'Instagram', type: 'text' },
       { key: 'twitter', label: 'Twitter / X', type: 'text' },
@@ -105,7 +111,12 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       { key: 'medium', label: 'Medium', type: 'text' },
       { key: 'stackOverflow', label: 'Stack Overflow', type: 'text' },
       { key: 'gitlab', label: 'GitLab', type: 'text' },
-      { key: 'booking', label: 'Prise de rendez-vous : lien de votre agenda en ligne (Cal.com, Google Agenda… facultatif)', type: 'text' },
+      {
+        key: 'booking',
+        group: 'Rendez-vous',
+        label: 'Prise de rendez-vous : lien de votre agenda en ligne (Cal.com, Google Agenda… facultatif)',
+        type: 'text',
+      },
     ],
   },
   projects: {
@@ -117,8 +128,11 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     importDefaults: true,
     previewPath: (item) => (item && typeof item.projectName === 'string' ? `/projets/${slugify(item.projectName)}` : '/projets'),
     preview: (item) => createElement(ProjectTilePreview, { entry: item }),
+    checks: PROJECT_CHECKS,
+    picture: (item) =>
+      (Array.isArray(item.images) ? (item.images as GalleryImage[]).find((image) => image?.url)?.url : undefined) || fr(item.imageUrl) || undefined,
     fields: [
-      { key: 'projectName', label: '1. Nom du projet', type: 'text' },
+      { key: 'projectName', group: 'L’essentiel', label: '1. Nom du projet', type: 'text' },
       {
         key: 'summary',
         label: '1 bis. Ce que ça fait, en une phrase simple (affichée en premier dans la galerie)',
@@ -131,9 +145,16 @@ export const sectionConfigs: Record<string, SectionConfig> = {
         type: 'bilingual-text',
         placeholder: 'Les étudiants et les trésorières qui vérifient les paiements.',
       },
-      { key: 'problem', label: '2. Le problème rencontré : qui avait besoin de quoi, et pourquoi c’était difficile', type: 'bilingual-textarea' },
-      { key: 'solution', label: '3. La solution : ce que vous avez construit et comment ça répond au problème', type: 'bilingual-textarea' },
       {
+        key: 'problem',
+        group: 'Le récit',
+        label: '2. Le problème rencontré : qui avait besoin de quoi, et pourquoi c’était difficile',
+        type: 'bilingual-textarea',
+      },
+      { key: 'solution', label: '3. La solution : ce que vous avez construit et comment ça répond au problème', type: 'bilingual-textarea' },
+      { key: 'role', label: 'Votre rôle : seul, en binôme, lead…', type: 'bilingual-textarea' },
+      {
+        group: 'Stack et durée',
         key: 'stackWhy',
         label: '4. La stack et pourquoi : une technologie par ligne, « Technologie | pourquoi ce choix »',
         type: 'bilingual-textarea',
@@ -141,11 +162,14 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       },
       { key: 'tags', label: '4 bis. Technologies (pour les filtres), séparées par des virgules', type: 'tags' },
       { key: 'duration', label: '5. Durée de réalisation (ex : 3 jours, 2 mois)', type: 'bilingual-text' },
-      { key: 'demo', label: '6. Lien de visionnage : le site ou l’application en ligne', type: 'text' },
-      { key: 'video', label: '6 bis. Vidéo de démonstration (YouTube, Vimeo… facultatif)', type: 'text' },
-      { key: 'projectDesc', label: 'Résumé en deux phrases (cartes et partage)', type: 'bilingual-textarea' },
-      { key: 'role', label: 'Votre rôle : seul, en binôme, lead…', type: 'bilingual-textarea' },
       { key: 'date', label: 'Date de livraison ou de dernière mise à jour', type: 'month' },
+      { key: 'images', group: 'Captures et logo', label: 'Captures d’écran, avec un texte alternatif qui décrit ce qu’on voit', type: 'gallery' },
+      { key: 'logoUrl', label: 'Logo (facultatif, carré, fond transparent)', type: 'image' },
+      { key: 'demo', group: 'Liens', label: '6. Lien de visionnage : le site ou l’application en ligne', type: 'text' },
+      { key: 'video', label: '6 bis. Vidéo de démonstration (YouTube, Vimeo… facultatif)', type: 'text' },
+      { key: 'code', label: 'Lien vers le code (GitHub…)', type: 'text' },
+      { key: 'codeNote', label: 'Pourquoi le code n’est pas public (affiché seulement sans lien vers le code)', type: 'bilingual-text' },
+      { key: 'projectDesc', group: 'Classement', label: 'Résumé en deux phrases (cartes et partage)', type: 'bilingual-textarea' },
       { key: 'domain', label: 'Domaine précis (ex : Marketplace automobile)', type: 'bilingual-text' },
       { key: 'sector', label: 'Secteur, pour le filtre (ex : Santé, Éducation)', type: 'bilingual-text' },
       { key: 'status', label: 'Statut (un tampon n’apparaît que s’il est renseigné)', type: 'select', options: statusOptions },
@@ -156,27 +180,24 @@ export const sectionConfigs: Record<string, SectionConfig> = {
         hint: 'Les projets phares (4 au maximum, dans l’ordre de la liste) sont mis en avant sur l’accueil.',
       },
       { key: 'archived', label: 'Archiver', type: 'checkbox', hint: 'Le projet reste en ligne mais sort des listes : il apparaît dans « Archives ».' },
-      { key: 'figures', label: 'Chiffres (facultatif, plus affichés sur le site) : un par ligne, « valeur | libellé ».', type: 'bilingual-textarea' },
-      { key: 'proof', label: 'Preuve courte (facultatif, plus affichée sur le site)', type: 'bilingual-text' },
-      { key: 'code', label: 'Lien vers le code (GitHub…)', type: 'text' },
-      { key: 'logoUrl', label: 'Logo (facultatif, carré, fond transparent)', type: 'image' },
-      { key: 'images', label: 'Captures d’écran, avec un texte alternatif qui décrit ce qu’on voit', type: 'gallery' },
-      { key: 'architecture', label: 'Pour aller plus loin : l’architecture (facultatif)', type: 'bilingual-textarea' },
+      { key: 'architecture', group: 'Pour aller plus loin', label: 'Pour aller plus loin : l’architecture (facultatif)', type: 'bilingual-textarea' },
       { key: 'difficulties', label: 'Pour aller plus loin : les difficultés (facultatif)', type: 'bilingual-textarea' },
       { key: 'result', label: 'Pour aller plus loin : le résultat (facultatif)', type: 'bilingual-textarea' },
       { key: 'lessons', label: 'Pour aller plus loin : ce que vous feriez autrement aujourd’hui (facultatif)', type: 'bilingual-textarea' },
-      { key: 'codeNote', label: 'Pourquoi le code n’est pas public (affiché seulement sans lien vers le code)', type: 'bilingual-text' },
       { key: 'snippet', label: 'Un extrait de code dont vous êtes fier (facultatif, aucune donnée secrète)', type: 'textarea' },
       { key: 'snippetNote', label: 'Ce que montre l’extrait de code (facultatif)', type: 'bilingual-textarea' },
       { key: 'flowTitle', label: 'Titre du schéma (facultatif, ex : Le parcours d’une commande)', type: 'bilingual-text' },
       { key: 'flow', label: 'Schéma (facultatif) : une étape par ligne', type: 'bilingual-textarea' },
+      {
+        key: 'figures',
+        group: 'Anciens champs, plus affichés',
+        label: 'Chiffres (facultatif, plus affichés sur le site) : un par ligne, « valeur | libellé ».',
+        type: 'bilingual-textarea',
+      },
+      { key: 'proof', label: 'Preuve courte (facultatif, plus affichée sur le site)', type: 'bilingual-text' },
     ],
-    summarize: (item) => {
-      const missing = projectGaps(item);
-      const name = String(item.projectName || '');
-      const flags = [item.archived ? 'archivé' : '', missing.length ? `à compléter : ${missing.join(', ')}` : ''].filter(Boolean).join(' · ');
-      return flags ? `${name} · ${flags}` : name;
-    },
+    // What is missing shows under the name, from `checks`.
+    summarize: (item) => `${String(item.projectName || '')}${item.archived ? ' · archivé' : ''}`,
   },
   skills: {
     kind: 'list',
@@ -289,5 +310,12 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     summarize: (item) => String(item.name || 'Outil'),
   },
 };
+
+/** The sections, by what they tell: how the menu and the « Contenu » screen are arranged. */
+export const SECTION_GROUPS = [
+  { title: 'Profil', keys: ['header', 'contactInfo', 'languages'] },
+  { title: 'Parcours', keys: ['experiences', 'education', 'certifications'] },
+  { title: 'Travaux', keys: ['projects', 'skills', 'uses', 'testimonials'] },
+];
 
 export const sectionOrder = ['header', 'projects', 'experiences', 'education', 'certifications', 'skills', 'languages', 'testimonials', 'contactInfo', 'uses'];

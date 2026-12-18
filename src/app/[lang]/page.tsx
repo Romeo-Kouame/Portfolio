@@ -226,6 +226,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           title={f.sections.contact}
           lead={f.contactLead}
           email={content.contact.email}
+          phone={content.contact.phone}
           lang={lang}
           copyLabels={{ copy: copy.contact.copy, copied: copy.contact.copied, copyEmail: copy.contact.copyEmail }}
           clock={{ label: copy.clock, text: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours }}

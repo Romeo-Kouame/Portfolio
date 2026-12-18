@@ -54,8 +54,21 @@ async function openAdmin(page: Page, { conflict = false } = {}) {
   return saved;
 }
 
+/** Opens a screen the way the layout offers it: the side menu on a computer, the tabs on a phone. */
+async function go(page: Page, name: string) {
+  const starts = new RegExp(`^${name}`);
+  const tabs = page.getByRole('navigation', { name: 'Onglets' });
+  if (await tabs.isVisible()) {
+    const tab = name === 'Messages' ? 'Messages' : ['Fichiers', 'Sécurité'].includes(name) ? 'Plus' : 'Contenu';
+    await tabs.getByRole('button', { name: new RegExp(`^${tab}`) }).click();
+    if (name !== 'Messages') await page.getByRole('main').getByRole('button', { name: starts }).click();
+    return;
+  }
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: starts }).click();
+}
+
 const openProjects = async (page: Page) => {
-  await page.getByRole('button', { name: 'Projets', exact: true }).click();
+  await go(page, 'Projets');
   await expect(page.getByRole('heading', { level: 2, name: 'Projets', exact: true })).toBeVisible();
 };
 const summary = (page: Page) => page.locator('.admin-field', { hasText: 'Ce que ça fait' }).getByLabel('FR');
@@ -79,7 +92,7 @@ test('publishing sends the version it started from, and the list keeps the resul
   expect(saved[1].data).toHaveLength(3);
 
   // Leaving and coming back shows what was published.
-  await page.getByRole('button', { name: 'Stack technique' }).click();
+  await go(page, 'Stack technique');
   await openProjects(page);
   await expect(page.getByText('Alpha (copie)').first()).toBeVisible();
 });
@@ -118,7 +131,7 @@ test('an earlier version shows what it would change', async ({ page }) => {
 
 test('messages, files and journal open, and are accessible', async ({ page }) => {
   await openAdmin(page);
-  const open = (name: string) => page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name }).click();
+  const open = (name: string) => go(page, name);
   const check = async () => {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(results.violations.map((v) => `${v.id} : ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
@@ -137,4 +150,54 @@ test('messages, files and journal open, and are accessible', async ({ page }) =>
   await check();
   await openProjects(page);
   await check();
+});
+
+test('on a phone, the tabs reach every screen and back goes up one level', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The tabs are the phone layout.');
+  await openAdmin(page);
+  const tabs = page.getByRole('navigation', { name: 'Onglets' });
+  await expect(tabs.getByRole('button', { name: /^Accueil/ })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('button', { name: /1 nouveau message/ })).toBeVisible();
+
+  await openProjects(page);
+  await page.getByRole('button', { name: 'Modifier' }).first().click();
+  await expect(tabs).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Publier' })).toBeInViewport();
+
+  // One language at a time.
+  const field = page.locator('.admin-field', { hasText: 'Ce que ça fait' });
+  await expect(field.getByLabel('FR')).toBeVisible();
+  await expect(field.getByLabel('EN')).toBeHidden();
+  await page
+    .getByRole('group', { name: 'Langue des champs' })
+    .getByRole('button', { name: /^Anglais/ })
+    .click();
+  await expect(field.getByLabel('EN')).toBeVisible();
+  await expect(field.getByLabel('FR')).toBeHidden();
+
+  // The header's back button closes the entry, then climbs to « Contenu ».
+  const header = page.getByRole('banner');
+  await header.getByRole('button', { name: 'Projets' }).click();
+  await expect(page.getByRole('button', { name: 'Modifier' }).first()).toBeVisible();
+  await expect(tabs).toBeVisible();
+  await header.getByRole('button', { name: 'Contenu' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Contenu' })).toBeVisible();
+
+  // The phone's own back gesture walks the same way.
+  await tabs.getByRole('button', { name: /^Plus/ }).click();
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: /^Fichiers/ })
+    .click();
+  await expect(page.getByRole('link', { name: 'cv.pdf' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 2, name: 'Plus' })).toBeVisible();
+});
+
+test('a project can be started from the home screen', async ({ page }) => {
+  await openAdmin(page);
+  await page.getByRole('button', { name: 'Ajouter un projet' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /Nouvelle entrée/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ajouter et publier' })).toBeVisible();
+  await expect(page.getByText('0 sur 7')).toBeVisible();
 });

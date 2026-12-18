@@ -889,6 +889,21 @@ a.toolName:hover {
   text-decoration: none;
 }
 
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.call:hover {
+  color: var(--accent-text);
+}
+
 .clock {
   display: flex;
   align-items: center;

@@ -26,8 +26,8 @@ export const headerData: Header = {
     en: 'Employed at SAID, open to opportunities (full-time roles and freelance work)',
   },
   seeking: {
-    fr: 'Un poste en CDI ou des missions freelance de développement full-stack, web et mobile. Basé à Abidjan, Côte d’Ivoire.',
-    en: 'A full-time role or freelance work in full-stack web and mobile development. Based in Abidjan, Côte d’Ivoire.',
+    fr: 'Un poste en CDI ou des missions freelance de développement full-stack, web et mobile. Basé à Abidjan, Côte d’Ivoire, et ouvert au télétravail.',
+    en: 'A full-time role or freelance work in full-stack web and mobile development. Based in Abidjan, Côte d’Ivoire, and open to remote work.',
   },
   availableFrom: { fr: '', en: '' },
   about: { fr: '', en: '' },
