@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
       // Pictures rarely change; the CV may, so it is kept a day.
       { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: week }] },
       { source: '/files/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      // The share picture may be shown straight from this site by a messaging app's web client.
+      { source: '/og', headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }] },
     ];
   },
   async redirects() {
