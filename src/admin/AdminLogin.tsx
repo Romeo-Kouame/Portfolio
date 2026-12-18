@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { Mark } from '@/components/layout/Mark';
 import { login } from './adminApi';
 import './admin.css';
 
@@ -28,7 +29,7 @@ export default function AdminLogin({ twoFactor, onLoggedIn }: { twoFactor: boole
   return (
     <div className="admin-login">
       <form className="admin-login-form" onSubmit={onSubmit}>
-        <span className="admin-mark" aria-hidden="true" />
+        <Mark size={44} />
         <h1>Back-office</h1>
         <p>Le contenu du portfolio de Roméo Kouamé.</p>
         <div className="admin-field">

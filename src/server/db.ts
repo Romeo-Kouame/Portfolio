@@ -132,7 +132,8 @@ export async function setSection(
 
 // Atomic increment, so concurrent visits never lose a count to a race between
 // two read-then-write requests.
-export type StatKey = 'visitCount' | 'cvCount' | `from_${Source}`;
+/** Totals, visits by origin, and one count per day (UTC, Abidjan's time) for the dashboard's chart. */
+export type StatKey = 'visitCount' | 'cvCount' | `from_${Source}` | `day_${string}` | `cvday_${string}`;
 
 export async function incrementStat(key: StatKey): Promise<void> {
   await ensureSchema();

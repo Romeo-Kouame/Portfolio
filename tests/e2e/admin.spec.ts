@@ -29,7 +29,7 @@ async function openAdmin(page: Page, { conflict = false } = {}) {
   const answers: Record<string, unknown> = {
     '/api/auth/me': { authenticated: true, twoFactor: false },
     '/api/content': { data: { projects: PROJECTS }, versions: { projects: 'v1' } },
-    '/api/visit': { visitCount: 12, cvCount: 3 },
+    '/api/visit': { visitCount: 12, cvCount: 3, days: { [new Date().toISOString().slice(0, 10)]: 5 } },
     '/api/messages': { messages: [MESSAGE] },
     '/api/journal': { journal: [{ id: 1, event: 'login', detail: '', at: '2026-12-01T09:00:00.000Z' }] },
     '/api/upload': {
@@ -64,7 +64,15 @@ async function go(page: Page, name: string) {
     if (name !== 'Messages') await page.getByRole('main').getByRole('button', { name: starts }).click();
     return;
   }
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: starts }).click();
+  // A computer: the side menu, whose themes stay folded until opened.
+  const side = page.getByRole('complementary');
+  const item = side.getByRole('button', { name: starts });
+  if (!(await item.isVisible())) {
+    for (const group of await side.locator('details').all()) {
+      if (!(await group.evaluate((el) => (el as HTMLDetailsElement).open))) await group.locator('summary').click();
+    }
+  }
+  await item.click();
 }
 
 const openProjects = async (page: Page) => {
@@ -157,7 +165,7 @@ test('on a phone, the tabs reach every screen and back goes up one level', async
   await openAdmin(page);
   const tabs = page.getByRole('navigation', { name: 'Onglets' });
   await expect(tabs.getByRole('button', { name: /^Accueil/ })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('button', { name: /1 nouveau message/ })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('button', { name: /1 non lu/ })).toBeVisible();
 
   await openProjects(page);
   await page.getByRole('button', { name: 'Modifier' }).first().click();
@@ -200,4 +208,20 @@ test('a project can be started from the home screen', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2, name: /Nouvelle entrée/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Ajouter et publier' })).toBeVisible();
   await expect(page.getByText('0 sur 7')).toBeVisible();
+});
+
+test('the home shows the visits day by day, and the search opens a project', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The search sits in the top bar of a computer.');
+  await openAdmin(page);
+  await expect(page.getByRole('list', { name: /^Visites, par jour/ })).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(results.violations.map((v) => `${v.id} : ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+
+  await page.getByRole('button', { name: 'Voir les chiffres' }).click();
+  await expect(page.getByRole('cell', { name: '5', exact: true })).toBeVisible();
+
+  await page.getByRole('combobox', { name: 'Rechercher une section ou un projet' }).fill('beta');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 2, name: 'Beta' })).toBeVisible();
+  await expect(page.getByRole('complementary').getByRole('button', { name: 'Projets' })).toHaveAttribute('aria-current', 'page');
 });

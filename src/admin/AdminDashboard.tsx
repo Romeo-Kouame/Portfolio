@@ -1,9 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Mark } from '@/components/layout/Mark';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { SITE_HOST } from '@/lib/site';
 import { fetchAllContent, fetchCounts, fetchMessages, logout, type AllContent, type Counts, type Message } from './adminApi';
-import { AdminContents, AdminHome, AdminMore, plural, valueOf } from './AdminViews';
+import { AdminHome } from './AdminHome';
+import { AdminSearch, type SearchItem } from './AdminSearch';
+import { AdminContents, AdminMore, listOf, valueOf } from './AdminViews';
 import { FilesPanel } from './FilesPanel';
 import ListEditor from './ListEditor';
 import { MessagesPanel } from './MessagesPanel';
@@ -32,7 +36,36 @@ const TABS: { key: string; title: string; icon: IconName; holds: string[] }[] = 
   { key: 'more', title: 'Plus', icon: 'menu', holds: ['more', 'files', 'security'] },
 ];
 
+// The menu's icon for each group of sections.
+const GROUP_ICONS: Record<string, IconName> = { Profil: 'person', Parcours: 'path', Travaux: 'briefcase' };
+
 const known = (key: string) => key in SCREENS || key in sectionConfigs;
+
+type Theme = 'dark' | 'light';
+
+/** Dark or light, as on the site: both read and write the same choice. */
+function ThemeSwitch() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'));
+  const next: Theme = theme === 'dark' ? 'light' : 'dark';
+  return (
+    <button
+      type="button"
+      className="admin-round"
+      aria-label={next === 'light' ? 'Passer au thème clair' : 'Passer au thème sombre'}
+      onClick={() => {
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Private browsing: the choice lasts until the tab closes.
+        }
+        setTheme(next);
+      }}
+    >
+      <Icon name={next === 'light' ? 'sun' : 'moon'} size={18} />
+    </button>
+  );
+}
 
 /** The screen named in the address, so a reload or the back button lands where it should. */
 function screenFromAddress(): string {
@@ -82,8 +115,8 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
   const [loaded, setLoaded] = useState<AllContent | null>(null);
   const [error, setError] = useState('');
   const [active, setActive] = useState(screenFromAddress);
-  // A project opened from « Ajouter un projet », and whether an entry is open.
-  const [adding, setAdding] = useState(false);
+  // An entry asked for from elsewhere (« Ajouter un projet », the search), and whether one is open.
+  const [opening, setOpening] = useState<{ add?: boolean; id?: number }>({});
   const [editing, setEditing] = useState(false);
   const [listKey, setListKey] = useState(0);
   const [counts, setCounts] = useState<Counts | null>(null);
@@ -91,15 +124,23 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
   const [messagesError, setMessagesError] = useState('');
   const [dirty, setDirty] = useState(false);
 
+  /** The counters and the messages, again: what arrived since the page opened. */
+  const refresh = useCallback(() => {
+    fetchCounts().then(setCounts);
+    fetchMessages()
+      .then((list) => {
+        setMessages(list);
+        setMessagesError('');
+      })
+      .catch((err: unknown) => setMessagesError(errorText(err, 'Messages indisponibles.')));
+  }, []);
+
   useEffect(() => {
     fetchAllContent()
       .then(setLoaded)
       .catch((err: unknown) => setError(errorText(err, 'Impossible de charger le contenu.')));
-    fetchCounts().then(setCounts);
-    fetchMessages()
-      .then(setMessages)
-      .catch((err: unknown) => setMessagesError(errorText(err, 'Messages indisponibles.')));
-  }, []);
+    refresh();
+  }, [refresh]);
 
   // Ctrl+S (⌘S on a Mac) publishes the section being edited, as it would save a document.
   useEffect(() => {
@@ -147,19 +188,20 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
   const closeEntry = () => {
     if (!leave()) return;
     setEditing(false);
-    setAdding(false);
+    setOpening({});
     setListKey((key) => key + 1);
   };
 
-  const open = (key: string, add = false) => {
-    if (key === active && !add) {
+  const open = (key: string, entry: { add?: boolean; id?: number } = {}) => {
+    const direct = Boolean(entry.add) || entry.id !== undefined;
+    if (key === active && !direct) {
       if (editing) closeEntry();
       return;
     }
     if (!leave()) return;
     setActive(key);
-    setAdding(add);
-    setEditing(add);
+    setOpening(entry);
+    setEditing(direct);
     setListKey((n) => n + 1);
     if (key !== active) window.history.pushState({ from: active }, '', `#${key}`);
     window.scrollTo(0, 0);
@@ -175,7 +217,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
         return;
       }
       setActive(key);
-      setAdding(false);
+      setOpening({});
       setEditing(false);
       window.scrollTo(0, 0);
     };
@@ -224,72 +266,127 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
       : active === 'files' || active === 'security'
         ? { label: 'Plus', go: () => goUp('more') }
         : null;
-  const navItem = (key: string, title: string, extra?: ReactNode) => (
-    <button
-      key={key}
-      type="button"
-      className={`admin-nav-item ${active === key ? 'admin-nav-item--active' : ''}`}
-      aria-current={active === key ? 'page' : undefined}
-      onClick={() => open(key)}
-    >
-      {title}
+  const header = (valueOf(content, 'header') || {}) as Entry;
+  const photo = typeof header.photoUrl === 'string' ? header.photoUrl : '';
+  const navItem = (key: string, title: string, icon?: IconName, extra?: ReactNode) => (
+    <button key={key} type="button" className="admin-nav-item" aria-current={active === key ? 'page' : undefined} onClick={() => open(key)}>
+      {icon ? <Icon name={icon} size={20} /> : null}
+      <span className="admin-nav-item--text">{title}</span>
       {extra}
     </button>
   );
+  const searchItems: SearchItem[] = [
+    ...SECTION_GROUPS.flatMap((group) => group.keys.map((key) => ({ key, label: sectionConfigs[key].title, where: group.title, go: () => open(key) }))),
+    ...(['home', 'messages', 'files', 'security'] as const).map((key) => ({ key, label: SCREENS[key], where: 'Back-office', go: () => open(key) })),
+    ...listOf(content, 'projects').map((item) => ({
+      key: `project-${item.id}`,
+      label: String(item.projectName || '').split(' — ')[0] || `Projet ${item.id}`,
+      where: 'Projet',
+      go: () => open('projects', { id: Number(item.id) }),
+    })),
+  ];
+  const unreadBadge =
+    unread > 0 ? (
+      <span className="admin-badge">
+        {unread}
+        <span className="visually-hidden"> non lu{unread > 1 ? 's' : ''}</span>
+      </span>
+    ) : null;
 
   return (
     <div className="admin-shell" data-editing={editing ? '' : undefined}>
       <a className="admin-skip" href="#admin-main">
         Aller au contenu
       </a>
-      <header className="admin-header">
-        {back ? (
-          <button type="button" className="admin-back admin-header--back" onClick={back.go}>
-            <Icon name="caretLeft" size={20} />
-            {back.label}
-          </button>
-        ) : null}
-        <h1 className={back ? 'admin-brand admin-brand--behind' : 'admin-brand'}>Back-office</h1>
-        <div className="admin-header--actions">
-          <button type="button" className="admin-tool admin-tool--wide" popoverTarget="admin-help">
-            Aide
-          </button>
-          <a className="admin-tool" href="/" target="_blank" rel="noreferrer" aria-label="Voir le site (nouvel onglet)">
-            <Icon name="arrowUpRight" size={18} />
-            <span className="admin-tool--label">Voir le site</span>
+      <aside className="admin-side">
+        <p className="admin-side--brand">
+          <Mark size={34} />
+          Back-office
+        </p>
+        <nav className="admin-nav" aria-label="Sections">
+          {navItem('home', 'Accueil', 'home')}
+          {SECTION_GROUPS.map((group) => (
+            <details key={group.title} className="admin-nav-group" open={group.keys.includes(active) || undefined}>
+              <summary>
+                <Icon name={GROUP_ICONS[group.title] || 'squaresFour'} size={20} />
+                <span className="admin-nav-item--text">{group.title}</span>
+                <Icon name="caretRight" size={16} />
+              </summary>
+              <div className="admin-nav-group--items">{group.keys.map((key) => navItem(key, sectionConfigs[key].title))}</div>
+            </details>
+          ))}
+          {navItem('messages', 'Messages', 'mail', unreadBadge)}
+          {navItem('files', 'Fichiers', 'list')}
+        </nav>
+        <div className="admin-side--site">
+          <p>
+            <strong>Ton site est en ligne</strong>
+            <span>{SITE_HOST}</span>
+          </p>
+          <a className="admin-btn admin-btn--small" href="/" target="_blank" rel="noreferrer">
+            Voir le site
+            <Icon name="arrowUpRight" size={16} />
+            <span className="visually-hidden"> (nouvel onglet)</span>
           </a>
-          <button type="button" className="admin-tool admin-tool--wide" onClick={signOut}>
-            Se déconnecter
+        </div>
+        <div className="admin-side--foot">
+          {navItem('security', 'Sécurité', 'gear')}
+          <button type="button" className="admin-nav-item" popoverTarget="admin-help">
+            <Icon name="keyboard" size={20} />
+            <span className="admin-nav-item--text">Aide rapide</span>
+          </button>
+          <a className="admin-nav-item" href="/api/content/export" download>
+            <Icon name="download" size={20} />
+            <span className="admin-nav-item--text">Sauvegarde</span>
+          </a>
+          <button type="button" className="admin-nav-item" onClick={signOut}>
+            <Icon name="arrowLeft" size={20} />
+            <span className="admin-nav-item--text">Se déconnecter</span>
           </button>
         </div>
-      </header>
-      <Help />
-      <div className="admin-body">
-        <nav className="admin-nav" aria-label="Sections">
-          {navItem('home', 'Accueil')}
-          {SECTION_GROUPS.map((group) => (
-            <div key={group.title} role="group" aria-labelledby={`admin-nav-${group.title}`}>
-              <p className="admin-nav-group" id={`admin-nav-${group.title}`}>
-                {group.title}
-              </p>
-              {group.keys.map((key) => navItem(key, sectionConfigs[key].title))}
-            </div>
-          ))}
-          <div role="group" aria-labelledby="admin-nav-tools">
-            <p className="admin-nav-group" id="admin-nav-tools">
-              Outils
-            </p>
-            {navItem('messages', 'Messages', unread > 0 ? <span className="admin-badge">{plural(unread, 'nouveau', 'nouveaux')}</span> : null)}
-            {navItem('files', 'Fichiers')}
-            {navItem('security', 'Sécurité')}
-            <a className="admin-nav-item" href="/api/content/export" download>
-              Télécharger une sauvegarde
-            </a>
+      </aside>
+      <div className="admin-frame">
+        <header className="admin-header">
+          {back ? (
+            <button type="button" className="admin-back admin-header--back" onClick={back.go}>
+              <Icon name="caretLeft" size={20} />
+              {back.label}
+            </button>
+          ) : null}
+          <h1 className={back ? 'admin-brand admin-brand--behind' : 'admin-brand'}>
+            <Mark size={28} />
+            Back-office
+          </h1>
+          <AdminSearch items={searchItems} />
+          <div className="admin-header--actions">
+            <button
+              type="button"
+              className="admin-round admin-round--desk"
+              onClick={() => open('messages')}
+              aria-label={`Messages${unread > 0 ? `, ${unread} non lu${unread > 1 ? 's' : ''}` : ''}`}
+            >
+              <Icon name="mail" size={18} />
+              {unread > 0 ? <span className="admin-round--dot" aria-hidden="true" /> : null}
+            </button>
+            <ThemeSwitch />
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="admin-avatar" src={photo} alt="" width={40} height={40} />
+            ) : null}
           </div>
-        </nav>
+        </header>
+        <Help />
         <main className="admin-main" id="admin-main">
           {active === 'home' ? (
-            <AdminHome content={content} counts={counts} unread={unread} open={(key) => open(key)} onAdd={() => open('projects', true)} />
+            <AdminHome
+              content={content}
+              counts={counts}
+              messages={messages}
+              messagesError={messagesError}
+              open={(key) => open(key)}
+              onAdd={() => open('projects', { add: true })}
+              onRefresh={refresh}
+            />
           ) : active === 'content' ? (
             <AdminContents content={content} open={(key) => open(key)} />
           ) : active === 'more' ? (
@@ -325,7 +422,8 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
               version={version}
               onSaved={onSaved}
               onDirty={setDirty}
-              startNew={adding}
+              startNew={opening.add}
+              openId={opening.id}
               onEditing={setEditing}
             />
           )}
