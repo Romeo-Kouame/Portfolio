@@ -331,15 +331,26 @@
   display: none;
 }
 
-.admin-round--dot {
+/* How many messages wait to be read, on the corner of the envelope. */
+.admin-round--count {
   position: absolute;
-  top: 0.45rem;
-  right: 0.5rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
+  top: -0.35rem;
+  right: -0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  box-sizing: border-box;
+  padding: 0 0.3rem;
+  border-radius: 999px;
   background: var(--admin-primary);
-  box-shadow: 0 0 0 2px var(--admin-panel);
+  color: var(--admin-on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--admin-bg);
 }
 
 .admin-avatar {

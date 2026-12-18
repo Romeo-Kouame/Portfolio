@@ -366,7 +366,11 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
               aria-label={`Messages${unread > 0 ? `, ${unread} non lu${unread > 1 ? 's' : ''}` : ''}`}
             >
               <Icon name="mail" size={18} />
-              {unread > 0 ? <span className="admin-round--dot" aria-hidden="true" /> : null}
+              {unread > 0 ? (
+                <span className="admin-round--count" aria-hidden="true">
+                  {unread > 99 ? '99+' : unread}
+                </span>
+              ) : null}
             </button>
             <ThemeSwitch />
             {photo ? (
