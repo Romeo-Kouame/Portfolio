@@ -227,6 +227,12 @@
   .badgeText {
     animation: turn 28s linear infinite;
   }
+
+  /* Held still under the pointer, so the words can be read. */
+  .badge:hover .badgeText,
+  .badge:focus-visible .badgeText {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes turn {

@@ -10,13 +10,16 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Shortcuts } from '@/components/layout/Shortcuts';
 import { Silk } from '@/components/layout/Silk';
 import { Smoke } from '@/components/layout/Smoke';
+import { Palette } from '@/components/layout/Palette';
 import { PointerFx } from '@/components/layout/PointerFx';
+import { LangHint } from '@/components/site/LangHint';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { VisitPing } from '@/components/site/VisitPing';
 import { whatsappUrl } from '@/lib/contact';
 import { getContent, resumeFor } from '@/lib/content';
 import { type Copy, getCopy, headerCopy } from '@/lib/copy';
-import { isLang, LANGS } from '@/lib/i18n';
+import { shortName } from '@/lib/format';
+import { isLang, LANGS, localePath, pick } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
 import { apfel, inter } from '../fonts';
 import '../globals.css';
@@ -131,8 +134,35 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           whatsapp={whatsappUrl(content.contact)}
         />
         <Shortcuts copy={copy.shortcuts} />
+        <Palette
+          lang={lang}
+          copy={copy.palette}
+          themeNames={{ light: copy.prefs.light, dark: copy.prefs.dark, now: header.rail.themeNow }}
+          sections={sections.map(({ id, label }) => ({ id, label }))}
+          pages={[
+            { href: localePath(lang, '/'), label: copy.nav.home },
+            { href: localePath(lang, '/projets'), label: copy.nav.projects },
+            { href: localePath(lang, '/parcours'), label: copy.nav.career },
+            { href: localePath(lang, '/a-propos'), label: copy.nav.about },
+            { href: localePath(lang, '/contact'), label: copy.nav.contact },
+            { href: localePath(lang, '/cv'), label: 'CV' },
+            ...(content.uses.length > 0 ? [{ href: localePath(lang, '/outils'), label: copy.uses.title }] : []),
+            { href: localePath(lang, '/accessibilite'), label: copy.accessibility.title },
+            { href: localePath(lang, '/confidentialite'), label: copy.privacyPage.title },
+          ]}
+          projects={content.projects
+            .filter((project) => !project.archived)
+            .map((project) => ({
+              href: localePath(lang, `/projets/${project.slug}`),
+              label: shortName(project),
+              hint: [pick(project.sector, lang) || pick(project.domain, lang), ...(project.tags || [])].filter(Boolean).join(' · '),
+            }))}
+          resumeUrl={resumeFor(content, lang)}
+        />
         <VisitPing />
         <PointerFx />
+        <div id="announcer" className="visually-hidden" role="status" aria-live="polite" />
+        {lang === 'fr' ? <LangHint /> : null}
         <Analytics />
         <SpeedInsights />
       </body>

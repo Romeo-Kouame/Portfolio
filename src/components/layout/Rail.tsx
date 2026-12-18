@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { announce } from '@/lib/announce';
 import type { HeaderCopy } from '@/lib/copy';
 import { localePath, publicPath, switchLangPath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
@@ -364,7 +365,10 @@ export function Rail({ lang, copy, sections, projectsKey }: Props) {
             type="button"
             aria-keyshortcuts="t"
             className={`${styles.round} ${styles.theme}`}
-            onClick={(event) => switchTheme(dark ? 'light' : 'dark', event.currentTarget)}
+            onClick={(event) => {
+              switchTheme(dark ? 'light' : 'dark', event.currentTarget);
+              announce(copy.rail.themeNow.replace('{theme}', (dark ? copy.prefs.light : copy.prefs.dark).toLowerCase()));
+            }}
             aria-label={dark ? copy.folio.toLight : copy.folio.toDark}
           >
             <Icon key={dark ? 'sun' : 'moon'} name={dark ? 'sun' : 'moon'} size={18} />

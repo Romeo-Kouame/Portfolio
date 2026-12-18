@@ -36,6 +36,8 @@ export interface FilterCopy {
   filterEmpty: string;
   filterLabel: string;
   reset: string;
+  searchHint: string;
+  searchLabel: string;
   sectorAll: string;
   sectorLabel: string;
   sortFeatured: string;
@@ -92,11 +94,20 @@ function tileSize(index: number, count: number, lead: boolean): 'large' | 'wide'
 // The filters live in the address too, so a filtered list can be shared or bookmarked.
 const TECH_PARAM = 'tech';
 const SECTOR_PARAM = 'secteur';
+const QUERY_PARAM = 'q';
+
+/** Lower case and without accents, so « resto » finds « Restô » and « medical » finds « médical ». */
+const fold = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
 /** Projects as a gallery or a compact list, narrowed by sector and technology. */
 export function ProjectFilter({ copy, locale, featured, others, archived, tiles }: Props) {
   const [tag, setTag] = useState<string | null>(null);
   const [sector, setSector] = useState('');
+  const [query, setQuery] = useState('');
   const [order, setOrder] = useState<Order>('featured');
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => 'gallery' as View);
 
@@ -109,12 +120,14 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
     const params = new URLSearchParams(window.location.search);
     const wantedTag = params.get(TECH_PARAM);
     const wantedSector = params.get(SECTOR_PARAM);
+    const wantedQuery = params.get(QUERY_PARAM);
     const knownTag = wantedTag ? tags.find((t) => t.toLowerCase() === wantedTag.toLowerCase()) : undefined;
     const knownSector = wantedSector ? sectors.find((s) => s.toLowerCase() === wantedSector.toLowerCase()) : undefined;
     // Reading the address can only happen in the browser, after the first render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (knownTag) setTag(knownTag);
     if (knownSector) setSector(knownSector);
+    if (wantedQuery) setQuery(wantedQuery.slice(0, 60));
     // Only on arrival: later changes come from the tray itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -125,16 +138,29 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
     else url.searchParams.delete(TECH_PARAM);
     if (sector) url.searchParams.set(SECTOR_PARAM, sector.toLowerCase());
     else url.searchParams.delete(SECTOR_PARAM);
+    if (query.trim()) url.searchParams.set(QUERY_PARAM, query.trim());
+    else url.searchParams.delete(QUERY_PARAM);
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
-  }, [tag, sector]);
+  }, [tag, sector, query]);
 
-  const keep = (project: FilterEntry) => (!tag || project.tags.some((t) => t.toLowerCase() === tag.toLowerCase())) && (!sector || project.sector === sector);
+  // Every word typed must appear somewhere in the name, the sector or a technology.
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  const matches = (project: FilterEntry) => {
+    if (words.length === 0) return true;
+    const haystack = fold([project.name, project.sector, ...project.tags].join(' '));
+    return words.every((word) => haystack.includes(word));
+  };
+  const hasTag = (project: FilterEntry, name: string) => project.tags.some((t) => t.toLowerCase() === name.toLowerCase());
+  const keep = (project: FilterEntry) => (!tag || hasTag(project, tag)) && (!sector || project.sector === sector) && matches(project);
+  // Each chip says how many projects it would show with the other filters as they are.
+  const pool = live.filter((project) => (!sector || project.sector === sector) && matches(project));
+  const tagCount = (name: string) => pool.filter((project) => hasTag(project, name)).length;
   const recent = order === 'recent';
   // "Most recent" puts every project in one run, newest first.
   const shownFeatured = recent ? [] : featured.filter(keep);
   const shownOthers = recent ? byRecent(live.filter(keep)) : others.filter(keep);
   const total = shownFeatured.length + shownOthers.length;
-  const filtered = Boolean(tag || sector);
+  const filtered = Boolean(tag || sector || words.length);
   const count = (total > 1 ? copy.countMany : copy.countOne).replace('{n}', String(total));
 
   const wall = (list: FilterEntry[], lead = false) =>
@@ -166,8 +192,21 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
   return (
     <>
       <div className={styles.bar}>
+        <label className={`${styles.select} ${styles.search}`}>
+          <span className={styles.legend}>{copy.searchLabel}</span>
+          <input
+            type="search"
+            value={query}
+            placeholder={copy.searchHint}
+            maxLength={60}
+            autoComplete="off"
+            enterKeyHint="search"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+
         {sectors.length > 1 ? (
-          <label className={styles.select}>
+          <label className={`${styles.select} ${styles.sector}`}>
             <span className={styles.legend}>{copy.sectorLabel}</span>
             <select value={sector} onChange={(event) => setSector(event.target.value)}>
               <option value="">{copy.sectorAll}</option>
@@ -180,7 +219,7 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
           </label>
         ) : null}
 
-        <label className={styles.select}>
+        <label className={`${styles.select} ${styles.order}`}>
           <span className={styles.legend}>{copy.sortLabel}</span>
           <select value={order} onChange={(event) => setOrder(event.target.value as Order)}>
             <option value="featured">{copy.sortFeatured}</option>
@@ -203,12 +242,28 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
           <div className={styles.tagRow}>
             <button type="button" className={styles.chip} aria-pressed={tag === null} onClick={() => setTag(null)}>
               {copy.filterAll}
+              <span className={styles.chipCount} aria-hidden="true">
+                {pool.length}
+              </span>
             </button>
-            {tags.map((t) => (
-              <button key={t} type="button" className={styles.chip} aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
-                {t}
-              </button>
-            ))}
+            {tags.map((t) => {
+              const n = tagCount(t);
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  className={styles.chip}
+                  aria-pressed={tag === t}
+                  data-none={n === 0 && tag !== t ? '' : undefined}
+                  onClick={() => setTag(tag === t ? null : t)}
+                >
+                  {t}
+                  <span className={styles.chipCount} aria-hidden="true">
+                    {n}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       ) : null}
@@ -222,6 +277,7 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
             onClick={() => {
               setTag(null);
               setSector('');
+              setQuery('');
             }}
           >
             {copy.reset}

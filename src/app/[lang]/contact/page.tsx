@@ -43,15 +43,16 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
       <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.contact.title)} title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
       <div className={body.body} data-field="paper">
         <div className={`container ${styles.contactGrid}`}>
-          <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} />}>
-            <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} />
-          </Suspense>
-          <section aria-labelledby="channels-title">
+          {/* The quick ways first: on a phone they sit above the form; on a wide screen, beside it. */}
+          <section className={styles.channelsSide} aria-labelledby="channels-title">
             <h2 id="channels-title" className={styles.channelsTitle}>
               {copy.contact.channels}
             </h2>
             <Channels lang={lang} content={content} />
           </section>
+          <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} />}>
+            <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} />
+          </Suspense>
         </div>
       </div>
     </PageTransition>

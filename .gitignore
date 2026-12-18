@@ -46,3 +46,4 @@ yarn-error.log*
 
 # Local knowledge graph (graphify)
 graphify-out/
+/apercus/

@@ -70,6 +70,7 @@ export async function GET(request: Request) {
     cv: copy.cvPage.title,
     outils: copy.uses.title,
     accessibilite: copy.accessibility.title,
+    confidentialite: copy.privacyPage.title,
   };
   const pageTitle = pages[params.get('page') || ''];
   const home = !project && !pageTitle;

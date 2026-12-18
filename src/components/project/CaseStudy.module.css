@@ -396,7 +396,53 @@
   color: var(--panel-fg);
 }
 
-.facts + .factsTitle {
+.facts + /* The contents: only on tall enough screens, where the side card has room to stay put. */
+.contents {
+  display: none;
+  margin-bottom: var(--space-m);
+  padding-bottom: var(--space-s);
+  border-bottom: 1px solid var(--border);
+}
+
+.contents ol {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: part;
+}
+
+.contents a {
+  display: flex;
+  gap: 0.6rem;
+  padding-block: 0.3rem;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contents li {
+  counter-increment: part;
+}
+
+.contents a::before {
+  content: counter(part, decimal-leading-zero);
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.contents a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 60.01rem) and (min-height: 50rem) {
+  .contents {
+    display: block;
+  }
+}
+
+.factsTitle {
   margin-top: var(--space-m);
 }
 
@@ -575,5 +621,45 @@
 
   .stackLine {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- On paper ---------- */
+
+@media print {
+  .progress,
+  .stepFrame,
+  .cta,
+  .pager,
+  .deeperIcon {
+    display: none !important;
+  }
+
+  /* The closed « how I built it » part is printed open. */
+  .deeper::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .aside {
+    position: static;
+    margin-top: 1.5rem;
+    break-inside: avoid;
+  }
+
+  .shot,
+  .part {
+    break-inside: avoid;
+  }
+
+  /* Links can't be clicked on paper: their address is printed after them. */
+  .links a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-weight: 400;
+    word-break: break-all;
   }
 }

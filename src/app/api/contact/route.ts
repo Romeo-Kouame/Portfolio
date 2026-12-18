@@ -102,7 +102,9 @@ export async function POST(request: Request) {
   if (stored === null && !mailed) return jsonError(502, say.failed);
 
   // A buzz on the owner's phone, once the visitor already has the answer.
-  after(() => pushNewMessage(new URL('/admin', request.url).toString()).catch(() => undefined));
+  // If the e-mail did not leave, the buzz says so: the message waits in the admin only.
+  const mailFailed = mailerConfigured() && !mailed;
+  after(() => pushNewMessage(new URL('/admin', request.url).toString(), mailFailed).catch(() => undefined));
 
   if (mailed) {
     if (stored !== null) await markMailed(stored).catch(() => undefined);

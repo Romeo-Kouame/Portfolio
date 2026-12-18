@@ -1,4 +1,5 @@
 import { del, list, put } from '@vercel/blob';
+import sharp from 'sharp';
 import { requireAuth } from '@/server/auth';
 import { exportContent } from '@/server/db';
 import { sniffType, svgHasCode } from '@/server/fileType';
@@ -6,6 +7,26 @@ import { jsonError } from '@/server/http';
 import { note } from '@/server/journal';
 
 const MAX_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
+
+// Photos and screenshots are made lighter on the way in: turned upright,
+// at most 2400 px a side, saved as WebP, and stripped of their metadata
+// (a phone photo's GPS position included). Kept as sent when that is not smaller.
+const SHRINKABLE = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const LONGEST_SIDE = 2400;
+
+async function lighter(body: Buffer, contentType: string): Promise<{ body: Buffer; contentType: string; extension?: string }> {
+  if (!SHRINKABLE.has(contentType)) return { body, contentType };
+  try {
+    const out = await sharp(body, { failOn: 'none' })
+      .rotate()
+      .resize({ width: LONGEST_SIDE, height: LONGEST_SIDE, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 82, effort: 4 })
+      .toBuffer();
+    return out.length < body.length * 0.9 ? { body: out, contentType: 'image/webp', extension: 'webp' } : { body, contentType };
+  } catch {
+    return { body, contentType };
+  }
+}
 
 // Only what the admin needs: pictures, icons and the CV. HTML and everything
 // else are refused. SVG stays allowed for skill icons: Blob serves files from
@@ -72,10 +93,13 @@ export async function POST(request: Request) {
     if (!body) return jsonError(413, 'Fichier trop volumineux (8 Mo max).');
     if (sniffType(body) !== contentType) return jsonError(415, 'Le contenu du fichier ne correspond pas à son type.');
     if (contentType === 'image/svg+xml' && svgHasCode(body.toString('utf8'))) return jsonError(415, 'Ce SVG contient du code : exportez-le sans script.');
-    const blob = await put(safeFilename(request.headers.get('x-filename'), extension), body, {
+    const shrunk = await lighter(body, contentType);
+    const blob = await put(safeFilename(request.headers.get('x-filename'), shrunk.extension || extension), shrunk.body, {
       access: 'public',
       addRandomSuffix: true,
-      contentType,
+      contentType: shrunk.contentType,
+      // Every file gets a new name, so it never changes: browsers may keep it a year.
+      cacheControlMaxAge: 60 * 60 * 24 * 365,
     });
     return Response.json({ url: blob.url });
   } catch {

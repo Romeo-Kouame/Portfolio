@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { type Source, SOURCE_NAMES } from '@/lib/sources';
 import { fetchAllContent, fetchCounts, fetchMessages, logout, type AllContent, type Counts, type Message } from './adminApi';
 import { FilesPanel } from './FilesPanel';
 import ListEditor from './ListEditor';
@@ -88,6 +89,27 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Left alone for half an hour, the admin closes itself: a forgotten tab on a shared
+  // computer must not stay open. Unpublished edits are kept and offered again on return.
+  useEffect(() => {
+    const IDLE_MS = 30 * 60 * 1000;
+    let last = Date.now();
+    const seen = () => {
+      last = Date.now();
+    };
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    events.forEach((name) => window.addEventListener(name, seen, { passive: true }));
+    const check = window.setInterval(() => {
+      if (Date.now() - last < IDLE_MS) return;
+      window.clearInterval(check);
+      void logout().finally(onLoggedOut);
+    }, 60 * 1000);
+    return () => {
+      window.clearInterval(check);
+      events.forEach((name) => window.removeEventListener(name, seen));
+    };
+  }, [onLoggedOut]);
+
   // Coming back to a tab must show what was just published, not what was loaded first.
   const onSaved = useCallback(
     (data: unknown, version: string) =>
@@ -129,10 +151,42 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
         <h1>Back-office — Roméo Kouamé</h1>
         <div className="admin-header--actions">
           {counts ? (
-            <span className="admin-visit-count" title="Environ une visite et un téléchargement comptés par personne et par demi-journée">
+            <span
+              className="admin-visit-count"
+              title={[
+                'Environ une visite et un téléchargement comptés par personne et par demi-journée.',
+                ...Object.entries(counts.sources)
+                  .sort((a, b) => b[1] - a[1])
+                  .map(([source, n]) => `${SOURCE_NAMES[source as Source] || source} : ${n}`),
+              ].join('\n')}
+            >
               {plural(counts.visitCount, 'visite')}, {plural(counts.cvCount, 'CV téléchargé')}
             </span>
           ) : null}
+          <button type="button" className="admin-link-btn" popoverTarget="admin-help">
+            Aide
+          </button>
+          <div id="admin-help" className="admin-help" popover="auto" role="dialog" aria-labelledby="admin-help-title">
+            <h2 id="admin-help-title">Aide rapide</h2>
+            <ul>
+              <li>
+                <kbd>Ctrl</kbd> + <kbd>S</kbd> publie la section ouverte. Ce qui n’est pas publié reste proposé à votre retour.
+              </li>
+              <li>Les images envoyées sont allégées toutes seules : WebP, 2 400 px au plus, sans position GPS.</li>
+              <li>Après 30 minutes sans geste, l’admin se déconnecte. Vos brouillons sont gardés.</li>
+              <li>
+                Liens courts à donner : <code>/wa</code>, <code>/github</code>, <code>/linkedin</code>, <code>/cv</code>. Ils suivent ce qui est saisi ici.
+              </li>
+              <li>
+                Pour savoir d’où viennent les visites, ajoutez <code>?ref=linkedin</code> (ou <code>cv</code>, <code>whatsapp</code>, <code>mail</code>,{' '}
+                <code>qr</code>) aux liens du site que vous partagez. Le détail s’affiche en survolant le compteur de visites.
+              </li>
+              <li>Chaque lundi, un bilan arrive dans les issues GitHub du dépôt (étiquette « bilan »).</li>
+              <li>
+                Un message reçu peut faire sonner votre téléphone : lancez <code>npm run mail:setup</code> et installez l’application ntfy.
+              </li>
+            </ul>
+          </div>
           <a className="admin-link-btn" href="/api/content/export" download>
             Télécharger une sauvegarde
           </a>

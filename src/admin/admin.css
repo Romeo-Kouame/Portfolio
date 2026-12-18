@@ -690,3 +690,41 @@ p.admin-field--hint:not(:last-child) {
   opacity: 0.75;
   font-size: 0.875rem;
 }
+
+/* The help: a card under the header, opened by « Aide », closed by Escape or a click outside. */
+.admin-help {
+  position: fixed;
+  inset: 4.5rem 1.5rem auto auto;
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6rem);
+  margin: 0;
+  overflow: auto;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  box-shadow: 0 1rem 2.5rem -0.75rem rgb(20 26 38 / 0.35);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.admin-help h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.admin-help ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.admin-help code,
+.admin-help kbd {
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--admin-panel-alt);
+  font-size: 0.85em;
+}

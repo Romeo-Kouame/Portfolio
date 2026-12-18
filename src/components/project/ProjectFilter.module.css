@@ -25,6 +25,27 @@
   appearance: none;
 }
 
+.search {
+  flex: 1 1 16rem;
+}
+
+.search input {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.search input::placeholder {
+  color: var(--fg-soft);
+  font-weight: 500;
+}
+
 .legend {
   color: var(--fg-soft);
   font-size: var(--step--1);
@@ -68,7 +89,7 @@
   gap: 0.45rem;
 }
 
-/* On a phone the tray stays short: the sector on its own row (sector names run long), the order beside the views, the chips on one row that scrolls sideways. */
+/* On a phone the tray stays short: two rows of controls, the chips on one row that scrolls sideways. */
 @media (max-width: 39.99rem) {
   .bar {
     display: grid;
@@ -76,7 +97,32 @@
     gap: var(--space-xs);
   }
 
-  .select:has(+ .select) {
+  /* Two rows: the search beside the view switch, then sector beside order. */
+  .search {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .views {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+  }
+
+  .views .chip {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .sector {
+    grid-column: 1;
+  }
+
+  .order {
+    grid-column: 2;
+  }
+
+  .bar:not(:has(.sector)) .order {
     grid-column: 1 / -1;
   }
 
@@ -135,6 +181,27 @@
 
 .chip:active {
   transform: translateY(3px);
+}
+
+.chipCount {
+  min-width: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 99px;
+  background: var(--surface-3);
+  color: var(--fg-soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.chip[aria-pressed='true'] .chipCount {
+  background: color-mix(in oklab, var(--on-accent) 22%, transparent);
+  color: inherit;
+}
+
+/* A technology the other filters already rule out: still there, but quiet. */
+.chip[data-none] {
+  opacity: 0.5;
 }
 
 .chip[aria-pressed='true'] {

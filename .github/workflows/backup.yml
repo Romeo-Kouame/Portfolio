@@ -1,7 +1,8 @@
 name: Sauvegarde du contenu
 
 # Chaque dimanche, copie tout le contenu de la base dans un fichier JSON gardé
-# 90 jours comme artefact. Nécessite le secret DATABASE_URL du dépôt.
+# 90 jours comme artefact, après avoir vérifié qu'il se restaure.
+# Nécessite le secret DATABASE_URL du dépôt.
 on:
   schedule:
     - cron: '0 3 * * 0'
@@ -30,6 +31,10 @@ jobs:
         run: npm run backup
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      # A copy that could not be put back is no copy: checked without touching the base.
+      - if: steps.secret.outputs.ok == 'true'
+        name: Vérifier que la copie se restaure
+        run: node scripts/restore.mts backups/*.json --check
       - if: steps.secret.outputs.ok == 'true'
         uses: actions/upload-artifact@v7
         with:

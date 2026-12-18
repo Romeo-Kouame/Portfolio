@@ -9,6 +9,7 @@ import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import styles from '@/components/project/CaseStudy.module.css';
 import { Flow } from '@/components/project/Flow';
+import { Zoomable } from '@/components/project/Zoomable';
 import { CvButton } from '@/components/site/CvButton';
 import { ShareButton } from '@/components/site/ShareButton';
 import { TrackedLink } from '@/components/site/TrackedLink';
@@ -125,6 +126,14 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
     ...(snippet ? [copy.project.snippet] : []),
   ];
 
+  // The study's own contents, for the side card: only worth it past a couple of parts.
+  const contents = [
+    ...core.map((part) => ({ id: part.key, label: part.title })),
+    ...(gallery.length > 0 ? [{ id: 'gallery', label: copy.project.gallery }] : []),
+    ...(deeper.length > 0 ? [{ id: 'deeper', label: copy.project.deeper }] : []),
+    ...(related.length > 0 ? [{ id: 'related', label: copy.project.related }] : []),
+  ];
+
   const schema = [
     {
       '@context': 'https://schema.org',
@@ -227,7 +236,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             ))}
 
             {gallery.length > 0 ? (
-              <section className={styles.part} aria-labelledby="gallery-title">
+              <section id="gallery" className={styles.part} aria-labelledby="gallery-title">
                 <h2 id="gallery-title" className={styles.partTitle}>
                   {copy.project.gallery}
                 </h2>
@@ -235,15 +244,17 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                   {gallery.map((image) => (
                     <figure key={image.url} className={styles.shot}>
                       <div className={styles.frame}>
-                        <Image
-                          src={image.url}
-                          alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
-                          width={1600}
-                          height={1000}
-                          sizes="(max-width: 960px) 100vw, 60vw"
-                          unoptimized={!canOptimize(image.url)}
-                          {...blurProps(image.blur)}
-                        />
+                        <Zoomable label={copy.project.zoom} closeLabel={copy.project.zoomClose}>
+                          <Image
+                            src={image.url}
+                            alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
+                            width={1600}
+                            height={1000}
+                            sizes="(max-width: 960px) 100vw, 60vw"
+                            unoptimized={!canOptimize(image.url)}
+                            {...blurProps(image.blur)}
+                          />
+                        </Zoomable>
                       </div>
                       {image.caption ? <figcaption>{pick(image.caption, lang)}</figcaption> : null}
                     </figure>
@@ -253,7 +264,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             ) : null}
 
             {deeper.length > 0 ? (
-              <details className={styles.deeper}>
+              <details id="deeper" className={styles.deeper}>
                 <summary className={styles.deeperSummary}>
                   <span className={styles.deeperText}>
                     <span className={styles.deeperTitle}>{copy.project.deeper}</span>
@@ -315,7 +326,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             ) : null}
 
             {related.length > 0 ? (
-              <section className={styles.part} aria-labelledby="related-title">
+              <section id="related" className={styles.part} aria-labelledby="related-title">
                 <h2 id="related-title" className={styles.partTitle}>
                   {copy.project.related}
                 </h2>
@@ -332,6 +343,20 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
           </div>
 
           <aside className={styles.aside} aria-labelledby="facts-title">
+            {contents.length > 2 ? (
+              <nav className={styles.contents} aria-labelledby="contents-title">
+                <h2 id="contents-title" className={styles.factsTitle}>
+                  {copy.project.contents}
+                </h2>
+                <ol>
+                  {contents.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`}>{item.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
             <h2 id="facts-title" className={styles.factsTitle}>
               {copy.project.facts}
             </h2>

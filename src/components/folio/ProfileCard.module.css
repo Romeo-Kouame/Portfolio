@@ -523,3 +523,11 @@
     padding-top: 3rem;
   }
 }
+
+/* Fingers, not pointers: the round buttons grow to 48px on touch screens. */
+@media (pointer: coarse) {
+  .round {
+    width: 3rem;
+    height: 3rem;
+  }
+}

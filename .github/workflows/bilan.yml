@@ -57,6 +57,9 @@ jobs:
             if (stats) {
               const delta = (key) => (before && before[key] !== undefined ? ` (+${fr(stats[key] - before[key])} cette semaine)` : '');
               lines.push('## Audience', `- Visites : ${fr(stats.visits)} au total${delta('visits')}`, `- CV téléchargés : ${fr(stats.cv)} au total${delta('cv')}`, `- Messages reçus cette semaine : ${stats.messagesWeek}, non lus : ${stats.unread}`, '');
+              const names = { linkedin: 'LinkedIn', github: 'GitHub', search: 'moteurs de recherche', whatsapp: 'WhatsApp', social: 'autres réseaux', cv: 'CV', qr: 'QR code', mail: 'e-mail', direct: 'accès direct', other: 'autres sites' };
+              const origins = Object.entries(stats.sources || {}).sort((a, b) => b[1] - a[1]);
+              if (origins.length) lines.splice(lines.length - 1, 0, `- Provenance des visites : ${origins.map(([key, n]) => `${names[key] || key} ${fr(n)}`).join(', ')}`);
               if (stats.unread > 0) todo.push(`Lire ${stats.unread} message(s) dans [l’admin](${process.env.SITE}/admin)`);
             } else {
               todo.push('Ajouter le secret `DATABASE_URL` (Settings › Secrets › Actions) : il active les chiffres de ce bilan et la sauvegarde du dimanche');

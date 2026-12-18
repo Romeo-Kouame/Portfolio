@@ -10,6 +10,16 @@
 /* Once the silk is drawn, the smoke steps back: it only covers the wait, or a browser that cannot draw it. */
 :global(html[data-silk]) .smoke {
   opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.6s var(--ease-out),
+    visibility 0s linear 1.6s;
+}
+
+/* Gone from view, it stops costing anything: no drift, no layers kept warm. */
+:global(html[data-silk]) .smoke span {
+  animation-play-state: paused;
+  will-change: auto;
 }
 
 .smoke span {

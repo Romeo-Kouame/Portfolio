@@ -1,0 +1,81 @@
+.hint {
+  position: fixed;
+  z-index: 60;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.7rem 0.7rem 0.7rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  box-shadow: 0 1rem 2.5rem -1rem rgb(0 0 0 / 0.45);
+  font-size: var(--step--1);
+}
+
+.hint[hidden] {
+  display: none;
+}
+
+.hint p {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* Phones: above the dock of quick actions. */
+@media (max-width: 63.99rem) {
+  .hint {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.75rem);
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) .hint:not([hidden]) {
+    animation: hint-in 0.45s var(--ease-out);
+  }
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}

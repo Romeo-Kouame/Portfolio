@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
 import type { Copy } from '@/lib/copy';
+import { localePath } from '@/lib/i18n';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import styles from './ContactForm.module.css';
@@ -396,7 +397,9 @@ export function ContactForm({
           {status === 'sending' ? <span className={styles.spinner} aria-hidden="true" /> : <Icon name="arrowRight" data-motion="right" />}
           {status === 'sending' ? t.sending : t.send}
         </Button>
-        <p className={styles.privacy}>{t.privacy}</p>
+        <p className={styles.privacy}>
+          {t.privacy} <a href={localePath(lang, '/confidentialite')}>{t.privacyMore}</a>
+        </p>
         <span className="visually-hidden" role="status">
           {status === 'sending' ? t.sending : ''}
         </span>

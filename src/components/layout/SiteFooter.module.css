@@ -57,6 +57,12 @@
   color: var(--text);
 }
 
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
 .settings {
   display: none;
   align-items: center;
@@ -79,6 +85,21 @@
   .settings {
     display: inline-flex;
   }
+}
+
+/* « Go to… » shows everywhere a keyboard is likely; its key is named beside it. */
+@media (pointer: fine) {
+  .find {
+    display: inline-flex;
+  }
+}
+
+.find kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.75rem;
 }
 
 .socials {
@@ -265,5 +286,12 @@
   .hollow {
     color: CanvasText;
     -webkit-text-stroke: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .socials a {
+    width: 3rem;
+    height: 3rem;
   }
 }

@@ -133,7 +133,14 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
       </Head>
       <div className={styles.works} data-work-list="">
         {items.map((item, i) => (
-          <article key={item.slug} className={styles.work} data-work={i} aria-labelledby={`work-${item.slug}`}>
+          <article
+            key={item.slug}
+            className={styles.work}
+            data-work={i}
+            aria-labelledby={`work-${item.slug}`}
+            // The tiny blurred copy of the screenshot lights the frame in its own colours on hover.
+            style={item.image.blur ? ({ '--glow': `url("${item.image.blur}")` } as CSSProperties) : undefined}
+          >
             <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`} data-tilt="">
               <Image
                 className={styles.shotImage}

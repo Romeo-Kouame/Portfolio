@@ -14,6 +14,7 @@ const PAGES: Record<string, string[]> = {
   '/contact': ['contactInfo'],
   '/cv': ['header', 'experiences', 'education', 'projects', 'skills', 'contactInfo'],
   '/accessibilite': [],
+  '/confidentialite': [],
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

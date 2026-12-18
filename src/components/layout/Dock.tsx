@@ -41,6 +41,7 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     let frame = 0;
     let lastY = window.scrollY;
     let goingDown = false;
+    let settle = 0;
 
     const update = () => {
       frame = 0;
@@ -61,6 +62,15 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     const later = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // Once the reader stops, the bar comes back: it only steps aside while the page moves.
+    const onScroll = () => {
+      later();
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        goingDown = false;
+        later();
+      }, 700);
+    };
     const onFocus = (event: FocusEvent) => {
       const target = event.target as HTMLElement | null;
       typing = event.type === 'focusin' && !!target?.matches('input, textarea, select, [contenteditable]');
@@ -74,7 +84,7 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
         })
       : null;
     if (contact) observer?.observe(contact);
-    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.visualViewport?.addEventListener('resize', later);
     document.addEventListener('focusin', onFocus);
     document.addEventListener('focusout', onFocus);
@@ -82,7 +92,8 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     update();
     return () => {
       observer?.disconnect();
-      window.removeEventListener('scroll', later);
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(settle);
       window.visualViewport?.removeEventListener('resize', later);
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('focusout', onFocus);

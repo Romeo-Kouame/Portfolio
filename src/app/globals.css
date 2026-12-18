@@ -376,6 +376,24 @@ kbd {
   border: 0;
 }
 
+/* Read out after a link that opens elsewhere, in the language of where it sits. */
+.new-tab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.new-tab::before {
+  content: ' (nouvel onglet)';
+}
+
+.new-tab:lang(en)::before {
+  content: ' (opens in a new tab)';
+}
+
 .skip-link {
   position: fixed;
   top: var(--space-s);
