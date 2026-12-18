@@ -662,3 +662,31 @@ p.admin-field--hint:not(:last-child) {
   width: 1.15rem;
   height: 1.15rem;
 }
+
+/* The share picture, under the profile's fields. */
+.admin-share {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--admin-border, #ddd);
+  border-radius: 12px;
+}
+
+.admin-share summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-share img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.admin-hint {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 0.875rem;
+}

@@ -50,6 +50,8 @@ const nextConfig: NextConfig = {
   images: {
     // Pictures uploaded from the admin are served by Vercel Blob.
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    // AVIF first: a third lighter than WebP for the same photo.
+    formats: ['image/avif', 'image/webp'],
   },
   async headers() {
     const week = 'public, max-age=604800, stale-while-revalidate=86400';

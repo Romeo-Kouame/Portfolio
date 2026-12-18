@@ -35,5 +35,21 @@ export function whatsappWith(url: string, text: string): string {
   return /^https:\/\/wa\.me\//.test(url) ? `${url.split('?')[0]}?text=${encodeURIComponent(text)}` : url;
 }
 
+/**
+ * The first line of a WhatsApp message, naming the page it is sent from:
+ * the home page says hello, an inner page says which one was read.
+ */
+export function whatsappFrom(url: string, text: { plain: string; about: string }, page?: string): string {
+  return whatsappWith(url, page ? text.about.replace('{page}', page) : text.plain);
+}
+
+/** The title of the page open now, without the site's name after it. */
+export function pageName(title: string, siteName: string): string {
+  return title
+    .split(/\s+[·|–-]\s+/)
+    .filter((part) => part && !part.includes(siteName))
+    .join(' · ');
+}
+
 /** The longest each field may be: the form stops there and the server refuses beyond it. */
 export const CONTACT_LIMITS = { name: 120, email: 254, phone: 40, message: 5000 } as const;

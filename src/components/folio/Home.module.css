@@ -9,11 +9,18 @@
 
 @media (min-width: 64rem) {
   .home {
-    padding-left: calc(var(--card-w) + 1.25rem);
-    padding-right: var(--rail-w);
+    padding-left: calc(var(--frame) + var(--card-w) + 1.25rem);
+    padding-right: calc(var(--frame) + var(--rail-w));
   }
 
   .column {
     padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+/* A 1920 screen gives the column a little more measure. */
+@media (min-width: 110rem) {
+  .column {
+    max-width: 52rem;
   }
 }

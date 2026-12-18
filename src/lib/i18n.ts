@@ -14,9 +14,17 @@ export function localePath(lang: Lang, path = '/'): string {
   return clean === '/' ? '/en' : `/en${clean}`;
 }
 
+/**
+ * The address as visitors see it. French pages are built under /fr and served at the root,
+ * so while a page is built the router reads /fr/... where the browser reads /...: both must agree.
+ */
+export function publicPath(pathname: string): string {
+  return pathname.replace(/^\/fr(?=\/|$)/, '') || '/';
+}
+
 /** The same page in the other language. */
 export function switchLangPath(pathname: string, target: Lang): string {
-  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  const bare = publicPath(pathname).replace(/^\/en(?=\/|$)/, '') || '/';
   return localePath(target, bare);
 }
 

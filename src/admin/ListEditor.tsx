@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import AdminField from './AdminField';
-import { linksOf, missingAlt, missingEnglish } from './checks';
+import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
 import { DraftFound } from './DraftFound';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
@@ -217,6 +217,9 @@ export default function ListEditor({ section, config, initialValue, version, onS
                   <div className="admin-list-item--summary">{label(item)}</div>
                   {english.length > 0 ? <p className="admin-gap">Anglais manquant : {english.join(', ')}</p> : null}
                   {alts > 0 ? <p className="admin-gap">{alts} image(s) sans description pour les non-voyants</p> : null}
+                  {missingPicture(fields, item) ? (
+                    <p className="admin-gap">Aucune capture : la carte et l’aperçu des liens partagés montreront un dessin à la place.</p>
+                  ) : null}
                   <div className="admin-list-item--actions">
                     <button
                       type="button"

@@ -28,6 +28,12 @@ const fr = {
     keys: 'Raccourcis clavier',
     keysOn: 'Activés',
     keysOff: 'Coupés',
+    auto: 'Auto',
+    themeAuto: 'Thème automatique',
+    themeAutoHint: 'Suit le réglage de l’appareil',
+    text: 'Taille du texte',
+    smaller: 'Texte plus petit',
+    larger: 'Texte plus grand',
   },
   shortcuts: {
     title: 'Raccourcis clavier',
@@ -39,6 +45,7 @@ const fr = {
       ['2', 'Parcours'],
       ['3', 'À propos'],
       ['4', 'Contact'],
+      [',', 'Ouvrir les réglages'],
       ['?', 'Afficher cette aide'],
       ['Échap', 'Fermer une fenêtre'],
     ] as [string, string][],
@@ -47,6 +54,23 @@ const fr = {
   menu: { open: 'Ouvrir le menu', close: 'Fermer le menu', title: 'Menu' },
   lang: { switchTo: 'Read in English', short: 'EN', label: 'Langue du site' },
   clock: 'Heure d’Abidjan',
+  rail: {
+    label: 'Réglages et raccourcis',
+    clockTip: 'Il est {time} à Abidjan (GMT)',
+    office: 'Heures de bureau',
+    offHours: 'Hors heures de bureau',
+    homeOf: 'Accueil ›',
+    whatsapp: 'Écrire sur WhatsApp',
+    whatsappText: 'Bonjour Roméo, je viens de voir votre portfolio.',
+    whatsappAbout: 'Bonjour Roméo, je viens de lire « {page} » sur votre portfolio.',
+    dock: 'Actions rapides',
+    keysHint: 'Astuce : les touches 0 à 4 mènent aux sections, ? montre toutes les touches.',
+    copyEmail: 'Copier l’e-mail',
+    copied: 'E-mail copié',
+    close: 'Fermer les réglages',
+    themeNow: 'Thème {theme}',
+    skip: 'Aller aux réglages et aux sections',
+  },
   cv: 'Télécharger le CV',
   cvShort: 'CV',
   share: 'Partager',
@@ -62,9 +86,12 @@ const fr = {
     words: ['Roméo', 'développeur', 'à Abidjan'],
     based: 'Basé à',
     talk: 'Discutons',
+    availableFor: 'CDI ou freelance',
     highlights: ['besoin métier', 'logiciel'],
     statProjects: (n: number): string => (n > 1 ? 'projets présentés ici' : 'projet présenté ici'),
     statTech: (n: number): string => (n > 1 ? 'technologies dans ma boîte à outils' : 'technologie dans ma boîte à outils'),
+    statYears: (n: number): string => (n > 1 ? 'ans à livrer des logiciels en entreprise' : 'an à livrer des logiciels en entreprise'),
+    leadProject: (name: string) => `Projet phare : ${name}`,
     worked: (span: string) => `Là où j’ai travaillé (${span})`,
     badge: 'Disponible · CDI et freelance · ',
     sections: {
@@ -285,6 +312,8 @@ const fr = {
       send: 'Envoyer le message',
       sending: 'Envoi en cours…',
       sent: 'Message envoyé. Merci, je vous réponds par e-mail dès que possible.',
+      sentTo: 'La réponse partira vers {email}.',
+      faster: 'Plus pressé ? Écrivez-moi aussi sur WhatsApp',
       again: 'Écrire un autre message',
       error: 'Le message n’est pas parti. Vérifiez votre connexion et réessayez, ou écrivez-moi directement par e-mail.',
       required: 'Ce champ est requis.',
@@ -386,6 +415,12 @@ const en: Copy = {
     keys: 'Keyboard shortcuts',
     keysOn: 'On',
     keysOff: 'Off',
+    auto: 'Auto',
+    themeAuto: 'Automatic theme',
+    themeAutoHint: 'Follows the device setting',
+    text: 'Text size',
+    smaller: 'Smaller text',
+    larger: 'Larger text',
   },
   shortcuts: {
     title: 'Keyboard shortcuts',
@@ -397,6 +432,7 @@ const en: Copy = {
       ['2', 'Career'],
       ['3', 'About'],
       ['4', 'Contact'],
+      [',', 'Open the settings'],
       ['?', 'Show this help'],
       ['Esc', 'Close a dialog'],
     ],
@@ -405,6 +441,23 @@ const en: Copy = {
   menu: { open: 'Open menu', close: 'Close menu', title: 'Menu' },
   lang: { switchTo: 'Lire en français', short: 'FR', label: 'Site language' },
   clock: 'Abidjan time',
+  rail: {
+    label: 'Settings and shortcuts',
+    clockTip: 'It is {time} in Abidjan (GMT)',
+    office: 'Office hours',
+    offHours: 'Outside office hours',
+    homeOf: 'Home ›',
+    whatsapp: 'Message me on WhatsApp',
+    whatsappText: 'Hello Roméo, I have just seen your portfolio.',
+    whatsappAbout: 'Hello Roméo, I have just read “{page}” on your portfolio.',
+    dock: 'Quick actions',
+    keysHint: 'Tip: keys 0 to 4 lead to the sections, ? shows every key.',
+    copyEmail: 'Copy my e-mail',
+    copied: 'E-mail copied',
+    close: 'Close the settings',
+    themeNow: '{theme} theme',
+    skip: 'Go to the settings and sections',
+  },
   cv: 'Download my CV',
   cvShort: 'CV',
   share: 'Share',
@@ -420,9 +473,12 @@ const en: Copy = {
     words: ['Roméo', 'a developer', 'in Abidjan'],
     based: 'Based in',
     talk: 'Let’s talk',
+    availableFor: 'full-time or freelance',
     highlights: ['business need', 'software'],
     statProjects: (n: number): string => (n > 1 ? 'projects shown here' : 'project shown here'),
     statTech: (n: number): string => (n > 1 ? 'technologies in my toolbox' : 'technology in my toolbox'),
+    statYears: (n: number): string => (n > 1 ? 'years shipping software for companies' : 'year shipping software for companies'),
+    leadProject: (name: string) => `Flagship project: ${name}`,
     worked: (span: string) => `Where I’ve worked (${span})`,
     badge: 'Available · full-time and freelance · ',
     sections: {
@@ -643,6 +699,8 @@ const en: Copy = {
       send: 'Send the message',
       sending: 'Sending…',
       sent: 'Message sent. Thank you, I will reply by email as soon as I can.',
+      sentTo: 'The reply will go to {email}.',
+      faster: 'In a hurry? Message me on WhatsApp too',
       again: 'Write another message',
       error: 'The message was not sent. Check your connection and try again, or email me directly.',
       required: 'This field is required.',
@@ -711,14 +769,15 @@ const dictionaries: Record<Lang, Copy> = { fr, en };
  * Only the wording the site header shows. Client components get their strings
  * as props: importing this dictionary there would send both languages to the browser.
  */
-export type HeaderCopy = Pick<Copy, 'nav' | 'menu' | 'lang' | 'prefs' | 'cv' | 'cvShort' | 'cvFile' | 'clock'> & {
-  folio: Pick<Copy['folio'], 'sections' | 'settings' | 'toLight' | 'toDark' | 'up' | 'sectionsLabel'>;
+export type HeaderCopy = Pick<Copy, 'nav' | 'menu' | 'lang' | 'prefs' | 'cv' | 'cvShort' | 'cvFile' | 'clock' | 'rail'> & {
+  folio: Pick<Copy['folio'], 'sections' | 'settings' | 'toLight' | 'toDark' | 'up' | 'sectionsLabel' | 'talk'>;
+  shortcutsTitle: string;
   shortcutsOpen: string;
 };
 
 export function headerCopy(copy: Copy): HeaderCopy {
-  const { nav, menu, lang, prefs, cv, cvShort, cvFile, clock } = copy;
-  const { sections, settings, toLight, toDark, up, sectionsLabel } = copy.folio;
+  const { nav, menu, lang, prefs, cv, cvShort, cvFile, clock, rail } = copy;
+  const { sections, settings, toLight, toDark, up, sectionsLabel, talk } = copy.folio;
   return {
     nav,
     menu,
@@ -728,8 +787,10 @@ export function headerCopy(copy: Copy): HeaderCopy {
     cvShort,
     cvFile,
     clock,
-    folio: { sections, settings, toLight, toDark, up, sectionsLabel },
+    rail,
+    folio: { sections, settings, toLight, toDark, up, sectionsLabel, talk },
     shortcutsOpen: copy.shortcuts.open,
+    shortcutsTitle: copy.shortcuts.title,
   };
 }
 

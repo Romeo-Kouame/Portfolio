@@ -18,6 +18,12 @@ export function CardSync() {
     const panes = [...card.querySelectorAll<HTMLElement>('[data-pane]')];
     if (!items.length || !panes.length) return undefined;
     const wide = matchMedia('(min-width: 64rem)');
+    // The sheets and their pictures wait for the first scroll: the first screen loads the portrait alone.
+    const arm = () => {
+      card.dataset.armed = '';
+    };
+    if (window.scrollY > 0) arm();
+    else window.addEventListener('scroll', arm, { once: true, passive: true });
     let current = -1;
     let inBand = false;
     let frame = 0;
@@ -66,6 +72,7 @@ export function CardSync() {
     wide.addEventListener('change', update);
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', arm);
       window.removeEventListener('scroll', onScroll);
       wide.removeEventListener('change', update);
       cancelAnimationFrame(frame);

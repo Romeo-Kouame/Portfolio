@@ -11,6 +11,7 @@ import { Icon } from '@/components/ui/Icon';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { parseLines } from '@/lib/format';
 import { isLang, localePath, pick, shownLang } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
@@ -60,7 +61,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
-      <PageHead title={copy.about.title} intro={copy.about.intro} scene={HEAD_SCENES.about} />
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.about.title)} title={copy.about.title} intro={copy.about.intro} scene={HEAD_SCENES.about} />
 
       <div className={styles.page} data-field="paper">
         <div className={`container ${styles.layout}`}>

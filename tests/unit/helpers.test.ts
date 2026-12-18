@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { whatsappUrl, whatsappWith } from '@/lib/contact';
+import { pageName, whatsappFrom, whatsappUrl, whatsappWith } from '@/lib/contact';
 import { vcard } from '@/lib/vcard';
 import { sniffType, svgHasCode } from '@/server/fileType';
 import { checkLinks, isPrivateAddress } from '@/server/links';
@@ -62,5 +62,19 @@ describe('error reports', () => {
     expect(maskEmails('Invalid sender jane.doe+cv@example.co.uk in form')).toBe('Invalid sender [e-mail] in form');
     expect(maskEmails('/contact?email=jane@example.com&x=1')).toBe('/contact?email=[e-mail]&x=1');
     expect(maskEmails('nothing to hide')).toBe('nothing to hide');
+  });
+});
+
+describe('a WhatsApp message names the page it is sent from', () => {
+  const text = { plain: 'Bonjour', about: 'Bonjour, je viens de lire « {page} »' };
+
+  it('says hello from the home page, and names an inner page', () => {
+    expect(whatsappFrom('https://wa.me/2250700000000', text)).toBe('https://wa.me/2250700000000?text=Bonjour');
+    expect(decodeURIComponent(whatsappFrom('https://wa.me/2250700000000', text, 'Parcours'))).toContain('« Parcours »');
+  });
+
+  it('takes the site name off a page title', () => {
+    expect(pageName('Parcours · Adjoussou Roméo Kouamé', 'Roméo Kouamé')).toBe('Parcours');
+    expect(pageName('Polo ESATIC – Adjoussou Roméo Kouamé', 'Roméo Kouamé')).toBe('Polo ESATIC');
   });
 });
