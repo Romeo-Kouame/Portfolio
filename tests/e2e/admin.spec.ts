@@ -57,6 +57,8 @@ async function openAdmin(page: Page, { conflict = false } = {}) {
 /** Opens a screen the way the layout offers it: the side menu on a computer, the tabs on a phone. */
 async function go(page: Page, name: string) {
   const starts = new RegExp(`^${name}`);
+  // Wait for the back-office to be drawn (after a reload too) before telling the layouts apart.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const tabs = page.getByRole('navigation', { name: 'Onglets' });
   if (await tabs.isVisible()) {
     const tab = name === 'Messages' ? 'Messages' : ['Fichiers', 'Sécurité'].includes(name) ? 'Plus' : 'Contenu';
