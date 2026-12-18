@@ -31,6 +31,8 @@ export function ButtonLink({ variant, size, block, className, href, children, ..
   return (
     <a href={href} className={cls} {...rest}>
       {children}
+      {/* Said, not shown: the arrow already tells the eye. The words come from the CSS, in the page's language. */}
+      {rest.target === '_blank' ? <span className="new-tab" /> : null}
     </a>
   );
 }

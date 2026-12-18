@@ -1,0 +1,61 @@
+name: Fusion automatique des mises à jour
+
+# Une mise à jour npm de Dependabot dont la version principale ne change pas (groupe
+# « minor-and-patch », ou 1.2.3 → 1.4.0) est fusionnée toute seule dès que la CI et
+# Lighthouse sont verts sur sa dernière version. Une version majeure attend une relecture :
+# elle reçoit l'étiquette « version majeure ». Les mises à jour des actions GitHub restent
+# manuelles : le jeton des workflows n'a pas le droit de modifier les workflows.
+on:
+  workflow_run:
+    workflows: [CI, Lighthouse]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const sha = run.head_sha;
+            const { data: open } = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${run.head_branch}` });
+            const pr = open.find((p) => p.head.sha === sha);
+            if (!pr) return core.info('La PR a changé depuis ce passage : un passage plus récent décidera.');
+            if (pr.user.login !== 'dependabot[bot]') return core.info('PR modifiée par quelqu’un d’autre : pas de fusion automatique.');
+
+            // Same major version, or the grouped minor and patch updates.
+            const major = (v) => String(v).replace(/^v/, '').split('.')[0];
+            const bump = pr.title.match(/from (\S+) to (\S+)/);
+            const safe = /minor-and-patch/.test(pr.title) || (bump && major(bump[1]) === major(bump[2]) && major(bump[1]) !== '0');
+            if (!safe) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: ['version majeure'] });
+              return core.info('Version majeure : laissée pour une relecture.');
+            }
+
+            // Every check of this exact version must be done and green: CI, Lighthouse, Vercel.
+            const checks = await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: sha, per_page: 100 });
+            const { data: status } = await github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: sha });
+            const names = checks.map((c) => c.name);
+            const waiting = checks.filter((c) => c.status !== 'completed').map((c) => c.name);
+            const failed = checks.filter((c) => c.status === 'completed' && !['success', 'skipped', 'neutral'].includes(c.conclusion)).map((c) => c.name);
+            for (const needed of ['Lint, types, tests, build', 'lighthouse']) if (!names.includes(needed)) waiting.push(needed);
+            if (status.state === 'pending' && status.total_count > 0) waiting.push('statuts');
+            if (status.state === 'failure' || status.state === 'error') failed.push('statuts');
+            if (failed.length) return core.info(`En échec : ${failed.join(', ')}. Pas de fusion.`);
+            if (waiting.length) return core.info(`En attente : ${waiting.join(', ')}. Le dernier passage décidera.`);
+
+            await github.rest.pulls.merge({ owner, repo, pull_number: pr.number, sha, merge_method: 'merge' });
+            core.notice(`PR #${pr.number} fusionnée : ${pr.title}`);

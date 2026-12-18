@@ -1,5 +1,5 @@
 // Fixed, pre-translated proficiency levels — avoids needing the auto-translate
-// button (or manual bilingual typing) for a value that only ever has 5 options.
+// button (or manual bilingual typing) for a value that only ever has a few options.
 export const languageLevels = [
   { value: 'A1', fr: 'A1 — Débutant', en: 'A1 — Beginner' },
   { value: 'A2', fr: 'A2 — Élémentaire', en: 'A2 — Elementary' },
@@ -7,6 +7,7 @@ export const languageLevels = [
   { value: 'B2', fr: 'B2 — Intermédiaire avancé', en: 'B2 — Upper Intermediate' },
   { value: 'C1', fr: 'C1 — Avancé', en: 'C1 — Advanced' },
   { value: 'C2', fr: 'C2 — Maîtrise', en: 'C2 — Mastery' },
+  { value: 'fluent', fr: 'Courant', en: 'Fluent' },
   { value: 'native', fr: 'Langue maternelle', en: 'Native' },
 ];
 
@@ -15,7 +16,6 @@ const plainLevels = [
   { value: 'beginner', fr: 'Débutant', en: 'Beginner' },
   { value: 'intermediate', fr: 'Intermédiaire', en: 'Intermediate' },
   { value: 'advanced', fr: 'Avancé', en: 'Advanced' },
-  { value: 'fluent', fr: 'Courant', en: 'Fluent' },
 ];
 
 export function getLanguageLevelLabel(value: string, language: 'fr' | 'en') {

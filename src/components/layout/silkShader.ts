@@ -4,7 +4,11 @@ export type ToSilk =
   | { type: 'size'; width: number; height: number }
   | { type: 'theme'; light: boolean }
   | { type: 'still'; still: boolean }
-  | { type: 'run'; run: boolean };
+  | { type: 'run'; run: boolean }
+  /** Where the mouse is, as a share of the screen from the bottom left; x below 0 when it has left. */
+  | { type: 'pointer'; x: number; y: number }
+  /** How fast the page is scrolled: the folds hurry a little, then settle. */
+  | { type: 'pace'; boost: number };
 
 export type FromSilk = { type: 'ready' } | { type: 'failed' };
 
@@ -12,13 +16,16 @@ export type FromSilk = { type: 'ready' } | { type: 'failed' };
  * Slow folds of grey silk, like smoke caught in fabric: two layers of noise bend a third,
  * the creases catch the light. Drawn small and stretched by the browser, it stays soft and cheap.
  * The colour is transparent: the page's own background shows through, so the theme only
- * changes the ink (white on the night theme, black on the light one) and its strength.
+ * changes the ink (white on the night theme, a green-tinted graphite on the light one) and
+ * its strength. The folds are sized on the short side of the screen, so a phone held upright
+ * sees as many of them across as a laptop does.
  */
 export const SILK_FRAGMENT = `
 precision mediump float;
 uniform vec2 u_res;
 uniform float u_time;
 uniform float u_light;
+uniform vec3 u_mouse;
 vec2 hash(vec2 p) {
   p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
   return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
@@ -44,7 +51,11 @@ float fbm(vec2 p) {
   return v;
 }
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_res.y;
+  vec2 uv = gl_FragCoord.xy / min(u_res.x, u_res.y);
+  // Near the mouse the cloth swells a little, as if breathed on.
+  vec2 aspect = u_res / min(u_res.x, u_res.y);
+  vec2 toMouse = (gl_FragCoord.xy / u_res - u_mouse.xy) * aspect;
+  uv -= toMouse * u_mouse.z * 0.32 * exp(-dot(toMouse, toMouse) * 9.0);
   float t = u_time * 0.04;
   vec2 q = vec2(fbm(uv * 0.7 + vec2(0.0, t)), fbm(uv * 0.7 + vec2(5.2, -t * 0.8)));
   vec2 r = vec2(fbm(uv * 0.85 + 1.8 * q + vec2(1.7, 9.2) + t * 0.5), fbm(uv * 0.85 + 1.8 * q + vec2(8.3, 2.8) - t * 0.4));
@@ -55,8 +66,8 @@ void main() {
   lum = lum * lum * (3.0 - 2.0 * lum);
   vec2 c = gl_FragCoord.xy / u_res - 0.5;
   lum *= 1.0 - dot(c, c) * 0.8;
-  float a = lum * mix(0.3, 0.14, u_light);
-  vec3 ink = mix(vec3(1.0), vec3(0.0), u_light);
+  float a = lum * mix(0.3, 0.22, u_light);
+  vec3 ink = mix(vec3(0.93, 1.0, 0.95), vec3(0.05, 0.11, 0.08), u_light);
   gl_FragColor = vec4(ink * a, a);
 }`;
 

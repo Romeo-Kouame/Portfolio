@@ -84,6 +84,40 @@
   color: var(--accent-text);
 }
 
+/* Back to the top: only once the page is well under way. */
+.up {
+  display: none;
+}
+
+.dock[data-far] .up {
+  display: grid;
+}
+
+/* A phone on its side: the bar stands on the right edge, out of the short height. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .dock {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    flex-direction: column;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .dock[data-hidden] {
+    transform: translate(calc(100% + 1.5rem), -50%);
+  }
+
+  .talk {
+    padding: 0 0.9rem;
+  }
+
+  :global(body):has(.dock) {
+    padding-bottom: 0;
+    padding-right: 5rem;
+  }
+}
+
 .talk {
   display: inline-flex;
   align-items: center;

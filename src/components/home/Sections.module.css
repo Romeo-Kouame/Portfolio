@@ -132,6 +132,16 @@
   .contactGrid {
     grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
   }
+
+  .contactGrid > .channelsSide {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .contactGrid > :not(.channelsSide) {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 .channelsTitle {

@@ -59,13 +59,6 @@
   opacity: 0.5;
 }
 
-/* Under 38rem of height the CV, WhatsApp and e-mail go: the menu of the cards still has them. */
-@media (max-height: 38rem) {
-  .actions {
-    display: none;
-  }
-}
-
 .group {
   position: relative;
   display: flex;
@@ -93,13 +86,16 @@
 }
 
 /* The time in Abidjan, with a dot that is green during office hours. */
+/* The Abidjan time, at the head of the settings: its dot green during office hours. */
 .clock {
-  flex-direction: row;
-  gap: 0.35rem;
-  height: calc(var(--b) * 0.8 + 0.5rem);
-  padding-inline: 0.6rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0 0.3rem;
   color: var(--text);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: default;
@@ -166,6 +162,25 @@
     background-color 0.2s var(--ease-out);
 }
 
+/* The bottom of the page reached: "back to the top" lights up, its ring full. */
+:global(html[data-end]) .up {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-end]) .up {
+    animation: end-pulse 0.8s var(--ease-out);
+  }
+}
+
+@keyframes end-pulse {
+  40% {
+    transform: scale(1.14);
+  }
+}
+
 .rail[data-top] .up {
   visibility: hidden;
   opacity: 0;
@@ -213,16 +228,9 @@
   line-height: 1;
 }
 
-.lang::before {
-  content: attr(data-now) / '';
-  color: var(--accent-text);
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
+/* Only the language it leads to, large enough to read at a glance. */
 .code {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
@@ -246,7 +254,7 @@
   opacity: 0;
   transform: translateY(calc(var(--at, 0) * var(--b)));
   transition:
-    transform 0.45s var(--ease-out),
+    transform var(--travel, 0.45s) var(--ease-out),
     opacity 0.3s var(--ease-out);
 }
 
@@ -258,21 +266,54 @@
   color: var(--text-soft);
 }
 
+/* Contact, where the visit is meant to lead, keeps the green. */
+.navLink[data-section='contact'] {
+  color: var(--accent-text);
+}
+
+/* New work since the last visit: a dot, until the section has been seen. */
+.navLink[data-new]::after {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface-2);
+}
+
+.freshNote {
+  display: none;
+}
+
+.navLink[data-new] .freshNote {
+  display: block;
+}
+
+/* On the other pages, home stands apart from the sections it leads to. */
+.nav[data-inner] li:first-child {
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .navLink[aria-current],
 .navLink[data-here] {
   color: var(--accent-text);
   --icon-tone-opacity: 0.35;
 }
 
-/* A dot beside the section in use, so it is not told by colour alone. */
+/* A bar beside the section in use, so it is not told by colour alone. */
 .navLink[aria-current]::before,
 .navLink[data-here]::before {
   content: '';
   position: absolute;
-  left: -0.55rem;
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
+  left: -0.5rem;
+  width: 0.2rem;
+  height: 1.1rem;
+  border-radius: 2px;
   background: var(--accent);
 }
 
@@ -361,6 +402,14 @@
   font-weight: 700;
 }
 
+/* "Back to the top" says how much of the page has been read. */
+.upTip::after {
+  content: attr(data-read);
+  margin-left: 0.4rem;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+
 .tipHome {
   color: var(--text-soft);
   font-weight: 500;
@@ -370,8 +419,7 @@
 .round:focus-visible .tip,
 .navLink:hover .tip,
 .navLink:focus-visible .tip,
-.clock:hover .tip,
-.round[data-copied] .tip {
+.clock:hover .tip {
   opacity: 1;
   transform: translate(0, -50%);
   transition-delay: 0.15s;
@@ -379,7 +427,8 @@
 
 /* Pointing at the sections opens them like a drawer: every name at once, the one in use in green. */
 .nav:hover .tip,
-.nav:focus-within .tip {
+.nav:focus-within .tip,
+.nav[data-peek] .tip {
   opacity: 1;
   transform: translate(0, -50%);
   transition-delay: calc(var(--n, 0) * 25ms + 0.15s);

@@ -73,7 +73,7 @@ export default async function CvPage({ params }: PageProps<'/[lang]/cv'>) {
                   {contact.address ? <span>{pick(contact.address, lang)}</span> : null}
                   {contact.linkedIn ? <a href={contact.linkedIn}>{displayUrl(contact.linkedIn)}</a> : null}
                   {contact.github ? <a href={contact.github}>{displayUrl(contact.github)}</a> : null}
-                  <a href={SITE_URL}>{SITE_HOST}</a>
+                  <a href={`${SITE_URL}/?ref=cv`}>{SITE_HOST}</a>
                 </p>
               </div>
             </header>

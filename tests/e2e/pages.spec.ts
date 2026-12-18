@@ -4,7 +4,23 @@ import { expect, test } from '@playwright/test';
 // Kilobytes of compressed JavaScript the home page may load, sky included.
 const JS_BUDGET = 280;
 
-const PAGES = ['/', '/projets', '/projets/polo-esatic', '/parcours', '/a-propos', '/contact', '/cv', '/accessibilite', '/en', '/en/projets/polo-esatic'];
+const PAGES = [
+  '/',
+  '/projets',
+  '/projets/polo-esatic',
+  '/parcours',
+  '/a-propos',
+  '/contact',
+  '/cv',
+  '/accessibilite',
+  '/confidentialite',
+  '/en',
+  '/en/projets',
+  '/en/projets/polo-esatic',
+  '/en/parcours',
+  '/en/a-propos',
+  '/en/contact',
+];
 
 // Animations off, so what is checked is the settled page.
 test.beforeEach(async ({ page }) => {
@@ -49,7 +65,7 @@ test('a project page tells problem, solution and result, and keeps how it was bu
   }
   const stack = page.getByRole('heading', { level: 2, name: 'La stack, et pourquoi' });
   await expect(stack).toBeHidden();
-  await page.getByText('Comment je l’ai construit').click();
+  await page.locator('summary', { hasText: 'Comment je l’ai construit' }).click();
   await expect(stack).toBeVisible();
   await expect(page.getByText('Durée').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Voir le projet/ })).toHaveAttribute('href', /^https:\/\//);

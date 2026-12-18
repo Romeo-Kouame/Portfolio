@@ -1,0 +1,66 @@
+name: Veille du site
+
+# Toutes les 6 heures, le site en ligne est visité comme le ferait un recruteur : les pages
+# principales, le CV, l'image de partage et l'état de la base. Si quelque chose ne répond
+# plus, une issue « Le site a un problème » s'ouvre (GitHub vous l'envoie par e-mail) ;
+# quand tout revient, elle se ferme toute seule avec l'heure du retour.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+env:
+  SITE: https://romeo-kouame.vercel.app
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const site = process.env.SITE;
+            const pages = ['/', '/en', '/projets', '/parcours', '/a-propos', '/contact', '/cv.pdf', '/og', '/sitemap.xml'];
+            const problems = [];
+            const slow = [];
+            for (const path of pages) {
+              const started = Date.now();
+              try {
+                const res = await fetch(site + path, { redirect: 'follow', signal: AbortSignal.timeout(20000) });
+                const ms = Date.now() - started;
+                if (!res.ok) problems.push(`\`${path}\` répond ${res.status}`);
+                else if (ms > 6000) slow.push(`\`${path}\` en ${(ms / 1000).toFixed(1)} s`);
+              } catch (error) {
+                problems.push(`\`${path}\` ne répond pas (${error.name === 'TimeoutError' ? 'plus de 20 s' : error.message})`);
+              }
+            }
+            let health = null;
+            try {
+              health = await (await fetch(`${site}/api/health`, { signal: AbortSignal.timeout(20000) })).json();
+              if (!health.db) problems.push('La base de données ne répond pas : le contenu, l’admin et le formulaire sont touchés.');
+            } catch {
+              problems.push('`/api/health` ne répond pas.');
+            }
+            core.info(`Santé : ${JSON.stringify(health)} ; lentes : ${slow.join(', ') || 'aucune'}`);
+
+            const { owner, repo } = context.repo;
+            const label = 'veille';
+            const { data: open } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label });
+            const now = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Abidjan', dateStyle: 'short', timeStyle: 'short' });
+
+            if (problems.length) {
+              const body = [`Constaté le ${now} (heure d’Abidjan) :`, '', ...problems.map((p) => `- ${p}`), ...(slow.length ? ['', 'Lentes :', ...slow.map((s) => `- ${s}`)] : []), '', `[Voir le passage](${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId})`].join('\n');
+              if (open.length) await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body });
+              else await github.rest.issues.create({ owner, repo, title: 'Le site a un problème', labels: [label], body });
+              core.setFailed(problems.join(' ; '));
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `Tout répond de nouveau (${now}, heure d’Abidjan).` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+              }
+              if (health && !health.mail) core.warning('Les e-mails du formulaire ne sont pas configurés (npm run mail:setup). Les messages restent lisibles dans /admin.');
+            }

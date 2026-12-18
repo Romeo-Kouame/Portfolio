@@ -114,6 +114,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
     where: item.company,
     text: pick(item.context, lang) || pick(item.role, lang),
     initials: initials(item.company),
+    current: item.endYear === 'Present',
   }));
 
   // Method: each step as it happened on the lead project.
@@ -199,7 +200,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           more={{ href: localePath(lang, '/a-propos'), label: copy.about.more }}
         />
 
-        <Career title={f.sections.career} events={events} more={{ href: localePath(lang, '/parcours'), label: f.careerAll }} />
+        <Career title={f.sections.career} events={events} currentLabel={f.current} more={{ href: localePath(lang, '/parcours'), label: f.careerAll }} />
 
         <Work title={f.sections.work} items={work} openLabel={f.open} all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }} />
 

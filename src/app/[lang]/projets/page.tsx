@@ -62,6 +62,8 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
     filterEmpty: p.filterEmpty,
     filterLabel: p.filterLabel,
     reset: p.reset,
+    searchHint: p.searchHint,
+    searchLabel: p.searchLabel,
     sectorAll: p.sectorAll,
     sectorLabel: p.sectorLabel,
     sortFeatured: p.sortFeatured,

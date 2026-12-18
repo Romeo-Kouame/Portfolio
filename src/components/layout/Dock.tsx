@@ -39,17 +39,37 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     let atContact = false;
     let typing = false;
     let frame = 0;
+    let lastY = window.scrollY;
+    let goingDown = false;
+    let settle = 0;
 
     const update = () => {
       frame = 0;
+      const y = window.scrollY;
+      // Out of the way while reading down; back as soon as the reader scrolls up.
+      if (Math.abs(y - lastY) > 6) {
+        goingDown = y > lastY;
+        lastY = y;
+      }
       const first = onHome ? window.innerHeight * 0.6 : 240;
       const keyboard = window.visualViewport ? window.visualViewport.height < window.innerHeight * 0.75 : false;
-      const hide = wide.matches || window.scrollY < first || atContact || typing || keyboard;
+      const hide = wide.matches || y < first || atContact || typing || keyboard || goingDown;
+      // Two screens down, the way back up joins the bar.
+      dock.toggleAttribute('data-far', y > window.innerHeight * 2);
       dock.toggleAttribute('data-hidden', hide);
       dock.inert = hide;
     };
     const later = () => {
       if (!frame) frame = requestAnimationFrame(update);
+    };
+    // Once the reader stops, the bar comes back: it only steps aside while the page moves.
+    const onScroll = () => {
+      later();
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        goingDown = false;
+        later();
+      }, 700);
     };
     const onFocus = (event: FocusEvent) => {
       const target = event.target as HTMLElement | null;
@@ -64,7 +84,7 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
         })
       : null;
     if (contact) observer?.observe(contact);
-    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.visualViewport?.addEventListener('resize', later);
     document.addEventListener('focusin', onFocus);
     document.addEventListener('focusout', onFocus);
@@ -72,7 +92,8 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     update();
     return () => {
       observer?.disconnect();
-      window.removeEventListener('scroll', later);
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(settle);
       window.visualViewport?.removeEventListener('resize', later);
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('focusout', onFocus);
@@ -133,6 +154,9 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
           <Icon name="whatsapp" size={20} />
         </a>
       ) : null}
+      <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} title={copy.folio.up}>
+        <Icon name="arrowUp" size={20} />
+      </a>
     </nav>
   );
 }

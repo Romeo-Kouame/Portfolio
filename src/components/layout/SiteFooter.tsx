@@ -6,9 +6,11 @@ import { externalUrl, formatDate } from '@/lib/format';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import { Mark } from './Mark';
+import { PageEnd } from './PageEnd';
+import { PaletteButton } from './Palette';
 import styles from './SiteFooter.module.css';
 
-const SOCIAL_ICONS: Record<string, IconName> = { github: 'github', linkedIn: 'linkedin', whatsapp: 'whatsapp' };
+const SOCIAL_ICONS: Record<string, IconName> = { github: 'github', linkedIn: 'linkedin', whatsapp: 'whatsapp', facebook: 'facebook', instagram: 'instagram' };
 
 export function socialLinks(content: Content, labels: Record<string, string>) {
   return Object.keys(labels)
@@ -41,6 +43,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
     ...(content.uses.length > 0 ? [{ href: '/outils', label: copy.uses.title }] : []),
     { href: '/cv', label: copy.cvPage.title },
     { href: '/accessibilite', label: copy.accessibility.title },
+    { href: '/confidentialite', label: copy.privacyPage.title },
   ];
 
   return (
@@ -56,6 +59,14 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               ))}
             </ul>
           </nav>
+          <div className={styles.tools}>
+            <PaletteButton label={copy.palette.label} className={`${styles.settings} ${styles.find}`} />
+            {/* The settings of the rail, also from here (wide screens, where the rail is). */}
+            <button type="button" className={styles.settings} popoverTarget="settings">
+              <Icon name="gear" size={16} />
+              {copy.folio.settings}
+            </button>
+          </div>
           {socials.length > 0 ? (
             <ul className={styles.socials} aria-label={copy.contact.channels}>
               {socials.map((social) => (
@@ -67,6 +78,14 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               ))}
             </ul>
           ) : null}
+        </div>
+
+        <div className={styles.end}>
+          <p>{copy.footer.end}</p>
+          <a className={styles.top} href="#top">
+            {copy.footer.top}
+            <Icon name="arrowUp" size={16} />
+          </a>
         </div>
 
         <div className={styles.word} aria-hidden="true">
@@ -89,6 +108,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           ) : null}
         </div>
       </div>
+      <PageEnd />
     </footer>
   );
 }

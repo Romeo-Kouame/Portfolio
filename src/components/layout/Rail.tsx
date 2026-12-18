@@ -4,10 +4,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { pageName, whatsappFrom } from '@/lib/contact';
+import { announce } from '@/lib/announce';
 import type { HeaderCopy } from '@/lib/copy';
 import { localePath, publicPath, switchLangPath } from '@/lib/i18n';
-import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import { Clock } from './Clock';
 import { paintBrowserBar, Preferences, setTheme, usePreference } from './Preferences';
@@ -26,12 +25,9 @@ export interface RailSection {
 interface Props {
   lang: Lang;
   copy: HeaderCopy;
-  /** The site's name, taken off page titles when a WhatsApp message names the page. */
-  name: string;
   sections: RailSection[];
-  resumeUrl?: string;
-  whatsapp?: string;
-  email?: string;
+  /** A short fingerprint of the published projects: when it changes, the work section gets a dot. */
+  projectsKey?: string;
 }
 
 // The inner pages that stand for a section of the home page, so the rail can mark where one is.
@@ -83,11 +79,11 @@ function readingAt(ids: string[]): { id: string; ratio: number } | null {
 /**
  * The column on the right edge of wide screens, in groups: the Abidjan time; settings,
  * theme and language; one button per section of the home page, with a marker that slides
- * to the one being read; the CV, WhatsApp and the e-mail; back to the top, ringed by how
- * far the page has been read. Number keys lead to the sections that declare one, the
+ * to the one being read; back to the top, ringed by how far the page has been read. The CV,
+ * WhatsApp and the e-mail stay on the portrait card and in the contact section. Number keys lead to the sections that declare one, the
  * comma opens the settings.
  */
-export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }: Props) {
+export function Rail({ lang, copy, sections, projectsKey }: Props) {
   const pathname = publicPath(usePathname() || '/');
   const router = useRouter();
   const home = localePath(lang, '/');
@@ -95,12 +91,14 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
   const local = lang === 'en' ? pathname.replace(/^\/en(?=\/|$)/, '') || '/' : pathname;
   const page = PAGES[local] ?? (local.startsWith('/projets/') ? 'realisations' : '');
   const dark = usePreference('theme', 'dark') !== 'light';
-  const [copied, setCopied] = useState(false);
   const [hint, setHint] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLUListElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const themeButton = useRef<HTMLButtonElement>(null);
+  const langLink = useRef<HTMLAnchorElement>(null);
+  const upTip = useRef<HTMLSpanElement>(null);
 
   // Which section is being read: set straight on the links, so the rail is not drawn again for it.
   useEffect(() => {
@@ -108,10 +106,16 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
     if (!onHome || !list) return undefined;
     const host = list.parentElement ?? list;
     const links = [...list.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+    let at = -1;
     const mark = (id: string) => {
       const index = links.findIndex((link) => link.dataset.section === id);
       if (index < 0) return;
+      // A long jump takes the marker a little longer than the next section down.
+      host.style.setProperty('--travel', `${Math.min(0.8, 0.3 + 0.1 * Math.abs(index - Math.max(0, at))).toFixed(2)}s`);
+      at = index;
       host.style.setProperty('--at', String(index));
+      for (const link of links) document.getElementById(link.dataset.section ?? '')?.toggleAttribute('data-reading', link.dataset.section === id);
+      if (id === 'realisations') window.dispatchEvent(new Event('projects:seen'));
       host.dataset.current = id;
       for (const link of links) {
         if (link.dataset.section === id) link.setAttribute('aria-current', 'location');
@@ -129,7 +133,10 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
     return () => {
       observer.disconnect();
       delete host.dataset.current;
-      links.forEach((link) => link.removeAttribute('aria-current'));
+      links.forEach((link) => {
+        link.removeAttribute('aria-current');
+        document.getElementById(link.dataset.section ?? '')?.removeAttribute('data-reading');
+      });
     };
   }, [onHome, sections]);
 
@@ -148,7 +155,9 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
       const y = scrollY;
       const now = performance.now();
       const room = document.documentElement.scrollHeight - innerHeight;
-      element.style.setProperty('--read', room > 0 ? (y / room).toFixed(3) : '0');
+      const read = room > 0 ? y / room : 0;
+      element.style.setProperty('--read', read.toFixed(3));
+      if (upTip.current) upTip.current.dataset.read = `${Math.round(read * 100)} %`;
       element.toggleAttribute('data-top', y < innerHeight * 0.6);
       const speed = Math.abs(y - lastY) / Math.max(1, now - lastAt);
       lastY = y;
@@ -190,6 +199,56 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
     return () => element.removeEventListener('toggle', place);
   }, []);
 
+  // New work since the last visit: a dot on the work section, until it has been seen.
+  useEffect(() => {
+    if (!projectsKey) return undefined;
+    let seen: string | null = null;
+    try {
+      seen = localStorage.getItem('projects-seen');
+      // A first visit has seen nothing yet: everything is new, so nothing is marked.
+      if (seen === null) localStorage.setItem('projects-seen', projectsKey);
+    } catch {
+      return undefined;
+    }
+    const link = nav.current?.querySelector<HTMLAnchorElement>('a[data-section="realisations"]');
+    if (!link || seen === null || seen === projectsKey) return undefined;
+    link.dataset.new = '';
+    const done = () => {
+      delete link.dataset.new;
+      try {
+        localStorage.setItem('projects-seen', projectsKey);
+      } catch {
+        // ignored
+      }
+    };
+    if (!onHome && page === 'realisations') done();
+    window.addEventListener('projects:seen', done);
+    return () => {
+      window.removeEventListener('projects:seen', done);
+      delete link.dataset.new;
+    };
+  }, [projectsKey, onHome, page]);
+
+  // On a first visit the names of the sections show for a moment, to teach the icons.
+  useEffect(() => {
+    const list = nav.current;
+    if (!list || !matchMedia('(pointer: fine)').matches) return undefined;
+    try {
+      if (localStorage.getItem('rail-peek')) return undefined;
+      localStorage.setItem('rail-peek', '1');
+    } catch {
+      return undefined;
+    }
+    const host = list.parentElement ?? list;
+    const show = window.setTimeout(() => (host.dataset.peek = ''), 1500);
+    const hide = window.setTimeout(() => delete host.dataset.peek, 3700);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+      delete host.dataset.peek;
+    };
+  }, []);
+
   // A first visit with a mouse and a keyboard hears of the shortcuts once, a few seconds in.
   useEffect(() => {
     if (document.documentElement.dataset.keys === 'off' || !matchMedia('(pointer: fine)').matches) return undefined;
@@ -220,15 +279,38 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
         panel.current?.querySelector<HTMLElement>('button[role="switch"]')?.focus();
         return;
       }
+      // T: light or dark. L: the other language. J and K: the next and the previous section.
+      const key = event.key.toLowerCase();
+      if (key === 't' && themeButton.current) {
+        event.preventDefault();
+        themeButton.current.click();
+        return;
+      }
+      if (key === 'l' && langLink.current) {
+        event.preventDefault();
+        langLink.current.click();
+        return;
+      }
+      if ((key === 'j' || key === 'k') && sectionIds.length) {
+        const here = readingAt(sectionIds);
+        const index = here ? sectionIds.indexOf(here.id) : -1;
+        const next = document.getElementById(sectionIds[Math.max(0, Math.min(sectionIds.length - 1, index + (key === 'j' ? 1 : -1)))] ?? '');
+        if (next) {
+          event.preventDefault();
+          next.scrollIntoView({ behavior: still() ? 'instant' : 'smooth' });
+        }
+        return;
+      }
       if (!/^[0-9]$/.test(event.key)) return;
       const link = document.querySelector<HTMLAnchorElement>(`[data-keynav] a[aria-keyshortcuts="${event.key}"]`);
       if (link) router.push(link.pathname + link.search + link.hash);
     };
+    const sectionIds = sections.map((section) => section.id).filter((id) => document.getElementById(id));
     window.addEventListener('keydown', onKey);
     // From now on the rail answers the keys, not the early script in the layout.
     document.documentElement.dataset.keysReady = '';
     return () => window.removeEventListener('keydown', onKey);
-  }, [router]);
+  }, [router, sections, pathname]);
 
   // After a change of language, back to the same point of the same section.
   useEffect(() => {
@@ -254,35 +336,20 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
   const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
   const otherPath = switchLangPath(pathname, otherLang);
   const hrefOf = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
-  const greeting = { plain: copy.rail.whatsappText, about: copy.rail.whatsappAbout };
-  const chat = whatsapp ? whatsappFrom(whatsapp, greeting) : '';
-
-  const copyEmail = async () => {
-    if (!email) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      track('email_copied', { from: 'rail' });
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${email}`;
-    }
-  };
 
   const group = (index: number) => ({ '--i': index }) as CSSProperties;
 
   return (
     <div ref={root} id="rail" tabIndex={-1} className={styles.rail} data-print="hide" data-top="">
       <div className={styles.column} role="group" aria-label={copy.rail.label}>
-        <Clock
-          label={copy.clock}
-          lang={lang}
-          withDate={false}
-          className={`${styles.clock} ${styles.group}`}
-          office={{ tip: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours, tipClassName: styles.tip }}
-        />
-
         <div className={styles.group} style={group(1)}>
+          <Clock
+            label={copy.clock}
+            lang={lang}
+            withDate={false}
+            className={styles.clock}
+            office={{ tip: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours, tipClassName: styles.tip }}
+          />
           <p className={styles.hint} role="status">
             {hint ? copy.rail.keysHint : ''}
           </p>
@@ -294,20 +361,27 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
             </span>
           </button>
           <button
+            ref={themeButton}
             type="button"
+            aria-keyshortcuts="t"
             className={`${styles.round} ${styles.theme}`}
-            onClick={(event) => switchTheme(dark ? 'light' : 'dark', event.currentTarget)}
+            onClick={(event) => {
+              switchTheme(dark ? 'light' : 'dark', event.currentTarget);
+              announce(copy.rail.themeNow.replace('{theme}', (dark ? copy.prefs.light : copy.prefs.dark).toLowerCase()));
+            }}
             aria-label={dark ? copy.folio.toLight : copy.folio.toDark}
           >
             <Icon key={dark ? 'sun' : 'moon'} name={dark ? 'sun' : 'moon'} size={18} />
             <span className={styles.tip} aria-hidden="true">
               {dark ? copy.folio.toLight : copy.folio.toDark}
+              <kbd>T</kbd>
               <small>{copy.rail.themeNow.replace('{theme}', (dark ? copy.prefs.dark : copy.prefs.light).toLowerCase())}</small>
             </span>
           </button>
           <Link
+            ref={langLink}
+            aria-keyshortcuts="l"
             className={`${styles.round} ${styles.lang}`}
-            data-now={lang.toUpperCase()}
             href={otherPath}
             hrefLang={otherLang}
             lang={otherLang}
@@ -330,6 +404,7 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
             <span className="visually-hidden"> – {copy.lang.switchTo}</span>
             <span className={styles.tip} aria-hidden="true">
               {copy.lang.switchTo}
+              <kbd>L</kbd>
             </span>
           </Link>
         </div>
@@ -358,7 +433,13 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
           </button>
         </div>
 
-        <nav className={`${styles.nav} ${styles.group}`} style={group(2)} aria-label={copy.folio.sectionsLabel} data-keynav="">
+        <nav
+          className={`${styles.nav} ${styles.group}`}
+          style={group(2)}
+          aria-label={copy.folio.sectionsLabel}
+          data-keynav=""
+          data-inner={onHome ? undefined : ''}
+        >
           <ul ref={nav}>
             {sections.map((section, index) => (
               <li key={section.id} style={{ '--n': index } as CSSProperties}>
@@ -374,6 +455,7 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
                   <span className={styles.tip} aria-hidden="true">
                     {onHome ? null : <span className={styles.tipHome}>{copy.rail.homeOf}</span>}
                     {section.label}
+                    {section.id === 'realisations' ? <small className={styles.freshNote}>{copy.rail.fresh}</small> : null}
                     {section.shortcut ? <kbd>{section.shortcut}</kbd> : null}
                   </span>
                 </a>
@@ -383,58 +465,12 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
           <span className={styles.marker} aria-hidden="true" />
         </nav>
 
-        {resumeUrl || chat || email ? (
-          <div className={`${styles.group} ${styles.actions}`} style={group(3)}>
-            {resumeUrl ? (
-              <a className={styles.round} href={resumeUrl} download={copy.cvFile} aria-label={copy.cv} onClick={() => track('cv_download', { from: 'rail' })}>
-                <Icon name="download" size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copy.cv}
-                </span>
-              </a>
-            ) : null}
-            {chat ? (
-              <a
-                className={styles.round}
-                href={chat}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={copy.rail.whatsapp}
-                onClick={(event) => {
-                  // The first line names the page it is sent from.
-                  if (whatsapp) event.currentTarget.href = whatsappFrom(whatsapp, greeting, onHome ? '' : pageName(document.title, name));
-                  track('whatsapp', { from: 'rail' });
-                }}
-              >
-                <Icon name="whatsapp" size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copy.rail.whatsapp}
-                </span>
-              </a>
-            ) : null}
-            {email ? (
-              <button
-                type="button"
-                className={styles.round}
-                onClick={copyEmail}
-                aria-label={copied ? copy.rail.copied : copy.rail.copyEmail}
-                data-copied={copied ? '' : undefined}
-              >
-                <Icon name={copied ? 'check' : 'mail'} size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copied ? copy.rail.copied : copy.rail.copyEmail}
-                </span>
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-
-        <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} style={group(4)}>
+        <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} style={group(3)}>
           <svg className={styles.ring} viewBox="0 0 40 40" aria-hidden="true">
             <circle cx="20" cy="20" r="18.5" pathLength="1" />
           </svg>
           <Icon name="arrowUp" size={18} />
-          <span className={styles.tip} aria-hidden="true">
+          <span ref={upTip} className={`${styles.tip} ${styles.upTip}`} aria-hidden="true">
             {copy.folio.up}
           </span>
         </a>

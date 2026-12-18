@@ -52,3 +52,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.reviewed {
+  margin-top: var(--space-s);
+  color: var(--text-soft);
+  font-size: var(--step--1);
+}

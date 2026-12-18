@@ -41,7 +41,8 @@ test('the contact form explains what is missing before sending', async ({ page }
   await form.getByLabel('Nom', { exact: true }).fill('Test');
   await form.getByLabel('E-mail', { exact: true }).fill('pas-une-adresse');
   await form.getByRole('button', { name: 'Envoyer le message' }).click();
-  await expect(form.getByText('Cette adresse e-mail ne semble pas valide.')).toBeVisible();
+  // Said beside the field, and again in the summary at the top when there are several mistakes.
+  await expect(form.locator('p', { hasText: 'Cette adresse e-mail ne semble pas valide.' })).toBeVisible();
 });
 
 test('coming from a case study starts the message with the project', async ({ page }) => {
@@ -87,7 +88,7 @@ test('the admin asks for a password', async ({ page }) => {
 test('the keyboard shortcuts can be turned off', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
   await page.goto('/contact');
-  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.getByRole('group', { name: 'Réglages et raccourcis' }).getByRole('button', { name: 'Réglages' }).click();
   await page.getByRole('switch', { name: /^Raccourcis clavier/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-keys', 'off');
   await page.keyboard.press('1');

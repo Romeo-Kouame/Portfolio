@@ -114,3 +114,31 @@ test('the projects can be followed as a feed', async ({ request }) => {
   expect(feed.items.length).toBeGreaterThan(0);
   expect(feed.items[0].url).toContain('/projets/');
 });
+
+test.describe('a browser set to English', () => {
+  test.use({ locale: 'en-US' });
+
+  test('is offered the English version once, and can say no', async ({ page }) => {
+    await page.goto('/projets');
+    const hint = page.getByRole('region', { name: 'English version' });
+    await expect(hint).toBeVisible({ timeout: 6000 });
+    await expect(hint.getByRole('link', { name: 'Read in English' })).toHaveAttribute('href', '/en/projets');
+    await hint.getByRole('button', { name: 'Close' }).click();
+    await expect(hint).toBeHidden();
+    await page.reload();
+    await page.waitForTimeout(3000);
+    await expect(page.getByRole('region', { name: 'English version' })).toBeHidden();
+  });
+});
+
+test('the projects can be searched by name, sector or technology', async ({ page }) => {
+  await page.goto('/projets');
+  const search = page.getByRole('searchbox', { name: 'Chercher un projet' });
+  await search.fill('polo');
+  await expect(page).toHaveURL(/\?q=polo$/);
+  await expect(page.locator('p[aria-live]')).toContainText(/^1 projet(?!s)/);
+  await search.fill('zzzz');
+  await expect(page.getByText('Aucun projet ne correspond à ce filtre.')).toBeVisible();
+  await page.getByRole('button', { name: 'Effacer les filtres' }).click();
+  await expect(search).toHaveValue('');
+});

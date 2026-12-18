@@ -1,9 +1,11 @@
+import { after } from 'next/server';
 import { headerData } from '@/data/defaults';
 import { isTopic, topicName, CONTACT_LIMITS } from '@/lib/contact';
 import { buildAutoReply, buildEmail } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
 import { mailerConfigured, ownerAddress, sendMail } from '@/server/mailer';
 import { markMailed, storeMessage } from '@/server/messages';
+import { pushNewMessage } from '@/server/notify';
 import { hit, tooMany } from '@/server/rateLimit';
 import { reportError } from '@/server/report';
 import { verifyTurnstile } from '@/server/turnstile';
@@ -98,6 +100,11 @@ export async function POST(request: Request) {
     }
   }
   if (stored === null && !mailed) return jsonError(502, say.failed);
+
+  // A buzz on the owner's phone, once the visitor already has the answer.
+  // If the e-mail did not leave, the buzz says so: the message waits in the admin only.
+  const mailFailed = mailerConfigured() && !mailed;
+  after(() => pushNewMessage(new URL('/admin', request.url).toString(), mailFailed).catch(() => undefined));
 
   if (mailed) {
     if (stored !== null) await markMailed(stored).catch(() => undefined);

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
 import type { Copy } from '@/lib/copy';
+import { localePath } from '@/lib/i18n';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import styles from './ContactForm.module.css';
@@ -105,6 +106,7 @@ export function ContactForm({
   const [sentTo, setSentTo] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [topic, setTopic] = useState('');
   // Only near the limit does the count appear (and get read out).
   const [messageLength, setMessageLength] = useState(0);
 
@@ -146,6 +148,16 @@ export function ContactForm({
       return;
     }
 
+    // A mission's budget and deadline travel at the head of the message itself.
+    const terms = [
+      [t.budget, String(data.get('budget') || '').trim()],
+      [t.delay, String(data.get('delay') || '').trim()],
+    ].filter(([, value]) => value);
+    data.delete('budget');
+    data.delete('delay');
+    if (terms.length && data.get('topic') === 'mission')
+      data.set('message', `${terms.map(([label, value]) => `${label} : ${value}`).join('\n')}\n\n${data.get('message')}`);
+
     setTypedText(String(data.get('message') || ''));
     setSentTo(String(data.get('email') || '').trim());
     setStatus('sending');
@@ -161,6 +173,8 @@ export function ContactForm({
       if (!res.ok) throw new Error(json?.error || t.error);
       writeDraft(draftKey, null);
       setStatus('sent');
+      // A short buzz where the phone allows it: the message has left.
+      navigator.vibrate?.(12);
       track('contact_sent', project ? { project: project.slug } : undefined);
     } catch (error) {
       setStatus('error');
@@ -173,7 +187,10 @@ export function ContactForm({
   if (status === 'sent') {
     return (
       <div className={styles.sent} role="status">
-        <Icon name="check" size={40} />
+        <svg className={styles.tick} viewBox="0 0 52 52" width="52" height="52" aria-hidden="true">
+          <circle cx="26" cy="26" r="24" pathLength="1" />
+          <path d="M15 27l7.5 7.5L37.5 19" pathLength="1" />
+        </svg>
         <p className={styles.sentText}>{t.sent}</p>
         {sentTo ? <p className={styles.sentTo}>{t.sentTo.replace('{email}', sentTo)}</p> : null}
         {direct.whatsapp ? (
@@ -211,7 +228,20 @@ export function ContactForm({
         {t.title}
       </Title>
 
-      <fieldset className={styles.topics}>
+      {Object.keys(errors).length > 1 ? (
+        <div className={styles.summary} role="alert">
+          <p>{t.fixThese}</p>
+          <ul>
+            {(Object.entries(errors) as [Field, string][]).map(([field, message]) => (
+              <li key={field}>
+                <a href={`#${id}-${field}`}>{message}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <fieldset className={styles.topics} onChange={(event) => setTopic(event.target instanceof HTMLInputElement ? event.target.value : '')}>
         <legend className={styles.label}>
           {t.topic} <span className={styles.optional}>({t.optional})</span>
         </legend>
@@ -223,6 +253,23 @@ export function ContactForm({
         ))}
       </fieldset>
 
+      {topic === 'mission' ? (
+        <div className={styles.row}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor={`${id}-budget`}>
+              {t.budget} <span className={styles.optional}>({t.optional})</span>
+            </label>
+            <input id={`${id}-budget`} className={styles.input} name="budget" maxLength={60} enterKeyHint="next" />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor={`${id}-delay`}>
+              {t.delay} <span className={styles.optional}>({t.optional})</span>
+            </label>
+            <input id={`${id}-delay`} className={styles.input} name="delay" maxLength={60} enterKeyHint="next" />
+          </div>
+        </div>
+      ) : null}
+
       <div className={styles.row}>
         <div className={styles.field}>
           <label className={styles.label} htmlFor={`${id}-name`}>
@@ -232,6 +279,7 @@ export function ContactForm({
             id={`${id}-name`}
             className={styles.input}
             name="name"
+            enterKeyHint="next"
             autoComplete="name"
             maxLength={CONTACT_LIMITS.name}
             required
@@ -252,6 +300,7 @@ export function ContactForm({
             id={`${id}-email`}
             className={styles.input}
             name="email"
+            enterKeyHint="next"
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -272,7 +321,16 @@ export function ContactForm({
         <label className={styles.label} htmlFor={`${id}-phone`}>
           {t.phone} <span className={styles.optional}>({t.optional})</span>
         </label>
-        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={CONTACT_LIMITS.phone} />
+        <input
+          id={`${id}-phone`}
+          className={styles.input}
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          enterKeyHint="next"
+          autoComplete="tel"
+          maxLength={CONTACT_LIMITS.phone}
+        />
       </div>
 
       <div className={styles.field}>
@@ -339,7 +397,9 @@ export function ContactForm({
           {status === 'sending' ? <span className={styles.spinner} aria-hidden="true" /> : <Icon name="arrowRight" data-motion="right" />}
           {status === 'sending' ? t.sending : t.send}
         </Button>
-        <p className={styles.privacy}>{t.privacy}</p>
+        <p className={styles.privacy}>
+          {t.privacy} <a href={localePath(lang, '/confidentialite')}>{t.privacyMore}</a>
+        </p>
         <span className="visually-hidden" role="status">
           {status === 'sending' ? t.sending : ''}
         </span>

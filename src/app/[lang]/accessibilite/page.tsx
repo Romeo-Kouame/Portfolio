@@ -8,6 +8,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
 import { homeTrail } from '@/lib/crumbs';
+import { formatDate } from '@/lib/format';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/accessibil
     ...(await share(lang, { title: copy.title, description: copy.intro, path: '/accessibilite', image: { page: 'accessibilite' } })),
   };
 }
+
+// The day this statement was last checked against the site: change it with each review.
+const REVIEWED = '2026-12-18';
 
 export default async function AccessibilityPage({ params }: PageProps<'/[lang]/accessibilite'>) {
   const { lang } = await params;
@@ -47,6 +51,9 @@ export default async function AccessibilityPage({ params }: PageProps<'/[lang]/a
             <h2>{copy.report}</h2>
             <div>
               <p>{copy.reportText}</p>
+              <p className={styles.reviewed}>
+                <time dateTime={REVIEWED}>{copy.reviewed.replace('{date}', formatDate(REVIEWED, lang))}</time>
+              </p>
               <ButtonLink href={localePath(lang, '/contact')} variant="primary" className={styles.action}>
                 {getCopy(lang).writeMe}
                 <Icon name="arrowRight" data-motion="right" />

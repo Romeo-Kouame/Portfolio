@@ -1,0 +1,34 @@
+name: Aperçus du site en ligne
+
+# Le 1er de chaque mois, photographie le site en ligne (téléphone et ordinateur,
+# thème sombre et clair) et garde les images 90 jours comme artefact.
+# Gratuit : environ 3 minutes sur les 2 000 offertes chaque mois.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apercus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/apercus.mjs
+        env:
+          SITE: https://romeo-kouame.vercel.app
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: apercus-${{ github.run_number }}
+          path: apercus/
+          retention-days: 90

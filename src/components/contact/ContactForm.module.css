@@ -224,6 +224,63 @@ textarea.input {
   background: var(--surface);
 }
 
+/* The tick draws itself: the ring, then the check. */
+.tick {
+  color: var(--accent);
+}
+
+.tick circle,
+.tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tick circle,
+  .tick path {
+    stroke-dasharray: 1;
+    animation: draw 0.6s var(--ease-out) both;
+  }
+
+  .tick path {
+    animation-delay: 0.35s;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Several fields to fix: the list first, each line leading to its field. */
+.summary {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.summary ul {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.summary a {
+  color: var(--danger);
+  text-underline-offset: 0.2em;
+}
+
 .sentText {
   font-size: var(--step-1);
   line-height: 1.5;

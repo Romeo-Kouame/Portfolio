@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { sourceOf } from '@/lib/sources';
 import { type EventName, track } from '@/lib/track';
 
 const KEY = 'portfolio-last-visit';
@@ -29,7 +30,8 @@ export function VisitPing() {
         } catch {
           return;
         }
-        fetch('/api/visit', { method: 'POST', keepalive: true })
+        const from = sourceOf(window.location.search, document.referrer, window.location.hostname);
+        fetch(`/api/visit?from=${from}`, { method: 'POST', keepalive: true })
           .then((res) => {
             if (res.ok) localStorage.setItem(KEY, today);
           })

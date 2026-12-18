@@ -1,5 +1,6 @@
 import 'server-only';
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+import type { Source } from '@/lib/sources';
 
 let client: NeonQueryFunction<false, false> | null = null;
 
@@ -131,7 +132,7 @@ export async function setSection(
 
 // Atomic increment, so concurrent visits never lose a count to a race between
 // two read-then-write requests.
-export type StatKey = 'visitCount' | 'cvCount';
+export type StatKey = 'visitCount' | 'cvCount' | `from_${Source}`;
 
 export async function incrementStat(key: StatKey): Promise<void> {
   await ensureSchema();
