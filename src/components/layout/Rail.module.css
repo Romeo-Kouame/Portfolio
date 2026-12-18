@@ -59,13 +59,6 @@
   opacity: 0.5;
 }
 
-/* Under 38rem of height the CV, WhatsApp and e-mail go: the menu of the cards still has them. */
-@media (max-height: 38rem) {
-  .actions {
-    display: none;
-  }
-}
-
 .group {
   position: relative;
   display: flex;
@@ -370,8 +363,7 @@
 .round:focus-visible .tip,
 .navLink:hover .tip,
 .navLink:focus-visible .tip,
-.clock:hover .tip,
-.round[data-copied] .tip {
+.clock:hover .tip {
   opacity: 1;
   transform: translate(0, -50%);
   transition-delay: 0.15s;

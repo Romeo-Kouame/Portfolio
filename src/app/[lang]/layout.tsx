@@ -113,15 +113,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
-        <Rail
-          lang={lang}
-          copy={header}
-          name={content.header.name}
-          sections={sections}
-          resumeUrl={resumeFor(content, lang)}
-          whatsapp={whatsappUrl(content.contact)}
-          email={content.contact.email}
-        />
+        <Rail lang={lang} copy={header} sections={sections} />
         <Dock
           lang={lang}
           copy={header}

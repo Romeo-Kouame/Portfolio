@@ -4,10 +4,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { pageName, whatsappFrom } from '@/lib/contact';
 import type { HeaderCopy } from '@/lib/copy';
 import { localePath, publicPath, switchLangPath } from '@/lib/i18n';
-import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import { Clock } from './Clock';
 import { paintBrowserBar, Preferences, setTheme, usePreference } from './Preferences';
@@ -26,12 +24,7 @@ export interface RailSection {
 interface Props {
   lang: Lang;
   copy: HeaderCopy;
-  /** The site's name, taken off page titles when a WhatsApp message names the page. */
-  name: string;
   sections: RailSection[];
-  resumeUrl?: string;
-  whatsapp?: string;
-  email?: string;
 }
 
 // The inner pages that stand for a section of the home page, so the rail can mark where one is.
@@ -83,11 +76,11 @@ function readingAt(ids: string[]): { id: string; ratio: number } | null {
 /**
  * The column on the right edge of wide screens, in groups: the Abidjan time; settings,
  * theme and language; one button per section of the home page, with a marker that slides
- * to the one being read; the CV, WhatsApp and the e-mail; back to the top, ringed by how
- * far the page has been read. Number keys lead to the sections that declare one, the
+ * to the one being read; back to the top, ringed by how far the page has been read. The CV,
+ * WhatsApp and the e-mail stay on the portrait card and in the contact section. Number keys lead to the sections that declare one, the
  * comma opens the settings.
  */
-export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }: Props) {
+export function Rail({ lang, copy, sections }: Props) {
   const pathname = publicPath(usePathname() || '/');
   const router = useRouter();
   const home = localePath(lang, '/');
@@ -95,7 +88,6 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
   const local = lang === 'en' ? pathname.replace(/^\/en(?=\/|$)/, '') || '/' : pathname;
   const page = PAGES[local] ?? (local.startsWith('/projets/') ? 'realisations' : '');
   const dark = usePreference('theme', 'dark') !== 'light';
-  const [copied, setCopied] = useState(false);
   const [hint, setHint] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLUListElement>(null);
@@ -254,20 +246,6 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
   const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
   const otherPath = switchLangPath(pathname, otherLang);
   const hrefOf = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
-  const greeting = { plain: copy.rail.whatsappText, about: copy.rail.whatsappAbout };
-  const chat = whatsapp ? whatsappFrom(whatsapp, greeting) : '';
-
-  const copyEmail = async () => {
-    if (!email) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      track('email_copied', { from: 'rail' });
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${email}`;
-    }
-  };
 
   const group = (index: number) => ({ '--i': index }) as CSSProperties;
 
@@ -383,53 +361,7 @@ export function Rail({ lang, copy, name, sections, resumeUrl, whatsapp, email }:
           <span className={styles.marker} aria-hidden="true" />
         </nav>
 
-        {resumeUrl || chat || email ? (
-          <div className={`${styles.group} ${styles.actions}`} style={group(3)}>
-            {resumeUrl ? (
-              <a className={styles.round} href={resumeUrl} download={copy.cvFile} aria-label={copy.cv} onClick={() => track('cv_download', { from: 'rail' })}>
-                <Icon name="download" size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copy.cv}
-                </span>
-              </a>
-            ) : null}
-            {chat ? (
-              <a
-                className={styles.round}
-                href={chat}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={copy.rail.whatsapp}
-                onClick={(event) => {
-                  // The first line names the page it is sent from.
-                  if (whatsapp) event.currentTarget.href = whatsappFrom(whatsapp, greeting, onHome ? '' : pageName(document.title, name));
-                  track('whatsapp', { from: 'rail' });
-                }}
-              >
-                <Icon name="whatsapp" size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copy.rail.whatsapp}
-                </span>
-              </a>
-            ) : null}
-            {email ? (
-              <button
-                type="button"
-                className={styles.round}
-                onClick={copyEmail}
-                aria-label={copied ? copy.rail.copied : copy.rail.copyEmail}
-                data-copied={copied ? '' : undefined}
-              >
-                <Icon name={copied ? 'check' : 'mail'} size={18} />
-                <span className={styles.tip} aria-hidden="true">
-                  {copied ? copy.rail.copied : copy.rail.copyEmail}
-                </span>
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-
-        <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} style={group(4)}>
+        <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} style={group(3)}>
           <svg className={styles.ring} viewBox="0 0 40 40" aria-hidden="true">
             <circle cx="20" cy="20" r="18.5" pathLength="1" />
           </svg>
