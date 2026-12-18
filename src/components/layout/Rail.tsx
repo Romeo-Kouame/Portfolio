@@ -25,6 +25,8 @@ interface Props {
   lang: Lang;
   copy: HeaderCopy;
   sections: RailSection[];
+  /** A short fingerprint of the published projects: when it changes, the work section gets a dot. */
+  projectsKey?: string;
 }
 
 // The inner pages that stand for a section of the home page, so the rail can mark where one is.
@@ -80,7 +82,7 @@ function readingAt(ids: string[]): { id: string; ratio: number } | null {
  * WhatsApp and the e-mail stay on the portrait card and in the contact section. Number keys lead to the sections that declare one, the
  * comma opens the settings.
  */
-export function Rail({ lang, copy, sections }: Props) {
+export function Rail({ lang, copy, sections, projectsKey }: Props) {
   const pathname = publicPath(usePathname() || '/');
   const router = useRouter();
   const home = localePath(lang, '/');
@@ -93,6 +95,9 @@ export function Rail({ lang, copy, sections }: Props) {
   const nav = useRef<HTMLUListElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const themeButton = useRef<HTMLButtonElement>(null);
+  const langLink = useRef<HTMLAnchorElement>(null);
+  const upTip = useRef<HTMLSpanElement>(null);
 
   // Which section is being read: set straight on the links, so the rail is not drawn again for it.
   useEffect(() => {
@@ -100,10 +105,16 @@ export function Rail({ lang, copy, sections }: Props) {
     if (!onHome || !list) return undefined;
     const host = list.parentElement ?? list;
     const links = [...list.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+    let at = -1;
     const mark = (id: string) => {
       const index = links.findIndex((link) => link.dataset.section === id);
       if (index < 0) return;
+      // A long jump takes the marker a little longer than the next section down.
+      host.style.setProperty('--travel', `${Math.min(0.8, 0.3 + 0.1 * Math.abs(index - Math.max(0, at))).toFixed(2)}s`);
+      at = index;
       host.style.setProperty('--at', String(index));
+      for (const link of links) document.getElementById(link.dataset.section ?? '')?.toggleAttribute('data-reading', link.dataset.section === id);
+      if (id === 'realisations') window.dispatchEvent(new Event('projects:seen'));
       host.dataset.current = id;
       for (const link of links) {
         if (link.dataset.section === id) link.setAttribute('aria-current', 'location');
@@ -121,7 +132,10 @@ export function Rail({ lang, copy, sections }: Props) {
     return () => {
       observer.disconnect();
       delete host.dataset.current;
-      links.forEach((link) => link.removeAttribute('aria-current'));
+      links.forEach((link) => {
+        link.removeAttribute('aria-current');
+        document.getElementById(link.dataset.section ?? '')?.removeAttribute('data-reading');
+      });
     };
   }, [onHome, sections]);
 
@@ -140,7 +154,9 @@ export function Rail({ lang, copy, sections }: Props) {
       const y = scrollY;
       const now = performance.now();
       const room = document.documentElement.scrollHeight - innerHeight;
-      element.style.setProperty('--read', room > 0 ? (y / room).toFixed(3) : '0');
+      const read = room > 0 ? y / room : 0;
+      element.style.setProperty('--read', read.toFixed(3));
+      if (upTip.current) upTip.current.dataset.read = `${Math.round(read * 100)} %`;
       element.toggleAttribute('data-top', y < innerHeight * 0.6);
       const speed = Math.abs(y - lastY) / Math.max(1, now - lastAt);
       lastY = y;
@@ -182,6 +198,56 @@ export function Rail({ lang, copy, sections }: Props) {
     return () => element.removeEventListener('toggle', place);
   }, []);
 
+  // New work since the last visit: a dot on the work section, until it has been seen.
+  useEffect(() => {
+    if (!projectsKey) return undefined;
+    let seen: string | null = null;
+    try {
+      seen = localStorage.getItem('projects-seen');
+      // A first visit has seen nothing yet: everything is new, so nothing is marked.
+      if (seen === null) localStorage.setItem('projects-seen', projectsKey);
+    } catch {
+      return undefined;
+    }
+    const link = nav.current?.querySelector<HTMLAnchorElement>('a[data-section="realisations"]');
+    if (!link || seen === null || seen === projectsKey) return undefined;
+    link.dataset.new = '';
+    const done = () => {
+      delete link.dataset.new;
+      try {
+        localStorage.setItem('projects-seen', projectsKey);
+      } catch {
+        // ignored
+      }
+    };
+    if (!onHome && page === 'realisations') done();
+    window.addEventListener('projects:seen', done);
+    return () => {
+      window.removeEventListener('projects:seen', done);
+      delete link.dataset.new;
+    };
+  }, [projectsKey, onHome, page]);
+
+  // On a first visit the names of the sections show for a moment, to teach the icons.
+  useEffect(() => {
+    const list = nav.current;
+    if (!list || !matchMedia('(pointer: fine)').matches) return undefined;
+    try {
+      if (localStorage.getItem('rail-peek')) return undefined;
+      localStorage.setItem('rail-peek', '1');
+    } catch {
+      return undefined;
+    }
+    const host = list.parentElement ?? list;
+    const show = window.setTimeout(() => (host.dataset.peek = ''), 1500);
+    const hide = window.setTimeout(() => delete host.dataset.peek, 3700);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+      delete host.dataset.peek;
+    };
+  }, []);
+
   // A first visit with a mouse and a keyboard hears of the shortcuts once, a few seconds in.
   useEffect(() => {
     if (document.documentElement.dataset.keys === 'off' || !matchMedia('(pointer: fine)').matches) return undefined;
@@ -212,15 +278,38 @@ export function Rail({ lang, copy, sections }: Props) {
         panel.current?.querySelector<HTMLElement>('button[role="switch"]')?.focus();
         return;
       }
+      // T: light or dark. L: the other language. J and K: the next and the previous section.
+      const key = event.key.toLowerCase();
+      if (key === 't' && themeButton.current) {
+        event.preventDefault();
+        themeButton.current.click();
+        return;
+      }
+      if (key === 'l' && langLink.current) {
+        event.preventDefault();
+        langLink.current.click();
+        return;
+      }
+      if ((key === 'j' || key === 'k') && sectionIds.length) {
+        const here = readingAt(sectionIds);
+        const index = here ? sectionIds.indexOf(here.id) : -1;
+        const next = document.getElementById(sectionIds[Math.max(0, Math.min(sectionIds.length - 1, index + (key === 'j' ? 1 : -1)))] ?? '');
+        if (next) {
+          event.preventDefault();
+          next.scrollIntoView({ behavior: still() ? 'instant' : 'smooth' });
+        }
+        return;
+      }
       if (!/^[0-9]$/.test(event.key)) return;
       const link = document.querySelector<HTMLAnchorElement>(`[data-keynav] a[aria-keyshortcuts="${event.key}"]`);
       if (link) router.push(link.pathname + link.search + link.hash);
     };
+    const sectionIds = sections.map((section) => section.id).filter((id) => document.getElementById(id));
     window.addEventListener('keydown', onKey);
     // From now on the rail answers the keys, not the early script in the layout.
     document.documentElement.dataset.keysReady = '';
     return () => window.removeEventListener('keydown', onKey);
-  }, [router]);
+  }, [router, sections, pathname]);
 
   // After a change of language, back to the same point of the same section.
   useEffect(() => {
@@ -252,15 +341,14 @@ export function Rail({ lang, copy, sections }: Props) {
   return (
     <div ref={root} id="rail" tabIndex={-1} className={styles.rail} data-print="hide" data-top="">
       <div className={styles.column} role="group" aria-label={copy.rail.label}>
-        <Clock
-          label={copy.clock}
-          lang={lang}
-          withDate={false}
-          className={`${styles.clock} ${styles.group}`}
-          office={{ tip: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours, tipClassName: styles.tip }}
-        />
-
         <div className={styles.group} style={group(1)}>
+          <Clock
+            label={copy.clock}
+            lang={lang}
+            withDate={false}
+            className={styles.clock}
+            office={{ tip: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours, tipClassName: styles.tip }}
+          />
           <p className={styles.hint} role="status">
             {hint ? copy.rail.keysHint : ''}
           </p>
@@ -272,7 +360,9 @@ export function Rail({ lang, copy, sections }: Props) {
             </span>
           </button>
           <button
+            ref={themeButton}
             type="button"
+            aria-keyshortcuts="t"
             className={`${styles.round} ${styles.theme}`}
             onClick={(event) => switchTheme(dark ? 'light' : 'dark', event.currentTarget)}
             aria-label={dark ? copy.folio.toLight : copy.folio.toDark}
@@ -280,12 +370,14 @@ export function Rail({ lang, copy, sections }: Props) {
             <Icon key={dark ? 'sun' : 'moon'} name={dark ? 'sun' : 'moon'} size={18} />
             <span className={styles.tip} aria-hidden="true">
               {dark ? copy.folio.toLight : copy.folio.toDark}
+              <kbd>T</kbd>
               <small>{copy.rail.themeNow.replace('{theme}', (dark ? copy.prefs.dark : copy.prefs.light).toLowerCase())}</small>
             </span>
           </button>
           <Link
+            ref={langLink}
+            aria-keyshortcuts="l"
             className={`${styles.round} ${styles.lang}`}
-            data-now={lang.toUpperCase()}
             href={otherPath}
             hrefLang={otherLang}
             lang={otherLang}
@@ -308,6 +400,7 @@ export function Rail({ lang, copy, sections }: Props) {
             <span className="visually-hidden"> – {copy.lang.switchTo}</span>
             <span className={styles.tip} aria-hidden="true">
               {copy.lang.switchTo}
+              <kbd>L</kbd>
             </span>
           </Link>
         </div>
@@ -336,7 +429,13 @@ export function Rail({ lang, copy, sections }: Props) {
           </button>
         </div>
 
-        <nav className={`${styles.nav} ${styles.group}`} style={group(2)} aria-label={copy.folio.sectionsLabel} data-keynav="">
+        <nav
+          className={`${styles.nav} ${styles.group}`}
+          style={group(2)}
+          aria-label={copy.folio.sectionsLabel}
+          data-keynav=""
+          data-inner={onHome ? undefined : ''}
+        >
           <ul ref={nav}>
             {sections.map((section, index) => (
               <li key={section.id} style={{ '--n': index } as CSSProperties}>
@@ -352,6 +451,7 @@ export function Rail({ lang, copy, sections }: Props) {
                   <span className={styles.tip} aria-hidden="true">
                     {onHome ? null : <span className={styles.tipHome}>{copy.rail.homeOf}</span>}
                     {section.label}
+                    {section.id === 'realisations' ? <small className={styles.freshNote}>{copy.rail.fresh}</small> : null}
                     {section.shortcut ? <kbd>{section.shortcut}</kbd> : null}
                   </span>
                 </a>
@@ -366,7 +466,7 @@ export function Rail({ lang, copy, sections }: Props) {
             <circle cx="20" cy="20" r="18.5" pathLength="1" />
           </svg>
           <Icon name="arrowUp" size={18} />
-          <span className={styles.tip} aria-hidden="true">
+          <span ref={upTip} className={`${styles.tip} ${styles.upTip}`} aria-hidden="true">
             {copy.folio.up}
           </span>
         </a>

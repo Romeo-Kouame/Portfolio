@@ -6,9 +6,10 @@ import { externalUrl, formatDate } from '@/lib/format';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import { Mark } from './Mark';
+import { PageEnd } from './PageEnd';
 import styles from './SiteFooter.module.css';
 
-const SOCIAL_ICONS: Record<string, IconName> = { github: 'github', linkedIn: 'linkedin', whatsapp: 'whatsapp' };
+const SOCIAL_ICONS: Record<string, IconName> = { github: 'github', linkedIn: 'linkedin', whatsapp: 'whatsapp', facebook: 'facebook', instagram: 'instagram' };
 
 export function socialLinks(content: Content, labels: Record<string, string>) {
   return Object.keys(labels)
@@ -56,6 +57,11 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               ))}
             </ul>
           </nav>
+          {/* The settings of the rail, also from here (wide screens, where the rail is). */}
+          <button type="button" className={styles.settings} popoverTarget="settings">
+            <Icon name="gear" size={16} />
+            {copy.folio.settings}
+          </button>
           {socials.length > 0 ? (
             <ul className={styles.socials} aria-label={copy.contact.channels}>
               {socials.map((social) => (
@@ -67,6 +73,14 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
               ))}
             </ul>
           ) : null}
+        </div>
+
+        <div className={styles.end}>
+          <p>{copy.footer.end}</p>
+          <a className={styles.top} href="#top">
+            {copy.footer.top}
+            <Icon name="arrowUp" size={16} />
+          </a>
         </div>
 
         <div className={styles.word} aria-hidden="true">
@@ -89,6 +103,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
           ) : null}
         </div>
       </div>
+      <PageEnd />
     </footer>
   );
 }

@@ -86,7 +86,7 @@ export function ProfileCard({ name, photo, bio, hello, words, availability, soci
           <Typewriter className={styles.hello} hello={hello} words={words} />
           <p className={styles.bio}>{bio}</p>
           <div className={styles.actions}>
-            <a className={styles.talk} href="#contact" data-track="talk_clicked" data-track-props='{"from":"card"}'>
+            <a className={styles.talk} href="#contact" data-track="talk_clicked" data-track-props='{"from":"card"}' data-magnet="">
               <span className={styles.talkIcon} aria-hidden="true">
                 <Icon name="arrowUpRight" size={18} />
               </span>

@@ -10,6 +10,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Shortcuts } from '@/components/layout/Shortcuts';
 import { Silk } from '@/components/layout/Silk';
 import { Smoke } from '@/components/layout/Smoke';
+import { PointerFx } from '@/components/layout/PointerFx';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { VisitPing } from '@/components/site/VisitPing';
 import { whatsappUrl } from '@/lib/contact';
@@ -39,7 +40,14 @@ export const viewport: Viewport = {
 // Runs before the first paint, so the chosen theme and motion setting never flash.
 // It also answers the number keys until the header has taken over (data-keys-ready):
 // a key pressed while the page is still loading opens the page it names.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var q=matchMedia('(prefers-color-scheme: light)');var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){d.dataset.themeAuto='';t=q.matches?'light':'dark'}d.dataset.theme=t;q.addEventListener('change',function(e){if(d.dataset.themeAuto!==undefined)d.dataset.theme=e.matches?'light':'dark'});if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off';var x=localStorage.getItem('text');if(x==='1'||x==='2')d.dataset.text=x;if(sessionStorage.getItem('seen'))d.dataset.seen='';else{sessionStorage.setItem('seen','1');setTimeout(function(){d.dataset.seen=''},2500)}}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('[data-keynav] a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var q=matchMedia('(prefers-color-scheme: light)');var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){d.dataset.themeAuto='';t=q.matches?'light':'dark'}d.dataset.theme=t;q.addEventListener('change',function(e){if(d.dataset.themeAuto!==undefined)d.dataset.theme=e.matches?'light':'dark'});if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off';if(localStorage.getItem('backdrop')==='off')d.dataset.backdrop='off';if(localStorage.getItem('contrast')==='more')d.dataset.contrast='more';if(localStorage.getItem('readable')==='on')d.dataset.readable='on';var x=localStorage.getItem('text');if(x==='1'||x==='2')d.dataset.text=x;if(sessionStorage.getItem('seen'))d.dataset.seen='';else{sessionStorage.setItem('seen','1');setTimeout(function(){d.dataset.seen=''},2500)}}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('[data-keynav] a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
+
+/** A short stable name for a set of words: the projects published, to notice a new one. */
+function fingerprint(words: string[]): string {
+  let hash = 5381;
+  for (const char of [...words].sort().join('|')) hash = (hash * 33 + char.charCodeAt(0)) >>> 0;
+  return `${words.length}-${hash.toString(36)}`;
+}
 
 /** The sections of the home page, in order, with the number keys that lead there. */
 function homeSections(copy: Copy, quotes: boolean): RailSection[] {
@@ -113,7 +121,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
-        <Rail lang={lang} copy={header} sections={sections} />
+        <Rail lang={lang} copy={header} sections={sections} projectsKey={fingerprint(content.projects.map((project) => project.slug))} />
         <Dock
           lang={lang}
           copy={header}
@@ -124,6 +132,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
         />
         <Shortcuts copy={copy.shortcuts} />
         <VisitPing />
+        <PointerFx />
         <Analytics />
         <SpeedInsights />
       </body>

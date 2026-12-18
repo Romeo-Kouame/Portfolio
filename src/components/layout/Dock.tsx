@@ -39,12 +39,22 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
     let atContact = false;
     let typing = false;
     let frame = 0;
+    let lastY = window.scrollY;
+    let goingDown = false;
 
     const update = () => {
       frame = 0;
+      const y = window.scrollY;
+      // Out of the way while reading down; back as soon as the reader scrolls up.
+      if (Math.abs(y - lastY) > 6) {
+        goingDown = y > lastY;
+        lastY = y;
+      }
       const first = onHome ? window.innerHeight * 0.6 : 240;
       const keyboard = window.visualViewport ? window.visualViewport.height < window.innerHeight * 0.75 : false;
-      const hide = wide.matches || window.scrollY < first || atContact || typing || keyboard;
+      const hide = wide.matches || y < first || atContact || typing || keyboard || goingDown;
+      // Two screens down, the way back up joins the bar.
+      dock.toggleAttribute('data-far', y > window.innerHeight * 2);
       dock.toggleAttribute('data-hidden', hide);
       dock.inert = hide;
     };
@@ -133,6 +143,9 @@ export function Dock({ lang, copy, name, sections, resumeUrl, whatsapp }: Props)
           <Icon name="whatsapp" size={20} />
         </a>
       ) : null}
+      <a className={`${styles.round} ${styles.up}`} href="#top" aria-label={copy.folio.up} title={copy.folio.up}>
+        <Icon name="arrowUp" size={20} />
+      </a>
     </nav>
   );
 }

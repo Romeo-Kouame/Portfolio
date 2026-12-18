@@ -120,6 +120,58 @@
   --shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 24px 48px -28px rgb(0 0 0 / 0.25);
 }
 
+/* Selected text takes the green. */
+::selection {
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--text);
+}
+
+/* Answers to a mouse, from PointerFx: a lean towards it, a slight tilt. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) [data-magnet] {
+    translate: var(--mx, 0px) var(--my, 0px);
+    transition: translate 0.35s var(--ease-out);
+  }
+
+  :root:not([data-motion='off']) [data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.45s var(--ease-out);
+  }
+}
+
+/* ---------- Choices from the settings ---------- */
+
+/* Stronger contrast: the soft greys move towards the text, the lines darken. */
+:root[data-contrast='more'] {
+  --text-soft: #dcdcdc;
+  --text-mute: #c4c4c4;
+  --border: #4a4a4a;
+  --border-strong: #6a6a6a;
+}
+
+:root[data-theme='light'][data-contrast='more'] {
+  --text-soft: #262626;
+  --text-mute: #333333;
+  --border: #9a9a94;
+  --border-strong: #6f6f69;
+  --accent-text: #005c21;
+}
+
+/* Easier reading: a little more air between letters, words and lines. */
+:root[data-readable='on'] body {
+  letter-spacing: 0.012em;
+  word-spacing: 0.08em;
+}
+
+:root[data-readable='on'] :is(p, li, dd, label) {
+  line-height: 1.8;
+}
+
+/* The moving background switched off: the page keeps its plain ground. */
+:root[data-backdrop='off'] [data-backdrop-layer] {
+  display: none;
+}
+
 /* The names the pages were written with, pointed at the studio's values. */
 :root,
 [data-field] {

@@ -5,7 +5,10 @@ import { Icon } from '@/components/ui/Icon';
 import type { Copy } from '@/lib/copy';
 import styles from './Preferences.module.css';
 
-type Key = 'theme' | 'motion' | 'keys' | 'text';
+type Key = 'theme' | 'motion' | 'keys' | 'text' | 'backdrop' | 'contrast' | 'readable';
+
+/** Every choice kept between visits, so they can all be undone at once. */
+const STORED = ['theme', 'motion', 'keys', 'text', 'backdrop', 'contrast', 'readable'] as const;
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
 // The colour of the browser's own bar, for each theme (see viewport in the layout).
@@ -23,7 +26,10 @@ export function paintBrowserBar() {
 // the layout) and in localStorage, so they survive the next visit.
 function subscribe(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-theme-auto', 'data-motion', 'data-keys', 'data-text'] });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'data-theme-auto', 'data-motion', 'data-keys', 'data-text', 'data-backdrop', 'data-contrast', 'data-readable'],
+  });
   return () => observer.disconnect();
 }
 
@@ -31,6 +37,7 @@ function read(key: Key): string {
   const value = document.documentElement.dataset[key];
   if (key === 'theme') return value || 'dark';
   if (key === 'text') return value || '0';
+  if (key === 'contrast' || key === 'readable') return value || 'off';
   return value || 'on';
 }
 
@@ -46,6 +53,16 @@ function store(key: string, value: string | null) {
 export function setPreference(key: Exclude<Key, 'theme'>, value: string) {
   document.documentElement.dataset[key] = value;
   store(key, value);
+}
+
+/** Back to how a first visit sees the site: the device's theme, everything else on its default. */
+export function resetPreferences() {
+  const root = document.documentElement;
+  for (const key of STORED) {
+    if (key !== 'theme') delete root.dataset[key];
+    store(key, null);
+  }
+  setTheme('auto');
 }
 
 /** Light, dark, or the device's own setting (the default on a first visit). */
@@ -124,6 +141,9 @@ export function Preferences({ copy, className, theme = 'choice', withKeys = fals
   const choice = useThemeChoice();
   const motion = usePreference('motion', 'on');
   const keys = usePreference('keys', 'on');
+  const backdrop = usePreference('backdrop', 'on');
+  const contrast = usePreference('contrast', 'off');
+  const readable = usePreference('readable', 'off');
   const text = Number(usePreference('text', '0'));
   const still = motion === 'off';
 
@@ -151,6 +171,14 @@ export function Preferences({ copy, className, theme = 'choice', withKeys = fals
         />
       )}
       <Switch label={copy.motion} on={!still} onChange={() => setPreference('motion', still ? 'on' : 'off')} />
+      <Switch label={copy.backdrop} on={backdrop !== 'off' && !still} onChange={() => setPreference('backdrop', backdrop === 'off' ? 'on' : 'off')} />
+      <Switch label={copy.contrast} on={contrast === 'more'} onChange={() => setPreference('contrast', contrast === 'more' ? 'off' : 'more')} />
+      <Switch
+        label={copy.readable}
+        hint={copy.readableHint}
+        on={readable === 'on'}
+        onChange={() => setPreference('readable', readable === 'on' ? 'off' : 'on')}
+      />
       {withKeys ? <Switch label={copy.keys} on={keys !== 'off'} onChange={() => setPreference('keys', keys === 'off' ? 'on' : 'off')} /> : null}
       {withText ? (
         <div className={styles.row}>
@@ -180,6 +208,10 @@ export function Preferences({ copy, className, theme = 'choice', withKeys = fals
           </div>
         </div>
       ) : null}
+      <button type="button" className={styles.more} onClick={resetPreferences}>
+        {copy.reset}
+        <Icon name="undo" size={14} />
+      </button>
     </div>
   );
 }

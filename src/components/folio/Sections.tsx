@@ -10,19 +10,13 @@ import { QuoteSlider } from './QuoteSlider';
 import type { WorkItem } from './work';
 import styles from './Sections.module.css';
 
-/** A section opens on its name, set in a small pill with its icon; a link to it shows on hover. */
-function Head({ id, icon, section, children }: { id: string; icon: IconName; section: string; children: ReactNode }) {
+/** A section opens on its name, set in a small pill with its icon. */
+function Head({ id, icon, children }: { id: string; icon: IconName; children: ReactNode }) {
   return (
-    <div className={styles.head}>
-      <h2 id={id} className={styles.pill}>
-        <Icon name={icon} size={16} />
-        {children}
-      </h2>
-      {/* For the mouse: the rail already leads the keyboard to each section. */}
-      <a className={styles.anchor} href={`#${section}`} tabIndex={-1} aria-hidden="true">
-        <Icon name="link" size={16} />
-      </a>
-    </div>
+    <h2 id={id} className={styles.pill}>
+      <Icon name={icon} size={16} />
+      {children}
+    </h2>
   );
 }
 
@@ -49,7 +43,7 @@ interface AboutProps {
 export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutProps) {
   return (
     <section id="a-propos" className={styles.section} aria-labelledby="about-title" data-defer="">
-      <Head id="about-title" icon="user" section="a-propos">
+      <Head id="about-title" icon="user">
         {title}
       </Head>
       <p className={styles.lead}>{lead}</p>
@@ -85,26 +79,30 @@ export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutP
 
 interface CareerProps {
   title: string;
-  events: { key: string; when: string; job: string; where: string; text?: string; initials: string }[];
+  events: { key: string; when: string; job: string; where: string; text?: string; initials: string; current?: boolean }[];
+  currentLabel: string;
   more: { href: string; label: string };
 }
 
-export function Career({ title, events, more }: CareerProps) {
+export function Career({ title, events, currentLabel, more }: CareerProps) {
   if (events.length === 0) return null;
   return (
     <section id="parcours" className={styles.section} aria-labelledby="career-title" data-defer="">
-      <Head id="career-title" icon="path" section="parcours">
+      <Head id="career-title" icon="path">
         {title}
       </Head>
       <ol className={styles.timeline}>
         {events.map((event) => (
-          <li key={event.key} id={`exp-${event.key}`} className={styles.event}>
+          <li key={event.key} id={`exp-${event.key}`} className={styles.event} data-current={event.current ? '' : undefined}>
             <p className={styles.when}>{event.when}</p>
             <div className={styles.what}>
               <span className={styles.logo} aria-hidden="true">
                 {event.initials}
               </span>
-              <h3 className={styles.job}>{event.job}</h3>
+              <h3 className={styles.job}>
+                {event.job}
+                {event.current ? <span className={styles.now}>{currentLabel}</span> : null}
+              </h3>
               <p className={styles.where}>{event.where}</p>
               {event.text ? <p className={styles.eventText}>{event.text}</p> : null}
             </div>
@@ -130,13 +128,13 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
   const total = items.length;
   return (
     <section id="realisations" className={styles.section} aria-labelledby="work-title">
-      <Head id="work-title" icon="squaresFour" section="realisations">
+      <Head id="work-title" icon="squaresFour">
         {title}
       </Head>
       <div className={styles.works} data-work-list="">
         {items.map((item, i) => (
           <article key={item.slug} className={styles.work} data-work={i} aria-labelledby={`work-${item.slug}`}>
-            <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`}>
+            <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`} data-tilt="">
               <Image
                 className={styles.shotImage}
                 src={item.image.url}
@@ -204,7 +202,7 @@ interface MethodProps {
 export function Method({ title, steps, example }: MethodProps) {
   return (
     <section id="methode" className={styles.section} aria-labelledby="method-title" data-defer="">
-      <Head id="method-title" icon="stack" section="methode">
+      <Head id="method-title" icon="stack">
         {title}
       </Head>
       <div className={styles.steps}>
@@ -265,7 +263,7 @@ export function Stack({ title, lead, tools, moreTitle, others, more }: StackProp
   if (tools.length === 0) return null;
   return (
     <section id="outils" className={styles.section} aria-labelledby="stack-title" data-defer="">
-      <Head id="stack-title" icon="wrench" section="outils">
+      <Head id="stack-title" icon="wrench">
         {title}
       </Head>
       <p className={styles.lead}>{lead}</p>
@@ -288,9 +286,10 @@ export function Stack({ title, lead, tools, moreTitle, others, more }: StackProp
               {tool.description ? <span className={styles.toolDesc}>{tool.description}</span> : null}
             </span>
             <span className={styles.meter}>
-              <span className={styles.meterFill} style={{ '--share': tool.share } as CSSProperties}>
-                <span className={styles.meterLabel}>{tool.used}</span>
+              <span className={styles.meterTrack} aria-hidden="true">
+                <span className={styles.meterFill} style={{ '--share': tool.share } as CSSProperties} />
               </span>
+              <span className={styles.meterLabel}>{tool.used}</span>
             </span>
           </li>
         ))}
@@ -326,7 +325,7 @@ interface ContactProps {
 export function Contact({ title, lead, email, form, lang, copyLabels, clock }: ContactProps) {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
-      <Head id="contact-title" icon="mail" section="contact">
+      <Head id="contact-title" icon="mail">
         {title}
       </Head>
       <p className={`${styles.lead} ${styles.leadBright}`}>{lead}</p>
@@ -355,7 +354,7 @@ export function Quotes({ title, items, prev, next }: QuotesProps) {
   if (items.length === 0) return null;
   return (
     <section id="temoignages" className={styles.section} aria-labelledby="quotes-title" data-defer="">
-      <Head id="quotes-title" icon="quotes" section="temoignages">
+      <Head id="quotes-title" icon="quotes">
         {title}
       </Head>
       <QuoteSlider items={items} prev={prev} next={next} />

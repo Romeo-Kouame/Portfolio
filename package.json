@@ -28,6 +28,7 @@
     "totp:setup": "node scripts/totp-setup.mts",
     "links": "node scripts/links.mts",
     "cv:pdf": "node scripts/cv-pdf.mjs",
+    "mail:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/configurer-mail.ps1",
     "prepare": "husky"
   },
   "dependencies": {

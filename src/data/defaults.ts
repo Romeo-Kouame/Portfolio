@@ -31,10 +31,10 @@ export const headerData: Header = {
   },
   availableFrom: { fr: '', en: '' },
   about: { fr: '', en: '' },
-  // From the CV.
+  // Given by Roméo, 18 December 2026.
   interests: {
-    fr: 'Marchés financiers (BRVM)\nVeille technologique et IA\nSport et randonnée\nLecture',
-    en: 'Financial markets (BRVM)\nTech and AI watch\nSport and hiking\nReading',
+    fr: 'Jeux vidéo\nMusique\nRandonnée',
+    en: 'Video games\nMusic\nHiking',
   },
 };
 
@@ -235,7 +235,10 @@ export const skillsData: Skill[] = [
 
 // Empty by default — fill in via /admin. Kept empty (not guessed) so nothing
 // false ever displays on the public site before real data is entered.
-export const languagesData: Language[] = [];
+export const languagesData: Language[] = [
+  { id: 1, name: { fr: 'Français', en: 'French' }, level: 'fluent' },
+  { id: 2, name: { fr: 'Anglais', en: 'English' }, level: 'B2' },
+];
 
 export const projectsData: Project[] = [
   {

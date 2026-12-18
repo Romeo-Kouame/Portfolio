@@ -1,0 +1,97 @@
+name: Bilan de la semaine
+
+# Chaque lundi matin, une issue « Bilan » résume la semaine : visites, CV téléchargés,
+# messages, santé du site, dernier Lighthouse, incidents de la veille, mises à jour en
+# attente et ce qui a été fusionné. GitHub vous l'envoie par e-mail. Le bilan précédent
+# se ferme. Les chiffres de la base demandent le secret DATABASE_URL (lecture seule).
+on:
+  schedule:
+    - cron: '30 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  actions: read
+
+env:
+  SITE: https://romeo-kouame.vercel.app
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/bilan.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Chiffres de la base
+        if: env.DATABASE_URL != ''
+        run: |
+          mkdir -p /tmp/bilan && cp scripts/bilan.mjs /tmp/bilan/
+          cd /tmp/bilan && npm init -y > /dev/null && npm install --silent --no-audit --no-fund @neondatabase/serverless@1
+          node bilan.mjs > "$GITHUB_WORKSPACE/stats.json"
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const week = new Date(Date.now() - 7 * 864e5);
+            const fr = (n) => new Intl.NumberFormat('fr-FR').format(n);
+            const lines = [];
+            const todo = [];
+
+            // Audience, compared with last week's bilan (its numbers ride along in a hidden comment).
+            const stats = fs.existsSync('stats.json') ? JSON.parse(fs.readFileSync('stats.json', 'utf8')) : null;
+            const { data: previous } = await github.rest.issues.listForRepo({ owner, repo, labels: 'bilan', state: 'all', per_page: 5 });
+            const before = (() => {
+              const match = previous[0]?.body?.match(/<!-- bilan (\{.*?\}) -->/);
+              return match ? JSON.parse(match[1]) : null;
+            })();
+            if (stats) {
+              const delta = (key) => (before && before[key] !== undefined ? ` (+${fr(stats[key] - before[key])} cette semaine)` : '');
+              lines.push('## Audience', `- Visites : ${fr(stats.visits)} au total${delta('visits')}`, `- CV téléchargés : ${fr(stats.cv)} au total${delta('cv')}`, `- Messages reçus cette semaine : ${stats.messagesWeek}, non lus : ${stats.unread}`, '');
+              if (stats.unread > 0) todo.push(`Lire ${stats.unread} message(s) dans [l’admin](${process.env.SITE}/admin)`);
+            } else {
+              todo.push('Ajouter le secret `DATABASE_URL` (Settings › Secrets › Actions) : il active les chiffres de ce bilan et la sauvegarde du dimanche');
+            }
+
+            // Health of the live site.
+            let health = null;
+            try {
+              health = await (await fetch(`${process.env.SITE}/api/health`, { signal: AbortSignal.timeout(20000) })).json();
+            } catch {}
+            const yes = (v) => (v ? 'oui' : '**non**');
+            lines.push('## Santé', health ? `- Base : ${yes(health.db)} · E-mails : ${yes(health.mail)} · Images : ${yes(health.images)}` : '- `/api/health` ne répond pas', '');
+            if (health && !health.mail) todo.push('Configurer les e-mails du formulaire : `npm run mail:setup` (2 minutes)');
+
+            // Last Lighthouse run on the live site, and incidents seen by the watch.
+            const { data: runs } = await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: 'lighthouse.yml', event: 'schedule', per_page: 1 });
+            const lh = runs.workflow_runs[0];
+            const { data: incidents } = await github.rest.issues.listForRepo({ owner, repo, labels: 'veille', state: 'all', since: week.toISOString() });
+            lines.push('## Qualité', lh ? `- Lighthouse du ${new Date(lh.created_at).toLocaleDateString('fr-FR')} : ${lh.conclusion === 'success' ? 'au-dessus du seuil' : `**${lh.conclusion}**`} ([rapport](${lh.html_url}))` : '- Pas encore de Lighthouse programmé', `- Incidents de la veille : ${incidents.length || 'aucun'}`, '');
+
+            // Updates waiting, and what reached main.
+            const { data: prs } = await github.rest.pulls.list({ owner, repo, state: 'open', per_page: 50 });
+            const deps = prs.filter((p) => p.user.login === 'dependabot[bot]');
+            const majors = deps.filter((p) => p.labels.some((l) => l.name === 'version majeure'));
+            const { data: commits } = await github.rest.repos.listCommits({ owner, repo, sha: 'main', since: week.toISOString(), per_page: 100 });
+            const merges = commits.filter((c) => c.parents.length > 1);
+            lines.push('## Code', `- Fusions sur main cette semaine : ${merges.length}`, `- Mises à jour en attente : ${deps.length}${majors.length ? `, dont ${majors.length} majeure(s) à relire` : ''}`, ...deps.map((p) => `  - [#${p.number}](${p.html_url}) ${p.title}`), '');
+            if (majors.length) todo.push('Relire les mises à jour majeures (étiquette « version majeure »)');
+
+            if (todo.length) lines.unshift('## À faire', ...todo.map((t) => `- [ ] ${t}`), '');
+            if (stats) lines.push(`<!-- bilan ${JSON.stringify({ visits: stats.visits, cv: stats.cv })} -->`);
+
+            const label = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            const { data: issue } = await github.rest.issues.create({ owner, repo, title: `Bilan de la semaine — ${label}`, labels: ['bilan'], body: lines.join('\n') });
+            for (const old of previous.filter((p) => p.state === 'open')) {
+              await github.rest.issues.update({ owner, repo, issue_number: old.number, state: 'closed', state_reason: 'completed' });
+            }
+            core.notice(`Bilan publié : #${issue.number}`);
