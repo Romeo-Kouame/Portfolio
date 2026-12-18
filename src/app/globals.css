@@ -64,10 +64,20 @@
   /* The fixed parts: portrait card on the left, rail on the right (wide screens) */
   --card-w: clamp(22rem, 31vw, 30rem);
   --rail-w: 5.5rem;
+  /* Past 120rem, the whole frame (card, column, rail) stays centred. */
+  --frame: max(0px, calc((100vw - 120rem) / 2));
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-click: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Between 64 and 75rem the rail is narrower: the column of text keeps its room. */
+@media (min-width: 64rem) and (max-width: 75rem) {
+  :root {
+    --rail-w: 4.5rem;
+    --card-w: 20rem;
+  }
 }
 
 /* ---------- Night (default) ---------- */
@@ -152,6 +162,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* The space of the scroll bar is kept, so the page does not shift when a menu stops the scrolling. */
+  scrollbar-gutter: stable;
   background: var(--bg);
   scrollbar-color: var(--surface-3) var(--bg);
   scrollbar-width: thin;
@@ -166,6 +178,8 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
+  /* A phone on its side: the page keeps clear of the notch. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   /* Transparent: the smoke (Smoke.tsx) is painted between the page colour and the content. */
   background: transparent;
   color: var(--text);
@@ -236,6 +250,22 @@ button {
 
 [id] {
   scroll-margin-top: var(--space-l);
+}
+
+/* Phones: an anchor lands clear of the bar along the top. */
+@media (max-width: 63.99rem) {
+  [id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* No double-tap zoom wait on what is tapped. */
+a,
+button,
+summary,
+label,
+[role='switch'] {
+  touch-action: manipulation;
 }
 
 main:focus {
@@ -411,6 +441,22 @@ kbd {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Text size chosen in the settings: every size is in rem, so the whole page follows. */
+:root[data-text='1'] {
+  font-size: 112.5%;
+}
+
+:root[data-text='2'] {
+  font-size: 125%;
+}
+
+/* A change of theme: the new colours spread in a circle (Rail.tsx), the old page stays still beneath. */
+:root[data-theme-switch]::view-transition-old(root),
+:root[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 :root[data-motion='off']::view-transition-group(*),

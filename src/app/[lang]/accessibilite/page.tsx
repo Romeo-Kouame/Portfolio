@@ -7,6 +7,7 @@ import { PageTransition } from '@/components/page/PageTransition';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
@@ -29,7 +30,7 @@ export default async function AccessibilityPage({ params }: PageProps<'/[lang]/a
   const copy = getCopy(lang).accessibility;
   return (
     <PageTransition>
-      <PageHead title={copy.title} intro={copy.intro} />
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.title)} title={copy.title} intro={copy.intro} />
       <div className={body.body} data-field="paper">
         <div className={`container ${styles.parts}`}>
           {copy.sections.map((section) => (

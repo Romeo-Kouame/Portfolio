@@ -8,6 +8,7 @@ import { type FilterCopy, type FilterEntry, ProjectFilter } from '@/components/p
 import { ProjectTile } from '@/components/project/ProjectTile';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { formatMonth, isoMonth, shortName } from '@/lib/format';
 import { type CardProject, toCard } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
@@ -73,7 +74,12 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
 
   return (
     <PageTransition>
-      <PageHead title={copy.projects.title} intro={copy.projects.intro} scene={HEAD_SCENES.projects} />
+      <PageHead
+        crumbs={homeTrail(getCopy(lang), lang, copy.projects.title)}
+        title={copy.projects.title}
+        intro={copy.projects.intro}
+        scene={HEAD_SCENES.projects}
+      />
       <div className={body.body} data-field="paper">
         <div className="container">
           <ProjectFilter

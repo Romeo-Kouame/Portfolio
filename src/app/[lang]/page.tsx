@@ -85,7 +85,17 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const years = content.experiences
     .flatMap((item) => [year(item.startYear), item.endYear === 'Present' ? String(new Date().getFullYear()) : year(item.endYear)])
     .filter(Boolean);
-  const workedSpan = years.length ? `${Math.min(...years.map(Number))}–${Math.max(...years.map(Number))}` : '';
+  const first = years.length ? Math.min(...years.map(Number)) : 0;
+  const last = years.length ? Math.max(...years.map(Number)) : 0;
+  const workedSpan = years.length ? `${first}–${last}` : '';
+  const experience = last - first;
+  const current = content.experiences.find((item) => item.endYear === 'Present');
+  const currentJob = current ? pick(current.jobtitle, lang) : '';
+  const firstStint = new Map<string, string>();
+  for (const item of content.experiences) {
+    const company = item.company?.trim();
+    if (company && !firstStint.has(company)) firstStint.set(company, `#exp-${item.id}`);
+  }
 
   // About
   const [lead = title, ...rest] = sentences(pick(header.description, lang));
@@ -108,6 +118,10 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
 
   // Method: each step as it happened on the lead project.
   const leadCase = leadProject(content);
+  const proof = {
+    now: current ? [currentJob, f.at(current.company)].filter(Boolean).join(' ') : undefined,
+    lead: leadCase ? { label: f.leadProject(shortName(leadCase)), href: localePath(lang, `/projets/${leadCase.slug}`) } : undefined,
+  };
   const leadImage = leadCase ? coverImage(leadCase, lang) : null;
   const example = leadCase
     ? {
@@ -130,6 +144,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       icon: techIcon(part.name, skill?.iconUrl),
       used: f.usedIn(part.count),
       share: part.count / most,
+      href: `${localePath(lang, '/projets')}?tech=${encodeURIComponent(part.name.toLowerCase())}`,
     };
   });
   const shown = new Set(tools.map((tool) => tool.name));
@@ -149,8 +164,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         bio={bio}
         hello={f.hello}
         words={f.words}
-        availability={{ label: busy ? copy.busy : copy.available, busy }}
+        availability={{ label: busy ? copy.busy : copy.available, busy, detail: f.availableFor }}
         socials={socials}
+        vcard={{ href: '/contact.vcf', label: copy.contact.saveCard }}
         talk={f.talk}
         cv={resume ? { href: resume, label: copy.cv, file: copy.cvFile, note } : undefined}
         work={work}
@@ -160,17 +176,18 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
 
       <div className={home.column}>
         <Intro
-          name={header.name}
-          role={title}
-          photo={header.photoUrl}
           tagline={pick(header.tagline, lang) || title}
           highlights={f.highlights}
+          proof={proof}
           badge={busy ? `${address} · ` : `${f.badge}${city} · `}
+          badgeLink={{ href: '#contact', label: f.talk }}
           stats={[
-            { value: String(listed.length), label: f.statProjects(listed.length) },
-            { value: String(content.skills.length), label: f.statTech(content.skills.length) },
+            { value: String(listed.length), label: f.statProjects(listed.length), href: '#realisations' },
+            experience > 0
+              ? { value: String(experience), label: f.statYears(experience), href: '#parcours' }
+              : { value: String(content.skills.length), label: f.statTech(content.skills.length), href: '#outils' },
           ]}
-          worked={{ title: f.worked(workedSpan), names: companies }}
+          worked={{ title: f.worked(workedSpan), items: companies.map((name) => ({ name, href: firstStint.get(name) || '#parcours' })) }}
         />
 
         <About
@@ -208,6 +225,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           title={f.sections.contact}
           lead={f.contactLead}
           email={content.contact.email}
+          lang={lang}
+          copyLabels={{ copy: copy.contact.copy, copied: copy.contact.copied, copyEmail: copy.contact.copyEmail }}
+          clock={{ label: copy.clock, text: copy.rail.clockTip, open: copy.rail.office, closed: copy.rail.offHours }}
           form={
             <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} headingLevel={3} />}>
               <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} headingLevel={3} />

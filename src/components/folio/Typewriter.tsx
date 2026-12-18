@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import styles from './Typewriter.module.css';
 
 interface Props {
@@ -9,6 +9,9 @@ interface Props {
   className?: string;
 }
 
+/** Each word is typed this many times, then the first one stays and the caret goes. */
+const ROUNDS = 2;
+
 function still(): boolean {
   return document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -16,16 +19,26 @@ function still(): boolean {
 /**
  * "Salut, je suis Roméo", then the other words, typed and erased in turn.
  * Readers of the page get the first sentence once; the typing is for the eye.
+ * The letters are written straight into the page, without a React render each,
+ * and the longest sentence, laid out unseen, keeps the height from jumping.
  */
 export function Typewriter({ hello, words, className }: Props) {
-  const [text, setText] = useState(words[0] || '');
+  const typed = useRef<HTMLSpanElement>(null);
+  const line = useRef<HTMLSpanElement>(null);
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a), '');
 
   useEffect(() => {
-    if (words.length < 2) return undefined;
+    const out = typed.current;
+    if (!out || words.length < 2) return undefined;
     let word = 0;
     let shown = words[0].length;
     let erasing = true;
+    let typedWords = 0;
     let timer = 0;
+    const stop = () => {
+      out.textContent = words[0];
+      line.current?.setAttribute('data-done', '');
+    };
     const tick = () => {
       if (still() || document.hidden) {
         timer = window.setTimeout(tick, 1200);
@@ -40,13 +53,18 @@ export function Typewriter({ hello, words, className }: Props) {
       } else {
         shown += 1;
         if (shown >= words[word].length) {
+          out.textContent = words[word];
+          typedWords += 1;
+          if (word === 0 && typedWords >= words.length * ROUNDS) {
+            stop();
+            return;
+          }
           erasing = true;
-          setText(words[word]);
           timer = window.setTimeout(tick, 2400);
           return;
         }
       }
-      setText(words[word].slice(0, Math.max(shown, 0)));
+      out.textContent = words[word].slice(0, Math.max(shown, 0));
       timer = window.setTimeout(tick, erasing ? 40 : 80);
     };
     timer = window.setTimeout(tick, 2800);
@@ -58,9 +76,14 @@ export function Typewriter({ hello, words, className }: Props) {
       <span className="visually-hidden">
         {hello} {words[0]}
       </span>
-      <span aria-hidden="true">
-        {hello} {text}
-        <span className={styles.caret} />
+      <span className={styles.stack} aria-hidden="true">
+        <span className={styles.ghost}>
+          {hello} {longest}
+        </span>
+        <span ref={line} className={styles.line}>
+          {hello} <span ref={typed}>{words[0]}</span>
+          <span className={styles.caret} />
+        </span>
       </span>
     </p>
   );

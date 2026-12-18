@@ -1,20 +1,19 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Mark } from '@/components/layout/Mark';
 import { Icon } from '@/components/ui/Icon';
-import { canOptimize } from '@/lib/image';
 import styles from './Intro.module.css';
 
 interface Props {
-  name: string;
-  role: string;
-  photo?: string;
   tagline: string;
   /** Words of the tagline set in a pill: the first one green, the next one dark. */
   highlights: string[];
+  /** Proof under the tagline: the job held now, and the project that shows it best. */
+  proof?: { now?: string; lead?: { label: string; href: string } };
   badge: string;
-  stats: { value: string; label: string }[];
-  worked: { title: string; names: string[] };
+  /** Where the badge leads (the contact section), and what it says there. */
+  badgeLink: { href: string; label: string };
+  stats: { value: string; label: string; href: string }[];
+  worked: { title: string; items: { name: string; href: string }[] };
 }
 
 /** The tagline, with its key words set in pills. */
@@ -65,12 +64,14 @@ function Ribbon() {
 }
 
 /** A disc with its words turning round the mark. */
-function Badge({ text }: { text: string }) {
+function Badge({ text, link }: { text: string; link: { href: string; label: string } }) {
   const r = 64;
   const circle = `M80 ${80 - r}a${r} ${r} 0 1 1 0 ${2 * r}a${r} ${r} 0 1 1 0 ${-2 * r}`;
+  // The turning words are drawn, not read: the link says them once, then where it leads.
+  const spoken = `${text.replace(/\s*·\s*$/, '').replace(/\s*·\s*/g, ', ')} – ${link.label}`;
   return (
-    <div className={styles.badge} aria-hidden="true">
-      <svg className={styles.badgeText} viewBox="0 0 160 160" focusable="false">
+    <a className={styles.badge} href={link.href} aria-label={spoken}>
+      <svg className={styles.badgeText} viewBox="0 0 160 160" focusable="false" aria-hidden="true">
         <path id="badge-circle" d={circle} fill="none" />
         <text>
           <textPath href="#badge-circle" textLength={Math.round(2 * Math.PI * r) - 4} lengthAdjust="spacing">
@@ -78,44 +79,51 @@ function Badge({ text }: { text: string }) {
           </textPath>
         </text>
       </svg>
-      <span className={styles.badgeMark}>
+      <span className={styles.badgeMark} aria-hidden="true">
         <Mark size={46} />
       </span>
-    </div>
+    </a>
   );
 }
 
-export function Intro({ name, role, photo, tagline, highlights, badge, stats, worked }: Props) {
+export function Intro({ tagline, highlights, proof, badge, badgeLink, stats, worked }: Props) {
   return (
     <section id="accueil" className={styles.intro} aria-labelledby="intro-title">
-      <div className={styles.who}>
-        {photo ? <Image className={styles.avatar} src={photo} alt="" width={56} height={56} unoptimized={!canOptimize(photo)} /> : null}
-        <p className={styles.whoText}>
-          <span className={styles.name}>{name}</span>
-          <span className={styles.role}>{role}</span>
-        </p>
-      </div>
-
       <h1 id="intro-title" className={styles.title}>
         {withPills(tagline, highlights)}
       </h1>
 
+      {proof?.now || proof?.lead ? (
+        <p className={styles.proof}>
+          {proof.now ? <span className={styles.now}>{proof.now}</span> : null}
+          {proof.lead ? (
+            <a className={styles.lead} href={proof.lead.href}>
+              {proof.lead.label}
+              <Icon name="arrowRight" size={16} />
+            </a>
+          ) : null}
+        </p>
+      ) : null}
+
       <div className={styles.stage}>
         <Ribbon />
-        <Badge text={badge} />
-        {stats.length > 0 ? (
-          <dl className={styles.stats}>
-            {stats.map((stat) => (
-              <div key={stat.label} className={styles.stat}>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
+        <Badge text={badge} link={badgeLink} />
       </div>
 
-      {worked.names.length > 0 ? (
+      {stats.length > 0 ? (
+        <ul className={styles.stats}>
+          {stats.map((stat) => (
+            <li key={stat.label}>
+              <a className={styles.stat} href={stat.href}>
+                <span className={styles.statValue}>{stat.value}</span>
+                <span className={styles.statLabel}>{stat.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {worked.items.length > 0 ? (
         <div className={styles.worked}>
           <p className={styles.workedTitle}>
             <Icon name="globe" size={18} />
@@ -124,10 +132,12 @@ export function Intro({ name, role, photo, tagline, highlights, badge, stats, wo
           <div className={styles.marquee}>
             {[0, 1].map((copy) => (
               <ul key={copy} className={styles.track} aria-hidden={copy === 1 ? true : undefined}>
-                {worked.names.map((company) => (
-                  <li key={company} className={styles.company}>
-                    <Icon name="briefcase" size={20} />
-                    {company}
+                {worked.items.map((company) => (
+                  <li key={company.name}>
+                    <a className={styles.company} href={company.href} tabIndex={copy === 1 ? -1 : undefined}>
+                      <Icon name="briefcase" size={20} />
+                      {company.name}
+                    </a>
                   </li>
                 ))}
               </ul>

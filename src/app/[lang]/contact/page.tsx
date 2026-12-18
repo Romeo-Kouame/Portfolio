@@ -10,8 +10,9 @@ import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { shortName } from '@/lib/format';
-import { isLang, localePath } from '@/lib/i18n';
+import { isLang } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
 
@@ -39,7 +40,7 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
 
   return (
     <PageTransition>
-      <PageHead title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.contact.title)} title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
       <div className={body.body} data-field="paper">
         <div className={`container ${styles.contactGrid}`}>
           <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} />}>

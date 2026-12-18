@@ -13,8 +13,11 @@ interface Props {
   bio: string;
   hello: string;
   words: string[];
-  availability: { label: string; busy: boolean };
+  /** "Available · full-time or freelance": the detail is left out while busy. */
+  availability: { label: string; busy: boolean; detail?: string };
   socials: { key: string; label: string; href: string; icon: IconName }[];
+  /** The contact card to save in a phone's address book. */
+  vcard?: { href: string; label: string };
   talk: string;
   cv?: { href: string; label: string; file: string; note?: string };
   work: WorkItem[];
@@ -30,21 +33,31 @@ interface Props {
  * copies for the eye: the same facts are in the section itself, for every
  * reader, so the copies are hidden from assistive technologies.
  */
-export function ProfileCard({ name, photo, bio, hello, words, availability, socials, talk, cv, work, positionLabel, openLabel }: Props) {
+export function ProfileCard({ name, photo, bio, hello, words, availability, socials, vcard, talk, cv, work, positionLabel, openLabel }: Props) {
   const total = work.length;
   return (
     <aside id="card" className={styles.card} aria-label={name} data-print="hide">
       <div className={styles.profile}>
-        {photo ? (
-          <Image className={styles.photo} src={photo} alt="" fill priority sizes="(min-width: 64rem) 31vw, 100vw" unoptimized={!canOptimize(photo)} />
-        ) : null}
-        <div className={styles.shade} />
+        <div className={styles.photoBox}>
+          {photo ? (
+            <Image
+              className={styles.photo}
+              src={photo}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 45vw, 100vw"
+              unoptimized={!canOptimize(photo)}
+            />
+          ) : null}
+          <div className={styles.shade} />
+        </div>
 
         <a className={styles.mark} href="#accueil" aria-label={name}>
           <Mark size={40} />
         </a>
 
-        {socials.length > 0 ? (
+        {socials.length > 0 || vcard ? (
           <ul className={styles.socials}>
             {socials.map((social) => (
               <li key={social.key}>
@@ -53,19 +66,27 @@ export function ProfileCard({ name, photo, bio, hello, words, availability, soci
                 </a>
               </li>
             ))}
+            {vcard ? (
+              <li>
+                <a className={styles.round} href={vcard.href} download aria-label={vcard.label} title={vcard.label} data-track="vcard_saved">
+                  <Icon name="userPlus" size={18} />
+                </a>
+              </li>
+            ) : null}
           </ul>
         ) : null}
 
         <p className={styles.tab} data-busy={availability.busy ? '' : undefined}>
           <span className={styles.dot} aria-hidden="true" />
           {availability.label}
+          {availability.detail && !availability.busy ? <span className={styles.tabDetail}> · {availability.detail}</span> : null}
         </p>
 
         <div className={styles.foot}>
           <Typewriter className={styles.hello} hello={hello} words={words} />
           <p className={styles.bio}>{bio}</p>
           <div className={styles.actions}>
-            <a className={styles.talk} href="#contact">
+            <a className={styles.talk} href="#contact" data-track="talk_clicked" data-track-props='{"from":"card"}'>
               <span className={styles.talkIcon} aria-hidden="true">
                 <Icon name="arrowUpRight" size={18} />
               </span>

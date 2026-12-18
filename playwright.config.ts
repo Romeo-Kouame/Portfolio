@@ -14,6 +14,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     channel: process.env.CI ? undefined : 'chrome',
+    // The theme follows the system on a first visit: the tests start at night, as most visitors do.
+    colorScheme: 'dark',
   },
   projects: [
     // The other engines only read the pages: what they could break is layout.

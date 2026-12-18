@@ -162,6 +162,21 @@ textarea.input {
   padding-top: 0.5rem;
 }
 
+/* Phones: while typing, the send button stays in sight above the keyboard. */
+@media (max-width: 40rem) {
+  .form:focus-within .actions {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    padding-block: 0.75rem;
+    background: var(--bg);
+  }
+
+  .form:focus-within .privacy {
+    display: none;
+  }
+}
+
 .status {
   padding: 1rem 1.25rem;
   border: 1px solid var(--border-strong);
@@ -212,6 +227,26 @@ textarea.input {
 .sentText {
   font-size: var(--step-1);
   line-height: 1.5;
+}
+
+.sentTo {
+  color: var(--text-soft);
+}
+
+.faster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+
+.faster [data-icon] {
+  color: var(--accent-text);
 }
 
 .spinner {

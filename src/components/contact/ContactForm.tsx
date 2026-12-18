@@ -102,6 +102,7 @@ export function ContactForm({
   const fromProject = project?.name;
   const [status, setStatus] = useState<Status>('idle');
   const [typedText, setTypedText] = useState('');
+  const [sentTo, setSentTo] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   // Only near the limit does the count appear (and get read out).
@@ -146,6 +147,7 @@ export function ContactForm({
     }
 
     setTypedText(String(data.get('message') || ''));
+    setSentTo(String(data.get('email') || '').trim());
     setStatus('sending');
     setServerError('');
     try {
@@ -173,6 +175,20 @@ export function ContactForm({
       <div className={styles.sent} role="status">
         <Icon name="check" size={40} />
         <p className={styles.sentText}>{t.sent}</p>
+        {sentTo ? <p className={styles.sentTo}>{t.sentTo.replace('{email}', sentTo)}</p> : null}
+        {direct.whatsapp ? (
+          <a
+            className={styles.faster}
+            href={whatsappWith(direct.whatsapp, typedText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            data-track-props='{"from":"sent"}'
+          >
+            <Icon name="whatsapp" size={18} />
+            {t.faster}
+          </a>
+        ) : null}
         <Button variant="outline" onClick={() => setStatus('idle')}>
           {t.again}
         </Button>
