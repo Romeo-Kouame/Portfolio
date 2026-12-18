@@ -111,6 +111,12 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const code = externalUrl(project.code);
   const contactHref = `${localePath(lang, '/contact')}?projet=${encodeURIComponent(project.slug)}`;
   const pageUrl = absoluteUrl(localePath(lang, `/projets/${project.slug}`));
+  // About 220 words a minute, counted on everything the study says (deeper sections included).
+  const words = [pick(project.projectDesc, lang), ...core.map((part) => part.text), ...extra.map((part) => part.text)]
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 220));
 
   // What waits behind « Comment je l’ai construit », named on the button itself.
   const deeper = [
@@ -169,6 +175,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
           ) : null}
           {date ? <time dateTime={isoMonth(project.date)}>{date}</time> : null}
           {status ? <span>{status}</span> : null}
+          <span>{copy.project.reading(minutes)}</span>
         </p>
       </PageHead>
 
@@ -371,7 +378,13 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                   {pieces.map((piece) => (
                     <li key={piece.name}>
                       <Piece color={piece.color} className={styles.piece} />
-                      {piece.name}
+                      <Link
+                        className={styles.pieceLink}
+                        href={`${localePath(lang, '/projets')}?tech=${encodeURIComponent(piece.name.toLowerCase())}`}
+                        title={copy.project.piecesLink(piece.name)}
+                      >
+                        {piece.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>

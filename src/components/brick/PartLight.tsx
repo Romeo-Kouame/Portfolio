@@ -30,12 +30,23 @@ export function PartLight() {
       const next = (event as PointerEvent | FocusEvent).relatedTarget;
       if (part && !(next instanceof Node && part.contains(next))) clear();
     };
+    // A click on a drawing plays its piece's descent again.
+    const replay = (event: Event) => {
+      const drawing = event.target instanceof Element ? event.target.closest('svg[data-play="load"]') : null;
+      if (!drawing || root.dataset.motion === 'off') return;
+      for (const animation of drawing.getAnimations({ subtree: true })) {
+        animation.cancel();
+        animation.play();
+      }
+    };
+    document.addEventListener('click', replay);
     document.addEventListener('pointerover', light);
     document.addEventListener('pointerout', leave);
     document.addEventListener('focusin', light);
     document.addEventListener('focusout', leave);
     return () => {
       clear();
+      document.removeEventListener('click', replay);
       document.removeEventListener('pointerover', light);
       document.removeEventListener('pointerout', leave);
       document.removeEventListener('focusin', light);

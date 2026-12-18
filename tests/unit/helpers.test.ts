@@ -55,3 +55,12 @@ describe('link check', () => {
     expect(links.map((link) => link.detail)).toEqual(Array(4).fill('adresse refusée'));
   });
 });
+
+describe('error reports', () => {
+  it('never keep a visitor’s e-mail address', async () => {
+    const { maskEmails } = await import('@/server/report');
+    expect(maskEmails('Invalid sender jane.doe+cv@example.co.uk in form')).toBe('Invalid sender [e-mail] in form');
+    expect(maskEmails('/contact?email=jane@example.com&x=1')).toBe('/contact?email=[e-mail]&x=1');
+    expect(maskEmails('nothing to hide')).toBe('nothing to hide');
+  });
+});

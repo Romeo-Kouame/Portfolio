@@ -59,7 +59,7 @@ export default function ObjectEditor({ section, config, initialValue, version, o
         <AdminField key={field.key} field={field} value={values[field.key]} onChange={(v) => change({ ...values, [field.key]: v })} />
       ))}
       <div className="admin-editor--actions admin-editor--sticky">
-        <button type="submit" className="admin-btn" disabled={status === 'saving'}>
+        <button type="submit" className="admin-btn" disabled={status === 'saving'} data-publish="" aria-keyshortcuts="Control+S Meta+S">
           Publier
         </button>
         <PreviewButtons onPreview={(size) => preview(values, previewPath, size)} disabled={status === 'previewing'} />

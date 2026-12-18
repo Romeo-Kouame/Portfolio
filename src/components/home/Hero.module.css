@@ -9,6 +9,8 @@
     'identity'
     'scene'
     'parts';
+  /* The column may shrink below its longest word: at 400 % zoom nothing pushes the page sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-l);
   padding-block: var(--space-l) var(--space-xl);
 }
@@ -47,13 +49,22 @@
 }
 
 .title {
+  min-width: 0;
   max-width: 13em;
+  hyphens: auto;
   padding-top: 0.1em;
   font-size: var(--step-5);
   font-weight: 900;
   font-stretch: 108%;
   line-height: 0.96;
   letter-spacing: -0.04em;
+}
+
+/* On the narrowest screens (or 400 % zoom) the step number gives the promise room. */
+@media (max-width: 22.5rem) {
+  .numeral {
+    font-size: 5.5rem;
+  }
 }
 
 /* ---------- Who, and the two actions ---------- */

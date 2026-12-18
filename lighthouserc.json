@@ -3,20 +3,82 @@
     "collect": {
       "startServerCommand": "npx next start -p 3300",
       "startServerReadyPattern": "Ready",
-      "url": ["http://localhost:3300/", "http://localhost:3300/projets", "http://localhost:3300/projets/polo-esatic", "http://localhost:3300/contact"],
+      "url": [
+        "http://localhost:3300/",
+        "http://localhost:3300/projets",
+        "http://localhost:3300/projets/polo-esatic",
+        "http://localhost:3300/contact",
+        "http://localhost:3300/parcours",
+        "http://localhost:3300/en"
+      ],
       "numberOfRuns": 2
     },
     "assert": {
       "assertions": {
-        "categories:performance": ["error", { "minScore": 0.7 }],
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["warn", { "minScore": 0.95 }],
-        "categories:seo": ["error", { "minScore": 0.95 }],
-        "largest-contentful-paint": ["warn", { "maxNumericValue": 2500 }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
-        "total-blocking-time": ["warn", { "maxNumericValue": 200 }]
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.7
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:best-practices": [
+          "warn",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "largest-contentful-paint": [
+          "warn",
+          {
+            "maxNumericValue": 2500
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.1
+          }
+        ],
+        "total-blocking-time": [
+          "warn",
+          {
+            "maxNumericValue": 200
+          }
+        ],
+        "resource-summary:script:size": [
+          "warn",
+          {
+            "maxNumericValue": 350000
+          }
+        ],
+        "resource-summary:document:size": [
+          "warn",
+          {
+            "maxNumericValue": 60000
+          }
+        ],
+        "resource-summary:total:size": [
+          "warn",
+          {
+            "maxNumericValue": 1200000
+          }
+        ]
       }
     },
-    "upload": { "target": "temporary-public-storage" }
+    "upload": {
+      "target": "temporary-public-storage"
+    }
   }
 }

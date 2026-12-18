@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { TOPICS, topicName, whatsappWith } from '@/lib/contact';
+import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
 import type { Copy } from '@/lib/copy';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
@@ -14,6 +14,14 @@ import styles from './ContactForm.module.css';
 type Field = 'name' | 'email' | 'message';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+const MESSAGE_MAX = CONTACT_LIMITS.message;
+
+// Cloudflare's widget, present once its script has loaded.
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Cloudflare Turnstile, only when its keys are configured.
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -89,6 +97,8 @@ export function ContactForm({
   const [typedText, setTypedText] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  // Only near the limit does the count appear (and get read out).
+  const [messageLength, setMessageLength] = useState(0);
 
   const draftKey = `contact:${project?.slug || ''}`;
 
@@ -147,7 +157,7 @@ export function ContactForm({
       setStatus('error');
       setServerError(error instanceof Error && error.message ? error.message : t.error);
       // A Turnstile token works once: ask for a fresh one.
-      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      window.turnstile?.reset();
     }
   };
 
@@ -200,7 +210,7 @@ export function ContactForm({
             className={styles.input}
             name="name"
             autoComplete="name"
-            maxLength={120}
+            maxLength={CONTACT_LIMITS.name}
             required
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy('name')}
@@ -222,7 +232,7 @@ export function ContactForm({
             type="email"
             inputMode="email"
             autoComplete="email"
-            maxLength={254}
+            maxLength={CONTACT_LIMITS.email}
             required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy('email')}
@@ -239,7 +249,7 @@ export function ContactForm({
         <label className={styles.label} htmlFor={`${id}-phone`}>
           {t.phone} <span className={styles.optional}>({t.optional})</span>
         </label>
-        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} />
+        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={CONTACT_LIMITS.phone} />
       </div>
 
       <div className={styles.field}>
@@ -250,13 +260,19 @@ export function ContactForm({
           id={`${id}-message`}
           className={styles.input}
           name="message"
-          maxLength={5000}
+          maxLength={MESSAGE_MAX}
           required
           placeholder={t.messagePlaceholder}
           defaultValue={fromProject ? copy.aboutProject.replace('{name}', fromProject) : undefined}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy('message')}
+          onInput={(event) => setMessageLength(event.currentTarget.value.length)}
         />
+        {MESSAGE_MAX - messageLength <= 500 ? (
+          <p className={styles.counter} aria-live="polite">
+            {t.left.replace('{n}', String(MESSAGE_MAX - messageLength))}
+          </p>
+        ) : null}
         {errors.message ? (
           <p id={`${id}-message-error`} className={styles.error}>
             {errors.message}

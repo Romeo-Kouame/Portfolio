@@ -1,5 +1,5 @@
 import { headerData } from '@/data/defaults';
-import { isTopic, topicName } from '@/lib/contact';
+import { isTopic, topicName, CONTACT_LIMITS } from '@/lib/contact';
 import { buildAutoReply, buildEmail } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
 import { mailerConfigured, ownerAddress, sendMail } from '@/server/mailer';
@@ -11,7 +11,7 @@ import { verifyTurnstile } from '@/server/turnstile';
 // 5 messages per address per hour keeps the form from becoming a relay.
 const MAX_MESSAGES = 5;
 const WINDOW_SEC = 60 * 60;
-const LIMITS = { name: 120, email: 254, phone: 40, message: 5000 };
+const LIMITS = CONTACT_LIMITS;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Body = {

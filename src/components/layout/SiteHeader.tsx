@@ -81,8 +81,20 @@ export function SiteHeader({ lang, copy, name, resumeUrl }: Props) {
   }, [open]);
 
   const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+  const otherPath = switchLangPath(pathname, otherLang);
   const langLink = (
-    <Link className={styles.lang} href={switchLangPath(pathname, otherLang)} hrefLang={otherLang} lang={otherLang}>
+    <Link
+      className={styles.lang}
+      href={otherPath}
+      hrefLang={otherLang}
+      lang={otherLang}
+      // The same place on the other page: the anchor (#etape-2...) is kept.
+      onClick={(event) => {
+        if (!window.location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        router.push(otherPath + window.location.hash);
+      }}
+    >
       <Icon name="language" size={18} />
       {copy.lang.short}
       <span className="visually-hidden"> — {copy.lang.switchTo}</span>

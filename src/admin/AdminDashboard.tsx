@@ -64,6 +64,18 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
       .catch((err: unknown) => setMessagesError(errorText(err, 'Messages indisponibles.')));
   }, []);
 
+  // Ctrl+S (⌘S on a Mac) publishes the section being edited, as it would save a document.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's' || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const button = document.querySelector<HTMLButtonElement>('[data-publish]:not(:disabled)');
+      button?.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // Coming back to a tab must show what was just published, not what was loaded first.
   const onSaved = useCallback(
     (data: unknown, version: string) =>

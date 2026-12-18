@@ -453,6 +453,19 @@
   width: 2rem;
 }
 
+/* Each piece leads to the other sets built with it (the gallery, filtered). */
+.pieceLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.pieceLink:hover {
+  text-decoration-color: currentColor;
+}
+
 .links {
   display: grid;
   gap: var(--space-xs);

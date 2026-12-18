@@ -20,7 +20,20 @@ function parseDsn(dsn: string): { endpoint: string; key: string } | null {
   }
 }
 
-export async function reportError(report: Report): Promise<void> {
+// Visitors' addresses have no business in a log or in Sentry: an error message or
+// a page address can carry one (a form value, ?email=...).
+const EMAIL = /[^\s@/?&=:"'<>]+@[^\s@/?&=:"'<>]+\.[a-z]{2,}/gi;
+export function maskEmails(text: string): string {
+  return text.replace(EMAIL, '[e-mail]');
+}
+
+export async function reportError(raw: Report): Promise<void> {
+  const report: Report = {
+    ...raw,
+    message: maskEmails(raw.message),
+    stack: raw.stack ? maskEmails(raw.stack) : undefined,
+    url: raw.url ? maskEmails(decodeSafely(raw.url)) : undefined,
+  };
   console.error(`[${report.source}] ${report.message}`, report.digest ? `(digest ${report.digest})` : '', report.url || '');
   const dsn = process.env.SENTRY_DSN;
   const target = dsn ? parseDsn(dsn) : null;
@@ -53,5 +66,13 @@ export async function reportError(report: Report): Promise<void> {
     });
   } catch {
     // Reporting must never break the page.
+  }
+}
+
+function decodeSafely(url: string): string {
+  try {
+    return decodeURIComponent(url);
+  } catch {
+    return url;
   }
 }

@@ -149,6 +149,12 @@ textarea.input {
   min-height: 65px;
 }
 
+.counter {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
 .error {
   color: var(--danger);
   font-size: var(--step--1);
