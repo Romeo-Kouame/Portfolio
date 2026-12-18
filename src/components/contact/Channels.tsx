@@ -1,19 +1,17 @@
 import { socialLinks } from '@/components/layout/SiteFooter';
 import { Icon } from '@/components/ui/Icon';
 import type { Content } from '@/lib/content';
+import { whatsappWith } from '@/lib/contact';
 import { getCopy } from '@/lib/copy';
-import { formatPhone, telHref } from '@/lib/format';
-import { pick } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import styles from '../home/Sections.module.css';
 import { CopyButton } from './CopyButton';
 
-/** Direct ways to reach Roméo, printed as receipt lines. */
-export function Channels({ lang, content, withAddress = false }: { lang: Lang; content: Content; withAddress?: boolean }) {
+/** The two direct ways to reach Roméo, beside the form: e-mail and WhatsApp. */
+export function Channels({ lang, content }: { lang: Lang; content: Content }) {
   const copy = getCopy(lang);
-  const { email, phone } = content.contact;
-  const address = pick(content.contact.address, lang);
-  const socials = socialLinks(content, copy.socials);
+  const { email } = content.contact;
+  const whatsapp = socialLinks(content, copy.socials).find((social) => social.key === 'whatsapp');
 
   return (
     <ul className={styles.channels}>
@@ -29,33 +27,15 @@ export function Channels({ lang, content, withAddress = false }: { lang: Lang; c
           </div>
         </li>
       ) : null}
-      {phone ? (
+      {whatsapp ? (
         <li>
-          <span className={styles.channelLabel}>{copy.contact.phone}</span>
-          <a className={styles.channel} href={telHref(phone)}>
-            <Icon name="phone" />
-            {formatPhone(phone)}
-          </a>
-        </li>
-      ) : null}
-      {withAddress && address ? (
-        <li>
-          <span className={styles.channelLabel}>{copy.contact.address}</span>
-          <p className={styles.channel}>
-            <Icon name="pin" />
-            {address}
-          </p>
-        </li>
-      ) : null}
-      {socials.map((social) => (
-        <li key={social.key}>
-          <a className={styles.channel} href={social.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={social.icon} />
-            {social.label}
+          <a className={styles.channel} href={whatsappWith(whatsapp.href, copy.contact.whatsappText)} target="_blank" rel="noopener noreferrer">
+            <Icon name={whatsapp.icon} />
+            {whatsapp.label}
             <Icon name="arrowUpRight" size={16} />
           </a>
         </li>
-      ))}
+      ) : null}
     </ul>
   );
 }

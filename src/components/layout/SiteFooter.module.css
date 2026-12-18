@@ -1,140 +1,151 @@
+/* The signature: the first name set full, the last name drawn in outline. */
 .footer {
-  background: var(--kiosk-night);
-  color: var(--on-kiosk-soft);
-  padding-block: var(--space-xl) var(--space-l);
+  padding: 0 1rem 2rem;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-  gap: var(--space-l);
-  align-items: start;
+@media (min-width: 64rem) {
+  .footer {
+    padding: 0 1.5rem 2.5rem;
+  }
+
+  /* On the home page the footer lines up with the column beside the card. */
+  :global(body:has(#card)) .footer {
+    padding: 0 var(--rail-w) 2.5rem calc(var(--card-w) + 1.25rem);
+  }
+
+  :global(body:has(#card)) .inner {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
 }
 
-.name {
+.inner {
+  width: 100%;
+  max-width: 47rem;
+  margin-inline: auto;
+}
+
+:global(body:not(:has(#card))) .inner {
+  max-width: var(--max);
+}
+
+.links {
+  border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
-  color: var(--on-kiosk);
-  font-size: var(--step-1);
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-top: 2.25rem;
 }
 
-.role {
-  text-wrap: balance;
-  margin-top: var(--space-xs);
-  max-width: 36ch;
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
-.list {
-  display: grid;
-  gap: var(--space-2xs);
-}
-
-.list a {
+.pages a {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
-  color: var(--on-kiosk);
+  min-height: 2.75rem;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
   text-decoration: none;
 }
 
-.list a:hover {
-  text-decoration: underline;
+.pages a:hover {
+  color: var(--text);
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.socials a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.word {
+  position: relative;
+  display: grid;
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 0.5rem + 12vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  overflow-wrap: normal;
+}
+
+.solid {
+  justify-self: start;
+  color: var(--text-soft);
+}
+
+.hollow {
+  justify-self: end;
+  margin-top: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-mute);
+}
+
+.seal {
+  position: absolute;
+  top: 0.06em;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* On a phone the two words nearly touch: a smaller seal stays clear of the second. */
+@media (max-width: 40rem) {
+  .seal {
+    top: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-s);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-m);
-  border-top: 1px dashed var(--kiosk-line);
-  font-size: var(--step--1);
+  gap: 1rem 2rem;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-.top {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  color: var(--on-kiosk);
-  text-decoration: none;
+.updated {
+  color: var(--text-mute);
 }
 
-.top:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .about {
-    grid-column: 1 / -1;
-  }
-}
-
-.mail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2xs);
-  margin-top: var(--space-s);
-}
-
-.mail a {
-  color: var(--on-kiosk);
-}
-
-.settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2xs);
-  margin-top: var(--space-l);
-}
-
-/* The name, set huge across the bottom of every page, rising as the footer arrives */
-.wordmark {
-  overflow: hidden;
-  margin: var(--space-l) 0 calc(var(--space-l) * -1);
-  padding-inline: var(--gutter);
-  color: var(--kiosk);
-  font-size: clamp(2.25rem, 7.2vw, 8.5rem);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  text-align: center;
-  user-select: none;
-}
-
-.wordmark::before {
-  content: attr(data-name);
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='off']) .wordmark {
-      animation: wordmark linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-  }
-}
-
-@keyframes wordmark {
-  from {
-    opacity: 0;
-    transform: translateY(45%);
-    letter-spacing: 0.04em;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    letter-spacing: -0.03em;
+@media (forced-colors: active) {
+  .hollow {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
   }
 }

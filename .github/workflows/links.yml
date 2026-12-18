@@ -1,0 +1,37 @@
+name: Liens du site
+
+# Le 2 de chaque mois, ouvre chaque lien externe du site en ligne et signale
+# dans une issue ceux qui ne répondent plus.
+on:
+  schedule:
+    - cron: '0 7 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Vérifier
+        id: check
+        run: node scripts/links.mts
+      - if: steps.check.outputs.broken != ''
+        uses: actions/github-script@v9
+        env:
+          BROKEN: ${{ steps.check.outputs.broken }}
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Des liens du portfolio ne répondent plus',
+              body: JSON.parse(process.env.BROKEN).map((line) => `- [ ] ${line}`).join('\n'),
+            });

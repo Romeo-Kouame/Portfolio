@@ -1,25 +1,34 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { getCopy } from '@/lib/copy';
-import type { Lang } from '@/lib/types';
+import { useEffect, useRef, useState } from 'react';
+import type { Copy } from '@/lib/copy';
 import styles from './Shortcuts.module.css';
 
-/** "?" opens the list of keyboard shortcuts, printed as a small receipt. */
-export function Shortcuts({ lang }: { lang: Lang }) {
-  const copy = getCopy(lang).shortcuts;
+/** "?" opens the list of keyboard shortcuts. */
+export function Shortcuts({ copy }: { copy: Copy['shortcuts'] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // The list is only put in the page the first time it is asked for.
+  const [wanted, setWanted] = useState(false);
+
+  useEffect(() => {
+    if (wanted && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [wanted]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== '?' || event.metaKey || event.ctrlKey || event.altKey || document.documentElement.dataset.keys === 'off') return;
       const target = event.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       event.preventDefault();
       const el = dialog.current;
-      if (el && !el.open) el.showModal();
+      if (!el) setWanted(true);
+      else if (!el.open) el.showModal();
     };
-    const onOpen = () => dialog.current?.showModal();
+    const onOpen = () => {
+      const el = dialog.current;
+      if (!el) setWanted(true);
+      else if (!el.open) el.showModal();
+    };
     window.addEventListener('keydown', onKey);
     window.addEventListener('shortcuts:open', onOpen);
     return () => {
@@ -28,13 +37,15 @@ export function Shortcuts({ lang }: { lang: Lang }) {
     };
   }, []);
 
+  if (!wanted) return null;
+
   return (
     <dialog
       ref={dialog}
       className={styles.dialog}
       aria-labelledby="shortcuts-title"
       onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-      data-surface="paper"
+      data-field="paper"
     >
       <h2 id="shortcuts-title" className={styles.title}>
         {copy.title}

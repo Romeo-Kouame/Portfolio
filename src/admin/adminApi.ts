@@ -43,21 +43,35 @@ export async function logout(): Promise<void> {
   await fetch('/api/auth/logout', { method: 'POST' });
 }
 
-export async function fetchAllContent(): Promise<Record<string, unknown>> {
-  const json = await call<{ data: Record<string, unknown> }>('/api/content', undefined, 'Impossible de charger le contenu.');
-  return json.data;
+export async function logoutEverywhere(): Promise<void> {
+  await call('/api/auth/logout-all', { method: 'POST' }, 'Déconnexion impossible.');
 }
 
-/** Publishes a section, or keeps it as a draft for the preview only. */
-export async function saveSection(section: string, data: unknown, { draft = false } = {}): Promise<void> {
-  await call(`/api/content/${section}${draft ? '?draft=1' : ''}`, jsonInit('PUT', { data }), 'Échec de la sauvegarde.');
+export interface AllContent {
+  data: Record<string, unknown>;
+  /** Version of each section, sent back on save to notice another tab's changes. */
+  versions: Record<string, string>;
 }
 
-/** Saves a draft, then opens the page it changes in Draft Mode, in a new tab. */
-export async function previewSection(section: string, data: unknown, path: string): Promise<void> {
-  const tab = window.open('', '_blank');
+export async function fetchAllContent(): Promise<AllContent> {
+  const json = await call<Partial<AllContent>>('/api/content', undefined, 'Impossible de charger le contenu.');
+  return { data: json.data || {}, versions: json.versions || {} };
+}
+
+/** Publishes a section and returns its new version. */
+export async function saveSection(section: string, data: unknown, base: string): Promise<string> {
+  const json = await call<{ version: string }>(`/api/content/${section}`, jsonInit('PUT', { data, base }), 'Échec de la sauvegarde.');
+  return json.version;
+}
+
+export type PreviewSize = 'desktop' | 'mobile';
+
+/** Saves a draft, then opens the page it changes in Draft Mode, full size or as on a phone. */
+export async function previewSection(section: string, data: unknown, path: string, size: PreviewSize = 'desktop'): Promise<void> {
+  // Opened before the request, or the browser would block it as a pop-up.
+  const tab = size === 'mobile' ? window.open('', 'apercu-mobile', 'popup,width=390,height=844') : window.open('', '_blank');
   try {
-    await saveSection(section, data, { draft: true });
+    await call(`/api/content/${section}?draft=1`, jsonInit('PUT', { data }), 'Échec de l’aperçu.');
     const url = `/api/preview?path=${encodeURIComponent(path)}`;
     if (tab) tab.location.href = url;
     else window.open(url, '_blank', 'noopener');
@@ -77,15 +91,86 @@ export async function fetchHistory(section: string): Promise<HistoryEntry[]> {
   return json.history;
 }
 
-export async function restoreVersion(section: string, id: number): Promise<unknown> {
-  const json = await call<{ data: unknown }>(`/api/content/${section}/history`, jsonInit('POST', { id }), 'Restauration impossible.');
+export async function fetchVersion(section: string, id: number): Promise<unknown> {
+  const json = await call<{ data: unknown }>(`/api/content/${section}/history?id=${id}`, undefined, 'Version introuvable.');
   return json.data;
 }
 
-export async function fetchVisitCount(): Promise<number | null> {
+export async function restoreVersion(section: string, id: number): Promise<{ data: unknown; version: string }> {
+  return call(`/api/content/${section}/history`, jsonInit('POST', { id }), 'Restauration impossible.');
+}
+
+export interface Counts {
+  visitCount: number;
+  cvCount: number;
+}
+
+export async function fetchCounts(): Promise<Counts | null> {
   const res = await fetch('/api/visit');
-  const json = await parseJson<{ visitCount?: number }>(res);
-  return res.ok && typeof json?.visitCount === 'number' ? json.visitCount : null;
+  const json = await parseJson<Counts>(res);
+  return res.ok && typeof json?.visitCount === 'number' ? { visitCount: json.visitCount, cvCount: json.cvCount || 0 } : null;
+}
+
+export interface Message {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  topic: string;
+  message: string;
+  lang: string;
+  mailed: boolean;
+  read: boolean;
+  at: string;
+}
+
+export async function fetchMessages(): Promise<Message[]> {
+  return (await call<{ messages: Message[] }>('/api/messages', undefined, 'Messages indisponibles.')).messages;
+}
+
+export async function markRead(id: number, read: boolean): Promise<void> {
+  await call('/api/messages', jsonInit('PATCH', { id, read }), 'Modification impossible.');
+}
+
+export async function removeMessage(id: number): Promise<void> {
+  await call(`/api/messages?id=${id}`, { method: 'DELETE' }, 'Suppression impossible.');
+}
+
+export interface StoredFile {
+  url: string;
+  name: string;
+  size: number;
+  at: string;
+  used: boolean;
+}
+
+export async function fetchFiles(): Promise<StoredFile[]> {
+  return (await call<{ files: StoredFile[] }>('/api/upload', undefined, 'Fichiers indisponibles.')).files;
+}
+
+export async function removeFile(url: string): Promise<void> {
+  await call(`/api/upload?url=${encodeURIComponent(url)}`, { method: 'DELETE' }, 'Suppression impossible.');
+}
+
+export interface JournalEntry {
+  id: number;
+  event: string;
+  detail: string;
+  at: string;
+}
+
+export async function fetchJournal(): Promise<JournalEntry[]> {
+  return (await call<{ journal: JournalEntry[] }>('/api/journal', undefined, 'Journal indisponible.')).journal;
+}
+
+export interface LinkResult {
+  url: string;
+  ok: boolean;
+  detail: string;
+}
+
+export async function checkLinks(urls: string[]): Promise<LinkResult[]> {
+  return (await call<{ links: LinkResult[] }>('/api/links', jsonInit('POST', { urls }), 'Vérification impossible.')).links;
 }
 
 export async function uploadFile(file: File): Promise<string> {

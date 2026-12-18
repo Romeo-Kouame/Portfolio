@@ -3,7 +3,10 @@ import jwt from 'jsonwebtoken';
 import { passwordVersion, getSessionSecret } from './password';
 import { jsonError } from './http';
 
-const COOKIE_NAME = 'admin_session';
+// With the __Host- prefix the browser only keeps the cookie if it is Secure, set
+// by this exact host, for the whole site: no subdomain can set or shadow it.
+// Plain-http `next dev` cannot meet that, so it keeps the bare name.
+const COOKIE_NAME = process.env.NODE_ENV === 'production' ? '__Host-admin_session' : 'admin_session';
 const SESSION_MAX_AGE = 60 * 60 * 8; // 8 hours
 
 function serializeCookie(name: string, value: string, maxAge: number): string {

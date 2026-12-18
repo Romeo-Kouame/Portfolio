@@ -1,0 +1,211 @@
+/* A set box: a paper panel keyed in ink, the screen framed inside it. */
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+  padding: var(--space-s);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+  box-shadow: none;
+  transition:
+    transform 0.3s var(--ease-click),
+    box-shadow 0.3s var(--ease-click),
+    opacity 0.3s var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-within,
+.tile[data-lit] {
+  transform: translateY(-6px);
+  box-shadow: none;
+}
+
+.tile[data-lit] {
+  outline: 3px solid var(--active);
+  outline-offset: 3px;
+}
+
+/* While a part of the inventory is pointed at, the sets without it step back. */
+:root[data-lighting] .tile:not([data-lit]) {
+  opacity: 0.38;
+}
+
+@media (min-width: 60rem) {
+  .tile:is([data-size='large'], [data-size='wide']),
+  :is([data-size='large'], [data-size='wide']) > .tile {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-m);
+  }
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius) - 5px);
+  background: var(--surface-2);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: left top;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.tile:hover .image {
+  transform: scale(1.035);
+}
+
+/* Without a screenshot, the set's own model on the stud grid. */
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: var(--stud) var(--stud);
+}
+
+.model {
+  width: min(58%, 15rem);
+}
+
+/* Delivered: a filled stud. Anything else: a dashed outline, still being built. */
+.status {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.stud {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+}
+
+.status[data-done='true'] .stud {
+  border-style: solid;
+  background: var(--accent);
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-inline: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.name {
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .name {
+  font-size: var(--step-3);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.link {
+  --icon-tone: var(--accent);
+  --icon-tone-opacity: 1;
+  display: inline;
+  text-decoration: none;
+}
+
+/* The whole box is the link. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.35em;
+  vertical-align: -0.12em;
+  transition: transform 0.3s var(--ease-click);
+}
+
+.tile:hover .arrow {
+  transform: translateX(5px);
+}
+
+.sector {
+  color: var(--panel-soft);
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.summary {
+  max-width: 48ch;
+  margin-top: var(--space-3xs);
+  line-height: 1.5;
+}
+
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .summary {
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: var(--space-xs);
+}
+
+.tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.tech li::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+}

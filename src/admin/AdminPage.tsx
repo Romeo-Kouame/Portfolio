@@ -20,5 +20,5 @@ export default function AdminPage() {
 
   if (status === 'checking') return <p className="admin-loading">Chargement…</p>;
   if (status === 'loggedOut') return <AdminLogin twoFactor={twoFactor} onLoggedIn={() => setStatus('loggedIn')} />;
-  return <AdminDashboard onLoggedOut={() => setStatus('loggedOut')} />;
+  return <AdminDashboard twoFactor={twoFactor} onLoggedOut={() => setStatus('loggedOut')} />;
 }

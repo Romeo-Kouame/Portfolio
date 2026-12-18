@@ -1,15 +1,21 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
+import { careerGroups } from '@/components/career/entries';
+import { Timeline } from '@/components/career/Timeline';
 import styles from '@/components/home/Sections.module.css';
-import { EducationLedger, ExperienceLedger } from '@/components/home/Statement';
+import body from '@/components/page/Body.module.css';
 import { PageHead } from '@/components/page/PageHead';
+import { PageTransition } from '@/components/page/PageTransition';
 import { StackBoard } from '@/components/page/StackBoard';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { isLang, localePath, pick } from '@/lib/i18n';
+import { homeTrail } from '@/lib/crumbs';
+import { isLang, pick } from '@/lib/i18n';
 import { externalUrl, formatMonth } from '@/lib/format';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>): Promise<Metadata> {
   const { lang } = await params;
@@ -19,12 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>
     title: copy.career.title,
     description: copy.career.intro,
     alternates: alternates(lang, '/parcours'),
-    openGraph: {
-      title: copy.career.title,
-      description: copy.career.intro,
-      url: localePath(lang, '/parcours'),
-      images: [{ url: `/og?lang=${lang}&page=parcours`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.career.title, description: copy.career.intro, path: '/parcours', image: { page: 'parcours' } })),
   };
 }
 
@@ -35,31 +36,27 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
   const content = await getContent();
 
   return (
-    <>
-      <PageHead title={copy.career.title} intro={pick(content.header.description, lang) || copy.career.intro} />
+    <PageTransition>
+      <PageHead
+        crumbs={homeTrail(getCopy(lang), lang, copy.career.title)}
+        title={copy.career.title}
+        intro={pick(content.header.description, lang) || copy.career.intro}
+        scene={HEAD_SCENES.career}
+      />
 
-      <section className={`container ${styles.section} ${styles.flushTop}`} aria-labelledby="experiences-title">
-        <h2 id="experiences-title" className={`${styles.title} ${styles.head}`}>
-          {copy.career.experiences}
-        </h2>
-        <ExperienceLedger lang={lang} content={content} detailed />
-      </section>
-
-      <section className={`${styles.section} ${styles.deep}`} aria-labelledby="education-title">
+      <div className={body.body} data-field="paper">
         <div className="container">
-          <h2 id="education-title" className={`${styles.title} ${styles.head}`}>
-            {copy.career.education}
-          </h2>
-          <EducationLedger lang={lang} content={content} />
+          <h2 className="visually-hidden">{copy.career.timeline}</h2>
+          <Timeline groups={careerGroups(lang, content)} />
 
           {content.languages.length > 0 ? (
             <>
               <h3 className={styles.subhead}>{copy.career.languages}</h3>
-              <ul className={styles.ledger}>
+              <ul className={styles.lines}>
                 {content.languages.map((item) => (
-                  <li key={item.id} className={styles.entry}>
-                    <span className={styles.period}>{getLanguageLevelLabel(item.level || '', lang)}</span>
-                    <span className={styles.entryTitle}>{pick(item.name, lang)}</span>
+                  <li key={item.id} className={styles.line}>
+                    <span className={styles.lineMain}>{pick(item.name, lang)}</span>
+                    <span className={styles.lineSide}>{getLanguageLevelLabel(item.level || '', lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -69,15 +66,14 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
           {content.certifications.length > 0 ? (
             <>
               <h3 className={styles.subhead}>{copy.career.certifications}</h3>
-              <ul className={styles.ledger}>
+              <ul className={styles.lines}>
                 {content.certifications.map((item) => {
                   const url = externalUrl(item.url);
                   return (
-                    <li key={item.id} className={styles.entry}>
-                      <span className={styles.period}>{formatMonth(item.date, lang, copy.career.present)}</span>
-                      <span className={styles.entryTitle}>{pick(item.name, lang)}</span>
-                      <span className={styles.place}>
-                        {item.issuer}
+                    <li key={item.id} className={styles.line}>
+                      <span className={styles.lineMain}>{pick(item.name, lang)}</span>
+                      <span className={styles.lineSide}>
+                        {[item.issuer, formatMonth(item.date, lang, copy.career.present)].filter(Boolean).join(', ')}
                         {url ? (
                           <>
                             {' · '}
@@ -94,9 +90,9 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
             </>
           ) : null}
         </div>
-      </section>
+      </div>
 
-      <section id="stack" className={styles.section} aria-labelledby="stack-title">
+      <section id="stack" className={styles.section} data-field="blue" data-studs="" aria-labelledby="stack-title">
         <div className="container">
           <div className={styles.head}>
             <div>
@@ -109,6 +105,6 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
           <StackBoard lang={lang} content={content} />
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

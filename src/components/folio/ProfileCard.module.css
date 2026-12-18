@@ -1,0 +1,511 @@
+/*
+ * A dark photo card, the same in both themes. Phones: the first block of the
+ * page. Wide screens: fixed on the left, full height, while the page scrolls.
+ */
+.card {
+  --text: #f5f5f5;
+  --text-soft: #b8b8b8;
+  --surface: #151515;
+  --surface-2: #1d1d1d;
+  color-scheme: dark;
+
+  position: relative;
+  isolation: isolate;
+  margin: 0.25rem 0.75rem 0;
+  overflow: hidden;
+  border: 6px solid #1b1b1b;
+  border-radius: 30px;
+  background: #121212;
+  color: var(--text);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+@media (min-width: 64rem) {
+  .card {
+    position: fixed;
+    z-index: 20;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: calc(var(--frame) + 1.25rem);
+    width: var(--card-w);
+    margin: 0;
+  }
+}
+
+/*
+ * The portrait side, laid out on a grid over the photo. Wide screens: the mark
+ * and the availability up top, the socials down the right, the words at the
+ * foot. Tablets: the photo on the left, the words on the right. Phones: the
+ * availability up top, the words, then the socials in a row.
+ */
+.profile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(13rem, 1fr) auto auto;
+  grid-template-areas: 'tab' '.' 'foot' 'socials';
+  min-height: min(72svh, 36rem);
+  transition:
+    opacity 0.6s var(--ease-out),
+    visibility 0s;
+}
+
+@media (min-width: 64rem) {
+  .profile {
+    position: absolute;
+    inset: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'mark tab socials' '. . socials' 'foot foot foot';
+    min-height: 0;
+  }
+}
+
+.photoBox {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(1) contrast(1.08) brightness(0.92);
+  transition: filter 0.9s var(--ease-out);
+}
+
+/* Under a pointer, the portrait takes its colours back. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .photo {
+    filter: grayscale(0) contrast(1.02) brightness(0.95);
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(18 18 18 / 0.55) 0%, transparent 22%),
+    linear-gradient(to top, #121212 0%, rgb(18 18 18 / 0.92) 30%, rgb(18 18 18 / 0.35) 55%, transparent 70%);
+}
+
+.mark {
+  grid-area: mark;
+  position: relative;
+  display: none;
+  place-items: center;
+  align-self: start;
+  margin: 1.5rem 0 0 1.5rem;
+  color: var(--text);
+  border-radius: 10px;
+}
+
+/* The header of phones already carries the mark. */
+@media (min-width: 64rem) {
+  .mark {
+    display: grid;
+  }
+}
+
+.socials {
+  grid-area: socials;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0 1.75rem 1.6rem;
+}
+
+@media (min-width: 64rem) {
+  .socials {
+    display: grid;
+    align-content: start;
+    padding: 1.5rem 1.5rem 0 0;
+  }
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #2c2c2c;
+  border-radius: 50%;
+  background: rgb(20 20 20 / 0.82);
+  color: var(--text);
+  transition:
+    background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.round:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-1px);
+}
+
+/* "Available · full-time or freelance": a pill up top. */
+.tab {
+  grid-area: tab;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  align-self: start;
+  gap: 0.55rem;
+  margin: 1.25rem 0 0 1.25rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(18 18 18 / 0.72);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabDetail {
+  margin-left: -0.3rem;
+  color: var(--text-soft);
+}
+
+/* Beside the mark the room is short: the turning badge already says what kind of work. */
+@media (min-width: 64rem) {
+  .tab {
+    margin: 1.75rem 0 0 0.75rem;
+  }
+
+  .tabDetail {
+    display: none;
+  }
+}
+
+/* A tall screen has room for the tab set into the left edge, read bottom to top. */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .tab {
+    grid-area: auto;
+    position: absolute;
+    left: -6px;
+    top: 52%;
+    margin: 0;
+    padding: 1.1rem 0.5rem;
+    border: 6px solid #1b1b1b;
+    border-left: 0;
+    border-radius: 0 16px 16px 0;
+    background: #151515;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(50%);
+  }
+
+  .tabDetail {
+    display: none;
+  }
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgb(0 222 81 / 0.5);
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+
+.tab[data-busy] .dot {
+  background: #f5a524;
+  animation: none;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgb(0 222 81 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(0 222 81 / 0);
+  }
+}
+
+.foot {
+  grid-area: foot;
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem 1.75rem 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .foot {
+    padding-bottom: 1.6rem;
+  }
+}
+
+/* Tablets: the photo on the left, the words beside it. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .profile {
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: auto minmax(1rem, 1fr) auto auto;
+    grid-template-areas: '. tab' '. .' '. foot' '. socials';
+    min-height: 26rem;
+  }
+
+  .photoBox {
+    right: 56%;
+  }
+
+  .shade {
+    background: linear-gradient(to right, transparent 55%, #121212);
+  }
+
+  .tab {
+    margin-left: 1.75rem;
+  }
+}
+
+/* A short wide screen: the card keeps its name, its words and its actions. */
+@media (min-width: 64rem) and (max-height: 44rem) {
+  .bio {
+    display: none;
+  }
+
+  .foot {
+    gap: 0.6rem;
+    padding-top: 1rem;
+  }
+
+  .socials {
+    gap: 0.45rem;
+  }
+
+  .actions {
+    padding-top: 0.9rem;
+  }
+}
+
+.hello {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.bio {
+  max-width: 36ch;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+/* The main action: one green pill, its arrow in a darker disc. */
+.talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.talkIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.14);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.talk:hover {
+  background: var(--accent-hover);
+}
+
+.talk:hover .talkIcon {
+  transform: rotate(45deg);
+}
+
+.cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cv:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.note {
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+/* ---------- The project sheets (wide screens only) ---------- */
+
+.panes {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .card[data-armed] .panes {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .card[data-mode='work'] .profile {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.45s var(--ease-out),
+      visibility 0s 0.45s;
+  }
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.6rem 1.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    visibility 0s 0.45s;
+}
+
+.pane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(18 18 18 / 0.55), rgb(18 18 18 / 0.88));
+}
+
+.pane[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 0.55s var(--ease-out) 0.1s,
+    transform 0.7s var(--ease-out) 0.1s,
+    visibility 0s;
+}
+
+.paneBack {
+  z-index: -2;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.15);
+  transform: scale(1.3);
+}
+
+.paneBody {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding-top: 3.75rem;
+}
+
+.paneName {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.paneSummary {
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.paneFacts {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.75rem;
+}
+
+.paneFacts dt {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.paneFacts dd {
+  font-variant-numeric: normal;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.paneTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.paneTags li {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.paneFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.count {
+  color: var(--text-soft);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.count span {
+  color: var(--text);
+}
+
+@media (max-height: 44rem) and (min-width: 64rem) {
+  .paneSummary {
+    display: none;
+  }
+
+  .paneBody {
+    padding-top: 3rem;
+  }
+}

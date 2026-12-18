@@ -1,6 +1,9 @@
-import { put } from '@vercel/blob';
+import { del, list, put } from '@vercel/blob';
 import { requireAuth } from '@/server/auth';
+import { exportContent } from '@/server/db';
+import { sniffType, svgHasCode } from '@/server/fileType';
 import { jsonError } from '@/server/http';
+import { note } from '@/server/journal';
 
 const MAX_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
 
@@ -67,6 +70,8 @@ export async function POST(request: Request) {
   try {
     const body = await readLimited(request, MAX_SIZE_BYTES);
     if (!body) return jsonError(413, 'Fichier trop volumineux (8 Mo max).');
+    if (sniffType(body) !== contentType) return jsonError(415, 'Le contenu du fichier ne correspond pas à son type.');
+    if (contentType === 'image/svg+xml' && svgHasCode(body.toString('utf8'))) return jsonError(415, 'Ce SVG contient du code : exportez-le sans script.');
     const blob = await put(safeFilename(request.headers.get('x-filename'), extension), body, {
       access: 'public',
       addRandomSuffix: true,
@@ -75,5 +80,51 @@ export async function POST(request: Request) {
     return Response.json({ url: blob.url });
   } catch {
     return jsonError(500, "Échec de l'upload.");
+  }
+}
+
+// Drafts, published and earlier versions all count: a file is only unused when
+// restoring any kept version would not need it either.
+async function usedText(): Promise<string> {
+  const { sections, history } = await exportContent();
+  return JSON.stringify([sections, history]);
+}
+
+/** Every file sent from the admin, with whether the content still needs it. */
+export async function GET(request: Request) {
+  const denied = await requireAuth(request);
+  if (denied) return denied;
+  try {
+    const used = await usedText();
+    const files = [];
+    let cursor: string | undefined;
+    do {
+      const page = await list({ cursor, limit: 1000 });
+      files.push(...page.blobs);
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    files.sort((a, b) => Number(b.uploadedAt) - Number(a.uploadedAt));
+    return Response.json(
+      { files: files.map((file) => ({ url: file.url, name: file.pathname, size: file.size, at: file.uploadedAt, used: used.includes(file.url) })) },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
+  } catch {
+    return jsonError(500, 'Fichiers indisponibles.');
+  }
+}
+
+/** Removes a file nothing uses any more. */
+export async function DELETE(request: Request) {
+  const denied = await requireAuth(request);
+  if (denied) return denied;
+  const url = new URL(request.url).searchParams.get('url') || '';
+  if (!/^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(url)) return jsonError(400, 'Fichier inconnu.');
+  try {
+    if ((await usedText()).includes(url)) return jsonError(409, 'Ce fichier est encore utilisé, au moins par une version de l’historique.');
+    await del(url);
+    await note('file-delete', url.split('/').pop());
+    return Response.json({ ok: true });
+  } catch {
+    return jsonError(500, 'Suppression impossible.');
   }
 }

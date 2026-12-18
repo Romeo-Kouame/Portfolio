@@ -2,11 +2,11 @@
 
 import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
-import { type FormEvent, useId, useRef, useState } from 'react';
-import { Stamp } from '@/components/receipt/Receipt';
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { getCopy } from '@/lib/copy';
+import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
+import type { Copy } from '@/lib/copy';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import styles from './ContactForm.module.css';
@@ -14,31 +14,113 @@ import styles from './ContactForm.module.css';
 type Field = 'name' | 'email' | 'message';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+const MESSAGE_MAX = CONTACT_LIMITS.message;
+
+// Cloudflare's widget, present once its script has loaded.
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Cloudflare Turnstile, only when its keys are configured.
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+interface Direct {
+  email?: string;
+  whatsapp?: string;
+}
+
+/** The form's wording, in the page's language: `{name}` in `aboutProject` is the project's name. */
+export interface ContactFormCopy {
+  form: Copy['contact']['form'];
+  aboutProject: string;
+}
+
 interface Props {
   lang: Lang;
+  copy: ContactFormCopy;
   /** Project names by slug, to start the message when coming from a case study. */
   projects: Record<string, string>;
+  /** Other ways to send the same text, offered if the form fails. */
+  direct: Direct;
+  /** The form's title is a level-3 heading inside a page section. */
+  headingLevel?: 2 | 3;
 }
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
-export function ContactFormFromLink({ lang, projects }: Props) {
-  const slug = useSearchParams().get('projet') || '';
-  return <ContactForm lang={lang} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
+export function ContactFormFromLink({ lang, copy, projects, direct, headingLevel }: Props) {
+  const slug = useSearchParams()?.get('projet') || '';
+  return (
+    <ContactForm lang={lang} copy={copy} direct={direct} headingLevel={headingLevel} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />
+  );
 }
 
-export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: string; name: string } }) {
-  const copy = getCopy(lang);
-  const t = copy.contact.form;
+const KEPT = ['name', 'email', 'phone', 'message'] as const;
+
+// What was typed survives a reload or a wrong turn, until the tab is closed.
+function readDraft(key: string): Record<string, string> {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) || '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function writeDraft(key: string, form: HTMLFormElement | null) {
+  try {
+    if (!form) sessionStorage.removeItem(key);
+    else
+      sessionStorage.setItem(
+        key,
+        JSON.stringify(
+          Object.fromEntries([...new FormData(form).entries()].filter(([name]) => name === 'topic' || (KEPT as readonly string[]).includes(name))),
+        ),
+      );
+  } catch {
+    // Private browsing: nothing is kept.
+  }
+}
+
+export function ContactForm({
+  lang,
+  copy,
+  direct = {},
+  project,
+  headingLevel = 2,
+}: {
+  lang: Lang;
+  copy: ContactFormCopy;
+  direct?: Direct;
+  project?: { slug: string; name: string };
+  headingLevel?: 2 | 3;
+}) {
+  const Title = headingLevel === 3 ? 'h3' : 'h2';
+  const t = copy.form;
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const fromProject = project?.name;
   const [status, setStatus] = useState<Status>('idle');
+  const [typedText, setTypedText] = useState('');
+  const [sentTo, setSentTo] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  // Only near the limit does the count appear (and get read out).
+  const [messageLength, setMessageLength] = useState(0);
+
+  const draftKey = `contact:${project?.slug || ''}`;
+
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form || status !== 'idle') return;
+    const draft = readDraft(draftKey);
+    for (const name of KEPT) {
+      const field = form.elements.namedItem(name);
+      if (draft[name] && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) field.value = draft[name];
+    }
+    const topic = form.elements.namedItem('topic');
+    if (draft.topic && topic instanceof RadioNodeList) topic.value = draft.topic;
+  }, [draftKey, status]);
 
   const validate = (data: FormData) => {
     const next: Partial<Record<Field, string>> = {};
@@ -64,6 +146,8 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       return;
     }
 
+    setTypedText(String(data.get('message') || ''));
+    setSentTo(String(data.get('email') || '').trim());
     setStatus('sending');
     setServerError('');
     try {
@@ -75,23 +159,37 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       const json = (await res.json().catch(() => null)) as { error?: string } | null;
       if (res.status === 429) throw new Error(t.tooMany);
       if (!res.ok) throw new Error(json?.error || t.error);
+      writeDraft(draftKey, null);
       setStatus('sent');
       track('contact_sent', project ? { project: project.slug } : undefined);
-      form.reset();
     } catch (error) {
       setStatus('error');
       setServerError(error instanceof Error && error.message ? error.message : t.error);
       // A Turnstile token works once: ask for a fresh one.
-      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      window.turnstile?.reset();
     }
   };
 
   if (status === 'sent') {
     return (
       <div className={styles.sent} role="status">
-        <Stamp angle={-6}>{copy.status.delivered}</Stamp>
+        <Icon name="check" size={40} />
         <p className={styles.sentText}>{t.sent}</p>
-        <Button variant="inkOutline" onClick={() => setStatus('idle')}>
+        {sentTo ? <p className={styles.sentTo}>{t.sentTo.replace('{email}', sentTo)}</p> : null}
+        {direct.whatsapp ? (
+          <a
+            className={styles.faster}
+            href={whatsappWith(direct.whatsapp, typedText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            data-track-props='{"from":"sent"}'
+          >
+            <Icon name="whatsapp" size={18} />
+            {t.faster}
+          </a>
+        ) : null}
+        <Button variant="outline" onClick={() => setStatus('idle')}>
           {t.again}
         </Button>
       </div>
@@ -101,10 +199,29 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
   const describedBy = (field: Field) => (errors[field] ? `${id}-${field}-error` : undefined);
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className={styles.title}>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={onSubmit}
+      onInput={(event) => writeDraft(draftKey, event.currentTarget)}
+      noValidate
+      aria-labelledby={`${id}-title`}
+    >
+      <Title id={`${id}-title`} className={styles.title}>
         {t.title}
-      </h2>
+      </Title>
+
+      <fieldset className={styles.topics}>
+        <legend className={styles.label}>
+          {t.topic} <span className={styles.optional}>({t.optional})</span>
+        </legend>
+        {TOPICS.map((topic) => (
+          <label key={topic} className={styles.topic}>
+            <input type="radio" name="topic" value={topic} />
+            <span>{topicName(topic, lang)}</span>
+          </label>
+        ))}
+      </fieldset>
 
       <div className={styles.row}>
         <div className={styles.field}>
@@ -116,7 +233,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
             className={styles.input}
             name="name"
             autoComplete="name"
-            maxLength={120}
+            maxLength={CONTACT_LIMITS.name}
             required
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy('name')}
@@ -138,7 +255,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
             type="email"
             inputMode="email"
             autoComplete="email"
-            maxLength={254}
+            maxLength={CONTACT_LIMITS.email}
             required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy('email')}
@@ -155,7 +272,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
         <label className={styles.label} htmlFor={`${id}-phone`}>
           {t.phone} <span className={styles.optional}>({t.optional})</span>
         </label>
-        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} />
+        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={CONTACT_LIMITS.phone} />
       </div>
 
       <div className={styles.field}>
@@ -166,13 +283,19 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
           id={`${id}-message`}
           className={styles.input}
           name="message"
-          maxLength={5000}
+          maxLength={MESSAGE_MAX}
           required
           placeholder={t.messagePlaceholder}
-          defaultValue={fromProject ? copy.project.aboutProject(fromProject) : undefined}
+          defaultValue={fromProject ? copy.aboutProject.replace('{name}', fromProject) : undefined}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy('message')}
+          onInput={(event) => setMessageLength(event.currentTarget.value.length)}
         />
+        {MESSAGE_MAX - messageLength <= 500 ? (
+          <p className={styles.counter} aria-live="polite">
+            {t.left.replace('{n}', String(MESSAGE_MAX - messageLength))}
+          </p>
+        ) : null}
         {errors.message ? (
           <p id={`${id}-message-error`} className={styles.error}>
             {errors.message}
@@ -183,7 +306,7 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       {TURNSTILE_KEY ? (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="light" aria-label={t.captcha} />
+          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="auto" aria-label={t.captcha} />
         </>
       ) : null}
 
@@ -195,16 +318,31 @@ export function ContactForm({ lang, project }: { lang: Lang; project?: { slug: s
       </div>
 
       {status === 'error' ? (
-        <p className={styles.status} data-kind="error" role="alert">
-          {serverError}
-        </p>
+        <div className={styles.status} data-kind="error">
+          <p role="alert">{serverError}</p>
+          {direct.email || direct.whatsapp ? (
+            <p className={styles.fallback}>
+              {t.fallback}
+              {direct.email ? <a href={`mailto:${direct.email}?body=${encodeURIComponent(typedText)}`}>{t.byEmail}</a> : null}
+              {direct.whatsapp ? (
+                <a href={whatsappWith(direct.whatsapp, typedText)} target="_blank" rel="noopener noreferrer">
+                  {t.byWhatsapp}
+                </a>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
       <div className={styles.actions}>
-        <Button type="submit" variant="ink" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
+        <Button type="submit" variant="primary" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
           {status === 'sending' ? <span className={styles.spinner} aria-hidden="true" /> : <Icon name="arrowRight" data-motion="right" />}
           {status === 'sending' ? t.sending : t.send}
         </Button>
+        <p className={styles.privacy}>{t.privacy}</p>
+        <span className="visually-hidden" role="status">
+          {status === 'sending' ? t.sending : ''}
+        </span>
       </div>
     </form>
   );

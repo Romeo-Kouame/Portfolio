@@ -4,15 +4,17 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('motion', 'off'));
 });
 
-test('number keys open the pages and ? shows the shortcuts', async ({ page, isMobile }) => {
+test('number keys lead to the sections and ? shows the shortcuts', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
-  await page.goto('/');
+  await page.goto('/contact');
+  await page.keyboard.press('2');
+  await expect(page).toHaveURL(/\/#parcours$/);
   await page.keyboard.press('1');
-  await expect(page).toHaveURL(/\/projets$/);
+  await expect(page).toHaveURL(/#realisations$/);
   await page.keyboard.press('3');
-  await expect(page).toHaveURL(/\/a-propos$/);
+  await expect(page).toHaveURL(/#a-propos$/);
   await page.keyboard.press('0');
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/#accueil$/);
   await page.keyboard.press('Shift+?');
   await expect(page.getByRole('dialog', { name: 'Raccourcis clavier' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -26,7 +28,8 @@ test('the skip link is the first stop and reaches the content', async ({ page, i
   const skip = page.getByRole('link', { name: 'Aller au contenu' });
   await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#main$/);
+  // On the home page it lands past the portrait card, on the opening.
+  await expect(page).toHaveURL(/#accueil$/);
 });
 
 test('the contact form explains what is missing before sending', async ({ page }) => {
@@ -55,13 +58,18 @@ test('the projects can be shown as a list and filtered by sector', async ({ page
   await expect(page.getByRole('link', { name: 'AUKAZ' })).toHaveCount(0);
 });
 
-test('the theme and animation switches are remembered', async ({ page }) => {
+test('the theme and animation switches are remembered', async ({ page, isMobile }) => {
   await page.goto('/');
-  const theme = page.getByRole('button', { name: /Thème/ });
-  await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+    await page.getByRole('dialog', { name: 'Menu' }).getByRole('radio', { name: 'Clair' }).check();
+  } else {
+    await page.getByRole('button', { name: 'Passer en thème clair' }).click();
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
 });
 
@@ -74,4 +82,53 @@ test('the English pages are in English and link back to French', async ({ page }
 test('the admin asks for a password', async ({ page }) => {
   await page.goto('/admin');
   await expect(page.getByLabel('Mot de passe')).toBeVisible();
+});
+
+test('the keyboard shortcuts can be turned off', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
+  await page.goto('/contact');
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.getByRole('switch', { name: /^Raccourcis clavier/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-keys', 'off');
+  await page.keyboard.press('1');
+  await page.waitForTimeout(600);
+  await expect(page).toHaveURL(/\/contact$/);
+});
+
+test('the phone menu keeps the keyboard inside and gives it back', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The menu button exists on small screens only.');
+  await page.goto('/projets');
+  const button = page.getByRole('button', { name: 'Ouvrir le menu' });
+  await button.click();
+  await expect(page.locator('body > main')).toHaveAttribute('inert', '');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body > main')).not.toHaveAttribute('inert', '');
+  await expect(button).toBeFocused();
+});
+
+test('phones keep the ways to write at hand along the bottom, past the first screen', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The bar is for phones and tablets.');
+  await page.goto('/');
+  const dock = page.getByRole('navigation', { name: 'Actions rapides' });
+  await expect(dock).toHaveAttribute('data-hidden', '');
+  await page.mouse.wheel(0, 1600);
+  await expect(dock).not.toHaveAttribute('data-hidden', '');
+  await expect(dock.getByRole('link', { name: 'Discutons' })).toHaveAttribute('href', '#contact');
+});
+
+test('a message survives a reload, and a failed send offers other ways', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({ status: 502, json: { error: 'Le message n’a pas pu être envoyé.' } }));
+  await page.goto('/contact');
+  const form = page.locator('main form');
+  await form.getByRole('radio', { name: 'Une mission' }).check();
+  await form.getByLabel('Nom', { exact: true }).fill('Awa');
+  await form.getByLabel('E-mail', { exact: true }).fill('awa@example.com');
+  await form.getByLabel('Message', { exact: true }).fill('Bonjour depuis le test');
+  await page.reload();
+  await expect(form.getByLabel('Message', { exact: true })).toHaveValue('Bonjour depuis le test');
+  await expect(form.getByRole('radio', { name: 'Une mission' })).toBeChecked();
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Le message n’a pas pu être envoyé.');
+  await expect(form.getByRole('link', { name: 'Par e-mail' })).toHaveAttribute('href', /^mailto:.*Bonjour%20depuis%20le%20test/);
+  await expect(form.getByLabel('Message', { exact: true })).toHaveValue('Bonjour depuis le test');
 });

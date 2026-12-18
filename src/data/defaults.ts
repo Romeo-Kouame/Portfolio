@@ -53,7 +53,7 @@ const socialsData = {
   github: 'https://github.com/Romeo-Kouame',
   facebook: '',
   linkedIn: 'https://www.linkedin.com/in/adjoussou-romeo',
-  whatsapp: 'https://wa.me/225798419730',
+  whatsapp: 'https://wa.me/2250798419730',
   instagram: '',
   codepen: '',
   twitter: '',
@@ -241,6 +241,15 @@ export const projectsData: Project[] = [
   {
     id: 10,
     projectName: 'Polo ESATIC — API de vente & paiement mobile money',
+    images: [
+      {
+        url: '/images/projects/polo-esatic.jpg',
+        alt: {
+          fr: 'Page d’accueil du site : « Le polo officiel de l’ESATIC », bouton Commander, polos Licence bleu et Master blanc, moyens de paiement mobile money, et une photo d’étudiants en polo devant l’école.',
+          en: 'Home page: “The official ESATIC polo”, an Order button, blue Bachelor and white Master polos, mobile money payment options, and a photo of students in polos in front of the school.',
+        },
+      },
+    ],
     date: '2026-11',
     figures: {
       fr: '138 | tests automatisés\n3 jours | pour livrer (18–20 novembre 2026)\n6 300 | lignes écrites de ma part, environ\n3 | alertes anti-fraude',
@@ -250,6 +259,14 @@ export const projectsData: Project[] = [
     featured: true,
     status: 'delivered',
     sector: { fr: 'Paiement et e-commerce', en: 'Payments and e-commerce' },
+    summary: {
+      fr: 'Les étudiants de l’ESATIC commandent leur polo et le paient en mobile money, sans créer de compte.',
+      en: 'ESATIC students order their polo shirt and pay with mobile money, without creating an account.',
+    },
+    audience: {
+      fr: 'Les étudiants de l’ESATIC, et les trésorières qui vérifient chaque paiement.',
+      en: 'ESATIC students, and the treasurers who check every payment.',
+    },
     role: {
       fr: 'Lead back-end, en binôme avec Ange Samuel ABOU ABIALY (revue de code croisée) ; une équipe front React travaillait en parallèle.',
       en: 'Back-end lead, paired with Ange Samuel ABOU ABIALY (cross code review); a React front-end team worked in parallel.',
@@ -297,6 +314,23 @@ export const projectsData: Project[] = [
   {
     id: 1,
     projectName: 'AUKAZ',
+    images: [
+      {
+        url: '/images/projects/aukaz.jpg',
+        alt: {
+          fr: 'Page d’accueil d’AUKAZ : barre de recherche par marque, modèle ou budget, catégories populaires (SUV, berline, 4x4, pick-up) et services d’accompagnement.',
+          en: 'AUKAZ home page: search by make, model or budget, popular categories (SUV, saloon, 4x4, pick-up) and support services.',
+        },
+      },
+    ],
+    summary: {
+      fr: 'Vendre, acheter, comparer et estimer un véhicule à partir de petites annonces automobiles.',
+      en: 'Sell, buy, compare and value a vehicle through car classified ads.',
+    },
+    audience: {
+      fr: 'Les personnes qui veulent vendre ou acheter un véhicule.',
+      en: 'People who want to sell or buy a vehicle.',
+    },
     sector: { fr: 'Marketplace', en: 'Marketplace' },
     domain: { fr: 'Marketplace automobile', en: 'Car marketplace' },
     featured: true,
@@ -314,6 +348,22 @@ export const projectsData: Project[] = [
   {
     id: 4,
     projectName: 'DocOnline',
+    summary: {
+      fr: 'Les patients prennent rendez-vous avec un médecin et le consultent à distance.',
+      en: 'Patients book an appointment with a doctor and see them remotely.',
+    },
+    audience: {
+      fr: 'Les patients et les médecins, avec un espace d’administration.',
+      en: 'Patients and doctors, with an admin area.',
+    },
+    role: {
+      fr: 'Développeur full-stack, projet académique à l’ESATIC, avec la modélisation UML complète (classes, cas d’utilisation, séquences).',
+      en: 'Full-stack developer, academic project at ESATIC, including the full UML model (class, use case and sequence diagrams).',
+    },
+    duration: {
+      fr: 'Année universitaire 2024–2025',
+      en: '2024–2025 academic year',
+    },
     sector: { fr: 'Santé', en: 'Healthcare' },
     domain: { fr: 'Téléconsultation médicale', en: 'Medical teleconsultation' },
     featured: false,
@@ -323,13 +373,21 @@ export const projectsData: Project[] = [
       en: 'Medical teleconsultation platform: appointment booking, MVC architecture, JWT-secured REST API and multi-role management (doctor/patient/admin).',
     },
     tags: ['Laravel', 'React', 'MySQL', 'JWT'],
-    code: '',
+    code: 'https://github.com/Romeo-Kouame/Api-DocOnline',
     demo: '',
     imageUrl: '',
   },
   {
     id: 5,
     projectName: 'EDU-CI',
+    summary: {
+      fr: 'Les élèves révisent le BEPC et le BAC par courtes leçons (micro-learning).',
+      en: 'Students revise for the BEPC and BAC exams in short lessons (micro-learning).',
+    },
+    audience: {
+      fr: 'Les élèves qui préparent le BEPC ou le BAC.',
+      en: 'Students preparing for the BEPC or BAC exams.',
+    },
     sector: { fr: 'Éducation', en: 'Education' },
     domain: { fr: 'Éducation', en: 'Education' },
     featured: false,
@@ -346,6 +404,10 @@ export const projectsData: Project[] = [
   {
     id: 6,
     projectName: 'CINEDROME',
+    summary: {
+      fr: 'Regarder des vidéos en streaming, sur une plateforme pensée pour le contexte africain.',
+      en: 'Watch videos online, on a streaming platform designed for the African context.',
+    },
     sector: { fr: 'Médias', en: 'Media' },
     domain: { fr: 'Streaming vidéo', en: 'Video streaming' },
     featured: false,
@@ -362,6 +424,10 @@ export const projectsData: Project[] = [
   {
     id: 7,
     projectName: 'SIRAWAY',
+    summary: {
+      fr: 'Gérer les documents et le courrier sous forme électronique (GED/GEC).',
+      en: 'Manage documents and mail electronically (EDM/EMM).',
+    },
     sector: { fr: 'Gestion documentaire', en: 'Document management' },
     domain: { fr: 'Gestion documentaire', en: 'Document management' },
     featured: false,
@@ -378,6 +444,14 @@ export const projectsData: Project[] = [
   {
     id: 8,
     projectName: 'Portfolio Full Stack v2',
+    summary: {
+      fr: 'Mon précédent site personnel : il présente mon travail et transmet les messages de contact par e-mail.',
+      en: 'My previous personal website: it presents my work and forwards contact messages by email.',
+    },
+    audience: {
+      fr: 'Les recruteurs et les clients qui découvrent mon travail.',
+      en: 'Recruiters and clients discovering my work.',
+    },
     sector: { fr: 'Sites web', en: 'Websites' },
     domain: { fr: 'Site personnel', en: 'Personal website' },
     featured: false,
@@ -394,6 +468,23 @@ export const projectsData: Project[] = [
   {
     id: 9,
     projectName: 'Site Institutionnel — Mission Les Amis du Christ',
+    images: [
+      {
+        url: '/images/projects/amis-du-christ.jpg',
+        alt: {
+          fr: 'Page d’accueil de la Mission Les Amis du Christ : « Une famille vous attend ce dimanche », prochain culte avec compte à rebours, choix de l’église et photos de membres.',
+          en: 'Home page of the Mission Les Amis du Christ: “A family is waiting for you this Sunday”, the next service with a countdown, a church picker and photos of members.',
+        },
+      },
+    ],
+    summary: {
+      fr: 'Le site de la Mission Les Amis du Christ : actualités, événements et ressources spirituelles.',
+      en: 'The website of the Mission Les Amis du Christ: news, events and spiritual resources.',
+    },
+    audience: {
+      fr: 'Les membres de la communauté et ses visiteurs.',
+      en: 'Community members and visitors.',
+    },
     sector: { fr: 'Sites web', en: 'Websites' },
     domain: { fr: 'Site institutionnel', en: 'Institutional website' },
     featured: false,
@@ -404,7 +495,33 @@ export const projectsData: Project[] = [
     },
     tags: ['Django', 'PostgreSQL', 'Tailwind CSS'],
     code: '',
-    demo: '',
+    demo: 'https://amisduchrist-mission.vercel.app/',
+    imageUrl: '',
+  },
+  {
+    id: 11,
+    projectName: 'IT Gala',
+    images: [
+      {
+        url: '/images/projects/it-gala.jpg',
+        alt: {
+          fr: 'Page d’accueil du gala sur fond sombre : titre « A Night To Shine Behind The Mask », boutons Mon espace et Découvrir le programme.',
+          en: 'Gala home page on a dark background: the title “A Night To Shine Behind The Mask”, with My space and See the programme buttons.',
+        },
+      },
+    ],
+    sector: { fr: 'Sites web', en: 'Websites' },
+    domain: { fr: 'Site événementiel', en: 'Event website' },
+    featured: false,
+    status: '',
+    // From the live site (itgala-esatic.org).
+    summary: {
+      fr: 'Le site officiel des IT Awards 2026, le gala annuel qui célèbre les talents tech, les étudiants et leurs projets.',
+      en: 'The official website of the IT Awards 2026, the yearly gala celebrating tech talent, students and their projects.',
+    },
+    tags: [],
+    code: '',
+    demo: 'https://itgala-esatic.org/',
     imageUrl: '',
   },
 ];

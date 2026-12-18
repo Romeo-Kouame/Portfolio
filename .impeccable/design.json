@@ -1,407 +1,200 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T18:54:55.493Z",
-  "title": "Design System: Adjoussou Roméo Kouamé — Portfolio",
+  "generatedAt": "2026-12-17T00:00:00.000Z",
+  "title": "Design System: Le vol du soir",
   "extensions": {
     "colorMeta": {
-      "kiosk": {
-        "role": "primary",
-        "displayName": "Kiosk Green",
-        "canonical": "#0f6b4c",
-        "oklch": "oklch(46.9% 0.095 164.0)",
-        "tonalRamp": [
-          "#001105",
-          "#002f19",
-          "#004f32",
-          "#156e4f",
-          "#419271",
-          "#70b696",
-          "#a9d7c1",
-          "#e3f3eb"
-        ]
-      },
-      "kiosk-deep": {
-        "role": "primary",
-        "displayName": "Kiosk Deep",
-        "canonical": "#0a4a35",
-        "oklch": "oklch(36.5% 0.071 165.2)",
-        "tonalRamp": [
-          "#001007",
-          "#002d1d",
-          "#0c4b36",
-          "#316a54",
-          "#558e76",
-          "#7fb29b",
-          "#b2d4c4",
-          "#e6f2ec"
-        ]
-      },
-      "kiosk-night": {
-        "role": "primary",
-        "displayName": "Kiosk Night",
-        "canonical": "#073727",
-        "oklch": "oklch(30.1% 0.058 165.5)",
-        "tonalRamp": [
-          "#000f08",
-          "#062b1e",
-          "#1d4938",
-          "#3c6856",
-          "#5f8c78",
-          "#87af9d",
-          "#b7d2c5",
-          "#e7f1ec"
-        ]
-      },
-      "kiosk-line": {
-        "role": "neutral",
-        "displayName": "Counter Line",
-        "canonical": "rgb(198 227 211 / 0.28)"
-      },
-      "on-kiosk": {
-        "role": "neutral",
-        "displayName": "Counter White",
-        "canonical": "#f3f7f1",
-        "oklch": "oklch(97.1% 0.009 134.9)",
-        "tonalRamp": [
-          "#0a0c0a",
-          "#222521",
-          "#3e413c",
-          "#5b5f5a",
-          "#7e817c",
-          "#a2a6a1",
-          "#c9cbc8",
-          "#eeefed"
-        ]
-      },
-      "on-kiosk-soft": {
-        "role": "neutral",
-        "displayName": "Counter Mist",
-        "canonical": "#c6e3d3",
-        "oklch": "oklch(89.0% 0.038 161.5)",
-        "tonalRamp": [
-          "#040e08",
-          "#15291f",
-          "#2d4639",
-          "#4b6457",
-          "#6d8879",
-          "#93ab9e",
-          "#bfcfc6",
-          "#eaf0ed"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Thermal Paper",
-        "canonical": "#f6f7f4",
-        "oklch": "oklch(97.5% 0.004 121.6)",
-        "tonalRamp": [
-          "#0b0b0a",
-          "#242422",
-          "#3f403e",
-          "#5d5e5b",
-          "#80817e",
-          "#a4a5a2",
-          "#cacbc9",
-          "#eeeeee"
-        ]
-      },
-      "paper-shade": {
-        "role": "neutral",
-        "displayName": "Paper Shade",
-        "canonical": "#e9ebe5",
-        "oklch": "oklch(93.7% 0.008 121.6)",
-        "tonalRamp": [
-          "#0b0b09",
-          "#232521",
-          "#3f403c",
-          "#5d5e59",
-          "#7f817c",
-          "#a4a5a0",
-          "#cacbc7",
-          "#eeefed"
-        ]
-      },
       "ink": {
         "role": "neutral",
-        "displayName": "Receipt Ink",
-        "canonical": "#1c1a27",
-        "oklch": "oklch(22.6% 0.025 291.3)",
-        "tonalRamp": [
-          "#0b0a11",
-          "#24222e",
-          "#403e4c",
-          "#5d5b6b",
-          "#807e8e",
-          "#a4a2b2",
-          "#cac9d4",
-          "#eeeef2"
-        ]
+        "displayName": "Ink",
+        "canonical": "#141a26",
+        "oklch": "oklch(21.8% 0.025 263.8)"
       },
-      "ink-soft": {
+      "glow": {
         "role": "neutral",
-        "displayName": "Faded Ink",
-        "canonical": "#55526a",
-        "oklch": "oklch(45.1% 0.039 290.5)",
-        "tonalRamp": [
-          "#0b0914",
-          "#242133",
-          "#3f3c53",
-          "#5d5a72",
-          "#807d96",
-          "#a4a1b9",
-          "#cac8d9",
-          "#eeeef4"
-        ]
+        "displayName": "Glow",
+        "canonical": "#fbe9d7",
+        "oklch": "oklch(94.4% 0.031 67.4)"
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Perforation",
-        "canonical": "#c9cbc4",
-        "oklch": "oklch(83.9% 0.010 119.6)",
-        "tonalRamp": [
-          "#0b0b09",
-          "#232520",
-          "#3f413b",
-          "#5d5e58",
-          "#7f817b",
-          "#a4a59f",
-          "#cacbc7",
-          "#eeefed"
-        ]
+      "sun": {
+        "role": "primary",
+        "displayName": "Sun",
+        "canonical": "#ff6a3a",
+        "oklch": "oklch(70.4% 0.192 37.8)"
       },
-      "stamp": {
-        "role": "tertiary",
-        "displayName": "Stamp Violet",
-        "canonical": "#5b35d5",
-        "oklch": "oklch(48.3% 0.226 285.0)",
-        "tonalRamp": [
-          "#0f003d",
-          "#28007a",
-          "#4100ae",
-          "#5a34d4",
-          "#795efe",
-          "#9b8cff",
-          "#c2beff",
-          "#eaebff"
-        ]
-      },
-      "lime": {
+      "sun-hover": {
         "role": "secondary",
-        "displayName": "Ticket Lime",
-        "canonical": "#d8f36a",
-        "oklch": "oklch(91.8% 0.165 119.1)",
-        "tonalRamp": [
-          "#090e00",
-          "#1f2a00",
-          "#394800",
-          "#556800",
-          "#778c00",
-          "#9bb138",
-          "#c3d48b",
-          "#ebf2d9"
-        ]
-      },
-      "lime-hover": {
-        "role": "secondary",
-        "displayName": "Lime Hover",
-        "canonical": "#e4fa86",
-        "oklch": "oklch(94.5% 0.143 118.1)",
-        "tonalRamp": [
-          "#090e00",
-          "#212900",
-          "#3b4700",
-          "#586700",
-          "#798b00",
-          "#9eaf4b",
-          "#c5d393",
-          "#ecf2db"
-        ]
+        "displayName": "Sun Hover",
+        "canonical": "#ff855c",
+        "oklch": "oklch(74.6% 0.159 39.1)"
       },
       "danger": {
         "role": "error",
-        "displayName": "Refusal Red",
-        "canonical": "#b42318",
-        "oklch": "oklch(50.0% 0.182 29.5)",
-        "tonalRamp": [
-          "#290000",
-          "#590000",
-          "#870000",
-          "#ad1a10",
-          "#d74839",
-          "#f97866",
-          "#ffb0a1",
-          "#ffe6e0"
-        ]
+        "displayName": "Danger",
+        "canonical": "#9c1c0c",
+        "oklch": "oklch(44.9% 0.165 30.8)"
+      },
+      "dusk-ground": {
+        "role": "primary",
+        "displayName": "Dusk Ground",
+        "canonical": "#f3b483",
+        "oklch": "oklch(81.7% 0.098 58.7)"
+      },
+      "dusk-raise": {
+        "role": "neutral",
+        "displayName": "Dusk Raise",
+        "canonical": "#f9cda6",
+        "oklch": "oklch(87.7% 0.072 63.2)"
+      },
+      "dusk-fg-soft": {
+        "role": "neutral",
+        "displayName": "Dusk Fg Soft",
+        "canonical": "#4b3128",
+        "oklch": "oklch(34.2% 0.041 39.9)"
+      },
+      "night-ground": {
+        "role": "secondary",
+        "displayName": "Night Ground",
+        "canonical": "#0f1a2b",
+        "oklch": "oklch(21.7% 0.037 258.8)"
+      },
+      "night-raise": {
+        "role": "neutral",
+        "displayName": "Night Raise",
+        "canonical": "#192941",
+        "oklch": "oklch(28.0% 0.050 258.3)"
+      },
+      "night-fg-soft": {
+        "role": "neutral",
+        "displayName": "Night Fg Soft",
+        "canonical": "#b6c2d1",
+        "oklch": "oklch(80.9% 0.025 254.0)"
+      },
+      "dawn-ground": {
+        "role": "secondary",
+        "displayName": "Dawn Ground",
+        "canonical": "#c9d7db",
+        "oklch": "oklch(87.0% 0.016 216.7)"
+      },
+      "dawn-raise": {
+        "role": "neutral",
+        "displayName": "Dawn Raise",
+        "canonical": "#dde8ea",
+        "oklch": "oklch(92.3% 0.012 209.8)"
+      },
+      "dawn-fg-soft": {
+        "role": "neutral",
+        "displayName": "Dawn Fg Soft",
+        "canonical": "#3b4a58",
+        "oklch": "oklch(40.2% 0.030 246.8)"
+      },
+      "sunrise-ground": {
+        "role": "secondary",
+        "displayName": "Sunrise Ground",
+        "canonical": "#ff8150",
+        "oklch": "oklch(73.8% 0.166 41.2)"
+      },
+      "sunrise-raise": {
+        "role": "neutral",
+        "displayName": "Sunrise Raise",
+        "canonical": "#ffa27c",
+        "oklch": "oklch(79.7% 0.122 42.9)"
+      },
+      "sunrise-fg-soft": {
+        "role": "neutral",
+        "displayName": "Sunrise Fg Soft",
+        "canonical": "#3f170b",
+        "oklch": "oklch(26.4% 0.066 37.3)"
+      },
+      "ember": {
+        "role": "secondary",
+        "displayName": "Ember",
+        "canonical": "#8f2206",
+        "oklch": "oklch(42.9% 0.149 34.1)"
+      },
+      "ember-light": {
+        "role": "secondary",
+        "displayName": "Ember Light",
+        "canonical": "#ff9d78",
+        "oklch": "oklch(78.8% 0.128 41.3)"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The hero statement; words rise once."
+        "purpose": "The opening sentence of the home page."
       },
       "page-title": {
         "displayName": "Page Title",
-        "purpose": "Page openings, 404 and the closing call."
+        "purpose": "One per page, over its own sky."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section titles on the counter."
+        "purpose": "Section titles that carry a moment."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Method stations, case-study parts, lead receipt name, call panel."
+        "purpose": "Parts of a case study, method steps."
       },
       "title-s": {
         "displayName": "Title S",
-        "purpose": "Statement entries, receipt names, subheads, pager."
+        "purpose": "Groups, form titles."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Intros (52-58ch) and case-study reading text (68ch, 1.6)."
+        "purpose": "Introductions and important names."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text."
+        "purpose": "Running text, 60 to 68 characters a line."
       },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Real figures printed on a receipt, tabular."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Receipt data: references, dates, periods, tags, field labels, step codes."
+      "small": {
+        "displayName": "Small",
+        "purpose": "Labels, dates, technical detail."
       }
     },
-    "shadows": [
-      {
-        "name": "paper-lift",
-        "value": "filter: drop-shadow(0 22px 26px rgb(3 32 22 / 0.34)) drop-shadow(0 2px 3px rgb(3 32 22 / 0.22))",
-        "purpose": "Every receipt; a filter so it follows the serrated silhouette."
-      },
-      {
-        "name": "paper-lift-lead",
-        "value": "filter: drop-shadow(0 26px 30px rgb(3 32 22 / 0.4)) drop-shadow(0 2px 3px rgb(3 32 22 / 0.25))",
-        "purpose": "The lead receipt feeding out of the hero printer."
-      }
-    ],
+    "shadows": [],
     "strokes": [
       {
-        "name": "serration",
-        "value": "mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x",
-        "purpose": "Torn thermal-paper teeth on top and bottom of every receipt."
+        "name": "horizon",
+        "value": "border-bottom: 2px solid var(--fg)",
+        "purpose": "The line a visitor writes on in the form."
       },
       {
-        "name": "perforation",
-        "value": "border-top: 2px dashed var(--rule)",
-        "purpose": "Rules between blocks inside a receipt."
-      },
-      {
-        "name": "leader",
-        "value": "border-bottom: 2px dotted var(--rule)",
-        "purpose": "Leaders between a receipt label and its value."
-      },
-      {
-        "name": "station",
-        "value": "border-top: 2px solid var(--kiosk-line); current: var(--lime)",
-        "purpose": "A Method station on the transaction rail."
-      },
-      {
-        "name": "statement-row",
-        "value": "border-bottom: 1px dashed var(--kiosk-line)",
-        "purpose": "Rows of the statement, footer and pager on green."
-      },
-      {
-        "name": "focus-counter",
-        "value": "outline: 3px solid var(--lime); outline-offset: 3px",
-        "purpose": "Keyboard focus on green."
-      },
-      {
-        "name": "focus-paper",
-        "value": "outline: 3px solid var(--stamp); outline-offset: 3px",
-        "purpose": "Keyboard focus on paper."
+        "name": "hairline",
+        "value": "border-top: 1px solid var(--line)",
+        "purpose": "Between the lines of a list."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Default easing for entrances and hovers."
+        "purpose": "Entrances and hovers."
       },
       {
         "name": "ease-in-out",
         "value": "cubic-bezier(0.65, 0, 0.35, 1)",
-        "purpose": "Symmetric transitions."
+        "purpose": "Things that travel from one place to another."
       },
       {
-        "name": "printer-feed",
-        "value": "1.9s steps(18, end) 0.4s; clip-path inset(0 0 100% 0) -> inset(0 0 -2rem 0)",
-        "purpose": "The hero lead receipt prints line by line out of the slot."
-      },
-      {
-        "name": "stamp-slam",
-        "value": "0.45s ease-out; rotate(-16deg) scale(2.4) -> rotate(-9deg) scale(1); delay 2.55s",
-        "purpose": "The stamp lands after printing, only on an entered status."
-      },
-      {
-        "name": "print-in",
-        "value": "scroll-driven (view(), entry 0% to cover 28%); clip-path from the top plus 2.5rem drop",
-        "purpose": "Each receipt prints into view on scroll."
-      },
-      {
-        "name": "method-pin",
-        "value": ">=900px: section 3.2 x 100svh, sticky viewport, stations translate horizontally; non-current at 0.55 opacity",
-        "purpose": "The transaction moves forward through four stations."
-      },
-      {
-        "name": "statement-slide",
-        "value": "scroll-driven, opacity 0 and -2rem -> in place",
-        "purpose": "Statement rows slide in like printed lines."
-      },
-      {
-        "name": "word-rise",
-        "value": "0.9s ease-out, 0.055s stagger; translateY(0.45em), blur(6px), opacity 0 -> none",
-        "purpose": "Hero and page titles arrive once."
-      },
-      {
-        "name": "ticker",
-        "value": "46s linear infinite, pause on hover",
-        "purpose": "Kiosk-night facts strip."
-      },
-      {
-        "name": "sheet-wipe",
-        "value": "0.35s ease-out; clip-path inset(0 0 100% 0) -> inset(0)",
-        "purpose": "Mobile menu sheet."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "animations off or 0.01ms; ticker wraps static; method unpinned",
-        "purpose": "prefers-reduced-motion: reduce shows final states."
+        "name": "page-rise",
+        "value": "0.95s cubic-bezier(0.5, 0, 0.1, 1)",
+        "purpose": "The next page rises like a sun."
       }
     ],
     "breakpoints": [
       {
-        "name": "wall-3col",
-        "value": "1180px"
+        "name": "column",
+        "value": "56rem"
       },
       {
-        "name": "hero-stack",
-        "value": "960px"
+        "name": "phone",
+        "value": "46rem"
       },
       {
-        "name": "method-pin",
-        "value": "900px"
-      },
-      {
-        "name": "nav-sheet",
-        "value": "780px"
-      },
-      {
-        "name": "single-column",
-        "value": "760px"
-      },
-      {
-        "name": "wall-1col",
-        "value": "720px"
+        "name": "short",
+        "value": "max-height: 33rem"
       }
     ]
   },
@@ -410,125 +203,67 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one lime action per screen.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v12M6 11l6 6 6-6M5 20h14\"/></svg>Télécharger le CV</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.8rem 1.35rem; border: 2px solid var(--b); border-radius: 10px; background: var(--bg); color: var(--fg); font: 700 1rem/1.1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease; } .ds-btn svg { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: translateY(1px) scale(0.99); } .ds-btn:focus-visible { outline: 3px solid #d8f36a; outline-offset: 3px; } .ds-btn-primary { --bg: #d8f36a; --b: #d8f36a; --fg: #1c1a27; } .ds-btn-primary:hover { --bg: #e4fa86; --b: #e4fa86; transform: translateY(-1px); } .ds-btn-primary:hover svg { transform: translateY(2px); }"
+      "description": "The main action of a screen; a round sun rises on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Télécharger le CV</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 999px; background: #141a26; color: #fbe9d7; font: 650 1rem/1.1 \"Mona Sans\", system-ui, sans-serif; text-decoration: none; }"
     },
     {
-      "name": "Outline Button (counter)",
+      "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action on green; fills counter-white on hover.",
-      "html": "<div style=\"background:#0f6b4c;padding:1.5rem\"><a class=\"ds-btn2\" href=\"#\">Écrire un message<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
-      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 0.6em; min-height: 3.25rem; padding: 0.8rem 1.35rem; border: 2px solid rgb(243 247 241 / 0.6); border-radius: 10px; background: transparent; color: #f3f7f1; font: 700 1rem/1.1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-btn2 svg { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn2:hover { background: #f3f7f1; border-color: #f3f7f1; color: #0a4a35; } .ds-btn2:hover svg { transform: translateX(3px); } .ds-btn2:focus-visible { outline: 3px solid #d8f36a; outline-offset: 3px; }"
+      "description": "The second way in.",
+      "html": "<a class=\"ds-btn-o\" href=\"#\">Écrire un message</a>",
+      "css": ".ds-btn-o { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #141a26; color: #141a26; font: 650 1rem/1.1 \"Mona Sans\", system-ui, sans-serif; text-decoration: none; }"
     },
     {
-      "name": "Ink Button (paper)",
-      "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Action printed on a receipt; turns stamp violet on hover.",
-      "html": "<div style=\"background:#f6f7f4;padding:1.5rem\"><a class=\"ds-btn3\" href=\"#\">Voir le site en ligne</a></div>",
-      "css": ".ds-btn3 { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.5rem 0.9rem; border: 2px solid #1c1a27; border-radius: 8px; background: #1c1a27; color: #f6f7f4; font: 700 0.875rem/1.1 'Bricolage Grotesque', system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s ease; } .ds-btn3:hover { background: #5b35d5; border-color: #5b35d5; } .ds-btn3:focus-visible { outline: 3px solid #5b35d5; outline-offset: 3px; }"
-    },
-    {
-      "name": "Filter Chip",
-      "kind": "chip",
-      "refersTo": "chip-filter",
-      "description": "Mono pill on green; selected fills lime.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Tous</button><button class=\"ds-chip\" aria-pressed=\"false\">Web</button><button class=\"ds-chip\" aria-pressed=\"false\">Data &amp; IA</button></div>",
-      "css": ".ds-chips { display: flex; gap: 0.5rem; padding: 1.5rem; background: #0f6b4c; } .ds-chip { min-height: 2.5rem; padding: 0.45rem 0.9rem; border: 1.5px solid rgb(198 227 211 / 0.45); border-radius: 999px; background: transparent; color: #f3f7f1; font: 400 0.8125rem/1 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .ds-chip:hover { border-color: #f3f7f1; } .ds-chip[aria-pressed=\"true\"] { border-color: #d8f36a; background: #d8f36a; color: #1c1a27; } .ds-chip:focus-visible { outline: 3px solid #d8f36a; outline-offset: 3px; }"
-    },
-    {
-      "name": "Field",
+      "name": "Horizon Field",
       "kind": "input",
-      "refersTo": "input-field",
-      "description": "White field on paper, mono label; violet border and ring on focus.",
-      "html": "<label class=\"ds-field\"><span>E-mail</span><input type=\"email\" placeholder=\"nom@exemple.com\"></label>",
-      "css": ".ds-field { display: grid; gap: 0.4rem; padding: 1.5rem; background: #f6f7f4; } .ds-field span { font: 400 0.8125rem/1.4 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; color: #55526a; } .ds-field input { min-height: 3rem; padding: 0.7rem 0.9rem; border: 1.5px solid #1c1a27; border-radius: 8px; background: #fff; color: #1c1a27; font: 400 1rem/1.45 'Bricolage Grotesque', system-ui, sans-serif; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-field input::placeholder { color: #6f6c82; } .ds-field input:hover { border-color: #5b35d5; } .ds-field input:focus-visible { outline: none; border-color: #5b35d5; box-shadow: 0 0 0 3px rgb(91 53 213 / 0.25); }"
-    },
-    {
-      "name": "Navigation",
-      "kind": "nav",
-      "refersTo": "nav",
-      "description": "Numbered keycap links like a USSD menu; the current keycap fills lime.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><span class=\"k\">1</span>Projets</a><a href=\"#\"><span class=\"k\">2</span>Parcours</a><a href=\"#\"><span class=\"k\">3</span>Contact</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 0.25rem; padding: 1rem; background: #0f6b4c; font-family: 'Bricolage Grotesque', system-ui, sans-serif; } .ds-nav a { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.7rem; border-radius: 8px; color: #c6e3d3; font-weight: 600; text-decoration: none; transition: color 0.2s ease, background-color 0.2s ease; } .ds-nav a:hover { color: #f3f7f1; background: rgb(243 247 241 / 0.08); } .ds-nav a[aria-current=\"page\"] { color: #f3f7f1; } .ds-nav .k { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; border: 1.5px solid rgb(198 227 211 / 0.55); border-bottom-width: 3px; border-radius: 5px; font: 600 0.75rem/1 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; } .ds-nav a[aria-current=\"page\"] .k { background: #d8f36a; border-color: #d8f36a; color: #1c1a27; } .ds-nav a:focus-visible { outline: 3px solid #d8f36a; outline-offset: 3px; }"
-    },
-    {
-      "name": "Receipt",
-      "kind": "card",
-      "refersTo": "receipt",
-      "description": "Thermal-paper evidence with serrated edges, mono rows with leaders, an entered-status stamp and a barcode.",
-      "html": "<div class=\"ds-stage\"><div class=\"ds-rcpt-wrap\"><div class=\"ds-rcpt\"><div class=\"ds-rh\"><span>Réf. PRJ-0010</span><span>nov. 2026</span></div><div class=\"ds-rn\">Polo ESATIC</div><div class=\"ds-rd\">API de vente &amp; paiement mobile money</div><hr class=\"ds-rr\"><div class=\"ds-row\"><span class=\"l\">Tests</span><span class=\"d\"></span><span>138</span></div><div class=\"ds-row\"><span class=\"l\">Livraison</span><span class=\"d\"></span><span>3 jours</span></div><hr class=\"ds-rr\"><div class=\"ds-row\"><span class=\"l\">Statut</span><span class=\"d\"></span><span class=\"ds-stamp\">Livré</span></div></div></div></div>",
-      "css": ".ds-stage { padding: 2rem; background: #0f6b4c; } .ds-rcpt-wrap { max-width: 22rem; filter: drop-shadow(0 22px 26px rgb(3 32 22 / 0.34)) drop-shadow(0 2px 3px rgb(3 32 22 / 0.22)); } .ds-rcpt { --t: 14px; padding: calc(var(--t) / 2 + 1.5rem) 1.5rem; background: #f6f7f4; color: #1c1a27; font-family: 'Bricolage Grotesque', system-ui, sans-serif; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--t) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--t) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--t) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--t) 51% repeat-x; } .ds-rh { display: flex; justify-content: space-between; font: 400 0.8125rem/1.5 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; color: #55526a; } .ds-rn { margin-top: 1.5rem; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; } .ds-rd { margin-top: 0.35rem; font: 400 0.8125rem/1.4 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; color: #5b35d5; } .ds-rr { height: 0; margin: 1rem 0; border: 0; border-top: 2px dashed #c9cbc4; } .ds-row { display: flex; align-items: baseline; gap: 0.5rem; font: 400 0.875rem/1.5 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; } .ds-row + .ds-row { margin-top: 0.25rem; } .ds-row .l { color: #55526a; } .ds-row .d { flex: 1; align-self: center; border-bottom: 2px dotted #c9cbc4; transform: translateY(0.2em); } .ds-stamp { display: inline-grid; padding: 0.35em 0.7em 0.3em; border: 3px solid currentColor; border-radius: 6px; box-shadow: inset 0 0 0 2px #f6f7f4, inset 0 0 0 3.5px currentColor; color: #5b35d5; font: 800 1.25rem/1 'Bricolage Grotesque', system-ui, sans-serif; font-stretch: 85%; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-7deg); mix-blend-mode: multiply; }"
-    },
-    {
-      "name": "Transaction Station",
-      "kind": "custom",
-      "refersTo": "method-station",
-      "description": "A Method step: top rule (lime when current), lime mono step code, title, text and a paper slip. Not a card.",
-      "html": "<div class=\"ds-rail\"><div class=\"ds-st\" data-current=\"true\"><span class=\"n\">01</span><div><div class=\"t\">Le besoin métier</div><p>Comprendre qui utilise le produit et ce qui doit changer pour lui.</p></div></div><div class=\"ds-st\"><span class=\"n\">02</span><div><div class=\"t\">L’architecture</div><p>Concevoir la structure avant d’écrire le code.</p></div></div></div>",
-      "css": ".ds-rail { display: grid; gap: 1.5rem; padding: 2rem; background: #0a4a35; color: #f3f7f1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; } .ds-st { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; padding-top: 1.5rem; border-top: 2px solid rgb(198 227 211 / 0.28); transition: border-color 0.4s ease; } .ds-st[data-current=\"true\"] { border-top-color: #d8f36a; } .ds-st .n { font: 600 1.75rem/1 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; color: #d8f36a; } .ds-st .t { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; } .ds-st p { margin: 0.75rem 0 0; max-width: 46ch; font-size: 1.1875rem; line-height: 1.45; }"
+      "description": "A line to write on.",
+      "html": "<label class=\"ds-f\">Nom<input></label>",
+      "css": ".ds-f { display: grid; gap: 0.4rem; font: 600 1rem \"Mona Sans\", system-ui, sans-serif; color: #141a26; } .ds-f input { min-height: 3rem; border: 0; border-bottom: 2px solid #141a26; background: transparent; font-size: 1.25rem; }"
     }
   ],
   "narrative": {
-    "northStar": "Le guichet",
-    "overview": "The site is a mobile-money counter. A saturated kiosk green covers every page edge to edge, in three depths (counter, deep, night) that separate bands of the page without a single card or border box. Everything that is evidence, a project, a case-study fact sheet, the contact channels, a CV, comes out of the till as a thermal-paper receipt: off-white paper, serrated top and bottom, printed in violet-black ink, with dotted leaders between a label and its value and a barcode at the foot. The counter speaks; the paper proves.\n\nTwo voices carry the type. Bricolage Grotesque, heavy and slightly wide at display sizes, is the person speaking across the counter. Geist Mono is the till printer and only prints receipt data: references, dates, figures, technology lists, step codes, field labels. A violet rubber stamp is slammed onto a receipt only when a status was actually entered in the content (today only Polo ESATIC carries \"LIVRÉ\"). One acid lime marks the single primary action and the keyboard focus on the counter.\n\nMotion is the transaction happening: the lead receipt feeds out of a printer slot line by line, receipts print into view as they scroll in, the Method section pins at ≥900px and its four stations slide past horizontally, the career \"relevé\" entries slide in like statement lines. All of it stands down under `prefers-reduced-motion`.",
+    "northStar": "Le vol du soir",
+    "overview": "An evening over the Plateau, in Abidjan. The colour of a section is the time of day it stands in, and the flight of bats goes from disorder to a plan, a city and a steady orbit.",
     "keyCharacteristics": [
-      "Kiosk green ground on every page, banded in kiosk / deep / night; no white page anywhere.",
-      "Evidence lives on serrated thermal-paper receipts; the paper drop-shadow is the one shadow.",
-      "Bricolage Grotesque for the voice, Geist Mono for receipt data only.",
-      "Violet stamp only for an entered status; lime only for the one primary action and focus.",
-      "Display tracking never tighter than -0.03em.",
-      "Lines, not boxes: stations, statement rows and dashed rules structure the counter."
+      "The colour of a section is an hour of the evening, full width.",
+      "One typeface, Mona Sans; its width is the voice.",
+      "One picture per screen.",
+      "Factual words over an ambitious scene."
     ],
     "rules": [
       {
-        "name": "The Entered Status Rule",
-        "body": "The stamp component appears only when a status exists in the content. No status, no stamp; never a placeholder or a decorative stamp.",
+        "name": "The Hour Rule",
+        "body": "A section chooses an hour and never sets its own colours.",
         "section": "colors"
       },
       {
-        "name": "The One Lime Rule",
-        "body": "One lime-filled action per screen; every other action is an outline (on green) or ink (on paper).",
+        "name": "The One Sun Rule",
+        "body": "Sun orange is the sun, the main action at night and the progress line.",
         "section": "colors"
       },
       {
-        "name": "The Counter and Paper Rule",
-        "body": "Green surfaces use the on-kiosk family; paper surfaces use the ink family. Violet stays on paper; lime stays on the counter (and on the lime button itself).",
-        "section": "colors"
-      },
-      {
-        "name": "The Tracking Floor Rule",
-        "body": "Headings track at -0.03em; no display text goes tighter than that.",
+        "name": "The Width Rule",
+        "body": "Emphasis comes from width and size, not from colour, capitals or a second typeface.",
         "section": "typography"
       },
       {
-        "name": "The Till Printer Rule",
-        "body": "Geist Mono prints data (references, dates, figures, technologies, field labels, step codes). Sentences, headings and buttons are always Bricolage.",
+        "name": "The Bare Title Rule",
+        "body": "No small label above a title.",
         "section": "typography"
-      },
-      {
-        "name": "The Paper Only Rule",
-        "body": "Only paper casts a shadow. No blurred decorative shadows on buttons, panels, chips or header.",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep every page on kiosk green, using deep and night bands to separate sections.",
-      "Do put evidence (projects, figures, contact channels, the CV) on thermal paper with the serrated mask and the paper lift.",
-      "Do print references, dates, figures and technologies in Geist Mono with tabular numbers.",
-      "Do keep one lime action per screen and use lime for focus on the counter (3px, 3px offset); use violet for focus on paper.",
-      "Do structure the counter with rules and rows (station rules, dashed statement lines) instead of boxes.",
-      "Do give every animation a `prefers-reduced-motion` fallback that shows the final state."
+      "One main action per screen: the CV first, then the message.",
+      "A still version of every animation that says the same thing.",
+      "Real figures only."
     ],
     "donts": [
-      "Don't add blurred decorative shadows; only paper casts a shadow.",
-      "Don't stamp a status that was not entered in the content, or use the stamp as decoration.",
-      "Don't track display type tighter than -0.03em.",
-      "Don't put Method steps or other counter content in cards.",
-      "Don't set sentences, headings or buttons in Geist Mono.",
-      "Don't show skill gauges, percentages or invented figures; a receipt prints only real data."
+      "Cards, shadows, gradients on text, a badge above a title.",
+      "Text over the flight.",
+      "Colours outside the tokens of the hour.",
+      "Skill gauges, invented logos or testimonials."
     ]
   }
 }

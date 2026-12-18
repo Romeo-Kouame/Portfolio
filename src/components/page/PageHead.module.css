@@ -1,75 +1,80 @@
 .head {
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-xl);
+  padding-block: var(--space-xl) var(--space-l);
+  border-bottom: var(--keyline) solid var(--line);
 }
 
-.crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: var(--space-m);
-  color: var(--on-kiosk-soft);
-  font-weight: 600;
-  text-decoration: none;
+.inner {
+  display: grid;
+  gap: var(--space-l);
+  align-items: end;
 }
 
-.crumb:hover {
-  color: var(--on-kiosk);
-  text-decoration: underline;
+@media (min-width: 52rem) {
+  .inner[data-scene] {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 26rem);
+  }
 }
 
 .title {
+  max-width: 14em;
   font-size: var(--step-5);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  font-weight: 400;
+  font-stretch: 110%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  overflow-wrap: break-word;
 }
 
 .intro {
+  max-width: 40rem;
   margin-top: var(--space-m);
-  max-width: 58ch;
-  color: var(--on-kiosk-soft);
+  color: var(--fg-soft);
   font-size: var(--step-1);
-  animation: head-in 0.9s var(--ease-out) 0.08s both;
+  line-height: 1.45;
 }
 
-@keyframes head-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.6em);
-    filter: blur(6px);
+.figure {
+  justify-self: end;
+  width: min(100%, 24rem);
+}
+
+@media (max-width: 51.99rem) {
+  .figure {
+    justify-self: start;
+    width: min(55%, 11rem);
+    order: -1;
   }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
+}
+
+.trail {
+  margin-bottom: var(--space-s);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 .trail ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: var(--space-m);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--on-kiosk-soft);
+  gap: 0.25rem 0.5rem;
+}
+
+.trail li {
+  display: inline-flex;
+  align-items: center;
 }
 
 .trail li + li::before {
-  content: '/';
-  margin-right: 0.35rem;
-  opacity: 0.6;
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .trail a {
-  text-decoration: none;
-}
-
-.trail a:hover {
-  color: var(--on-kiosk);
-  text-decoration: underline;
-}
-
-.trail [aria-current] {
-  color: var(--on-kiosk);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }

@@ -1,37 +1,33 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { RevealText } from '@/components/motion/RevealText';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/page/About.module.css';
 import { PageHead } from '@/components/page/PageHead';
-import { Barcode, Receipt, ReceiptRow, ReceiptRule } from '@/components/receipt/Receipt';
-import { TrackedLink } from '@/components/site/TrackedLink';
+import { PageTransition } from '@/components/page/PageTransition';
+import { CvButton } from '@/components/site/CvButton';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
-import { getContent, resumeFor } from '@/lib/content';
+import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { parseLines } from '@/lib/format';
 import { isLang, localePath, pick, shownLang } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
-import { alternates } from '@/lib/seo';
+import { personSchema } from '@/lib/person';
+import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/a-propos'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang);
-  const image = `/og?lang=${lang}&page=a-propos`;
   return {
     title: copy.about.title,
     description: copy.about.intro,
     alternates: alternates(lang, '/a-propos'),
-    openGraph: {
-      title: copy.about.title,
-      description: copy.about.intro,
-      url: localePath(lang, '/a-propos'),
-      images: [{ url: image, width: 1200, height: 630 }],
-    },
-    twitter: { card: 'summary_large_image', images: [image] },
+    ...(await share(lang, { title: copy.about.title, description: copy.about.intro, path: '/a-propos', image: { page: 'a-propos' } })),
   };
 }
 
@@ -46,81 +42,93 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
   const seeking = pick(header.seeking, lang);
   const availableFrom = pick(header.availableFrom, lang);
   const interests = parseLines(header.interests, lang);
-  const resume = resumeFor(content, lang);
+
+  const facts = [
+    ...(availableFrom ? [{ label: copy.about.availableFrom, value: availableFrom }] : []),
+    ...(content.contact.address ? [{ label: copy.about.based, value: pick(content.contact.address, lang) }] : []),
+    ...content.languages.map((item) => ({ label: pick(item.name, lang), value: getLanguageLevelLabel(item.level || '', lang) })),
+  ];
+
+  const profile = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: absoluteUrl(localePath(lang, '/a-propos')),
+    inLanguage: lang,
+    dateModified: content.updatedAt || undefined,
+    mainEntity: personSchema(content, lang),
+  };
 
   return (
-    <>
-      <PageHead title={copy.about.title} intro={copy.about.intro} />
+    <PageTransition>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.about.title)} title={copy.about.title} intro={copy.about.intro} scene={HEAD_SCENES.about} />
 
-      <div className={`container page-body ${styles.layout}`}>
-        <div className={styles.portrait}>
+      <div className={styles.page} data-field="paper">
+        <div className={`container ${styles.layout}`}>
           {header.photoUrl ? (
-            <Image
-              src={header.photoUrl}
-              alt={header.name}
-              width={640}
-              height={800}
-              sizes="(max-width: 860px) 70vw, 28rem"
-              className={styles.photo}
-              unoptimized={!canOptimize(header.photoUrl)}
-              priority
-            />
+            <div className={styles.portrait}>
+              <Image
+                src={header.photoUrl}
+                alt={header.name}
+                width={806}
+                height={1023}
+                sizes="(max-width: 56rem) 80vw, 36rem"
+                className={styles.photo}
+                unoptimized={!canOptimize(header.photoUrl)}
+                priority
+              />
+            </div>
           ) : null}
-          <p className={`mono ${styles.caption}`}>{header.name}</p>
-        </div>
-
-        <div className={styles.body}>
           {about ? (
-            <div lang={shownLang(aboutValue, lang)}>
+            <div lang={shownLang(aboutValue, lang)} className={styles.text}>
               {about.split(/\n{2,}/).map((paragraph) => (
-                <RevealText key={paragraph.slice(0, 24)} text={paragraph} className={styles.text} />
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
           ) : null}
+        </div>
+      </div>
 
-          <Receipt className={styles.receipt}>
-            <h2 className={styles.receiptTitle}>{copy.about.seeking}</h2>
-            <ReceiptRule />
+      <section className={styles.seekingBand} data-field="yellow" data-studs="" aria-labelledby="seeking-title">
+        <div className={`container ${styles.seekingGrid}`}>
+          <div>
+            <h2 id="seeking-title" className={styles.title}>
+              {copy.about.seeking}
+            </h2>
             {seeking ? <p className={styles.seeking}>{seeking}</p> : null}
-            {availableFrom || content.contact.address || content.languages.length > 0 ? <ReceiptRule /> : null}
-            {availableFrom ? <ReceiptRow label={copy.about.availableFrom}>{availableFrom}</ReceiptRow> : null}
-            {content.contact.address ? <ReceiptRow label={copy.about.based}>{pick(content.contact.address, lang)}</ReceiptRow> : null}
-            {content.languages.map((item) => (
-              <ReceiptRow key={item.id} label={pick(item.name, lang)}>
-                {getLanguageLevelLabel(item.level || '', lang)}
-              </ReceiptRow>
-            ))}
-            <ReceiptRule />
             <div className={styles.actions}>
-              {resume ? (
-                <TrackedLink href={resume} event="cv_download" eventProps={{ from: 'about' }} download={copy.cvFile} variant="ink">
-                  <Icon name="download" data-motion="down" />
-                  {copy.cv}
-                </TrackedLink>
-              ) : null}
-              <ButtonLink href={localePath(lang, '/contact')} variant="inkOutline">
+              <CvButton lang={lang} content={content} from="about" />
+              <ButtonLink href={localePath(lang, '/contact')} variant="outline">
                 {copy.writeMe}
                 <Icon name="arrowRight" data-motion="right" />
               </ButtonLink>
             </div>
-            <ReceiptRule />
-            <Barcode value="ABOUT-0001" />
-          </Receipt>
-
-          {interests.length > 0 ? (
-            <section aria-labelledby="interests-title">
-              <h2 id="interests-title" className={styles.subtitle}>
-                {copy.about.interests}
-              </h2>
-              <ul className={styles.interests} lang={shownLang(header.interests, lang)}>
-                {interests.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          </div>
+          <dl className={styles.facts}>
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </div>
-    </>
+      </section>
+
+      {interests.length > 0 ? (
+        <section className={styles.interestsBand} data-field="sky" data-studs="" aria-labelledby="interests-title">
+          <div className="container">
+            <h2 id="interests-title" className={styles.subtitle}>
+              {copy.about.interests}
+            </h2>
+            <ul className={styles.interests} lang={shownLang(header.interests, lang)}>
+              {interests.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+    </PageTransition>
   );
 }

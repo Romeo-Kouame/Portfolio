@@ -1,18 +1,21 @@
-import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// The voice: a grotesque with ink traps and an optical-size axis, wide and
-// heavy at display sizes, calm at reading sizes.
-export const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['opsz', 'wdth'],
-  variable: '--font-bricolage',
+// Two voices: Apfel Grotezk (Collletttivo, SIL OFL, see fonts/apfel/LICENSE)
+// for the headlines, Inter for reading. The back-office face lives in
+// admin/fonts.ts: declared here, it would be preloaded on every public page.
+export const apfel = localFont({
+  src: [
+    { path: './fonts/apfel/apfel-grotezk-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/apfel/apfel-grotezk-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-apfel',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
-// The till printer: receipt data only (references, dates, figures).
-export const geistMono = Geist_Mono({
+export const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '600'],
-  variable: '--font-geist-mono',
+  variable: '--font-inter',
   display: 'swap',
 });

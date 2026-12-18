@@ -1,5 +1,6 @@
 import { createSessionCookie, requireAuth } from '@/server/auth';
 import { jsonError, readJson } from '@/server/http';
+import { note } from '@/server/journal';
 import { MIN_LENGTH, setAdminPassword, verifyAdminPassword } from '@/server/password';
 
 // Changes the admin password. Requires an open session AND the current
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
     }
 
     await setAdminPassword(newPassword);
+    await note('password');
     // Old sessions are now invalid; give this one a fresh cookie.
     return Response.json({ ok: true }, { headers: { 'Set-Cookie': await createSessionCookie() } });
   } catch {

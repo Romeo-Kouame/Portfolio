@@ -1,0 +1,175 @@
+.model {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Ink keylines stay the same weight at every size, like a printed book. */
+.brick path,
+.brick ellipse {
+  stroke: #0a0a0a;
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* What is already built steps back. */
+/* What earlier steps built, stepped back as one layer so the pieces do not show through each other. */
+.ghosts {
+  opacity: 0.6;
+}
+
+.seat {
+  fill: rgb(0 222 81 / 0.1);
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.arrow path {
+  stroke: var(--accent);
+  stroke-width: 3px;
+  stroke-dasharray: 6 5;
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.arrow .head {
+  fill: var(--accent);
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+
+.lift,
+.fall {
+  transform-box: view-box;
+}
+
+.lift {
+  transition: transform 0.45s var(--ease-click);
+}
+
+/* Seated: the piece clicks down flush and the guides go. A section marks
+   itself as the host and its main action as the trigger: pointing at the
+   action seats the piece. */
+.model[data-seated='true'] .lift,
+:global([data-seat-host]:has([data-seat-trigger]:hover, [data-seat-trigger]:focus-within)) .lift {
+  transform: translateY(var(--drop));
+  animation: none;
+}
+
+/* Where a piece should be and is not: the gap of the 404. */
+.gap {
+  fill: rgb(0 222 81 / 0.12);
+  stroke: var(--action);
+  stroke-width: 2.5px;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .gap {
+    animation: gap-pulse 1.2s var(--ease-in-out) 1s 4 alternate;
+  }
+}
+
+@keyframes gap-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.model[data-seated='true'] .seat,
+.model[data-seated='true'] .arrow,
+:global([data-seat-host]:has([data-seat-trigger]:hover, [data-seat-trigger]:focus-within)) .seat,
+:global([data-seat-host]:has([data-seat-trigger]:hover, [data-seat-trigger]:focus-within)) .arrow {
+  opacity: 0;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(calc(var(--drop) * -0.7));
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(calc(var(--drop) * 0.04));
+  }
+  85% {
+    transform: translateY(calc(var(--drop) * -0.02));
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes guide {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On arrival: the piece comes down to its hovering place, then the guides appear. */
+  .model[data-play='load'] .fall {
+    animation: fall 0.9s var(--ease-out) 0.35s both;
+  }
+
+  .model[data-play='load'] .arrow,
+  .model[data-play='load'] .seat {
+    animation: guide 0.5s var(--ease-out) 1.1s both;
+  }
+
+  /* Then the new piece breathes twice above its seat, and stays still: no endless repaint. */
+  .model[data-play='load'] .lift {
+    animation: bob 3.2s var(--ease-in-out) 1.6s 2;
+  }
+
+  .model[data-seated='true'] .lift {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .model[data-play='scroll'] {
+      view-timeline-name: --piece;
+    }
+
+    .model[data-play='scroll'] .fall {
+      animation: fall linear both;
+      animation-timeline: --piece;
+      animation-range: entry 30% cover 42%;
+    }
+
+    .model[data-play='scroll'] .arrow,
+    .model[data-play='scroll'] .seat {
+      animation: guide linear both;
+      animation-timeline: --piece;
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--drop) * -0.08));
+  }
+}
+
+/* A drawing is a picture: Windows contrast themes keep its colours (the page around it follows the system). */
+@media (forced-colors: active) {
+  .model {
+    forced-color-adjust: none;
+  }
+}

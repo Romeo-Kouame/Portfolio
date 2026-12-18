@@ -60,9 +60,26 @@ export function firstSentence(text: string): string {
   return (match ? match[1] : text).trim();
 }
 
-/** Receipt reference built from the project id: "PRJ-0010". */
-export function receiptRef(project: Pick<Project, 'id'>): string {
-  return `PRJ-${String(project.id).padStart(4, '0')}`;
+/** The sentences of a text, keeping "2.5" or "v1.2" in one piece. */
+export function sentences(text: string): string[] {
+  const out: string[] = [];
+  let rest = text.replace(/\s+/g, ' ').trim();
+  while (rest) {
+    const match = /^(.+?[.!?])(\s|$)/.exec(rest);
+    const sentence = match ? match[1] : rest;
+    out.push(sentence.trim());
+    rest = rest.slice(sentence.length).trim();
+  }
+  return out;
+}
+
+/** Counts of tests or of lines of code: true, but they tell a visitor nothing. */
+const BUILD_STATS = /\b\d[\d\s.,]*\s*(tests?|lignes?|lines?)\b/i;
+
+/** The first sentence that says what the work did, skipping build statistics. */
+export function tellingSentence(text: string): string {
+  const all = sentences(text);
+  return all.find((sentence) => !BUILD_STATS.test(sentence)) ?? all[0] ?? '';
 }
 
 export function displayUrl(url: string): string {

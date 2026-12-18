@@ -1,3 +1,7 @@
+.page {
+  padding-bottom: var(--space-2xl);
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -13,16 +17,39 @@
   gap: var(--space-xs);
 }
 
+/* The CV as a sheet of paper laid on the page */
 .sheet {
   max-width: 52rem;
-  margin: 0 auto var(--space-2xl);
+  margin: 0 auto;
   padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 4px;
-  box-shadow: 0 30px 50px -30px rgb(3 20 14 / 0.7);
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: #111;
+  border-radius: var(--radius);
   font-size: 0.95rem;
   line-height: 1.5;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .sheet {
+    animation: paper-in 0.9s var(--ease-out) both;
+  }
+}
+
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@media print {
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
 }
 
 .top {
@@ -31,19 +58,21 @@
   gap: var(--space-m);
   align-items: center;
   padding-bottom: var(--space-m);
-  border-bottom: 3px solid var(--kiosk);
+  border-bottom: 4px solid #00a63c;
 }
 
 .photo {
   width: 5.5rem;
   height: 5.5rem;
-  border-radius: 10px;
+  border: 2px solid #111;
+  border-radius: var(--radius-s);
   object-fit: cover;
 }
 
 .name {
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 900;
+  font-stretch: 110%;
   letter-spacing: -0.035em;
   line-height: 1;
 }
@@ -52,7 +81,7 @@
   margin-top: 0.35rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--kiosk);
+  color: #00792c;
 }
 
 .contact {
@@ -60,9 +89,8 @@
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin-top: 0.5rem;
-  font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--ink-soft);
+  color: #46535f;
 }
 
 .contact a {
@@ -87,11 +115,11 @@
 .blockTitle {
   margin-bottom: var(--space-2xs);
   padding-bottom: 0.3rem;
-  border-bottom: 1.5px dashed var(--rule);
+  border-bottom: 2px solid #111;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--kiosk-deep);
+  color: #111;
 }
 
 .entry {
@@ -103,9 +131,8 @@
 }
 
 .when {
-  font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--ink-soft);
+  color: #46535f;
 }
 
 .entry > .when:first-child {
@@ -117,13 +144,13 @@
 }
 
 .where {
-  color: var(--ink-soft);
+  color: #46535f;
   font-weight: 400;
 }
 
 .desc {
   grid-column: 2;
-  color: var(--ink);
+  color: #111;
 }
 
 .skills {
@@ -162,8 +189,6 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    box-shadow: none;
-    background: #fff;
     font-size: 10pt;
   }
 }
@@ -172,5 +197,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 600;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+@media print {
+  .page[data-field] {
+    padding: 0;
+    background: #fff;
+  }
 }

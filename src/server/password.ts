@@ -7,6 +7,7 @@ import { getSql } from './db';
 // password has been saved there, the ADMIN_PASSWORD env var is used instead.
 const SETTING_KEY = 'admin_password_hash';
 const SESSION_SECRET_KEY = 'session_secret';
+const SESSION_EPOCH_KEY = 'session_epoch';
 const SCRYPT_KEYLEN = 64;
 export const MIN_LENGTH = 8;
 
@@ -105,10 +106,29 @@ export async function setAdminPassword(newPassword: string): Promise<void> {
   `;
 }
 
-// Short fingerprint of the current password, put in the session token so a
-// password change logs out every session opened with the old one.
+/** Signs out every open session, on every device. */
+export async function endAllSessions(): Promise<void> {
+  await ensureSettingsTable();
+  const epoch = crypto.randomBytes(12).toString('hex');
+  await getSql()`
+    INSERT INTO admin_settings (setting_key, value, updated_at)
+    VALUES (${SESSION_EPOCH_KEY}, ${epoch}, now())
+    ON CONFLICT (setting_key)
+    DO UPDATE SET value = ${epoch}, updated_at = now()
+  `;
+}
+
+// Short fingerprint put in the session token. It changes with the password and
+// with "sign out everywhere", which closes every session opened before.
 export async function passwordVersion(): Promise<string> {
-  const stored = await getStoredHash();
-  const source = stored || `env:${process.env.ADMIN_PASSWORD || ''}`;
-  return crypto.createHash('sha256').update(source).digest('hex').slice(0, 16);
+  await ensureSettingsTable();
+  const rows = await getSql()`SELECT setting_key, value FROM admin_settings WHERE setting_key IN (${SETTING_KEY}, ${SESSION_EPOCH_KEY})`;
+  const value = (key: string) => rows.find((row) => row.setting_key === key)?.value as string | undefined;
+  const source = value(SETTING_KEY) || `env:${process.env.ADMIN_PASSWORD || ''}`;
+  const epoch = value(SESSION_EPOCH_KEY);
+  return crypto
+    .createHash('sha256')
+    .update(epoch ? `${source}|${epoch}` : source)
+    .digest('hex')
+    .slice(0, 16);
 }

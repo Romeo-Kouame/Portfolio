@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -19,12 +19,14 @@
     "test:visual": "playwright test --config playwright.visual.config.ts",
     "test:visual:update": "playwright test --config playwright.visual.config.ts --update-snapshots",
     "check": "npm run typecheck && npm run lint && npm run test",
+    "check:all": "npm run format:check && npm run check && npm run build && npm run test:e2e",
     "analyze": "next experimental-analyze",
     "seed": "node scripts/seed.mts",
     "migrate": "node scripts/migrate.mts",
     "backup": "node scripts/backup.mts",
     "restore": "node scripts/restore.mts",
     "totp:setup": "node scripts/totp-setup.mts",
+    "links": "node scripts/links.mts",
     "cv:pdf": "node scripts/cv-pdf.mjs",
     "prepare": "husky"
   },
@@ -34,28 +36,29 @@
     "@vercel/blob": "^2.9.0",
     "@vercel/speed-insights": "^2.1.1",
     "jsonwebtoken": "^9.0.3",
-    "motion": "^15.0.2",
     "next": "^16.5.1",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.0",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "dotenv": "^17.4.2",
-    "eslint": "^9.39.5",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
@@ -68,5 +71,9 @@
     "*.{css,json,md,yml,yaml}": [
       "prettier --write"
     ]
+  },
+  "overrides": {
+    "zod": "$zod",
+    "cross-spawn": "^7.1.1"
   }
 }

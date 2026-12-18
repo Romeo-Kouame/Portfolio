@@ -1,7 +1,8 @@
 name: Lighthouse
 
 # Mesure performance, accessibilité, bonnes pratiques et SEO sur les pages
-# principales, en conditions mobiles. Les seuils avertissent sans bloquer.
+# principales. Performance, accessibilité, SEO et stabilité de la mise en page
+# bloquent sous leur seuil ; les autres mesures avertissent (lighthouserc.json).
 on:
   pull_request:
   workflow_dispatch:
@@ -15,12 +16,19 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun

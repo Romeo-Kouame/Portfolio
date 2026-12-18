@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { Channels } from '@/components/contact/Channels';
 import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
 import styles from '@/components/home/Sections.module.css';
+import body from '@/components/page/Body.module.css';
 import { PageHead } from '@/components/page/PageHead';
-import { Receipt, ReceiptRule } from '@/components/receipt/Receipt';
+import { PageTransition } from '@/components/page/PageTransition';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
+import { homeTrail } from '@/lib/crumbs';
 import { shortName } from '@/lib/format';
-import { isLang, localePath } from '@/lib/i18n';
+import { isLang } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>): Promise<Metadata> {
   const { lang } = await params;
@@ -20,12 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>)
     title: copy.contact.title,
     description: copy.contact.intro,
     alternates: alternates(lang, '/contact'),
-    openGraph: {
-      title: copy.contact.title,
-      description: copy.contact.intro,
-      url: localePath(lang, '/contact'),
-      images: [{ url: `/og?lang=${lang}&page=contact`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.contact.title, description: copy.contact.intro, path: '/contact', image: { page: 'contact' } })),
   };
 }
 
@@ -35,22 +34,26 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
   const copy = getCopy(lang);
   const content = await getContent();
   const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
+  const direct = { email: content.contact.email, whatsapp: content.contact.whatsapp };
+  // Only the form's own wording travels to the browser.
+  const formCopy = { form: copy.contact.form, aboutProject: copy.project.aboutProject('{name}') };
 
   return (
-    <>
-      <PageHead title={copy.contact.title} intro={copy.contact.intro} />
-      <div className={`container page-body ${styles.contactGrid}`}>
-        <Receipt>
-          <Suspense fallback={<ContactForm lang={lang} />}>
-            <ContactFormFromLink lang={lang} projects={projects} />
+    <PageTransition>
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.contact.title)} title={copy.contact.title} intro={copy.contact.intro} scene={HEAD_SCENES.contact} />
+      <div className={body.body} data-field="paper">
+        <div className={`container ${styles.contactGrid}`}>
+          <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} />}>
+            <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} />
           </Suspense>
-        </Receipt>
-        <Receipt>
-          <h2 className={styles.channelsTitle}>{copy.contact.channels}</h2>
-          <ReceiptRule />
-          <Channels lang={lang} content={content} withAddress />
-        </Receipt>
+          <section aria-labelledby="channels-title">
+            <h2 id="channels-title" className={styles.channelsTitle}>
+              {copy.contact.channels}
+            </h2>
+            <Channels lang={lang} content={content} />
+          </section>
+        </div>
       </div>
-    </>
+    </PageTransition>
   );
 }

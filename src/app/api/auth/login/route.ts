@@ -1,26 +1,49 @@
+import { after } from 'next/server';
 import { createSessionCookie } from '@/server/auth';
+import { buildLoginNotice } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
+import { note } from '@/server/journal';
+import { mailerConfigured, ownerAddress, sendMail } from '@/server/mailer';
 import { verifyAdminPassword } from '@/server/password';
-import { hit, reset, tooMany } from '@/server/rateLimit';
+import { hit, hitAll, reset, tooMany } from '@/server/rateLimit';
 import { totpSecret, verifyTotp } from '@/server/totp';
 
 // 5 attempts per address per 15 minutes; a successful login clears the count.
 const MAX_ATTEMPTS = 5;
 const WINDOW_SEC = 15 * 60;
+// All addresses together, for an attack spread over many of them.
+const MAX_ATTEMPTS_ALL = 60;
+
+// The owner hears about every sign-in, by e-mail when a mailer is set up.
+async function announce(device: string) {
+  await note('login', device);
+  if (!mailerConfigured()) return;
+  try {
+    await sendMail({ to: ownerAddress(), ...buildLoginNotice(device) });
+  } catch {
+    // The journal keeps the trace.
+  }
+}
 
 export async function POST(request: Request) {
   try {
     const attempt = await hit(request, 'login', MAX_ATTEMPTS, WINDOW_SEC);
-    if (attempt.limited) return tooMany(attempt.retryAfter, 'Trop de tentatives. Réessayez dans quelques minutes.');
+    const everyone = attempt.limited ? attempt : await hitAll('login', MAX_ATTEMPTS_ALL, WINDOW_SEC);
+    if (everyone.limited) return tooMany(everyone.retryAfter, 'Trop de tentatives. Réessayez dans quelques minutes.');
 
     const body = await readJson<{ password: string; code: string }>(request);
     const secret = totpSecret();
     // Same answer whichever of the two is wrong, so neither can be guessed alone.
     const passwordOk = await verifyAdminPassword(body?.password);
     const codeOk = !secret || verifyTotp(secret, body?.code);
-    if (!passwordOk || !codeOk) return jsonError(401, secret ? 'Mot de passe ou code incorrect.' : 'Mot de passe incorrect.');
+    const device = (request.headers.get('user-agent') || '').slice(0, 160);
+    if (!passwordOk || !codeOk) {
+      after(() => note('login-failed', device));
+      return jsonError(401, secret ? 'Mot de passe ou code incorrect.' : 'Mot de passe incorrect.');
+    }
 
     await reset(request, 'login');
+    after(() => announce(device));
     return Response.json({ ok: true }, { headers: { 'Set-Cookie': await createSessionCookie() } });
   } catch {
     return jsonError(500, 'Erreur serveur.');

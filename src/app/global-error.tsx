@@ -21,8 +21,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           minHeight: '100vh',
           display: 'grid',
           placeItems: 'center',
-          background: '#0f6b4c',
-          color: '#f3f7f1',
+          background: '#aee1ff',
+          color: '#111111',
           fontFamily: 'system-ui, sans-serif',
         }}
       >
@@ -32,7 +32,15 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <button
             type="button"
             onClick={reset}
-            style={{ marginTop: '1rem', padding: '0.75rem 1.25rem', border: 0, borderRadius: 10, background: '#d8f36a', color: '#1c1a27', fontWeight: 700 }}
+            style={{
+              marginTop: '1rem',
+              padding: '0.75rem 1.25rem',
+              border: '2.5px solid #111111',
+              borderRadius: 10,
+              background: '#d32f2f',
+              color: '#ffffff',
+              fontWeight: 800,
+            }}
           >
             Réessayer / Try again
           </button>

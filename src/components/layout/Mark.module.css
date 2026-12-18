@@ -1,0 +1,23 @@
+.mark {
+  flex: none;
+}
+
+.stem {
+  fill: currentColor;
+}
+
+.bowl {
+  fill: var(--accent);
+  transform-origin: 17.5px 14.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bowl {
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  a:hover > .mark .bowl,
+  a:hover .mark .bowl {
+    transform: rotate(-12deg);
+  }
+}

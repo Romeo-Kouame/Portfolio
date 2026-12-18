@@ -10,7 +10,15 @@ export const languageLevels = [
   { value: 'native', fr: 'Langue maternelle', en: 'Native' },
 ];
 
+// Values saved before the list existed, without a precise level.
+const plainLevels = [
+  { value: 'beginner', fr: 'Débutant', en: 'Beginner' },
+  { value: 'intermediate', fr: 'Intermédiaire', en: 'Intermediate' },
+  { value: 'advanced', fr: 'Avancé', en: 'Advanced' },
+  { value: 'fluent', fr: 'Courant', en: 'Fluent' },
+];
+
 export function getLanguageLevelLabel(value: string, language: 'fr' | 'en') {
-  const level = languageLevels.find((l) => l.value === value);
+  const level = [...languageLevels, ...plainLevels].find((l) => l.value === value);
   return level ? level[language] : value;
 }

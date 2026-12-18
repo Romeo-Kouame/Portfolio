@@ -19,9 +19,10 @@
 - Dashboard Vercel → ton projet → **Settings** → **Environment Variables** :
   - `ADMIN_PASSWORD` = le mot de passe que tu veux utiliser pour te connecter à `/admin`
   - `SESSION_SECRET` (facultatif) = une chaîne aléatoire d'au moins 32 caractères (ex: `openssl rand -hex 32`). Sans elle, une clé aléatoire est créée une fois et gardée dans `admin_settings`.
-- `ADMIN_PASSWORD` ne sert qu'au premier accès : ensuite, change le mot de passe depuis `/admin` → onglet **Mot de passe**. Le nouveau mot de passe est stocké haché (scrypt) dans la table `admin_settings` et remplace `ADMIN_PASSWORD`. Chaque changement déconnecte les autres sessions.
+- `ADMIN_PASSWORD` ne sert qu'au premier accès : ensuite, change le mot de passe depuis `/admin` → onglet **Sécurité**. Le nouveau mot de passe est stocké haché (scrypt) dans la table `admin_settings` et remplace `ADMIN_PASSWORD`. Chaque changement déconnecte les autres sessions.
 - Mot de passe oublié : supprime la ligne `admin_password_hash` de la table `admin_settings` (console Neon) pour revenir à `ADMIN_PASSWORD`.
-- Connexion limitée à 5 essais par adresse et par quart d'heure ; formulaire de contact limité à 5 messages par adresse et par heure (table `rate_limits`).
+- Connexion limitée à 5 essais par adresse et par quart d'heure ; 60 essais par quart d'heure toutes adresses confondues ; formulaire de contact limité à 5 messages par adresse et par heure (table `rate_limits`).
+- Onglet **Sécurité** : journal des connexions et des publications, et bouton **Déconnecter tous les appareils** (ordinateur perdu, doute sur un mot de passe). Chaque connexion est aussi signalée par e-mail si l'envoi est configuré.
 
 ### Formulaire de contact
 
@@ -76,12 +77,24 @@ Chaque projet suit le même modèle, numéroté dans le formulaire :
 5. **Durée de réalisation** (ex. « 3 jours ») ;
 6. **Lien de visionnage** : démo, vidéo, code.
 
-La liste des projets indique ce qui manque (`3/5`). Cocher **Archivé** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
+Deux champs nourrissent la galerie de `/projets` : **Ce que ça fait** (une phrase simple, affichée en premier) et **Pour qui**. La première capture d'écran sert d'image de vignette ; sans capture, une couverture typographique s'affiche. Pendant la saisie, un aperçu de la vignette s'affiche en haut du formulaire.
+
+La liste des projets indique ce qui manque (`4/7`), les textes sans version anglaise et les images sans description. **Dupliquer** part d'un projet existant. **Vérifier les liens** ouvre chaque lien une fois. Les images sont réduites et converties en WebP avant l'envoi. Cocher **Archiver** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
 
 ## Brouillon, aperçu et historique
 
 - **Prévisualiser** enregistre un brouillon et ouvre la page concernée dans un nouvel onglet, avec un bandeau « Aperçu ». Le public ne voit rien tant que vous n'avez pas cliqué **Publier**.
-- Chaque publication garde la version précédente : les 30 dernières sont listées sous chaque section, avec un bouton **Restaurer**.
+- Chaque publication garde la version précédente : les 30 dernières sont listées sous chaque section, avec un bouton **Comparer** qui montre ce qui changerait, puis **Remettre en ligne**.
+- **Sur téléphone** ouvre le même aperçu dans une fenêtre à la taille d'un mobile.
+- Un travail non publié est gardé dans votre navigateur et proposé au retour sur la section.
+- Si la même section a été publiée depuis un autre onglet entre-temps, la publication est refusée plutôt que d'écraser l'autre version.
+- **Télécharger une sauvegarde** (en haut de page) donne tout le contenu et son historique dans un fichier JSON, que `npm run restore` sait relire.
+
+## Messages et fichiers
+
+- **Messages** : tout ce qui arrive par le formulaire, même quand l'e-mail n'est pas parti. Supprimer un message est définitif. Les sauvegardes automatiques ne les contiennent pas.
+- **Fichiers** : les images et PDF envoyés, avec ceux qui ne servent plus. Un fichier utilisé, même par une ancienne version, ne peut pas être supprimé.
+- Les compteurs en haut de page comptent au plus une visite et un téléchargement du CV par adresse et par demi-journée.
 
 ## Double authentification (recommandée)
 

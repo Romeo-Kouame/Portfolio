@@ -1,15 +1,23 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { fetchAllContent, fetchVisitCount, logout } from './adminApi';
+import { useCallback, useEffect, useState } from 'react';
+import { fetchAllContent, fetchCounts, fetchMessages, logout, type AllContent, type Counts, type Message } from './adminApi';
+import { FilesPanel } from './FilesPanel';
 import ListEditor from './ListEditor';
+import { MessagesPanel } from './MessagesPanel';
 import ObjectEditor from './ObjectEditor';
-import PasswordEditor from './PasswordEditor';
+import { SecurityPanel } from './SecurityPanel';
 import { PROJECT_CHECKS, projectGaps, sectionConfigs, sectionOrder } from './sectionConfigs';
 import type { Entry } from './types';
+import { errorText } from './when';
 import './admin.css';
 
-const PASSWORD_TAB = 'password';
+// Tabs that are not sections of the site.
+const TOOLS = [
+  { key: 'messages', title: 'Messages' },
+  { key: 'files', title: 'Fichiers' },
+  { key: 'security', title: 'Sécurité' },
+];
 
 // How complete each project page is, at a glance: 5/5 tells the whole story.
 function ProjectSummary({ projects }: { projects: Entry[] }) {
@@ -35,18 +43,62 @@ function ProjectSummary({ projects }: { projects: Entry[] }) {
   );
 }
 
-export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => void }) {
-  const [content, setContent] = useState<Record<string, unknown> | null>(null);
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+/** What a link to the site shows once pasted in WhatsApp or LinkedIn, drawn from the published profile. */
+function SharePreview() {
+  return (
+    <details className="admin-share">
+      <summary>Aperçu d’un lien partagé</summary>
+      <p className="admin-hint">L’image qui accompagne un lien vers le site. Elle reprend la photo et le titre publiés : enregistrez avant de la regarder.</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/og?lang=fr&v=2" alt="Image de partage du site, en français" width={600} height={315} loading="lazy" />
+    </details>
+  );
+}
+
+export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: boolean; onLoggedOut: () => void }) {
+  const [loaded, setLoaded] = useState<AllContent | null>(null);
   const [error, setError] = useState('');
   const [active, setActive] = useState(sectionOrder[0]);
-  const [visitCount, setVisitCount] = useState<number | null>(null);
+  const [counts, setCounts] = useState<Counts | null>(null);
+  const [messages, setMessages] = useState<Message[] | null>(null);
+  const [messagesError, setMessagesError] = useState('');
+  const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
     fetchAllContent()
-      .then(setContent)
-      .catch((err: unknown) => setError(err instanceof Error ? err.message : 'Impossible de charger le contenu.'));
-    fetchVisitCount().then(setVisitCount);
+      .then(setLoaded)
+      .catch((err: unknown) => setError(errorText(err, 'Impossible de charger le contenu.')));
+    fetchCounts().then(setCounts);
+    fetchMessages()
+      .then(setMessages)
+      .catch((err: unknown) => setMessagesError(errorText(err, 'Messages indisponibles.')));
   }, []);
+
+  // Ctrl+S (⌘S on a Mac) publishes the section being edited, as it would save a document.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's' || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const button = document.querySelector<HTMLButtonElement>('[data-publish]:not(:disabled)');
+      button?.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Coming back to a tab must show what was just published, not what was loaded first.
+  const onSaved = useCallback(
+    (data: unknown, version: string) =>
+      setLoaded((prev) => (prev ? { data: { ...prev.data, [active]: data }, versions: { ...prev.versions, [active]: version } } : prev)),
+    [active],
+  );
+
+  const leave = () => !dirty || window.confirm('Vos modifications ne sont pas publiées. Quitter quand même ? Elles resteront proposées à votre retour.');
+  const open = (key: string) => {
+    if (key !== active && leave()) setActive(key);
+  };
 
   if (error) {
     return (
@@ -55,7 +107,7 @@ export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => voi
       </div>
     );
   }
-  if (!content) {
+  if (!loaded) {
     return (
       <div className="admin-shell">
         <p>Chargement…</p>
@@ -63,6 +115,9 @@ export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => voi
     );
   }
 
+  const content = loaded.data;
+  const version = loaded.versions[active] || '';
+  const unread = (messages || []).filter((message) => !message.read).length;
   const config = sectionConfigs[active];
   const saved = content[active];
   const initialValue = saved !== null && saved !== undefined ? saved : config?.fallback;
@@ -73,11 +128,14 @@ export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => voi
       <header className="admin-header">
         <h1>Back-office — Roméo Kouamé</h1>
         <div className="admin-header--actions">
-          {visitCount !== null ? (
-            <span className="admin-visit-count" title="Visites (environ une par visiteur et par jour)">
-              {visitCount} visite{visitCount > 1 ? 's' : ''}
+          {counts ? (
+            <span className="admin-visit-count" title="Environ une visite et un téléchargement comptés par personne et par demi-journée">
+              {plural(counts.visitCount, 'visite')}, {plural(counts.cvCount, 'CV téléchargé')}
             </span>
           ) : null}
+          <a className="admin-link-btn" href="/api/content/export" download>
+            Télécharger une sauvegarde
+          </a>
           <a className="admin-link-btn" href="/" target="_blank" rel="noreferrer">
             Voir le site
           </a>
@@ -85,6 +143,7 @@ export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => voi
             type="button"
             className="admin-link-btn"
             onClick={async () => {
+              if (!leave()) return;
               await logout();
               onLoggedOut();
             }}
@@ -101,23 +160,53 @@ export default function AdminDashboard({ onLoggedOut }: { onLoggedOut: () => voi
               type="button"
               className={`admin-nav-item ${active === key ? 'admin-nav-item--active' : ''}`}
               aria-current={active === key ? 'page' : undefined}
-              onClick={() => setActive(key)}
+              onClick={() => open(key)}
             >
               {sectionConfigs[key].title}
             </button>
           ))}
-          <button type="button" className={`admin-nav-item ${active === PASSWORD_TAB ? 'admin-nav-item--active' : ''}`} onClick={() => setActive(PASSWORD_TAB)}>
-            Mot de passe
-          </button>
+          {TOOLS.map((tool, i) => (
+            <button
+              key={tool.key}
+              type="button"
+              className={`admin-nav-item ${i === 0 ? 'admin-nav-item--first' : ''} ${active === tool.key ? 'admin-nav-item--active' : ''}`}
+              aria-current={active === tool.key ? 'page' : undefined}
+              onClick={() => open(tool.key)}
+            >
+              {tool.title}
+              {tool.key === 'messages' && unread > 0 ? <span className="admin-badge">{plural(unread, 'nouveau').replace('nouveaus', 'nouveaux')}</span> : null}
+            </button>
+          ))}
         </nav>
         <main className="admin-main">
           {active === 'projects' ? <ProjectSummary projects={projects} /> : null}
-          {active === PASSWORD_TAB ? (
-            <PasswordEditor />
+          {active === 'header' ? <SharePreview /> : null}
+          {active === 'messages' ? (
+            <MessagesPanel messages={messages} error={messagesError} onChange={setMessages} />
+          ) : active === 'files' ? (
+            <FilesPanel />
+          ) : active === 'security' ? (
+            <SecurityPanel twoFactor={twoFactor} onLoggedOut={onLoggedOut} />
           ) : config.kind === 'object' ? (
-            <ObjectEditor key={active} section={active} config={config} initialValue={initialValue as Entry} />
+            <ObjectEditor
+              key={active}
+              section={active}
+              config={config}
+              initialValue={initialValue as Entry}
+              version={version}
+              onSaved={onSaved}
+              onDirty={setDirty}
+            />
           ) : (
-            <ListEditor key={active} section={active} config={config} initialValue={initialValue as Entry[]} />
+            <ListEditor
+              key={active}
+              section={active}
+              config={config}
+              initialValue={initialValue as Entry[]}
+              version={version}
+              onSaved={onSaved}
+              onDirty={setDirty}
+            />
           )}
         </main>
       </div>

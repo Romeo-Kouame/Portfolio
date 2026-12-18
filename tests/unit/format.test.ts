@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMonth, formatPeriod, parseFigures, parseLines, parseStack, readingMinutes, truncate } from '@/lib/format';
+import { formatMonth, formatPeriod, parseFigures, parseLines, parseStack, readingMinutes, sentences, tellingSentence, truncate } from '@/lib/format';
 
 describe('formatMonth', () => {
   it('writes a month in each language', () => {
@@ -51,5 +51,23 @@ describe('reading helpers', () => {
     expect(cut.length).toBeLessThanOrEqual(40);
     expect(cut.endsWith('…')).toBe(true);
     expect(truncate('Court.', 40)).toBe('Court.');
+  });
+});
+
+describe('tellingSentence', () => {
+  it('skips counts of tests or lines of code', () => {
+    expect(tellingSentence('138 tests au vert, environ 6 300 lignes écrites. Prêt pour la production : HTTPS forcé.')).toBe(
+      'Prêt pour la production : HTTPS forcé.',
+    );
+  });
+
+  it('keeps numbers that are not build statistics, and falls back to the first sentence', () => {
+    expect(tellingSentence('Livré en 2.5 semaines. Puis suivi.')).toBe('Livré en 2.5 semaines.');
+    expect(tellingSentence('120 tests.')).toBe('120 tests.');
+    expect(tellingSentence('')).toBe('');
+  });
+
+  it('splits sentences without breaking decimals', () => {
+    expect(sentences('Version 1.2 livrée. Ensuite ?  Oui!')).toEqual(['Version 1.2 livrée.', 'Ensuite ?', 'Oui!']);
   });
 });
