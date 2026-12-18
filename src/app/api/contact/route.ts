@@ -3,7 +3,7 @@ import { headerData } from '@/data/defaults';
 import { isTopic, topicName, CONTACT_LIMITS } from '@/lib/contact';
 import { buildAutoReply, buildEmail } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
-import { mailerConfigured, ownerAddress, sendMail } from '@/server/mailer';
+import { mailerConfigured, ownerAddress, placeInInbox, sendMail } from '@/server/mailer';
 import { markMailed, storeMessage } from '@/server/messages';
 import { pushNewMessage } from '@/server/notify';
 import { hit, tooMany } from '@/server/rateLimit';
@@ -92,8 +92,26 @@ export async function POST(request: Request) {
   if (mailerConfigured()) {
     try {
       const { html, text: plain } = buildEmail({ name, email, phone, message, topic: topicName(topic, 'fr') });
-      const subject = topic ? `${topicName(topic, 'fr')} : message de ${name}` : `Nouveau message de ${name}`;
-      await sendMail({ to: ownerAddress(), replyTo: { name, address: email }, subject, html, text: plain });
+      const replyTo = { name, address: email };
+      // In the inbox, the person is the sender (« · portfolio » says it came through the
+      // form: anyone can type any name there); the subject is just why they write.
+      let placed = false;
+      try {
+        placed = await placeInInbox({
+          to: ownerAddress(),
+          from: { name: `${name} · portfolio`, address: email },
+          replyTo,
+          subject: topic ? topicName(topic, 'fr') : 'Nouveau message',
+          html,
+          text: plain,
+        });
+      } catch (error) {
+        await reportError({ source: 'server', message: `Contact message not placed in the inbox, sent instead: ${reason(error)}`, url: '/api/contact' });
+      }
+      if (!placed) {
+        const subject = topic ? `${topicName(topic, 'fr')} : message de ${name}` : `Nouveau message de ${name}`;
+        await sendMail({ to: ownerAddress(), replyTo, subject, html, text: plain });
+      }
       mailed = true;
     } catch (error) {
       await reportError({ source: 'server', message: `Contact e-mail not sent: ${reason(error)}`, url: '/api/contact' });

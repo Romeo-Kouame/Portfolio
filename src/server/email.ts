@@ -74,7 +74,7 @@ export function buildEmail({ name, email, phone, message, topic }: ContactMessag
     <title>Nouveau message de ${safeName}</title>
   </head>
   <body style="margin:0;padding:0;background:${C.night};">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${safeName} vous a écrit depuis votre portfolio : ${escapeHtml(message.slice(0, 120))}</div>
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(message.slice(0, 140))}</div>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${C.night};">
       <tr>
         <td align="center" style="padding:32px 12px;">

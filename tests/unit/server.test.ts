@@ -101,9 +101,39 @@ describe('the contact form', () => {
     expect(await listMessages()).toMatchObject([{ name: 'Awa', topic: 'mission', mailed: false, read: false }]);
   });
 
+  it('puts it in the inbox under the name of who wrote it', async () => {
+    const sendMail = vi.fn().mockResolvedValue(undefined);
+    const placeInInbox = vi.fn().mockResolvedValue(true);
+    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => 'moi@example.com', placeInInbox, sendMail }));
+    const { POST } = await import('@/app/api/contact/route');
+    const { listMessages } = await import('@/server/messages');
+    expect((await POST(from('1.1.1.1', message))).status).toBe(200);
+    expect(placeInInbox.mock.calls[0][0]).toMatchObject({
+      to: 'moi@example.com',
+      from: { name: 'Awa · portfolio', address: 'awa@example.com' },
+      subject: 'Une mission',
+      replyTo: { address: 'awa@example.com' },
+    });
+    // Only the acknowledgement is sent.
+    expect(sendMail).toHaveBeenCalledTimes(1);
+    expect(sendMail.mock.calls[0][0]).toMatchObject({ to: 'awa@example.com' });
+    expect((await listMessages())[0].mailed).toBe(true);
+  });
+
+  it('sends it the usual way when the inbox cannot take it', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const sendMail = vi.fn().mockResolvedValue(undefined);
+    const placeInInbox = vi.fn().mockRejectedValue(new Error('imap down'));
+    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => 'moi@example.com', placeInInbox, sendMail }));
+    const { POST } = await import('@/app/api/contact/route');
+    expect((await POST(from('1.1.1.1', message))).status).toBe(200);
+    expect(sendMail.mock.calls[0][0]).toMatchObject({ to: 'moi@example.com', subject: 'Une mission : message de Awa' });
+  });
+
   it('sends it with its reason, and marks it as sent', async () => {
     const sendMail = vi.fn().mockResolvedValue(undefined);
-    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => 'moi@example.com', sendMail }));
+    const placeInInbox = vi.fn().mockResolvedValue(false);
+    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => 'moi@example.com', placeInInbox, sendMail }));
     const { POST } = await import('@/app/api/contact/route');
     const { listMessages } = await import('@/server/messages');
     expect((await POST(from('1.1.1.1', message))).status).toBe(200);
@@ -120,7 +150,12 @@ describe('the contact form', () => {
 
   it('keeps the message when the mailer fails', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => '', sendMail: vi.fn().mockRejectedValue(new Error('down')) }));
+    vi.doMock('@/server/mailer', () => ({
+      mailerConfigured: () => true,
+      ownerAddress: () => '',
+      placeInInbox: vi.fn().mockResolvedValue(false),
+      sendMail: vi.fn().mockRejectedValue(new Error('down')),
+    }));
     const { POST } = await import('@/app/api/contact/route');
     const { listMessages } = await import('@/server/messages');
     expect((await POST(from('1.1.1.1', message))).status).toBe(200);

@@ -36,6 +36,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
     "@vercel/speed-insights": "^2.1.1",
+    "imapflow": "^2.15.0",
     "jsonwebtoken": "^9.0.3",
     "next": "^16.5.1",
     "nodemailer": "^10.6.7",
