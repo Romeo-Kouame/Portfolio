@@ -65,6 +65,12 @@ async function go(page: Page, name: string) {
     return;
   }
   // A computer: the side menu, whose themes stay folded until opened.
+  // What concerns the account sits in the menu under the photo.
+  if (name === 'Sécurité') {
+    await page.getByRole('button', { name: 'Mon compte' }).click();
+    await page.locator('#admin-account').getByRole('button', { name: starts }).click();
+    return;
+  }
   const side = page.getByRole('complementary');
   const item = side.getByRole('button', { name: starts });
   if (!(await item.isVisible())) {

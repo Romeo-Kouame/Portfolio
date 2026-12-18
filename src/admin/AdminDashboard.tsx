@@ -329,21 +329,6 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
             <span className="visually-hidden"> (nouvel onglet)</span>
           </a>
         </div>
-        <div className="admin-side--foot">
-          {navItem('security', 'Sécurité', 'gear')}
-          <button type="button" className="admin-nav-item" popoverTarget="admin-help">
-            <Icon name="keyboard" size={20} />
-            <span className="admin-nav-item--text">Aide rapide</span>
-          </button>
-          <a className="admin-nav-item" href="/api/content/export" download>
-            <Icon name="download" size={20} />
-            <span className="admin-nav-item--text">Sauvegarde</span>
-          </a>
-          <button type="button" className="admin-nav-item" onClick={signOut}>
-            <Icon name="arrowLeft" size={20} />
-            <span className="admin-nav-item--text">Se déconnecter</span>
-          </button>
-        </div>
       </aside>
       <div className="admin-frame">
         <header className="admin-header">
@@ -373,12 +358,58 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
               ) : null}
             </button>
             <ThemeSwitch />
-            {photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="admin-avatar" src={photo} alt="" width={40} height={40} />
-            ) : null}
+            <button type="button" className="admin-avatar" popoverTarget="admin-account" aria-label="Mon compte">
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={photo} alt="" width={40} height={40} />
+              ) : (
+                <Icon name="user" size={20} />
+              )}
+            </button>
           </div>
         </header>
+        {/* What concerns the account rather than the site, under the photo. */}
+        <div id="admin-account" className="admin-account" popover="auto" aria-label="Mon compte">
+          {typeof header.name === 'string' && header.name ? (
+            <p className="admin-account--who">
+              <strong>{header.name}</strong>
+              <span>Back-office</span>
+            </p>
+          ) : null}
+          <ul>
+            <li>
+              <button
+                type="button"
+                className="admin-nav-item"
+                onClick={() => {
+                  document.getElementById('admin-account')?.hidePopover();
+                  open('security');
+                }}
+              >
+                <Icon name="gear" size={20} />
+                <span className="admin-nav-item--text">Sécurité</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" className="admin-nav-item" popoverTarget="admin-help">
+                <Icon name="keyboard" size={20} />
+                <span className="admin-nav-item--text">Aide rapide</span>
+              </button>
+            </li>
+            <li>
+              <a className="admin-nav-item" href="/api/content/export" download>
+                <Icon name="download" size={20} />
+                <span className="admin-nav-item--text">Télécharger une sauvegarde</span>
+              </a>
+            </li>
+            <li className="admin-account--leave">
+              <button type="button" className="admin-nav-item" onClick={signOut}>
+                <Icon name="arrowLeft" size={20} />
+                <span className="admin-nav-item--text">Se déconnecter</span>
+              </button>
+            </li>
+          </ul>
+        </div>
         <Help />
         <main className="admin-main" id="admin-main">
           {active === 'home' ? (
