@@ -16,6 +16,7 @@ import { isLang, localePath, pick } from '@/lib/i18n';
 import { inventory } from '@/lib/parts';
 import { personSchema } from '@/lib/person';
 import { alternates, jsonLd } from '@/lib/seo';
+import { share } from '@/lib/share';
 import { techIcon } from '@/lib/techIcons';
 import type { Lang } from '@/lib/types';
 import { resumeNote } from '@/server/resume';
@@ -31,13 +32,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
     title: { absolute: copy.meta.homeTitle },
     description: copy.meta.description,
     alternates: alternates(lang, '/'),
-    openGraph: {
-      title: copy.meta.homeTitle,
-      description: copy.meta.description,
-      url: localePath(lang, '/'),
-      images: [{ url: `/og?lang=${lang}`, width: 1200, height: 630 }],
-    },
-    twitter: { card: 'summary_large_image', title: copy.meta.homeTitle, description: copy.meta.description, images: [`/og?lang=${lang}`] },
+    ...(await share(lang, { title: copy.meta.homeTitle, description: copy.meta.description, path: '/' })),
   };
 }
 

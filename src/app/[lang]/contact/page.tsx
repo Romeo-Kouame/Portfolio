@@ -13,6 +13,7 @@ import { getCopy } from '@/lib/copy';
 import { shortName } from '@/lib/format';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>): Promise<Metadata> {
   const { lang } = await params;
@@ -22,12 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>)
     title: copy.contact.title,
     description: copy.contact.intro,
     alternates: alternates(lang, '/contact'),
-    openGraph: {
-      title: copy.contact.title,
-      description: copy.contact.intro,
-      url: localePath(lang, '/contact'),
-      images: [{ url: `/og?lang=${lang}&page=contact`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.contact.title, description: copy.contact.intro, path: '/contact', image: { page: 'contact' } })),
   };
 }
 

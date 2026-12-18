@@ -14,6 +14,7 @@ import { getCopy } from '@/lib/copy';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { externalUrl, formatMonth } from '@/lib/format';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>): Promise<Metadata> {
   const { lang } = await params;
@@ -23,12 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>
     title: copy.career.title,
     description: copy.career.intro,
     alternates: alternates(lang, '/parcours'),
-    openGraph: {
-      title: copy.career.title,
-      description: copy.career.intro,
-      url: localePath(lang, '/parcours'),
-      images: [{ url: `/og?lang=${lang}&page=parcours`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.career.title, description: copy.career.intro, path: '/parcours', image: { page: 'parcours' } })),
   };
 }
 

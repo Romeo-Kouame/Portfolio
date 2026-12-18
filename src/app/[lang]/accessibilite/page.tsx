@@ -9,12 +9,18 @@ import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/accessibilite'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang).accessibility;
-  return { title: copy.title, description: copy.intro, alternates: alternates(lang, '/accessibilite') };
+  return {
+    title: copy.title,
+    description: copy.intro,
+    alternates: alternates(lang, '/accessibilite'),
+    ...(await share(lang, { title: copy.title, description: copy.intro, path: '/accessibilite', image: { page: 'accessibilite' } })),
+  };
 }
 
 export default async function AccessibilityPage({ params }: PageProps<'/[lang]/accessibilite'>) {

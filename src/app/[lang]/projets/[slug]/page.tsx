@@ -24,6 +24,7 @@ import { usesSkill } from '@/lib/tech';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
+import { share } from '@/lib/share';
 import type { Lang } from '@/lib/types';
 
 // Told in full on every project page, in this order.
@@ -50,13 +51,11 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/projets/[s
   const title = shortName(project);
   const description = truncate(pick(project.summary, lang) || pick(project.projectDesc, lang) || pick(project.domain, lang));
   const path = `/projets/${project.slug}`;
-  const image = `/og?lang=${lang}&project=${project.slug}`;
   return {
     title,
     description,
     alternates: alternates(lang, path),
-    openGraph: { type: 'article', title, description, url: localePath(lang, path), images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    ...(await share(lang, { title, description, path, image: { project: project.slug }, type: 'article' })),
   };
 }
 

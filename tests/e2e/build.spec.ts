@@ -37,3 +37,23 @@ test('the card follows the projects as they cross the screen', async ({ page, is
   await page.locator('#accueil').evaluate((node) => node.scrollIntoView({ block: 'start' }));
   await expect(card).not.toHaveAttribute('data-mode', 'work');
 });
+
+// A shared link shows a title with the name and a light picture: some apps drop one over 300 KB.
+test('every page gives link previews a title and a light picture', async ({ page, request }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'The tags are the same on every screen.');
+  for (const [path, title] of [
+    ['/', 'Adjoussou Roméo Kouamé · Développeur Full-Stack, Big Data & IA'],
+    ['/parcours', 'Parcours · Adjoussou Roméo Kouamé'],
+    ['/outils', 'Outils · Adjoussou Roméo Kouamé'],
+    ['/projets/polo-esatic', 'Polo ESATIC · Adjoussou Roméo Kouamé'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Adjoussou Roméo Kouamé');
+    const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content')) || '');
+    const response = await request.get(image.pathname + image.search);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/jpeg');
+    expect((await response.body()).byteLength).toBeLessThan(300_000);
+  }
+});

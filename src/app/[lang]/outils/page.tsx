@@ -9,6 +9,7 @@ import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/outils'>): Promise<Metadata> {
   const { lang } = await params;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/outils'>):
     title: copy.uses.title,
     description: copy.uses.intro,
     alternates: alternates(lang, '/outils'),
-    openGraph: { title: copy.uses.title, description: copy.uses.intro, url: localePath(lang, '/outils') },
+    ...(await share(lang, { title: copy.uses.title, description: copy.uses.intro, path: '/outils', image: { page: 'outils' } })),
   };
 }
 

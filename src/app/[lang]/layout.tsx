@@ -67,9 +67,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
       siteName: header.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
       alternateLocale: lang === 'fr' ? 'en_GB' : 'fr_FR',
-      images: [{ url: `/og?lang=${lang}`, width: 1200, height: 630 }],
+      images: [{ url: `/og?lang=${lang}&v=2`, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', images: [`/og?lang=${lang}`] },
+    twitter: { card: 'summary_large_image', images: [`/og?lang=${lang}&v=2`] },
     // Search Console and Bing Webmaster Tools ownership, set in the environment.
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION || undefined,

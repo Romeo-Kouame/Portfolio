@@ -12,6 +12,7 @@ import { formatMonth, isoMonth, shortName } from '@/lib/format';
 import { type CardProject, toCard } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/projets'>): Promise<Metadata> {
   const { lang } = await params;
@@ -21,12 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/projets'>)
     title: copy.projects.title,
     description: copy.projects.intro,
     alternates: alternates(lang, '/projets'),
-    openGraph: {
-      title: copy.projects.title,
-      description: copy.projects.intro,
-      url: localePath(lang, '/projets'),
-      images: [{ url: `/og?lang=${lang}&page=projets`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.projects.title, description: copy.projects.intro, path: '/projets', image: { page: 'projets' } })),
   };
 }
 

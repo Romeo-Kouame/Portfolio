@@ -16,23 +16,17 @@ import { isLang, localePath, pick, shownLang } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
 import { personSchema } from '@/lib/person';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/a-propos'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang);
-  const image = `/og?lang=${lang}&page=a-propos`;
   return {
     title: copy.about.title,
     description: copy.about.intro,
     alternates: alternates(lang, '/a-propos'),
-    openGraph: {
-      title: copy.about.title,
-      description: copy.about.intro,
-      url: localePath(lang, '/a-propos'),
-      images: [{ url: image, width: 1200, height: 630 }],
-    },
-    twitter: { card: 'summary_large_image', images: [image] },
+    ...(await share(lang, { title: copy.about.title, description: copy.about.intro, path: '/a-propos', image: { page: 'a-propos' } })),
   };
 }
 
