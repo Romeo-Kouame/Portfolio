@@ -79,6 +79,5 @@ Seul Polo ESATIC est complet. Pour les autres, l'admin montre maintenant ce qui 
 
 ## 6. Sécurité et base de données
 
-- **Base séparée pour le travail local** : dans Neon, crée une « branche » `dev` de ta base (gratuit). Mets son adresse dans `.env.local` à la place de la base de production. Tes essais ne toucheront plus le site en ligne.
 - **Préproduction par PR** : l'intégration Neon de Vercel peut créer une branche de base pour chaque PR, gratuitement dans les limites du plan. À activer dans Vercel › Integrations › Neon.
 - **Rotation des secrets** : une fois par an (ou si un ordinateur est perdu), change le mot de passe d'application Gmail (`npm run mail:setup`), le secret de session et le mot de passe admin.
