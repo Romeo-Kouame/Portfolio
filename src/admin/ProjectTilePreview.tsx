@@ -9,7 +9,7 @@ export function ProjectTilePreview({ entry }: { entry: Entry }) {
   const project = { ...entry, id: Number(entry.id) || 0, projectName: String(entry.projectName || 'Nom du projet'), slug: 'apercu' } as SluggedProject;
   return (
     <div className="admin-tile-preview">
-      <p className="admin-field--hint">Aperçu dans la galerie : survolez la vignette ou cliquez sur « + » pour voir l’essentiel.</p>
+      <p className="admin-field--hint">Aperçu de la carte dans la galerie : la capture, le nom, la première phrase du résumé et trois technologies au plus.</p>
       <div className="admin-tile-preview--stage">
         <ProjectTile project={project} lang="fr" inert />
       </div>

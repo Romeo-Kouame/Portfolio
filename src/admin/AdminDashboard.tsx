@@ -45,6 +45,18 @@ function ProjectSummary({ projects }: { projects: Entry[] }) {
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
+/** What a link to the site shows once pasted in WhatsApp or LinkedIn, drawn from the published profile. */
+function SharePreview() {
+  return (
+    <details className="admin-share">
+      <summary>Aperçu d’un lien partagé</summary>
+      <p className="admin-hint">L’image qui accompagne un lien vers le site. Elle reprend la photo et le titre publiés : enregistrez avant de la regarder.</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/og?lang=fr&v=2" alt="Image de partage du site, en français" width={600} height={315} loading="lazy" />
+    </details>
+  );
+}
+
 export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: boolean; onLoggedOut: () => void }) {
   const [loaded, setLoaded] = useState<AllContent | null>(null);
   const [error, setError] = useState('');
@@ -62,6 +74,18 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
     fetchMessages()
       .then(setMessages)
       .catch((err: unknown) => setMessagesError(errorText(err, 'Messages indisponibles.')));
+  }, []);
+
+  // Ctrl+S (⌘S on a Mac) publishes the section being edited, as it would save a document.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's' || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const button = document.querySelector<HTMLButtonElement>('[data-publish]:not(:disabled)');
+      button?.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   // Coming back to a tab must show what was just published, not what was loaded first.
@@ -156,6 +180,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
         </nav>
         <main className="admin-main">
           {active === 'projects' ? <ProjectSummary projects={projects} /> : null}
+          {active === 'header' ? <SharePreview /> : null}
           {active === 'messages' ? (
             <MessagesPanel messages={messages} error={messagesError} onChange={setMessages} />
           ) : active === 'files' ? (

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import AdminField from './AdminField';
-import { linksOf, missingAlt, missingEnglish } from './checks';
+import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
 import { DraftFound } from './DraftFound';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
@@ -150,7 +150,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
       {config.preview ? config.preview(work.entry) : null}
       <EntryForm fields={fields} entry={work.entry} onChange={edit} />
       <div className="admin-editor--actions admin-editor--sticky">
-        <button type="button" className="admin-btn" onClick={saveWork} disabled={saving}>
+        <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
           {work.id === null ? 'Ajouter et publier' : 'Publier'}
         </button>
         <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} />
@@ -217,6 +217,9 @@ export default function ListEditor({ section, config, initialValue, version, onS
                   <div className="admin-list-item--summary">{label(item)}</div>
                   {english.length > 0 ? <p className="admin-gap">Anglais manquant : {english.join(', ')}</p> : null}
                   {alts > 0 ? <p className="admin-gap">{alts} image(s) sans description pour les non-voyants</p> : null}
+                  {missingPicture(fields, item) ? (
+                    <p className="admin-gap">Aucune capture : la carte et l’aperçu des liens partagés montreront un dessin à la place.</p>
+                  ) : null}
                   <div className="admin-list-item--actions">
                     <button
                       type="button"

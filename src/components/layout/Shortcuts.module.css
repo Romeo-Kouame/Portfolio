@@ -1,23 +1,19 @@
 .dialog {
   width: min(26rem, calc(100vw - 2rem));
   padding: var(--space-l);
-  border: 0;
-  border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 1.25rem 3rem -1rem rgb(17 17 17 / 0.45);
   overscroll-behavior: contain;
 }
 
 .dialog::backdrop {
-  background: rgb(10 18 31 / 0.72);
+  background: rgb(14 34 54 / 0.55);
 }
 
-.dialog[open] {
-  animation: rise 0.45s var(--ease-out);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: piece-drop 0.55s var(--ease-out);
   }
 }
 
@@ -32,24 +28,34 @@
 
 .row {
   display: grid;
-  grid-template-columns: 4rem 1fr;
+  grid-template-columns: 4.5rem 1fr;
   align-items: center;
   padding-block: 0.5rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 .key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
   font-family: inherit;
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-size: var(--step-0);
+  font-weight: 800;
 }
 
 .close {
   min-height: 2.75rem;
   padding: 0.5rem 1.35rem;
-  border: 0;
-  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
   background: var(--action);
-  color: var(--on-action);
-  font-weight: 650;
+  color: var(--on-accent);
+  font-weight: 750;
 }

@@ -10,10 +10,8 @@ const SCREENS = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('motion', 'off');
-    localStorage.setItem('theme', 'light');
-  });
+  // The night theme, the site's default.
+  await page.addInitScript(() => localStorage.setItem('motion', 'off'));
 });
 
 for (const screen of SCREENS) {

@@ -19,6 +19,7 @@
     "test:visual": "playwright test --config playwright.visual.config.ts",
     "test:visual:update": "playwright test --config playwright.visual.config.ts --update-snapshots",
     "check": "npm run typecheck && npm run lint && npm run test",
+    "check:all": "npm run format:check && npm run check && npm run build && npm run test:e2e",
     "analyze": "next experimental-analyze",
     "seed": "node scripts/seed.mts",
     "migrate": "node scripts/migrate.mts",
@@ -35,12 +36,12 @@
     "@vercel/blob": "^2.9.0",
     "@vercel/speed-insights": "^2.1.1",
     "jsonwebtoken": "^9.0.3",
-    "motion": "^15.0.2",
     "next": "^16.5.1",
     "nodemailer": "^10.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -70,5 +71,9 @@
     "*.{css,json,md,yml,yaml}": [
       "prettier --write"
     ]
+  },
+  "overrides": {
+    "zod": "$zod",
+    "cross-spawn": "^7.1.1"
   }
 }

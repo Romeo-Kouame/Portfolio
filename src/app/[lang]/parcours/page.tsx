@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { careerGroups } from '@/components/career/entries';
 import { Timeline } from '@/components/career/Timeline';
 import styles from '@/components/home/Sections.module.css';
@@ -10,9 +11,11 @@ import { StackBoard } from '@/components/page/StackBoard';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { isLang, localePath, pick } from '@/lib/i18n';
+import { homeTrail } from '@/lib/crumbs';
+import { isLang, pick } from '@/lib/i18n';
 import { externalUrl, formatMonth } from '@/lib/format';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>): Promise<Metadata> {
   const { lang } = await params;
@@ -22,12 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/parcours'>
     title: copy.career.title,
     description: copy.career.intro,
     alternates: alternates(lang, '/parcours'),
-    openGraph: {
-      title: copy.career.title,
-      description: copy.career.intro,
-      url: localePath(lang, '/parcours'),
-      images: [{ url: `/og?lang=${lang}&page=parcours`, width: 1200, height: 630 }],
-    },
+    ...(await share(lang, { title: copy.career.title, description: copy.career.intro, path: '/parcours', image: { page: 'parcours' } })),
   };
 }
 
@@ -39,9 +37,14 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
 
   return (
     <PageTransition>
-      <PageHead hour="dawn" title={copy.career.title} intro={pick(content.header.description, lang) || copy.career.intro} />
+      <PageHead
+        crumbs={homeTrail(getCopy(lang), lang, copy.career.title)}
+        title={copy.career.title}
+        intro={pick(content.header.description, lang) || copy.career.intro}
+        scene={HEAD_SCENES.career}
+      />
 
-      <div className={body.body} data-hour="dawn">
+      <div className={body.body} data-field="paper">
         <div className="container">
           <h2 className="visually-hidden">{copy.career.timeline}</h2>
           <Timeline groups={careerGroups(lang, content)} />
@@ -89,7 +92,7 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
         </div>
       </div>
 
-      <section id="stack" className={styles.section} data-hour="night" aria-labelledby="stack-title">
+      <section id="stack" className={styles.section} data-field="blue" data-studs="" aria-labelledby="stack-title">
         <div className="container">
           <div className={styles.head}>
             <div>

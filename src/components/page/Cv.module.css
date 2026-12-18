@@ -17,15 +17,39 @@
   gap: var(--space-xs);
 }
 
+/* The CV as a sheet of paper laid on the page */
 .sheet {
   max-width: 52rem;
   margin: 0 auto;
   padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border: 1px solid var(--border-strong);
   background: #fff;
-  color: #141a26;
+  color: #111;
   border-radius: var(--radius);
   font-size: 0.95rem;
   line-height: 1.5;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .sheet {
+    animation: paper-in 0.9s var(--ease-out) both;
+  }
+}
+
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@media print {
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
 }
 
 .top {
@@ -34,19 +58,21 @@
   gap: var(--space-m);
   align-items: center;
   padding-bottom: var(--space-m);
-  border-bottom: 3px solid #ff6a3a;
+  border-bottom: 4px solid #00a63c;
 }
 
 .photo {
   width: 5.5rem;
   height: 5.5rem;
-  border-radius: 50%;
+  border: 2px solid #111;
+  border-radius: var(--radius-s);
   object-fit: cover;
 }
 
 .name {
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 900;
+  font-stretch: 110%;
   letter-spacing: -0.035em;
   line-height: 1;
 }
@@ -55,7 +81,7 @@
   margin-top: 0.35rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #a8320f;
+  color: #00792c;
 }
 
 .contact {
@@ -89,11 +115,11 @@
 .blockTitle {
   margin-bottom: var(--space-2xs);
   padding-bottom: 0.3rem;
-  border-bottom: 1px solid #c3cbd2;
+  border-bottom: 2px solid #111;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.01em;
-  color: #141a26;
+  color: #111;
 }
 
 .entry {
@@ -124,7 +150,7 @@
 
 .desc {
   grid-column: 2;
-  color: #141a26;
+  color: #111;
 }
 
 .skills {
@@ -171,11 +197,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 600;
+  min-height: 2.75rem;
+  font-weight: 700;
 }
 
 @media print {
-  .page[data-hour] {
+  .page[data-field] {
     padding: 0;
     background: #fff;
   }

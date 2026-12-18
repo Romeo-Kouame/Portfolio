@@ -13,6 +13,7 @@ import { displayUrl, formatPeriod, formatPhone, shortName, telHref } from '@/lib
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 import { SITE_HOST, SITE_URL } from '@/lib/site';
 
 const CATEGORY_ORDER = ['backend', 'frontend', 'database', 'devops', 'design', 'other'];
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/cv'>): Pro
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang);
-  return { title: copy.cvPage.title, description: copy.meta.description, alternates: alternates(lang, '/cv') };
+  return {
+    title: copy.cvPage.title,
+    description: copy.meta.description,
+    alternates: alternates(lang, '/cv'),
+    ...(await share(lang, { title: copy.cvPage.title, description: copy.meta.description, path: '/cv', image: { page: 'cv' } })),
+  };
 }
 
 export default async function CvPage({ params }: PageProps<'/[lang]/cv'>) {
@@ -38,7 +44,7 @@ export default async function CvPage({ params }: PageProps<'/[lang]/cv'>) {
 
   return (
     <PageTransition>
-      <div className={styles.page} data-hour="dawn">
+      <div className={styles.page} data-field="sky" data-studs="">
         <div className="container">
           <div className={styles.toolbar}>
             <Link href={localePath(lang, '/')} className={styles.back}>

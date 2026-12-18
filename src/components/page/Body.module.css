@@ -1,4 +1,4 @@
 /* What follows a page title */
 .body {
-  padding-block: var(--space-l) var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
 }

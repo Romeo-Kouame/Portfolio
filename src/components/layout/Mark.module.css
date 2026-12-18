@@ -2,26 +2,22 @@
   flex: none;
 }
 
-.sun {
-  fill: var(--sun);
+.stem {
+  fill: currentColor;
 }
 
-:global([data-hour='sunrise']) .sun {
-  fill: #fff0d8;
+.bowl {
+  fill: var(--accent);
+  transform-origin: 17.5px 14.5px;
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :global(:root:not([data-motion='off'])) .sun {
-      animation: day linear both;
-      animation-timeline: scroll(root);
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .bowl {
+    transition: transform 0.5s var(--ease-out);
   }
-}
 
-@keyframes day {
-  45%,
-  60% {
-    transform: translateY(21px);
+  a:hover > .mark .bowl,
+  a:hover .mark .bowl {
+    transform: rotate(-12deg);
   }
 }

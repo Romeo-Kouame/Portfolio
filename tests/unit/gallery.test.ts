@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TONES, byRecent, coverImage, projectSummary, toneFor } from '@/lib/gallery';
+import { TONES, byRecent, coverImage, projectSummary, toCard, toneFor } from '@/lib/gallery';
 
 describe('toneFor', () => {
   it('always gives the same tone to the same sector, whatever the case', () => {
@@ -19,6 +19,35 @@ describe('projectSummary', () => {
 
   it('keeps a description without a full stop whole', () => {
     expect(projectSummary({ projectDesc: 'Gestion électronique des documents' }, 'fr')).toBe('Gestion électronique des documents');
+  });
+});
+
+describe('toCard', () => {
+  const project = {
+    slug: 'polo',
+    projectName: 'Polo — API',
+    date: '2024-05',
+    tags: ['Node.js', 'PostgreSQL'],
+    projectDesc: { fr: 'Une API de vente. Déployée sur Render.', en: 'A sales API. Deployed on Render.' },
+    problem: { fr: 'Long texte du problème.' },
+    snippet: 'const a = 1;',
+    images: [{ url: '' }, { url: '/a.png', alt: 'Accueil' }, { url: '/b.png' }],
+  };
+
+  it('keeps the sentence in the page language and the cover only', () => {
+    const card = toCard(project, 'en');
+    expect(card.summary).toBe('A sales API.');
+    expect(card.images).toEqual([{ url: '/a.png', alt: 'Accueil' }]);
+    expect(projectSummary(card, 'en')).toBe('A sales API.');
+    expect(coverImage(card, 'en')).toEqual({ url: '/a.png', alt: 'Accueil' });
+  });
+
+  it('leaves the case study out', () => {
+    const card = toCard(project, 'fr') as Record<string, unknown>;
+    expect(card.problem).toBeUndefined();
+    expect(card.snippet).toBeUndefined();
+    expect(card.projectDesc).toBeUndefined();
+    expect(card.tags).toEqual(['Node.js', 'PostgreSQL']);
   });
 });
 
