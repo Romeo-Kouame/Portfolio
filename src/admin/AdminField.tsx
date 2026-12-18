@@ -69,11 +69,11 @@ function BilingualField({
     <div className="admin-field admin-field--bilingual">
       <span>{label}</span>
       <div className="admin-field--bilingual-row">
-        <label>
+        <label className="admin-bi admin-bi--fr">
           <span className="admin-field--lang-tag">FR</span>
           {input('fr')}
         </label>
-        <label>
+        <label className="admin-bi admin-bi--en">
           <span className="admin-field--lang-tag">EN</span>
           {input('en')}
         </label>
@@ -255,7 +255,7 @@ function GalleryField({ label, value, onChange }: Props<GalleryImage[] | undefin
   const pair = (item: GalleryImage, index: number, key: 'alt' | 'caption', placeholders: [string, string]) => (
     <div className="admin-field--bilingual-row">
       {(['fr', 'en'] as const).map((lang, i) => (
-        <label key={lang}>
+        <label key={lang} className={`admin-bi admin-bi--${lang}`}>
           <span className="admin-field--lang-tag">{lang.toUpperCase()}</span>
           <input
             value={item[key]?.[lang] || ''}

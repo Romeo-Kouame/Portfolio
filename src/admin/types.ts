@@ -18,9 +18,18 @@ export interface FieldConfig {
   accept?: string;
   allowPresent?: boolean;
   placeholder?: string;
+  /** Starts a new folding group of the form, under this title. */
+  group?: string;
 }
 
 export type Bilingual = { fr?: string; en?: string };
+
+/** Something every entry of a section should tell, and the fields that tell it. */
+export interface Check {
+  label: string;
+  keys: string[];
+  done: (item: Entry) => boolean;
+}
 
 /** One entry of a list section, or the single object of an object section. */
 export type Entry = Record<string, unknown> & { id?: number };
@@ -39,6 +48,10 @@ export interface SectionConfig {
   preview?: (item: Entry) => ReactNode;
   /** The public page the preview opens. */
   previewPath?: string | ((item?: Entry) => string);
+  /** What a finished entry tells; the form counts what is missing. */
+  checks?: Check[];
+  /** The picture that stands for an entry in the list. */
+  picture?: (item: Entry) => string | undefined;
 }
 
 export interface GalleryImage {

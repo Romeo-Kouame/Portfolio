@@ -76,8 +76,8 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
       {!messages && !error ? <p>Chargement…</p> : null}
       {messages && all.length === 0 ? <p>Aucun message pour le moment.</p> : null}
       {all.length > 0 ? (
-        <div className="admin-editor--actions">
-          <label className="admin-field">
+        <div className="admin-editor--actions admin-toolbar">
+          <label className="admin-field admin-search">
             <span>Rechercher</span>
             <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nom, e-mail, mot du message…" />
           </label>
@@ -105,23 +105,24 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
                 .filter(Boolean)
                 .join(' · ')}
             </p>
+            <p className="admin-message--from">
+              {message.email}
+              {message.phone ? ` · ${formatPhone(message.phone)}` : ''}
+            </p>
             {message.mailed ? null : <p className="admin-gap">L’e-mail d’alerte n’est pas parti pour ce message.</p>}
             <p className="admin-message--text">{message.message}</p>
             <div className="admin-list-item--actions">
-              <a
-                className="admin-link-btn"
-                href={`mailto:${message.email}?subject=${encodeURIComponent(message.lang === 'en' ? 'Your message' : 'Votre message')}`}
-              >
-                Répondre à {message.email}
+              <a className="admin-btn" href={`mailto:${message.email}?subject=${encodeURIComponent(message.lang === 'en' ? 'Your message' : 'Votre message')}`}>
+                Répondre par e-mail
               </a>
               {message.phone ? (
-                <a className="admin-link-btn" href={telHref(message.phone)}>
-                  {formatPhone(message.phone)}
+                <a className="admin-btn admin-btn--quiet" href={telHref(message.phone)}>
+                  Appeler
                 </a>
               ) : null}
               <button
                 type="button"
-                className="admin-link-btn"
+                className="admin-btn admin-btn--quiet"
                 onClick={() =>
                   attempt(
                     () => markRead(message.id, !message.read),
