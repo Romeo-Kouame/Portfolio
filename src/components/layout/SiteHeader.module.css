@@ -1,244 +1,136 @@
-/* The running head of the book: always on the sky page, ruled off in ink. */
+/* Phones: a bar that stays at the top. Wide screens: the mark on inner pages only. */
 .header {
   position: sticky;
-  top: 0;
   z-index: 40;
-  border-bottom: var(--keyline) solid var(--line);
-  view-transition-name: site-header;
-}
-
-.inner {
+  top: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-s);
-  min-height: var(--bar);
+  gap: 1rem;
+  height: 4rem;
+  padding-inline: 1rem;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  margin-right: auto;
-  min-width: 0;
-  font-weight: 800;
-  font-stretch: 106%;
-  letter-spacing: -0.02em;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
   text-decoration: none;
 }
 
+/* On a phone the mark stands alone; the name still names the link. */
 .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
   white-space: nowrap;
-  font-size: var(--step-0);
 }
 
-@media (max-width: 30rem) {
-  .name {
-    max-width: 9.5rem;
-  }
+.clock {
+  display: grid;
+  justify-items: end;
+  margin-left: auto;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
-/* The nav bar: joined boxes in an ink frame; the page you are on is lit blue. */
-.nav {
-  display: none;
-}
-
-@media (min-width: 66rem) {
-  .nav {
-    display: flex;
-    border: var(--keyline) solid var(--line);
-    border-radius: var(--radius-s);
-    background: var(--panel);
-    overflow: hidden;
-  }
-}
-
-.navLink {
-  --icon-tone: var(--yellow);
-  --icon-tone-opacity: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  color: var(--panel-fg);
-  font-weight: 650;
-  font-size: var(--step--1);
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: background-color 0.2s var(--ease-out);
-}
-
-.navLink + .navLink {
-  border-left: var(--keyline) solid var(--line);
-}
-
-.navLink:hover {
-  background: var(--sky);
-  color: var(--ink);
-}
-
-.navLink[aria-current='page'] {
-  background: var(--active);
-  color: #ffffff;
-}
-
-.navLink:focus-visible {
-  outline-offset: -5px;
-}
-
-.tools {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-.square,
-.lang {
-  --icon-tone: var(--yellow);
-  --icon-tone-opacity: 1;
-  display: inline-grid;
-  place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0 0.6rem;
-  border: var(--keyline) solid var(--line);
-  border-radius: var(--radius-s);
-  background: var(--panel);
-  color: var(--panel-fg);
-  transition: background-color 0.2s var(--ease-out);
-}
-
-.square:hover,
-.lang:hover {
-  background: var(--sky);
-  color: var(--ink);
-}
-
-.square[aria-pressed='true'] {
-  --icon-tone: var(--brick);
-}
-
-.lang {
-  display: inline-flex;
-  gap: 0.35rem;
-  font-weight: 750;
-  font-size: var(--step--1);
-  text-decoration: none;
-}
-
-.cv {
-  margin-bottom: 4px;
+.clock time {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .menuButton {
-  display: inline-grid;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
-@media (min-width: 66rem) {
+@media (min-width: 64rem) {
+  .header {
+    position: static;
+    height: auto;
+    padding: 1.5rem 1.5rem 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header[data-home] {
+    display: none;
+  }
+
+  .name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .clock,
   .menuButton {
     display: none;
   }
 }
 
-@media (max-width: 26rem) {
-  .tools > .square:first-child,
-  .tools > .lang {
-    display: none;
-  }
-}
-
-/* The menu on small screens: a yellow sheet, big links, the CV at hand. */
+/* The menu on phones: the sections, the CV, the language, the switches. */
 .sheet {
   position: fixed;
-  inset: var(--bar) 0 0;
+  inset: 4rem 0 0;
   z-index: 39;
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
-  padding: var(--space-l) var(--gutter) var(--space-xl);
+  gap: 1.75rem;
+  padding: 1.25rem 1rem 2.5rem;
   overflow-y: auto;
-  border-top: var(--keyline) solid var(--ink);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet {
-    animation: sheet-in 0.32s var(--ease-out) both;
-  }
-
-  .sheetList li {
-    animation: piece-drop 0.55s var(--ease-out) both;
-  }
-
-  .sheetList li:nth-child(2) {
-    animation-delay: 0.04s;
-  }
-
-  .sheetList li:nth-child(3) {
-    animation-delay: 0.08s;
-  }
-
-  .sheetList li:nth-child(4) {
-    animation-delay: 0.12s;
-  }
-
-  .sheetList li:nth-child(5) {
-    animation-delay: 0.16s;
-  }
-}
-
-@keyframes sheet-in {
-  from {
-    transform: translateY(-1.5rem);
-    opacity: 0;
+    animation: rise 0.35s var(--ease-out) both;
   }
 }
 
 .sheetList {
   display: grid;
-  gap: var(--space-xs);
+  gap: 0.25rem;
 }
 
 .sheetLink {
-  --icon-tone: var(--sky);
-  --icon-tone-opacity: 1;
   display: flex;
   align-items: center;
-  gap: var(--space-s);
-  padding: var(--space-xs) var(--space-s);
-  border: var(--keyline) solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  gap: 1rem;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-display);
   font-size: var(--step-3);
-  font-weight: 850;
-  font-stretch: 108%;
   letter-spacing: -0.03em;
   text-decoration: none;
 }
 
-.sheetLink[aria-current='page'] {
-  --icon-tone: var(--yellow);
-  background: var(--active);
-  color: #ffffff;
+.sheetLink [data-icon] {
+  color: var(--accent-text);
 }
 
 .sheetFoot {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-s);
-}
-
-.sheetFoot .lang {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: var(--ink);
-  min-height: 3.25rem;
-  padding: 0 1rem;
-}
-
-.sheetPrefs {
-  margin-top: auto;
+  gap: 0.75rem;
 }

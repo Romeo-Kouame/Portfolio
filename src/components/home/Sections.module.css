@@ -16,7 +16,7 @@
 .title {
   max-width: 16em;
   font-size: var(--step-4);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 108%;
   letter-spacing: -0.04em;
 }
@@ -30,7 +30,7 @@
 }
 
 .more {
-  --icon-tone: var(--yellow);
+  --icon-tone: var(--accent);
   --icon-tone-opacity: 1;
   display: inline-flex;
   align-items: center;
@@ -60,7 +60,7 @@
   margin-top: var(--space-xl);
   margin-bottom: var(--space-s);
   font-size: var(--step-2);
-  font-weight: 850;
+  font-weight: 400;
 }
 
 /* Plain lines: a main word, then its detail, ruled off in ink. */
@@ -103,7 +103,7 @@
 
 .quotes figure {
   padding: var(--space-l);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -136,7 +136,7 @@
 
 .channelsTitle {
   font-size: var(--step-2);
-  font-weight: 850;
+  font-weight: 400;
   margin-bottom: var(--space-m);
 }
 
@@ -147,7 +147,7 @@
 
 .channels > li {
   padding: var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -169,7 +169,7 @@
 }
 
 .channel {
-  --icon-tone: var(--yellow);
+  --icon-tone: var(--accent);
   --icon-tone-opacity: 1;
   display: inline-flex;
   align-items: center;

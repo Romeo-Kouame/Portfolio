@@ -151,16 +151,16 @@ export function arrowPaths(b: BrickSpec, u: number, lift: number): { line: strin
 
 /** Literal colours, for drawings rendered outside the page (the share image). */
 export const HEX: Record<BrickColor, [top: string, left: string, right: string]> = {
-  red: ['#f25c51', '#e53935', '#b3221d'],
-  blue: ['#3f97e2', '#147bd1', '#0c5a9e'],
-  yellow: ['#ffdc45', '#ffcd00', '#cf9f00'],
-  white: ['#ffffff', '#eef2f5', '#d3dbe2'],
-  plate: ['#e8e8e8', '#d9d9d9', '#b0b0b0'],
+  red: ['#4df08a', '#00de51', '#00a83d'],
+  blue: ['#6a6a6a', '#4e4e4e', '#353535'],
+  yellow: ['#dadada', '#b8b8b8', '#8c8c8c'],
+  white: ['#ffffff', '#ececec', '#c2c2c2'],
+  plate: ['#3c3c3c', '#2f2f2f', '#232323'],
 };
 
 /** A whole drawing as a standalone SVG document, the new piece hovering over its seat. */
 export function modelSvg(bricks: BrickSpec[], { unit = 20, lift = 2.2, width }: { unit?: number; lift?: number; width?: number } = {}): string {
-  const ink = 'stroke="#111" stroke-width="2" stroke-linejoin="round"';
+  const ink = 'stroke="#0a0a0a" stroke-width="2" stroke-linejoin="round"';
   const draw = (b: BrickSpec) => {
     const [top, left, right] = HEX[b.color];
     const s = brickShape(b, unit);
@@ -176,7 +176,7 @@ export function modelSvg(bricks: BrickSpec[], { unit = 20, lift = 2.2, width }: 
     settled
       .map((b) =>
         b.state === 'missing'
-          ? `<path d="${seatPath(b, unit)}" fill="rgba(229,57,53,.14)" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="6 4"/>`
+          ? `<path d="${seatPath(b, unit)}" fill="rgba(0,222,81,.12)" stroke="#00de51" stroke-width="2.5" stroke-dasharray="6 4"/>`
           : draw(b),
       )
       .join('') +
@@ -184,9 +184,9 @@ export function modelSvg(bricks: BrickSpec[], { unit = 20, lift = 2.2, width }: 
       .map((b) => {
         const arrow = arrowPaths(b, unit, lift);
         return (
-          `<path d="${seatPath(b, unit)}" fill="rgba(20,123,209,.12)" stroke="#147bd1" stroke-width="2" stroke-dasharray="5 4"/>` +
+          `<path d="${seatPath(b, unit)}" fill="rgba(0,222,81,.1)" stroke="#00de51" stroke-width="2" stroke-dasharray="5 4"/>` +
           (arrow
-            ? `<path d="${arrow.line}" stroke="#147bd1" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="${arrow.head}" fill="#147bd1"/>`
+            ? `<path d="${arrow.line}" stroke="#00de51" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="${arrow.head}" fill="#00de51"/>`
             : '') +
           draw({ ...b, z: b.z + lift })
         );

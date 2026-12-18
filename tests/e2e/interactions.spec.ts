@@ -4,15 +4,17 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('motion', 'off'));
 });
 
-test('number keys open the pages and ? shows the shortcuts', async ({ page, isMobile }) => {
+test('number keys lead to the sections and ? shows the shortcuts', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
-  await page.goto('/');
+  await page.goto('/contact');
+  await page.keyboard.press('2');
+  await expect(page).toHaveURL(/\/#parcours$/);
   await page.keyboard.press('1');
-  await expect(page).toHaveURL(/\/projets$/);
+  await expect(page).toHaveURL(/#realisations$/);
   await page.keyboard.press('3');
-  await expect(page).toHaveURL(/\/a-propos$/);
+  await expect(page).toHaveURL(/#a-propos$/);
   await page.keyboard.press('0');
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/#accueil$/);
   await page.keyboard.press('Shift+?');
   await expect(page.getByRole('dialog', { name: 'Raccourcis clavier' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -55,13 +57,21 @@ test('the projects can be shown as a list and filtered by sector', async ({ page
   await expect(page.getByRole('link', { name: 'AUKAZ' })).toHaveCount(0);
 });
 
-test('the theme and animation switches are remembered', async ({ page }) => {
+test('the theme and animation switches are remembered', async ({ page, isMobile }) => {
   await page.goto('/');
-  const theme = page.getByRole('button', { name: /Thème/ });
-  await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+    await page
+      .getByRole('dialog', { name: 'Menu' })
+      .getByRole('button', { name: /^Thème/ })
+      .click();
+  } else {
+    await page.getByRole('button', { name: 'Passer en thème clair' }).click();
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
 });
 
@@ -79,6 +89,7 @@ test('the admin asks for a password', async ({ page }) => {
 test('the keyboard shortcuts can be turned off', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Keyboard shortcuts are for desktop.');
   await page.goto('/contact');
+  await page.getByRole('button', { name: 'Réglages' }).click();
   await page.getByRole('button', { name: /^Raccourcis clavier/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-keys', 'off');
   await page.keyboard.press('1');

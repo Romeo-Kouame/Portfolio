@@ -19,10 +19,7 @@ test('the technology filter lives in the address and can be shared', async ({ pa
 test('switching language keeps the page', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the language link sits in the menu on phones');
   await page.goto('/parcours');
-  await page
-    .getByRole('banner')
-    .getByRole('link', { name: /Read in English/ })
-    .click();
+  await page.getByRole('link', { name: 'Read in English' }).first().click();
   await expect(page).toHaveURL(/\/en\/parcours$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
@@ -42,14 +39,15 @@ test('with reduced motion asked for, nothing keeps moving', async ({ page }) => 
   expect(running).toEqual([]);
 });
 
-test('the blueprint night theme has no accessibility violation', async ({ page }) => {
+// Night is the default and is checked page by page; this is the day theme.
+test('the light theme has no accessibility violation', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('theme', 'dark');
+    localStorage.setItem('theme', 'light');
     localStorage.setItem('motion', 'off');
   });
   for (const path of ['/', '/projets/polo-esatic', '/contact']) {
     await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     const summary = results.violations.map((v) => `${path} ${v.id} (${v.nodes.length}) : ${v.nodes[0]?.target.join(' ')}`);
     expect(summary, summary.join('\n')).toEqual([]);
@@ -64,12 +62,12 @@ test('no page grows past its HTML budget', async ({ request }) => {
   }
 });
 
-test('a number key pressed while the page loads still opens the page', async ({ page, isMobile }) => {
+test('a number key pressed while the page loads still leads to its section', async ({ page, isMobile }) => {
   test.skip(isMobile, 'number keys are a keyboard feature');
-  await page.goto('/', { waitUntil: 'commit' });
-  await page.locator('header a[aria-keyshortcuts="1"]').waitFor({ state: 'attached' });
+  await page.goto('/contact', { waitUntil: 'commit' });
+  await page.locator('[data-keynav] a[aria-keyshortcuts="1"]').waitFor({ state: 'attached' });
   await page.keyboard.press('1');
-  await expect(page).toHaveURL(/\/projets$/);
+  await expect(page).toHaveURL(/\/#realisations$/);
 });
 
 test('every page has a description a search engine can show whole', async ({ request }) => {

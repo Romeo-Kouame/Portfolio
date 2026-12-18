@@ -1,98 +1,65 @@
 /*
- * A button is a brick seen from the front: its face, its darker side below,
- * an ink keyline round both. Pressed, it clicks down flush.
+ * A pill. The main action is green with dark text; the other is a dark pill
+ * with a hairline. Hovered, it lifts a little and the icon goes its way.
  */
 .button {
-  --face: var(--paper);
-  --on-face: var(--ink);
-  --side: #b7c7d4;
-  --depth: 5px;
-  --icon-tone: var(--sky);
-  --icon-tone-opacity: 1;
-
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6em;
-  min-height: 3.25rem;
+  gap: 0.55em;
+  min-height: 2.75rem;
   padding: 0.55rem 1.35rem;
-  margin-bottom: var(--depth);
-  border: var(--keyline) solid var(--ink);
-  border-radius: var(--radius-s);
-  background: var(--face);
-  color: var(--on-face);
-  font-size: var(--step-0);
-  font-weight: 750;
-  font-stretch: 104%;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.005em;
   text-decoration: none;
   text-align: left;
-  box-shadow:
-    0 var(--depth) 0 0 var(--side),
-    0 var(--depth) 0 var(--keyline) var(--ink);
   transition:
-    transform 0.16s var(--ease-out),
-    box-shadow 0.16s var(--ease-out),
-    background-color 0.2s var(--ease-out);
+    transform 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
 .button:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 calc(var(--depth) + 2px) 0 0 var(--side),
-    0 calc(var(--depth) + 2px) 0 var(--keyline) var(--ink);
+  transform: translateY(-1px);
+  background: var(--surface-3);
 }
 
 .button:active {
-  transform: translateY(var(--depth));
-  box-shadow:
-    0 0 0 0 var(--side),
-    0 0 0 var(--keyline) var(--ink);
-}
-
-.button:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: calc(var(--depth) + 4px);
+  transform: translateY(1px);
 }
 
 .button[disabled],
 .button[aria-disabled='true'] {
   cursor: progress;
-  transform: translateY(var(--depth));
-  box-shadow:
-    0 0 0 0 var(--side),
-    0 0 0 var(--keyline) var(--ink);
-  opacity: 0.85;
+  opacity: 0.7;
+  transform: none;
 }
 
 .primary {
-  --face: var(--action);
-  --on-face: #ffffff;
-  --side: var(--action-side);
-  --icon-tone: var(--yellow);
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  --icon-tone: var(--on-accent);
 }
 
 .primary:hover {
-  --face: #dc3532;
+  background: var(--accent-hover);
 }
 
 .outline {
-  --face: var(--paper);
-  --on-face: var(--ink);
-}
-
-.outline:hover {
-  --face: #f4fbff;
+  background: transparent;
 }
 
 .small {
-  --depth: 4px;
   min-height: 2.5rem;
-  padding: 0.35rem 0.85rem;
-  font-size: var(--step--1);
+  padding: 0.35rem 1rem;
   gap: 0.45em;
 }
 
@@ -101,17 +68,16 @@
   width: 100%;
 }
 
-/* Icons that move with the hand: the arrow goes on, the download comes down. */
 @media (prefers-reduced-motion: no-preference) {
   .button [data-motion] {
-    transition: transform 0.25s var(--ease-click);
+    transition: transform 0.3s var(--ease-out);
   }
 
   .button:hover [data-motion='right'] {
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
 
   .button:hover [data-motion='down'] {
-    transform: translateY(3px);
+    transform: translateY(2px);
   }
 }

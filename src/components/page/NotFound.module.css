@@ -16,7 +16,7 @@
 .title {
   max-width: 11em;
   font-size: var(--step-5);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -48,7 +48,7 @@
   max-width: 32rem;
   margin-top: var(--space-xl);
   padding: var(--space-s) var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -64,7 +64,7 @@
 }
 
 .suggestions li + li {
-  border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-top: 2px dashed var(--border);
 }
 
 .suggestions a {

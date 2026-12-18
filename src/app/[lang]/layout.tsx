@@ -2,16 +2,18 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import { Rail, type RailSection } from '@/components/layout/Rail';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Shortcuts } from '@/components/layout/Shortcuts';
+import { Smoke } from '@/components/layout/Smoke';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { VisitPing } from '@/components/site/VisitPing';
 import { getContent, resumeFor } from '@/lib/content';
-import { getCopy, headerCopy } from '@/lib/copy';
+import { type Copy, getCopy, headerCopy } from '@/lib/copy';
 import { isLang, LANGS } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
-import { archivo } from '../fonts';
+import { apfel, inter } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -21,15 +23,31 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  // The book opens on its sky-blue page; the blueprint night is a choice made in the preferences.
-  themeColor: '#aee1ff',
+  // The studio opens at night; daylight is a choice made with the sun button.
+  themeColor: '#0f0f0f',
   colorScheme: 'light dark',
 };
 
 // Runs before the first paint, so the chosen theme and motion setting never flash.
 // It also answers the number keys until the header has taken over (data-keys-ready):
 // a key pressed while the page is still loading opens the page it names.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='dark')t='light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('header a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='light')t='dark';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('[data-keynav] a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
+
+/** The sections of the home page, in order, with the number keys that lead there. */
+function homeSections(copy: Copy, quotes: boolean): RailSection[] {
+  const names = copy.folio.sections;
+  const list: (RailSection | false)[] = [
+    { id: 'accueil', label: names.home, icon: 'home', shortcut: '0' },
+    { id: 'a-propos', label: names.about, icon: 'user', shortcut: '3' },
+    { id: 'parcours', label: names.career, icon: 'briefcase', shortcut: '2' },
+    { id: 'realisations', label: names.work, icon: 'sparkle', shortcut: '1' },
+    { id: 'methode', label: names.method, icon: 'stack' },
+    { id: 'outils', label: names.stack, icon: 'wrench' },
+    quotes && { id: 'temoignages', label: names.quotes, icon: 'quotes' },
+    { id: 'contact', label: names.contact, icon: 'plane', shortcut: '4' },
+  ];
+  return list.filter((item): item is RailSection => Boolean(item));
+}
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -65,9 +83,11 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
   if (!isLang(lang)) notFound();
   const copy = getCopy(lang);
   const content = await getContent();
+  const header = headerCopy(copy);
+  const sections = homeSections(copy, content.testimonials.length > 0);
 
   return (
-    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${apfel.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
@@ -77,11 +97,13 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           {copy.skip}
         </a>
         <div id="top" />
-        <SiteHeader lang={lang} copy={headerCopy(copy)} name={content.header.name} resumeUrl={resumeFor(content, lang)} />
+        <Smoke />
+        <SiteHeader lang={lang} copy={header} name={content.header.name} resumeUrl={resumeFor(content, lang)} sections={sections} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
+        <Rail lang={lang} copy={header} sections={sections} />
         <Shortcuts copy={copy.shortcuts} />
         <VisitPing />
         <Analytics />

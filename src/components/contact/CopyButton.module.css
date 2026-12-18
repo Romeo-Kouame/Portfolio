@@ -1,5 +1,5 @@
 .copy {
-  --icon-tone: var(--sky);
+  --icon-tone: var(--accent);
   --icon-tone-opacity: 1;
   display: inline-flex;
   align-items: center;
@@ -7,13 +7,13 @@
   flex: none;
   min-height: 2.5rem;
   padding: 0.3rem 0.8rem;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--step--1);
   font-weight: 700;
-  box-shadow: 0 3px 0 var(--white-side);
+  box-shadow: none;
   transition:
     transform 0.15s var(--ease-out),
     background-color 0.2s var(--ease-out);
@@ -29,6 +29,7 @@
 }
 
 .copy[data-done='true'] {
-  --icon-tone: var(--paper);
-  background: var(--yellow);
+  --icon-tone: var(--on-accent);
+  color: var(--on-accent);
+  background: var(--accent);
 }

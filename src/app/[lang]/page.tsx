@@ -1,32 +1,27 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PartLight } from '@/components/brick/PartLight';
-import { careerGroups } from '@/components/career/entries';
-import { Timeline } from '@/components/career/Timeline';
-import { Closing } from '@/components/home/Closing';
-import { Hero } from '@/components/home/Hero';
-import { Identity } from '@/components/home/Identity';
-import { Inventory } from '@/components/home/Inventory';
-import { Method } from '@/components/home/Method';
-import styles from '@/components/home/Sections.module.css';
-import { PageTransition } from '@/components/page/PageTransition';
-import { ProjectTile } from '@/components/project/ProjectTile';
-import { CvButton } from '@/components/site/CvButton';
-import { ButtonLink } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/Icon';
-import { getContent, leadProject } from '@/lib/content';
+import { Suspense } from 'react';
+import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
+import { Intro } from '@/components/folio/Intro';
+import home from '@/components/folio/Home.module.css';
+import { ProfileCard } from '@/components/folio/ProfileCard';
+import { About, Career, Contact, Method, Quotes, Stack, Work } from '@/components/folio/Sections';
+import { workItems } from '@/components/folio/work';
+import { socialLinks } from '@/components/layout/SiteFooter';
+import { getContent, leadProject, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { shortName, tellingSentence, truncate } from '@/lib/format';
-import { toCard } from '@/lib/gallery';
+import { sentences, shortName, tellingSentence, truncate } from '@/lib/format';
+import { coverImage } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { inventory } from '@/lib/parts';
 import { personSchema } from '@/lib/person';
 import { alternates, jsonLd } from '@/lib/seo';
+import { techIcon } from '@/lib/techIcons';
 import type { Lang } from '@/lib/types';
+import { resumeNote } from '@/server/resume';
 
-/** Parts named in the opening call-out. */
-const CALLOUT_PARTS = 6;
+/** Technologies given a row with a meter; the others are listed after them. */
+const TOOL_ROWS = 6;
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -46,11 +41,23 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
   };
 }
 
-/** The lead opens large; then pairs, and a set left alone takes the whole row. */
-function setSize(index: number, count: number): 'large' | 'wide' | 'regular' {
-  if (index === 0) return 'large';
-  const paired = count - 1;
-  return paired % 2 === 1 && index === count - 1 ? 'wide' : 'regular';
+const year = (value?: string) => (value && /^\d{4}/.test(value) ? value.slice(0, 4) : '');
+
+/** "2022" – "2025", or "Since 2025" while it goes on. */
+function span(start: string | undefined, end: string | undefined, present: string, since: (y: string) => string): string {
+  const from = year(start);
+  if (end === 'Present') return from ? since(from) : present;
+  const to = year(end) || end || '';
+  if (from && to && from !== to) return `${from} – ${to}`;
+  return from || to;
+}
+
+/** Two letters for a company's tile: its acronym in brackets, or its first words. */
+function initials(company: string): string {
+  const acronym = /\(([A-Z0-9]{2,5})\)/.exec(company);
+  if (acronym) return acronym[1];
+  const words = company.split(/\s+/).filter((word) => /^[A-ZÀ-Ý0-9]/.test(word));
+  return words.length > 1 ? words[0][0] + words[1][0] : company.slice(0, 2);
 }
 
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
@@ -58,117 +65,161 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   if (!isLang(raw)) notFound();
   const lang: Lang = raw;
   const copy = getCopy(lang);
+  const f = copy.folio;
   const content = await getContent();
   const { header } = content;
-  const lead = leadProject(content);
   const listed = [...content.featured, ...content.others];
+  const work = workItems(content, lang, copy);
+
+  // The card
+  const busy = header.availabilityStatus === 'busy';
+  const title = pick(header.title, lang);
+  const address = pick(content.contact.address, lang);
+  const bio = [title && `${title}.`, address && `${f.based} ${address}.`].filter(Boolean).join(' ');
+  const resume = resumeFor(content, lang);
+  const note = resume ? await resumeNote(resume, lang) : '';
+  const socials = socialLinks(content, copy.socials);
+
+  // The opening
+  const city = address.split(',')[0].trim();
   const parts = inventory(
     content.skills,
     listed.map((project) => ({ tags: project.tags, name: shortName(project) })),
   );
-  const sets = content.featured.map((project) => toCard(project, lang, content.skills));
-  const busy = header.availabilityStatus === 'busy';
-  const availability = pick(header.availabilityLabel, lang) || (busy ? copy.busy : copy.available);
+  const companies = [...new Set(content.experiences.map((item) => item.company?.trim()).filter(Boolean))];
+  const years = content.experiences
+    .flatMap((item) => [year(item.startYear), item.endYear === 'Present' ? String(new Date().getFullYear()) : year(item.endYear)])
+    .filter(Boolean);
+  const workedSpan = years.length ? `${Math.min(...years.map(Number))}–${Math.max(...years.map(Number))}` : '';
 
-  // Each method step, as it happened on the lead project (its own case study).
-  const examples = lead ? [lead.problem, lead.architecture, lead.solution, lead.result].map((field) => truncate(tellingSentence(pick(field, lang)), 190)) : [];
-  const total = copy.method.steps.length;
-  const steps = copy.method.steps.map((step, i) => ({ ...step, position: copy.method.step(i + 1, total), example: examples[i] }));
+  // About
+  const [lead = title, ...rest] = sentences(pick(header.description, lang));
+  const paragraphs = [rest.join(' '), pick(header.seeking, lang), pick(header.about, lang)].filter(Boolean);
+  const degrees = content.education.map((item) => ({
+    title: [pick(item.diploma, lang), pick(item.field, lang)].filter(Boolean).join(' · '),
+    sub: pick(item.institution, lang),
+    when: span(item.startYear, item.endYear, copy.career.present, f.since),
+  }));
+
+  // Career
+  const events = content.experiences.map((item) => ({
+    key: String(item.id),
+    when: span(item.startYear, item.endYear, copy.career.present, (y) => `${y} – ${copy.career.present}`),
+    job: pick(item.jobtitle, lang) || item.company,
+    where: item.company,
+    text: pick(item.context, lang) || pick(item.role, lang),
+    initials: initials(item.company),
+  }));
+
+  // Method: each step as it happened on the lead project.
+  const leadCase = leadProject(content);
+  const leadImage = leadCase ? coverImage(leadCase, lang) : null;
+  const example = leadCase
+    ? {
+        label: copy.method.example(shortName(leadCase)),
+        href: localePath(lang, `/projets/${leadCase.slug}`),
+        image: leadImage ? { url: leadImage.url, blur: leadImage.blur } : undefined,
+        lines: [leadCase.problem, leadCase.architecture, leadCase.solution, leadCase.result].map((field) => truncate(tellingSentence(pick(field, lang)), 190)),
+      }
+    : undefined;
+
+  // Tools
+  const used = parts.filter((part) => part.count > 0);
+  const most = used[0]?.count || 1;
+  const skillByName = new Map(content.skills.map((skill) => [skill.name.trim(), skill]));
+  const tools = used.slice(0, TOOL_ROWS).map((part) => {
+    const skill = skillByName.get(part.name);
+    return {
+      name: part.name,
+      description: pick(skill?.description, lang),
+      icon: techIcon(part.name, skill?.iconUrl),
+      used: f.usedIn(part.count),
+      share: part.count / most,
+    };
+  });
+  const shown = new Set(tools.map((tool) => tool.name));
+  const others = parts.filter((part) => !shown.has(part.name)).map((part) => part.name);
+
+  // Contact
+  const projects = Object.fromEntries(content.projects.map((project) => [project.slug, shortName(project)]));
+  const direct = { email: content.contact.email, whatsapp: content.contact.whatsapp };
+  const formCopy = { form: copy.contact.form, aboutProject: copy.project.aboutProject('{name}') };
 
   return (
-    <PageTransition>
+    <div className={home.home}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(content, lang))} />
-      <PartLight />
-
-      <Hero
-        tagline={pick(header.tagline, lang) || pick(header.title, lang)}
+      <ProfileCard
         name={header.name}
-        role={pick(header.title, lang)}
-        availability={availability}
-        busy={busy}
-        cv={<CvButton lang={lang} content={content} from="hero" />}
-        write={
-          <ButtonLink href={localePath(lang, '/contact')} variant="outline">
-            {copy.writeMe}
-            <Icon name="arrowRight" data-motion="right" />
-          </ButtonLink>
-        }
-        parts={parts.filter((part) => part.count > 0).slice(0, CALLOUT_PARTS)}
-        partsTitle={copy.build.parts}
-        partsHint={copy.build.partsHint}
-        allParts={{ href: '#inventory-title', label: copy.build.allParts }}
-        steps={steps.map((step, i) => ({ href: `#etape-${i + 1}`, label: copy.build.stepLink(i + 1, total, step.title) }))}
-        stepsLabel={copy.build.steps}
+        photo={header.photoUrl}
+        bio={bio}
+        hello={f.hello}
+        words={f.words}
+        availability={{ label: busy ? copy.busy : copy.available, busy }}
+        socials={socials}
+        talk={f.talk}
+        cv={resume ? { href: resume, label: copy.cv, file: copy.cvFile, note } : undefined}
+        work={work}
+        positionLabel={f.position}
+        openLabel={f.open}
       />
 
-      <Method title={copy.method.title} exampleLabel={lead ? copy.method.example(shortName(lead)) : undefined} steps={steps} />
+      <div className={home.column}>
+        <Intro
+          name={header.name}
+          role={title}
+          photo={header.photoUrl}
+          tagline={pick(header.tagline, lang) || title}
+          highlights={f.highlights}
+          badge={busy ? `${address} · ` : `${f.badge}${city} · `}
+          stats={[
+            { value: String(listed.length), label: f.statProjects(listed.length) },
+            { value: String(content.skills.length), label: f.statTech(content.skills.length) },
+          ]}
+          worked={{ title: f.worked(workedSpan), names: companies }}
+        />
 
-      <Identity lang={lang} content={content} />
+        <About
+          title={f.sections.about}
+          lead={lead}
+          paragraphs={paragraphs}
+          rowsTitle={f.diplomas}
+          rows={degrees}
+          more={{ href: localePath(lang, '/a-propos'), label: copy.about.more }}
+        />
 
-      <section className={styles.section} data-field="paper" data-defer="" aria-labelledby="projects-title">
-        <div className="container">
-          <div className={styles.head}>
-            <div>
-              <h2 id="projects-title" className={styles.title}>
-                {copy.projects.homeTitle}
-              </h2>
-              <p className={styles.intro}>{copy.projects.homeIntro}</p>
-            </div>
-            <Link className={styles.more} href={localePath(lang, '/projets')}>
-              {copy.projects.all} ({listed.length})
-              <Icon name="arrowRight" size={20} />
-            </Link>
-          </div>
-          <div className={styles.sets}>
-            {sets.map((project, i) => (
-              <ProjectTile key={project.slug} project={project} lang={lang} size={setSize(i, sets.length)} />
-            ))}
-          </div>
-        </div>
-      </section>
+        <Career title={f.sections.career} events={events} more={{ href: localePath(lang, '/parcours'), label: f.careerAll }} />
 
-      <Inventory lang={lang} parts={parts} />
+        <Work title={f.sections.work} items={work} openLabel={f.open} all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }} />
 
-      <section className={styles.section} data-field="sky" data-studs="" data-defer="" aria-labelledby="career-title">
-        <div className="container">
-          <div className={styles.head}>
-            <div>
-              <h2 id="career-title" className={styles.title}>
-                {copy.career.homeTitle}
-              </h2>
-              <p className={styles.intro}>{copy.career.homeIntro}</p>
-            </div>
-            <Link className={styles.more} href={localePath(lang, '/parcours')}>
-              {copy.career.full}
-              <Icon name="arrowRight" size={20} />
-            </Link>
-          </div>
-          <Timeline groups={careerGroups(lang, content, true)} />
-        </div>
-      </section>
+        <Method title={f.sections.method} steps={copy.method.steps} example={example} />
 
-      {content.testimonials.length > 0 ? (
-        <section className={styles.section} data-field="paper" data-defer="" aria-labelledby="quotes-title">
-          <div className="container">
-            <h2 id="quotes-title" className={`${styles.title} ${styles.head}`}>
-              {copy.testimonials}
-            </h2>
-            <div className={styles.quotes}>
-              {content.testimonials.map((item) => (
-                <figure key={item.id}>
-                  <blockquote className={styles.quote}>{pick(item.quote, lang)}</blockquote>
-                  <figcaption className={styles.quoteBy}>
-                    {item.name}
-                    {item.role ? `, ${pick(item.role, lang)}` : ''}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
+        <Stack
+          title={f.sections.stack}
+          lead={f.stackLead}
+          tools={tools}
+          moreTitle={f.stackMore}
+          others={others}
+          more={{ href: `${localePath(lang, '/parcours')}#stack`, label: f.stackAll }}
+        />
 
-      <Closing lang={lang} content={content} />
-    </PageTransition>
+        <Quotes
+          title={f.sections.quotes}
+          items={content.testimonials.map((item) => ({ quote: pick(item.quote, lang), name: item.name || '', role: pick(item.role, lang) }))}
+          prev={f.prevQuote}
+          next={f.nextQuote}
+        />
+
+        <Contact
+          title={f.sections.contact}
+          lead={f.contactLead}
+          email={content.contact.email}
+          form={
+            <Suspense fallback={<ContactForm lang={lang} copy={formCopy} direct={direct} headingLevel={3} />}>
+              <ContactFormFromLink lang={lang} copy={formCopy} direct={direct} projects={projects} headingLevel={3} />
+            </Suspense>
+          }
+        />
+      </div>
+    </div>
   );
 }

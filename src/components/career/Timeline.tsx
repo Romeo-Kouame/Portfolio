@@ -17,24 +17,9 @@ export interface TimelineGroup {
   entries: TimelineEntry[];
 }
 
-/** A row of studs seen from the front, across the top of a brick. */
-function Studs({ id }: { id: string }) {
-  return (
-    <svg className={styles.studs} width="100%" height="11" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id={id} width="30" height="11" patternUnits="userSpaceOnUse" x="7">
-          <rect x="1.5" y="1.5" width="17" height="11" rx="2.5" className={styles.stud} />
-        </pattern>
-      </defs>
-      <rect width="100%" height="11" fill={`url(#${id})`} />
-    </svg>
-  );
-}
-
 /**
- * The career as a tower: each role or diploma is a brick laid on the one
- * before it, the most recent on top. Experience bricks are blue, schooling
- * yellow; the period is printed on the brick.
+ * The career in two columns, experience and schooling, most recent first:
+ * the period on the left with a node, the role and the place on the right.
  */
 export function Timeline({ groups }: { groups: TimelineGroup[] }) {
   return (
@@ -49,7 +34,6 @@ export function Timeline({ groups }: { groups: TimelineGroup[] }) {
             {group.entries.map((entry) => (
               <li key={entry.id} className={styles.entry}>
                 <div className={styles.brick}>
-                  <Studs id={`studs-${group.id}-${entry.id}`} />
                   <p className={styles.period}>{entry.period}</p>
                 </div>
                 <div className={styles.body}>

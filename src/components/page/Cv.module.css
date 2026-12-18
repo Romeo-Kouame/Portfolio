@@ -22,15 +22,13 @@
   max-width: 52rem;
   margin: 0 auto;
   padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   background: #fff;
   color: #111;
   border-radius: var(--radius);
   font-size: 0.95rem;
   line-height: 1.5;
-  box-shadow:
-    0 10px 0 0 var(--white-side),
-    0 10px 0 var(--keyline) var(--ink);
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -60,7 +58,7 @@
   gap: var(--space-m);
   align-items: center;
   padding-bottom: var(--space-m);
-  border-bottom: 4px solid #e53935;
+  border-bottom: 4px solid #00a63c;
 }
 
 .photo {
@@ -83,7 +81,7 @@
   margin-top: 0.35rem;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #b3201a;
+  color: #00792c;
 }
 
 .contact {

@@ -15,12 +15,10 @@
   justify-self: center;
   width: min(100%, 26rem);
   padding: 0.6rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--paper);
-  box-shadow:
-    0 8px 0 0 var(--yellow-side),
-    0 8px 0 var(--keyline) var(--ink);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .photo {
@@ -45,7 +43,7 @@
 
 .seekingBand {
   padding-block: var(--space-2xl);
-  border-block: var(--keyline) solid var(--ink);
+  border-block: 1px solid var(--border-strong);
 }
 
 .seekingGrid {
@@ -58,7 +56,7 @@
 .title {
   max-width: 14em;
   font-size: var(--step-4);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   letter-spacing: -0.04em;
 }
@@ -81,7 +79,7 @@
 /* The facts as a parts call-out. */
 .facts {
   padding: var(--space-xs) var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -95,7 +93,7 @@
 }
 
 .facts > div + div {
-  border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-top: 2px dashed var(--border);
 }
 
 .facts dt {
@@ -113,7 +111,7 @@
 
 .subtitle {
   font-size: var(--step-3);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 108%;
   letter-spacing: -0.035em;
 }
@@ -127,52 +125,39 @@
 }
 
 .interests li {
-  --face: var(--paper);
-  --side: var(--white-side);
+  --face: var(--surface-2);
+  --side: transparent;
   position: relative;
   padding: 1.35rem 1.25rem 0.85rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
   background: var(--face);
-  color: var(--ink);
-  box-shadow:
-    0 6px 0 0 var(--side),
-    0 6px 0 var(--keyline) var(--ink);
+  color: var(--text);
+  box-shadow: none;
   font-size: var(--step-2);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-/* Studs along the top edge of the brick. */
-.interests li::before {
-  content: '';
-  position: absolute;
-  top: 0.45rem;
-  left: 1rem;
-  right: 1rem;
-  height: 0.5rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 30%, transparent) 0 0.2rem, transparent 0.24rem) 0 0 / 1.1rem 0.5rem repeat-x;
-}
-
 .interests li:nth-child(4n + 1) {
-  --face: var(--yellow);
-  --side: var(--yellow-side);
+  --face: var(--surface-2);
+  --side: transparent;
 }
 
 .interests li:nth-child(4n + 2) {
-  --face: var(--paper);
-  --side: var(--white-side);
+  --face: var(--surface-2);
+  --side: transparent;
 }
 
 .interests li:nth-child(4n + 3) {
-  --face: #cfe9fb;
-  --side: var(--blue-side);
+  --face: var(--surface-2);
+  --side: transparent;
 }
 
 .interests li:nth-child(4n + 4) {
-  --face: var(--plate);
-  --side: var(--plate-side);
+  --face: var(--surface-2);
+  --side: transparent;
 }
 
 @supports (animation-timeline: view()) {

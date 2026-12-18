@@ -29,7 +29,7 @@ const SHADES: Record<BrickColor, [top: string, left: string, right: string]> = {
   red: ['var(--brick-top)', 'var(--brick)', 'var(--brick-side)'],
   blue: ['var(--blue-top)', 'var(--blue)', 'var(--blue-side)'],
   yellow: ['var(--yellow-top)', 'var(--yellow)', 'var(--yellow-side)'],
-  white: ['var(--white-top)', '#eef2f5', 'var(--white-side)'],
+  white: ['var(--white-top)', 'var(--white)', 'var(--white-side)'],
   plate: ['var(--plate-top)', 'var(--plate)', 'var(--plate-side)'],
 };
 

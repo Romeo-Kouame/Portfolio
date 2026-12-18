@@ -37,24 +37,20 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--active);
-  color: #fff;
-  box-shadow:
-    0 3px 0 0 var(--blue-side),
-    0 3px 0 var(--keyline) var(--ink);
+  color: var(--on-accent);
+  box-shadow: none;
   font-size: var(--step--1);
   font-weight: 900;
 }
 
 /* The last piece finishes the set. */
 .item:last-child::before {
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow:
-    0 3px 0 0 var(--yellow-side),
-    0 3px 0 var(--keyline) var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
 }
 
 @supports (animation-timeline: view()) {

@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { modelFor, modelSvg } from '@/components/brick/geometry';
 import { HERO_SCENE } from '@/components/brick/scenes';
@@ -7,17 +9,21 @@ import { shortName } from '@/lib/format';
 import { isLang, pick } from '@/lib/i18n';
 import { SITE_HOST } from '@/lib/site';
 import type { Lang } from '@/lib/types';
-import { loadGoogleFont } from '@/server/ogFont';
 
-const INK = '#111111';
-const SKY = '#aee1ff';
+const BG = '#0f0f0f';
+const GREEN = '#00de51';
 
-// Sky-blue sheet with its stud grid, as on the site.
-const STUDS = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="s" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="2" fill="#8fcbef"/></pattern></defs><rect width="1200" height="630" fill="${SKY}"/><rect width="1200" height="630" fill="url(#s)"/></svg>`,
-)}`;
+// The site's own face, read from the repository: no request to a font service.
+async function face(weight: 400 | 700): Promise<ArrayBuffer | null> {
+  try {
+    const file = await readFile(join(process.cwd(), `src/app/fonts/apfel/apfel-grotezk-latin-${weight}-normal.woff`));
+    return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
+  } catch {
+    return null;
+  }
+}
 
-// Share image: a page of the build-instruction book, the new piece above its seat.
+// Share image: the site at night, the title in green light, the project's drawing on the right.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const rawLang = params.get('lang') || 'fr';
@@ -37,13 +43,12 @@ export async function GET(request: Request) {
   const title = project ? shortName(project) : pageTitle || pick(content.header.tagline, lang);
   const line = project ? pick(project.sector, lang) || pick(project.domain, lang) : pick(content.header.title, lang);
 
-  const text = `${content.header.name}${title}${line}${SITE_HOST}1`;
-  const [black, bold] = await Promise.all([loadGoogleFont('Archivo', 900, 110, text), loadGoogleFont('Archivo', 600, 100, text)]);
+  const [regular, bold] = await Promise.all([face(400), face(700)]);
   const fonts = [
-    ...(black ? [{ name: 'Archivo', data: black, weight: 900 as const, style: 'normal' as const }] : []),
-    ...(bold ? [{ name: 'Archivo', data: bold, weight: 600 as const, style: 'normal' as const }] : []),
+    ...(regular ? [{ name: 'Apfel', data: regular, weight: 400 as const, style: 'normal' as const }] : []),
+    ...(bold ? [{ name: 'Apfel', data: bold, weight: 700 as const, style: 'normal' as const }] : []),
   ];
-  const model = `data:image/svg+xml,${encodeURIComponent(modelSvg(project ? modelFor(project.slug) : HERO_SCENE, { unit: 40, lift: 2.2, width: 480 }))}`;
+  const model = `data:image/svg+xml,${encodeURIComponent(modelSvg(project ? modelFor(project.slug) : HERO_SCENE, { unit: 40, lift: 2.2, width: 460 }))}`;
 
   return new ImageResponse(
     <div
@@ -54,55 +59,43 @@ export async function GET(request: Request) {
         justifyContent: 'space-between',
         width: '100%',
         height: '100%',
-        backgroundColor: SKY,
-        backgroundImage: `url("${STUDS}")`,
-        color: INK,
-        fontFamily: 'Archivo',
+        padding: '56px 64px',
+        backgroundColor: BG,
+        backgroundImage:
+          'radial-gradient(circle at 12% 110%, rgba(0,222,81,0.28), rgba(0,222,81,0) 46%), radial-gradient(circle at 92% 0%, rgba(255,255,255,0.07), rgba(255,255,255,0) 40%)',
+        color: '#f5f5f5',
+        fontFamily: 'Apfel',
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={model} width={480} alt="" style={{ position: 'absolute', right: 56, top: 64 }} />
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 28, padding: '48px 64px 0' }}>
-        <div style={{ display: 'flex', fontSize: 190, fontWeight: 900, lineHeight: 0.78, letterSpacing: -10 }}>1</div>
-        <div
-          style={{
-            display: 'flex',
-            maxWidth: 560,
-            marginTop: 6,
-            fontSize: title.length > 40 ? 58 : 76,
-            fontWeight: 900,
-            lineHeight: 0.98,
-            letterSpacing: -3,
-          }}
-        >
-          {title}
-        </div>
+      <img src={model} width={460} alt="" style={{ position: 'absolute', right: 56, top: 92 }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 26, color: '#a3a3a3' }}>
+        <div style={{ display: 'flex', width: 14, height: 14, borderRadius: 7, background: GREEN }} />
+        {content.header.name}
       </div>
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: 112,
-          padding: '0 64px',
-          borderTop: `4px solid ${INK}`,
-          background: '#ffffff',
+          maxWidth: 640,
+          fontSize: title.length > 40 ? 62 : 84,
+          fontWeight: 400,
+          lineHeight: 1,
+          letterSpacing: -3,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: -1 }}>{content.header.name}</div>
-          <div style={{ marginTop: 4, fontSize: 22, fontWeight: 600, color: '#4a5560' }}>{line}</div>
-        </div>
+        {title}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', fontSize: 26, color: '#a3a3a3', maxWidth: 640 }}>{line}</div>
         <div
           style={{
             display: 'flex',
-            padding: '10px 18px',
-            border: `3px solid ${INK}`,
-            borderRadius: 10,
-            background: '#d32f2f',
-            color: '#ffffff',
-            fontSize: 22,
-            fontWeight: 600,
+            padding: '12px 24px',
+            borderRadius: 999,
+            background: GREEN,
+            color: '#04140a',
+            fontSize: 24,
+            fontWeight: 700,
           }}
         >
           {SITE_HOST}

@@ -1,7 +1,7 @@
 .dialog {
   width: min(26rem, calc(100vw - 2rem));
   padding: var(--space-l);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   box-shadow: 0 1.25rem 3rem -1rem rgb(17 17 17 / 0.45);
   overscroll-behavior: contain;
@@ -40,11 +40,11 @@
   min-width: 2.5rem;
   min-height: 2.25rem;
   padding: 0 0.5rem;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow: 0 3px 0 var(--yellow-side);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
   font-family: inherit;
   font-size: var(--step-0);
   font-weight: 800;
@@ -53,9 +53,9 @@
 .close {
   min-height: 2.75rem;
   padding: 0.5rem 1.35rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
   background: var(--action);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 750;
 }

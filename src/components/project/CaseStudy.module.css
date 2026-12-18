@@ -32,10 +32,10 @@
 
 .meta > * {
   padding: 0.3rem 0.7rem;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--step--1);
   font-weight: 700;
 }
@@ -50,12 +50,10 @@
   width: min(100% - 2 * var(--gutter), var(--max) - 2 * var(--gutter));
   margin-inline: auto;
   overflow: clip;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--paper);
-  box-shadow:
-    0 8px 0 0 var(--plate-side),
-    0 8px 0 var(--keyline) var(--ink);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .coverImage {
@@ -106,7 +104,7 @@
 .partTitle {
   margin-bottom: var(--space-s);
   font-size: var(--step-3);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 108%;
   letter-spacing: -0.035em;
 }
@@ -129,7 +127,7 @@
 
 .numeral {
   font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 112%;
   line-height: 0.82;
   letter-spacing: -0.06em;
@@ -142,12 +140,10 @@
   width: 7.5rem;
   aspect-ratio: 1;
   padding: 0.6rem;
-  border: var(--keyline) solid var(--blue);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
-  background-color: color-mix(in srgb, var(--sky) 22%, var(--ground));
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--blue) 16%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--blue) 16%, transparent) 1px, transparent 1px);
+  background-color: var(--surface);
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 0.75rem 0.75rem;
 }
 
@@ -208,10 +204,10 @@
   max-width: 100%;
   overflow-x: auto;
   padding: var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: #10202f;
-  color: #eaf4fb;
+  background: #111111;
+  color: #e8e8e8;
   font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -273,9 +269,9 @@
 /* A screenshot, framed like a call-out of the notice. */
 .frame {
   overflow: hidden;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .frame img {
@@ -292,7 +288,7 @@
 /* ---------- Behind « Comment je l’ai construit » ---------- */
 
 .deeper {
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -319,7 +315,7 @@
 
 .deeperTitle {
   font-size: var(--step-2);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -336,13 +332,11 @@
   flex: none;
   width: 3rem;
   height: 3rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow:
-    0 4px 0 0 var(--yellow-side),
-    0 4px 0 var(--keyline) var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
   transition: transform 0.35s var(--ease-click);
 }
 
@@ -396,7 +390,7 @@
   position: sticky;
   top: calc(var(--bar) + var(--space-m));
   padding: var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -417,7 +411,7 @@
 
 .fact {
   padding-block: 0.65rem;
-  border-top: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border-top: 2px dashed var(--border);
 }
 
 .fact dt {
@@ -445,7 +439,7 @@
 }
 
 .pieces li + li {
-  border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-top: 2px dashed var(--border);
 }
 
 .piece {
@@ -476,7 +470,7 @@
 
 .cta {
   padding-block: var(--space-2xl);
-  border-top: var(--keyline) solid var(--ink);
+  border-top: 1px solid var(--border-strong);
 }
 
 .ctaInner {
@@ -490,7 +484,7 @@
 .ctaTitle {
   max-width: 11em;
   font-size: var(--step-5);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -505,7 +499,7 @@
 
 .pager {
   padding-block: var(--space-xl) var(--space-l);
-  border-top: var(--keyline) solid var(--ink);
+  border-top: 1px solid var(--border-strong);
 }
 
 .pagerInner {
@@ -533,7 +527,7 @@
   gap: var(--space-m);
   margin-top: var(--space-2xs);
   font-size: var(--step-5);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -544,11 +538,11 @@
   width: 0.85em;
   height: 0.85em;
   padding: 0.12em;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: var(--action);
-  color: #fff;
-  --icon-tone: var(--yellow);
+  color: var(--on-accent);
+  --icon-tone: var(--accent);
   transition: transform 0.4s var(--ease-click);
 }
 

@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'R. Kouamé',
     start_url: '/',
     display: 'standalone',
-    background_color: '#aee1ff',
-    theme_color: '#aee1ff',
+    background_color: '#0f0f0f',
+    theme_color: '#0f0f0f',
     icons: [
       { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
       { src: '/apple-icon', type: 'image/png', sizes: '180x180' },

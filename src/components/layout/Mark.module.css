@@ -2,36 +2,22 @@
   flex: none;
 }
 
-.body {
-  fill: var(--brick);
+.stem {
+  fill: currentColor;
 }
 
-.side {
-  fill: var(--brick-side);
-}
-
-.line {
-  fill: none;
-  stroke: #111111;
-  stroke-width: 2.5;
-}
-
-.stud circle {
-  fill: var(--brick-top);
-  stroke: #111111;
-  stroke-width: 1.8;
-}
-
-.stud .studSide {
-  fill: var(--brick-side);
+.bowl {
+  fill: var(--accent);
+  transform-origin: 17.5px 14.5px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stud {
-    transition: transform 0.3s var(--ease-click);
+  .bowl {
+    transition: transform 0.5s var(--ease-out);
   }
 
-  a:hover > .mark .stud {
-    transform: translateY(1.2px);
+  a:hover > .mark .bowl,
+  a:hover .mark .bowl {
+    transform: rotate(-12deg);
   }
 }

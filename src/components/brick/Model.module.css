@@ -8,7 +8,7 @@
 /* Ink keylines stay the same weight at every size, like a printed book. */
 .brick path,
 .brick ellipse {
-  stroke: #111111;
+  stroke: #0a0a0a;
   stroke-width: 1.6px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -21,8 +21,8 @@
 }
 
 .seat {
-  fill: rgb(20 123 209 / 0.12);
-  stroke: var(--blue);
+  fill: rgb(0 222 81 / 0.1);
+  stroke: var(--accent);
   stroke-width: 2px;
   stroke-dasharray: 5 4;
   vector-effect: non-scaling-stroke;
@@ -30,7 +30,7 @@
 }
 
 .arrow path {
-  stroke: var(--blue);
+  stroke: var(--accent);
   stroke-width: 3px;
   stroke-dasharray: 6 5;
   fill: none;
@@ -40,7 +40,7 @@
 }
 
 .arrow .head {
-  fill: var(--blue);
+  fill: var(--accent);
   stroke-dasharray: none;
   stroke-linejoin: round;
 }
@@ -65,7 +65,7 @@
 
 /* Where a piece should be and is not: the gap of the 404. */
 .gap {
-  fill: rgb(229 57 53 / 0.14);
+  fill: rgb(0 222 81 / 0.12);
   stroke: var(--action);
   stroke-width: 2.5px;
   stroke-dasharray: 6 4;

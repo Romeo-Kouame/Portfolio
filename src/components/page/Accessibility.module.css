@@ -8,7 +8,7 @@
 
 .part h2 {
   font-size: var(--step-2);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 108%;
   letter-spacing: -0.03em;
 }
@@ -18,7 +18,7 @@
   gap: var(--space-s);
 }
 
-/* Each point is checked off with a yellow stud. */
+/* Each point is checked off with a green dot. */
 .part li {
   position: relative;
   padding-left: 2rem;
@@ -29,11 +29,12 @@
   position: absolute;
   top: 0.3em;
   left: 0;
-  width: 1.05rem;
-  height: 1.05rem;
-  border: 2px solid var(--ink);
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0.25rem 0 0 0.25rem;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgb(0 222 81 / 0.16);
 }
 
 .part li,

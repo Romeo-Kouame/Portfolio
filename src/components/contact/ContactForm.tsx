@@ -44,12 +44,16 @@ interface Props {
   projects: Record<string, string>;
   /** Other ways to send the same text, offered if the form fails. */
   direct: Direct;
+  /** The form's title is a level-3 heading inside a page section. */
+  headingLevel?: 2 | 3;
 }
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
-export function ContactFormFromLink({ lang, copy, projects, direct }: Props) {
+export function ContactFormFromLink({ lang, copy, projects, direct, headingLevel }: Props) {
   const slug = useSearchParams()?.get('projet') || '';
-  return <ContactForm lang={lang} copy={copy} direct={direct} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
+  return (
+    <ContactForm lang={lang} copy={copy} direct={direct} headingLevel={headingLevel} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />
+  );
 }
 
 const KEPT = ['name', 'email', 'phone', 'message'] as const;
@@ -83,12 +87,15 @@ export function ContactForm({
   copy,
   direct = {},
   project,
+  headingLevel = 2,
 }: {
   lang: Lang;
   copy: ContactFormCopy;
   direct?: Direct;
   project?: { slug: string; name: string };
+  headingLevel?: 2 | 3;
 }) {
+  const Title = headingLevel === 3 ? 'h3' : 'h2';
   const t = copy.form;
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -184,9 +191,9 @@ export function ContactForm({
       noValidate
       aria-labelledby={`${id}-title`}
     >
-      <h2 id={`${id}-title`} className={styles.title}>
+      <Title id={`${id}-title`} className={styles.title}>
         {t.title}
-      </h2>
+      </Title>
 
       <fieldset className={styles.topics}>
         <legend className={styles.label}>
@@ -283,7 +290,7 @@ export function ContactForm({
       {TURNSTILE_KEY ? (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="light" aria-label={t.captcha} />
+          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="auto" aria-label={t.captcha} />
         </>
       ) : null}
 

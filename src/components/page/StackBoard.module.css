@@ -14,7 +14,7 @@
 
 .group {
   padding: var(--space-m);
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
@@ -23,14 +23,14 @@
 .title {
   margin-bottom: var(--space-s);
   font-size: var(--step-2);
-  font-weight: 900;
+  font-weight: 400;
   font-stretch: 110%;
   letter-spacing: -0.03em;
 }
 
 .list {
   display: grid;
-  border-top: var(--keyline) solid var(--ink);
+  border-top: 1px solid var(--border-strong);
 }
 
 .item {
@@ -38,7 +38,7 @@
   align-content: start;
   gap: 0.15rem;
   padding-block: var(--space-s);
-  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-bottom: 2px dashed var(--border);
 }
 
 .item:last-child {
@@ -118,14 +118,14 @@
   align-items: center;
   min-height: 2.75rem;
   padding-inline: 0.8rem;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font-weight: 700;
   text-decoration: none;
 }
 
 .proof a:hover {
-  background: var(--yellow);
+  background: var(--accent);
 }

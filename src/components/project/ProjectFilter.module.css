@@ -14,13 +14,13 @@
 .select select {
   min-height: 2.75rem;
   padding: 0.4rem 2.4rem 0.4rem 0.8rem;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
   background:
-    linear-gradient(45deg, transparent 50%, var(--ink) 50%) calc(100% - 1.15rem) 52% / 0.4rem 0.4rem no-repeat,
-    linear-gradient(-45deg, transparent 50%, var(--ink) 50%) calc(100% - 0.8rem) 52% / 0.4rem 0.4rem no-repeat,
-    var(--paper);
-  color: var(--ink);
+    linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 1.15rem) 52% / 0.4rem 0.4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--text) 50%) calc(100% - 0.8rem) 52% / 0.4rem 0.4rem no-repeat,
+    var(--surface);
+  color: var(--text);
   font-weight: 650;
   appearance: none;
 }
@@ -35,7 +35,7 @@
 .views {
   display: inline-flex;
   margin-left: auto;
-  border: var(--keyline) solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
   overflow: hidden;
 }
@@ -48,7 +48,7 @@
 }
 
 .views .chip + .chip {
-  border-left: var(--keyline) solid var(--ink);
+  border-left: 1px solid var(--border-strong);
 }
 
 .views .chip:active {
@@ -117,20 +117,20 @@
   min-height: 2.5rem;
   padding: 0.25rem 0.85rem;
   margin-bottom: 3px;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--step--1);
   font-weight: 700;
-  box-shadow: 0 3px 0 var(--white-side);
+  box-shadow: none;
   transition:
     transform 0.15s var(--ease-out),
     background-color 0.2s var(--ease-out);
 }
 
 .chip:hover {
-  background: #e6f5ff;
+  background: var(--surface-3);
 }
 
 .chip:active {
@@ -139,7 +139,7 @@
 
 .chip[aria-pressed='true'] {
   background: var(--active);
-  color: #ffffff;
+  color: var(--on-accent);
   box-shadow: 0 0 0 transparent;
   transform: translateY(3px);
 }
@@ -167,7 +167,7 @@
 .empty {
   margin-top: var(--space-l);
   padding: var(--space-l);
-  border: 2px dashed var(--ink);
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   font-size: var(--step-1);
 }
@@ -175,7 +175,7 @@
 .subhead {
   margin-block: var(--space-xl) var(--space-m);
   font-size: var(--step-3);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.035em;
 }
 
@@ -206,14 +206,14 @@
 
 /* The list: an inventory sheet, one set per ruled line. */
 .list {
-  border-top: var(--keyline) solid var(--ink);
+  border-top: 1px solid var(--border-strong);
 }
 
 .row {
   display: grid;
   gap: 0.25rem var(--space-m);
   padding-block: var(--space-s);
-  border-bottom: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom: 2px solid var(--border);
 }
 
 @media (min-width: 48rem) {
@@ -243,10 +243,10 @@
 
 .rowStatus {
   padding: 0 0.45rem;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .archives {
