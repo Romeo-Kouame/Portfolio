@@ -2,8 +2,7 @@ import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 
 // Two voices: Apfel Grotezk (Collletttivo, SIL OFL, see fonts/apfel/LICENSE)
-// for the headlines, Inter for reading. The back-office face lives in
-// admin/fonts.ts: declared here, it would be preloaded on every public page.
+// for the headlines, Inter for reading. The back-office uses the same two.
 export const apfel = localFont({
   src: [
     { path: './fonts/apfel/apfel-grotezk-latin-400-normal.woff2', weight: '400', style: 'normal' },

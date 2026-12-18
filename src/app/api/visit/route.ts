@@ -16,6 +16,8 @@ export async function POST(request: Request) {
     const seen = await hit(request, cv ? 'cv' : 'visit', 1, VISIT_WINDOW_SEC);
     if (!seen.limited) {
       await incrementStat(cv ? 'cvCount' : 'visitCount');
+      // The same count for today, so the dashboard can draw the days and months.
+      await incrementStat(`${cv ? 'cvday' : 'day'}_${new Date().toISOString().slice(0, 10)}`);
       // Where the visit came from, in broad kinds only (lib/sources).
       if (!cv && isSource(from)) await incrementStat(`from_${from}`);
     }
@@ -31,7 +33,16 @@ export async function GET(request: Request) {
   try {
     const data = await getSection<Record<string, number | undefined>>('stats');
     const sources = Object.fromEntries(SOURCES.map((source) => [source, data?.[`from_${source}`] ?? 0]).filter(([, count]) => Number(count) > 0));
-    return Response.json({ visitCount: data?.visitCount ?? 0, cvCount: data?.cvCount ?? 0, sources }, { headers: { 'Cache-Control': 'no-store' } });
+    const daysOf = (prefix: string) =>
+      Object.fromEntries(
+        Object.entries(data || {})
+          .filter(([key, count]) => key.startsWith(prefix) && Number(count) > 0)
+          .map(([key, count]) => [key.slice(prefix.length), Number(count)]),
+      );
+    return Response.json(
+      { visitCount: data?.visitCount ?? 0, cvCount: data?.cvCount ?? 0, sources, days: daysOf('day_'), cvDays: daysOf('cvday_') },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   } catch {
     return jsonError(500, 'Erreur serveur.');
   }

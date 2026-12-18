@@ -52,14 +52,20 @@ interface Props extends EditorLink {
   initialValue: Entry[];
   /** Opens straight on a new entry. */
   startNew?: boolean;
+  /** Opens straight on this entry (from the search). */
+  openId?: number;
   /** Says when an entry is open, so the phone's back button can close it. */
   onEditing?: (editing: boolean) => void;
 }
 
-export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty, startNew, onEditing }: Props) {
+export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty, startNew, openId, onEditing }: Props) {
   const { fields, summarize } = config;
   const [items, setItems] = useState<Entry[]>(initialValue || []);
-  const [work, setWork] = useState<Work | null>(() => (startNew ? { id: null, entry: emptyEntryFor(fields) } : null));
+  const [work, setWork] = useState<Work | null>(() => {
+    if (startNew) return { id: null, entry: emptyEntryFor(fields) };
+    const opened = openId === undefined ? undefined : (initialValue || []).find((item) => Number(item.id) === openId);
+    return opened ? { id: Number(opened.id), entry: { ...opened } } : null;
+  });
   const [lang, setLang] = useState<FieldLang>('fr');
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
