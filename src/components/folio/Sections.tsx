@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { CopyButton } from '@/components/contact/CopyButton';
 import { Clock } from '@/components/layout/Clock';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { formatPhone, telHref } from '@/lib/format';
 import type { Lang } from '@/lib/types';
 import { blurProps, canOptimize } from '@/lib/image';
 import { QuoteSlider } from './QuoteSlider';
@@ -322,6 +323,8 @@ interface ContactProps {
   title: string;
   lead: string;
   email?: string;
+  /** Dialled in one tap on a phone. */
+  phone?: string;
   form: ReactNode;
   lang: Lang;
   copyLabels: { copy: string; copied: string; copyEmail: string };
@@ -329,7 +332,7 @@ interface ContactProps {
   clock: { label: string; text: string; open: string; closed: string };
 }
 
-export function Contact({ title, lead, email, form, lang, copyLabels, clock }: ContactProps) {
+export function Contact({ title, lead, email, phone, form, lang, copyLabels, clock }: ContactProps) {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <Head id="contact-title" icon="mail">
@@ -342,6 +345,12 @@ export function Contact({ title, lead, email, form, lang, copyLabels, clock }: C
           <a href={`mailto:${email}`}>{email}</a>
           <CopyButton value={email} label={copyLabels.copy} doneLabel={copyLabels.copied} accessibleLabel={copyLabels.copyEmail} />
         </div>
+      ) : null}
+      {phone ? (
+        <a className={styles.call} href={telHref(phone)}>
+          <Icon name="phone" size={20} />
+          {formatPhone(phone)}
+        </a>
       ) : null}
       <Clock className={styles.clock} label={clock.label} lang={lang} say={clock} />
     </section>
