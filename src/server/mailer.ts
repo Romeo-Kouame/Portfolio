@@ -1,4 +1,5 @@
 import 'server-only';
+import { ImapFlow } from 'imapflow';
 import nodemailer from 'nodemailer';
 
 export interface Mail {
@@ -18,6 +19,54 @@ export function mailerConfigured(): boolean {
 /** Where messages from the form are delivered. */
 export function ownerAddress(): string {
   return process.env.CONTACT_EMAIL || process.env.GMAIL_USER || '';
+}
+
+export interface InboxMail extends Mail {
+  /** Who the message shows as coming from in the inbox. */
+  from: { name: string; address: string };
+}
+
+/**
+ * Puts a message straight into the owner's Gmail inbox, shown as coming from the
+ * person who wrote it. Sent from the owner's own address, Gmail would label it « moi ».
+ * Applies only when messages go to that Gmail account; false when it does not.
+ */
+export async function placeInInbox(mail: InboxMail): Promise<boolean> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass || mail.to.toLowerCase() !== user.toLowerCase()) return false;
+
+  // The same message nodemailer would send, written out instead of sent.
+  const writer = nodemailer.createTransport({ streamTransport: true, buffer: true, newline: 'windows' });
+  const written = await writer.sendMail({
+    from: mail.from,
+    to: mail.to,
+    replyTo: mail.replyTo,
+    subject: mail.subject,
+    date: new Date(),
+    textEncoding: 'base64',
+    text: mail.text,
+    html: mail.html,
+  });
+
+  const client = new ImapFlow({
+    host: 'imap.gmail.com',
+    port: 993,
+    secure: true,
+    auth: { user, pass },
+    logger: false,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
+  });
+  await client.connect();
+  try {
+    // No flag: it arrives unread, like any new message.
+    await client.append('INBOX', written.message as Buffer, [], new Date());
+  } finally {
+    await client.logout().catch(() => client.close());
+  }
+  return true;
 }
 
 export async function sendMail(mail: Mail): Promise<void> {
