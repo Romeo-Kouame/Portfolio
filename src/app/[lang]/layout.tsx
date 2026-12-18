@@ -2,16 +2,22 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import { Dock } from '@/components/layout/Dock';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { Rail, type RailSection } from '@/components/layout/Rail';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Shortcuts } from '@/components/layout/Shortcuts';
+import { Silk } from '@/components/layout/Silk';
+import { Smoke } from '@/components/layout/Smoke';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { VisitPing } from '@/components/site/VisitPing';
+import { whatsappUrl } from '@/lib/contact';
 import { getContent, resumeFor } from '@/lib/content';
-import { getCopy } from '@/lib/copy';
+import { type Copy, getCopy, headerCopy } from '@/lib/copy';
 import { isLang, LANGS } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
-import { mona } from '../fonts';
+import { apfel, inter } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -21,15 +27,35 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ee9f75' },
-    { media: '(prefers-color-scheme: dark)', color: '#2c2230' },
-  ],
+  // The studio opens at night; daylight is a choice made with the sun button.
+  themeColor: '#0f0f0f',
   colorScheme: 'light dark',
+  // The page runs under the notch and the home indicator; the bars keep clear of them.
+  viewportFit: 'cover',
+  // Android shrinks the page above its keyboard, so what sticks to the bottom stays in sight.
+  interactiveWidget: 'resizes-content',
 };
 
 // Runs before the first paint, so the chosen theme and motion setting never flash.
-const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off'}catch(e){}`;
+// It also answers the number keys until the header has taken over (data-keys-ready):
+// a key pressed while the page is still loading opens the page it names.
+const PREFERENCES_SCRIPT = `try{var d=document.documentElement;d.dataset.js='';var q=matchMedia('(prefers-color-scheme: light)');var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){d.dataset.themeAuto='';t=q.matches?'light':'dark'}d.dataset.theme=t;q.addEventListener('change',function(e){if(d.dataset.themeAuto!==undefined)d.dataset.theme=e.matches?'light':'dark'});if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(localStorage.getItem('keys')==='off')d.dataset.keys='off';var x=localStorage.getItem('text');if(x==='1'||x==='2')d.dataset.text=x;if(sessionStorage.getItem('seen'))d.dataset.seen='';else{sessionStorage.setItem('seen','1');setTimeout(function(){d.dataset.seen=''},2500)}}catch(e){}addEventListener('keydown',function(e){var d=document.documentElement;if(d.dataset.keysReady!==undefined||d.dataset.keys==='off'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!/^[0-4]$/.test(e.key))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var a=document.querySelector('[data-keynav] a[aria-keyshortcuts="'+e.key+'"]');if(a)location.assign(a.href)});`;
+
+/** The sections of the home page, in order, with the number keys that lead there. */
+function homeSections(copy: Copy, quotes: boolean): RailSection[] {
+  const names = copy.folio.sections;
+  const list: (RailSection | false)[] = [
+    { id: 'accueil', label: names.home, icon: 'home', shortcut: '0' },
+    { id: 'a-propos', label: names.about, icon: 'user', shortcut: '3' },
+    { id: 'parcours', label: names.career, icon: 'path', shortcut: '2' },
+    { id: 'realisations', label: names.work, icon: 'squaresFour', shortcut: '1' },
+    { id: 'methode', label: names.method, icon: 'stack' },
+    { id: 'outils', label: names.stack, icon: 'wrench' },
+    quotes && { id: 'temoignages', label: names.quotes, icon: 'quotes' },
+    { id: 'contact', label: names.contact, icon: 'mail', shortcut: '4' },
+  ];
+  return list.filter((item): item is RailSection => Boolean(item));
+}
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -49,9 +75,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
       siteName: header.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
       alternateLocale: lang === 'fr' ? 'en_GB' : 'fr_FR',
-      images: [{ url: `/og?lang=${lang}`, width: 1200, height: 630 }],
+      images: [{ url: `/og?lang=${lang}&v=2`, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', images: [`/og?lang=${lang}`] },
+    twitter: { card: 'summary_large_image', images: [`/og?lang=${lang}&v=2`] },
     // Search Console and Bing Webmaster Tools ownership, set in the environment.
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
@@ -65,24 +91,46 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
   if (!isLang(lang)) notFound();
   const copy = getCopy(lang);
   const content = await getContent();
+  const header = headerCopy(copy);
+  const sections = homeSections(copy, content.testimonials.length > 0);
 
   return (
-    <html lang={lang} className={mona.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${apfel.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
       <body>
         {content.preview ? <PreviewBanner lang={lang} /> : null}
-        <a className="skip-link" href="#main">
-          {copy.skip}
+        <SkipLink lang={lang} label={copy.skip} />
+        <a className="skip-link" href="#rail">
+          {header.rail.skip}
         </a>
         <div id="top" />
-        <SiteHeader lang={lang} name={content.header.name} resumeUrl={resumeFor(content, lang)} />
+        <Smoke />
+        <Silk />
+        <SiteHeader lang={lang} copy={header} name={content.header.name} resumeUrl={resumeFor(content, lang)} sections={sections} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
         <SiteFooter lang={lang} content={content} />
-        <Shortcuts lang={lang} />
+        <Rail
+          lang={lang}
+          copy={header}
+          name={content.header.name}
+          sections={sections}
+          resumeUrl={resumeFor(content, lang)}
+          whatsapp={whatsappUrl(content.contact)}
+          email={content.contact.email}
+        />
+        <Dock
+          lang={lang}
+          copy={header}
+          name={content.header.name}
+          sections={sections}
+          resumeUrl={resumeFor(content, lang)}
+          whatsapp={whatsappUrl(content.contact)}
+        />
+        <Shortcuts copy={copy.shortcuts} />
         <VisitPing />
         <Analytics />
         <SpeedInsights />

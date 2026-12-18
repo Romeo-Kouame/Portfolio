@@ -1,6 +1,7 @@
+/* Fields drawn as lines to write on; the reason for writing as pills to tap. */
 .form {
   display: grid;
-  gap: var(--space-m);
+  gap: 1.75rem;
 }
 
 .title {
@@ -10,14 +11,13 @@
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-m);
+  gap: 1.75rem;
 }
 
-/* Why the visitor writes: three words to tap, none required */
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs);
+  gap: 0.5rem;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -25,7 +25,7 @@
 }
 
 .topics legend {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
   padding: 0;
 }
 
@@ -47,79 +47,86 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0.4rem 1.15rem;
-  border: 2px solid var(--fg);
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9375rem;
   font-weight: 600;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
 }
 
 .topic input:hover + span {
-  background: var(--raise);
+  background: var(--surface-3);
 }
 
 .topic input:checked + span {
-  background: var(--fg);
-  color: var(--ground);
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .topic input:focus-visible + span {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 .field {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .label {
-  font-weight: 600;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .optional {
-  color: var(--fg-soft);
+  color: var(--text-mute);
   font-weight: 400;
 }
 
-/* A line of horizon to write on */
+/* A line to write on; it turns green while it has the focus. */
 .input {
   width: 100%;
   min-height: 3rem;
-  padding: 0.45rem 0;
+  padding: 0.55rem 0;
   border: 0;
-  border-bottom: 2px solid var(--fg);
+  border-bottom: 1px solid var(--border-strong);
   border-radius: 0;
-  background: linear-gradient(var(--raise), var(--raise)) no-repeat 0 100% / 100% 0;
-  color: var(--fg);
+  background: transparent;
+  color: var(--text);
   font-size: var(--step-1);
   line-height: 1.45;
-  transition:
-    background-size 0.35s var(--ease-out),
-    padding 0.35s var(--ease-out);
+  transition: border-color 0.25s var(--ease-out);
 }
 
 .input::placeholder {
-  color: var(--fg-soft);
+  color: var(--text-mute);
   opacity: 1;
 }
 
-/* The field fills with light from its own horizon. */
+.input:hover {
+  border-bottom-color: var(--text-mute);
+}
+
 .input:focus-visible {
   outline: none;
-  padding-inline: 0.85rem;
-  border-bottom-width: 4px;
-  background-size: 100% 100%;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
 }
 
 .input[aria-invalid='true'] {
-  border-bottom-style: dashed;
+  border-bottom-color: var(--danger);
 }
 
 textarea.input {
-  min-height: 11rem;
+  min-height: 8rem;
   resize: vertical;
 }
 
@@ -127,9 +134,16 @@ textarea.input {
   min-height: 65px;
 }
 
-.error {
+.counter {
+  color: var(--text-mute);
   font-size: var(--step--1);
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 .honeypot {
@@ -144,51 +158,95 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-s);
+  gap: 1rem 1.5rem;
+  padding-top: 0.5rem;
+}
+
+/* Phones: while typing, the send button stays in sight above the keyboard. */
+@media (max-width: 40rem) {
+  .form:focus-within .actions {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    padding-block: 0.75rem;
+    background: var(--bg);
+  }
+
+  .form:focus-within .privacy {
+    display: none;
+  }
 }
 
 .status {
-  padding: var(--space-s) var(--space-m);
-  border-radius: var(--radius);
-  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
 }
 
 .status[data-kind='error'] {
-  background: #141a26;
-  color: #ffd9c9;
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  color: var(--danger);
 }
 
 .fallback {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--space-s);
-  margin-top: var(--space-2xs);
-  font-weight: 450;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+  color: var(--text);
+  font-weight: 400;
 }
 
 .fallback a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .privacy {
-  flex: 1 1 18rem;
-  color: var(--fg-soft);
+  flex: 1 1 16rem;
+  color: var(--text-mute);
   font-size: var(--step--1);
 }
 
 .sent {
   display: grid;
-  gap: var(--space-m);
+  gap: 1.25rem;
   justify-items: start;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
 }
 
 .sentText {
   font-size: var(--step-1);
   line-height: 1.5;
+}
+
+.sentTo {
+  color: var(--text-soft);
+}
+
+.faster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+
+.faster [data-icon] {
+  color: var(--accent-text);
 }
 
 .spinner {

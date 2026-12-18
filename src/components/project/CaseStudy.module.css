@@ -1,9 +1,11 @@
+/* A case study read as a build: the cover on its plate, three numbered steps, a parts call-out on the side. */
+
 .progress {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  height: 3px;
-  background: var(--sun);
+  height: 4px;
+  background: var(--active);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -24,82 +26,55 @@
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem var(--space-m);
+  gap: var(--space-2xs);
   margin-top: var(--space-m);
-  color: var(--fg-soft);
 }
 
-/* ---------- Cover and figures ---------- */
+.meta > * {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+/* ---------- Cover ---------- */
+
+.opening {
+  padding-top: var(--space-l);
+}
 
 .cover {
+  width: min(100% - 2 * var(--gutter), var(--max) - 2 * var(--gutter));
+  margin-inline: auto;
   overflow: clip;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .coverImage {
+  display: block;
   width: 100%;
   height: auto;
-  max-height: calc(100svh - var(--bar));
+  max-height: calc(100svh - var(--bar) - var(--space-xl));
   object-fit: cover;
   object-position: left top;
-}
-
-/* The screenshot opens to the full width of the screen. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :global(:root:not([data-motion='off'])) .cover {
-      animation: widen linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-  }
-}
-
-@keyframes widen {
-  from {
-    clip-path: inset(0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) round 28px);
-  }
-  to {
-    clip-path: inset(0 0 round 0);
-  }
-}
-
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space-l);
-  padding-block: var(--space-xl);
-}
-
-.figure {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-}
-
-.figure dd {
-  font-size: var(--step-4);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.figure dt {
-  max-width: 16rem;
-  margin-top: var(--space-xs);
-  color: var(--fg-soft);
 }
 
 /* ---------- The story ---------- */
 
 .story {
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
-  gap: var(--space-xl) clamp(2.5rem, 1rem + 6vw, 8rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: var(--space-xl) clamp(2.5rem, 1rem + 5vw, 6.5rem);
   align-items: start;
 }
 
@@ -112,22 +87,9 @@
 .lead {
   max-width: 30em;
   font-size: var(--step-2);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
-}
-
-.toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem var(--space-m);
-}
-
-.toc a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 600;
 }
 
 .note {
@@ -140,8 +102,72 @@
 }
 
 .partTitle {
-  margin-bottom: var(--space-m);
+  margin-bottom: var(--space-s);
   font-size: var(--step-3);
+  font-weight: 400;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+}
+
+/* A step of the build: the number stands in the margin, as in a notice. */
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--space-m);
+  border-top: var(--keyline) solid var(--line);
+}
+
+/* The number of the step, and the drawing of what it adds to the model. */
+.stepHead {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  margin-bottom: var(--space-s);
+}
+
+.numeral {
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  font-weight: 400;
+  font-stretch: 112%;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  font-variant-numeric: lining-nums;
+}
+
+.stepFrame {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--surface);
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 0.75rem 0.75rem;
+}
+
+.stepFrame svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 40rem) {
+  .step {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: var(--space-l);
+  }
+
+  .stepHead {
+    grid-row: span 2;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .stepFrame {
+    width: 9rem;
+  }
 }
 
 .text {
@@ -152,7 +178,7 @@
 }
 
 .stack {
-  border-top: 1px solid var(--line);
+  border-top: var(--keyline) solid var(--line);
 }
 
 .stackLine {
@@ -161,12 +187,12 @@
   gap: 0.2rem var(--space-l);
   align-items: baseline;
   padding-block: var(--space-s);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid color-mix(in srgb, var(--line) 22%, transparent);
 }
 
 .stackLine dt {
   font-size: var(--step-1);
-  font-weight: 680;
+  font-weight: 800;
   letter-spacing: -0.015em;
 }
 
@@ -174,34 +200,14 @@
   max-width: 56ch;
 }
 
-/* The story in three sentences */
-.brief {
-  display: grid;
-  gap: var(--space-s);
-  padding: var(--space-m);
-  border-radius: var(--radius);
-  background: var(--raise);
-}
-
-.brief h2 {
-  font-size: var(--step-1);
-}
-
-.brief dt {
-  font-weight: 650;
-}
-
-.brief dd {
-  max-width: 62ch;
-}
-
 .snippet {
   max-width: 100%;
   overflow-x: auto;
   padding: var(--space-m);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: #141a26;
-  color: #f3ebe2;
+  background: #111111;
+  color: #e8e8e8;
   font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -210,6 +216,7 @@
 
 .related {
   display: grid;
+  border-top: var(--keyline) solid var(--line);
 }
 
 .related a {
@@ -219,17 +226,19 @@
   justify-content: space-between;
   gap: 0.2rem var(--space-m);
   padding-block: var(--space-s);
-  border-top: 1px solid var(--line);
+  border-bottom: 2px solid color-mix(in srgb, var(--line) 22%, transparent);
   text-decoration: none;
 }
 
 .related strong {
   font-size: var(--step-1);
-  font-weight: 650;
+  font-weight: 800;
 }
 
 .related a:hover strong {
+  color: var(--link);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .related span {
@@ -237,13 +246,13 @@
 }
 
 .codeNote {
-  color: var(--fg-soft);
+  color: var(--panel-soft);
   font-size: var(--step--1);
 }
 
 .codeNote strong {
   display: block;
-  color: var(--fg);
+  color: var(--panel-fg);
 }
 
 .ctaActions {
@@ -257,10 +266,18 @@
   gap: var(--space-l);
 }
 
-.shot img {
+/* A screenshot, framed like a call-out of the notice. */
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.frame img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
 }
 
 .shot figcaption {
@@ -268,37 +285,184 @@
   color: var(--fg-soft);
 }
 
-/* ---------- Facts ---------- */
+/* ---------- Behind « Comment je l’ai construit » ---------- */
+
+.deeper {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+.deeperSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  cursor: pointer;
+  list-style: none;
+}
+
+.deeperSummary::-webkit-details-marker {
+  display: none;
+}
+
+.deeperText {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.deeperTitle {
+  font-size: var(--step-2);
+  font-weight: 400;
+  font-stretch: 110%;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.deeperTopics {
+  color: var(--panel-soft);
+  font-size: var(--step--1);
+}
+
+/* A yellow stud: "+" that turns into "×". */
+.deeperIcon {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  transition: transform 0.35s var(--ease-click);
+}
+
+.deeperIcon::before,
+.deeperIcon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+.deeperIcon::after {
+  rotate: 90deg;
+}
+
+.deeperSummary:hover .deeperIcon {
+  transform: translateY(-2px);
+}
+
+.deeper[open] .deeperIcon {
+  transform: rotate(45deg);
+}
+
+.deeperBody {
+  display: grid;
+  gap: var(--space-xl);
+  padding: 0 var(--space-m) var(--space-l);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'])) .deeper[open] .deeperBody {
+    animation: open-up 0.45s var(--ease-out) both;
+  }
+}
+
+@keyframes open-up {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+/* ---------- The parts call-out ---------- */
 
 .aside {
   position: sticky;
   top: calc(var(--bar) + var(--space-m));
+  padding: var(--space-m);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+.facts + .factsTitle {
+  margin-top: var(--space-m);
 }
 
 .factsTitle {
-  margin-bottom: var(--space-s);
-  font-size: var(--step-1);
-  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step--1);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .fact {
-  padding-block: 0.7rem;
-  border-top: 1px solid var(--line);
+  padding-block: 0.65rem;
+  border-top: 2px dashed var(--border);
 }
 
 .fact dt {
-  color: var(--fg-soft);
+  color: var(--panel-soft);
   font-size: var(--step--1);
 }
 
 .fact dd {
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
+}
+
+/* The set's pieces, as in the parts box of a notice. */
+.pieces {
+  display: grid;
+  margin-bottom: var(--space-s);
+}
+
+.pieces li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.6rem;
+  font-weight: 700;
+}
+
+.pieces li + li {
+  border-top: 2px dashed var(--border);
+}
+
+.piece {
+  flex: none;
+  width: 2rem;
+}
+
+/* Each piece leads to the other sets built with it (the gallery, filtered). */
+.pieceLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.pieceLink:hover {
+  text-decoration-color: currentColor;
 }
 
 .links {
   display: grid;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
   margin-top: var(--space-m);
 }
 
@@ -306,6 +470,7 @@
 
 .cta {
   padding-block: var(--space-2xl);
+  border-top: 1px solid var(--border-strong);
 }
 
 .ctaInner {
@@ -319,16 +484,22 @@
 .ctaTitle {
   max-width: 11em;
   font-size: var(--step-5);
+  font-weight: 400;
+  font-stretch: 110%;
   line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .ctaText {
+  max-width: 40rem;
   margin-top: var(--space-m);
+  color: var(--fg-soft);
   font-size: var(--step-1);
 }
 
 .pager {
-  padding-block: var(--space-2xl) var(--space-l);
+  padding-block: var(--space-xl) var(--space-l);
+  border-top: 1px solid var(--border-strong);
 }
 
 .pagerInner {
@@ -346,6 +517,7 @@
 .pagerLabel {
   color: var(--fg-soft);
   font-size: var(--step-1);
+  font-weight: 700;
 }
 
 .nextName {
@@ -355,27 +527,33 @@
   gap: var(--space-m);
   margin-top: var(--space-2xs);
   font-size: var(--step-5);
-  font-weight: 700;
-  font-stretch: 100%;
+  font-weight: 400;
+  font-stretch: 110%;
   line-height: 1;
   letter-spacing: -0.04em;
-  transition: font-stretch 0.6s var(--ease-out);
 }
 
 .nextName svg {
   flex: none;
   width: 0.85em;
   height: 0.85em;
-  color: var(--mark);
-  transition: transform 0.6s var(--ease-out);
-}
-
-.next:hover .nextName {
-  font-stretch: 120%;
+  padding: 0.12em;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--on-accent);
+  --icon-tone: var(--accent);
+  transition: transform 0.4s var(--ease-click);
 }
 
 .next:hover .nextName svg {
-  transform: translateX(0.1em);
+  transform: translateX(0.12em);
+}
+
+.next:hover .nextName {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
 }
 
 .prev {
@@ -383,6 +561,7 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+  font-weight: 700;
 }
 
 @media (max-width: 60rem) {

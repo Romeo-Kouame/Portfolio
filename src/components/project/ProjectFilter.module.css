@@ -1,80 +1,147 @@
+/* The sorting tray: selects and switches keyed like the rest of the book. */
 .bar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-s) var(--space-l);
-  margin-bottom: var(--space-m);
+  gap: var(--space-s);
 }
 
 .select {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .select select {
   min-height: 2.75rem;
-  padding: 0.4rem 0.9rem 0.4rem 0;
-  border: 0;
-  border-bottom: 1.5px solid var(--fg);
-  border-radius: 0;
-  background: var(--ground);
-  color: var(--fg);
-  font-weight: 600;
+  padding: 0.4rem 2.4rem 0.4rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 1.15rem) 52% / 0.4rem 0.4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--text) 50%) calc(100% - 0.8rem) 52% / 0.4rem 0.4rem no-repeat,
+    var(--surface);
+  color: var(--text);
+  font-weight: 650;
+  appearance: none;
 }
 
 .legend {
   color: var(--fg-soft);
   font-size: var(--step--1);
+  font-weight: 700;
 }
 
+/* Gallery or list: two joined boxes, the chosen one lit blue. */
 .views {
-  display: flex;
-  gap: 0.15rem;
+  display: inline-flex;
   margin-left: auto;
-  padding: 0.2rem;
-  border-radius: 999px;
-  background: var(--raise);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  overflow: hidden;
 }
 
-.chip {
-  min-height: 2.5rem;
-  padding: 0.4rem 1rem;
+.views .chip {
   border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--fg);
-  font-size: var(--step--1);
-  font-weight: 550;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+
+.views .chip + .chip {
+  border-left: 1px solid var(--border-strong);
+}
+
+.views .chip:active {
+  transform: none;
 }
 
 .tags {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: var(--space-m);
+}
+
+.tagRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.15rem;
-  margin-bottom: var(--space-l);
+  gap: 0.45rem;
 }
 
-.tags .legend {
-  margin-right: var(--space-2xs);
+/* On a phone the tray stays short: the sector on its own row (sector names run long), the order beside the views, the chips on one row that scrolls sideways. */
+@media (max-width: 39.99rem) {
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-xs);
+  }
+
+  .select:has(+ .select) {
+    grid-column: 1 / -1;
+  }
+
+  .select select {
+    width: 100%;
+  }
+
+  .views {
+    align-self: end;
+    margin-left: 0;
+  }
+
+  .tagRow {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.2rem var(--gutter) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .tagRow .chip {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .count {
+    margin-top: var(--space-m);
+  }
 }
 
-.tags .chip {
-  min-height: 2.25rem;
-  padding: 0.3rem 0.8rem;
+/* A filter chip is a small brick: pressed, it clicks down and turns blue. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.85rem;
+  margin-bottom: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 700;
+  box-shadow: none;
+  transition:
+    transform 0.15s var(--ease-out),
+    background-color 0.2s var(--ease-out);
 }
 
 .chip:hover {
-  background: var(--raise);
+  background: var(--surface-3);
+}
+
+.chip:active {
+  transform: translateY(3px);
 }
 
 .chip[aria-pressed='true'] {
-  background: var(--sun);
-  color: var(--ink);
-  font-weight: 650;
+  background: var(--active);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 transparent;
+  transform: translateY(3px);
 }
 
 .count {
@@ -82,27 +149,34 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-s);
-  color: var(--fg-soft);
+  margin-top: var(--space-l);
+  font-weight: 750;
 }
 
 .reset {
-  min-height: 2rem;
-  padding: 0;
+  min-height: 2.5rem;
+  padding: 0 0.6rem;
   border: 0;
   background: none;
-  color: var(--fg);
+  color: var(--link);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .empty {
-  padding: var(--space-xl) 0;
+  margin-top: var(--space-l);
+  padding: var(--space-l);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
   font-size: var(--step-1);
 }
 
 .subhead {
-  margin-block: var(--space-2xl) var(--space-l);
+  margin-block: var(--space-xl) var(--space-m);
   font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 .first {
@@ -111,106 +185,74 @@
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(2.5rem, 2rem + 2.5vw, 5rem) clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
+  gap: var(--space-l);
 }
 
-/* A lead with the next one beside it, then pairs; a tile left alone takes the row. */
-.gallery > * {
-  grid-column: span 3;
+/* A cell holds one card drawn on the server and gives it its size. */
+.cell {
+  display: grid;
 }
 
-.gallery > [data-size='large'] {
-  grid-column: span 4;
-}
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.gallery > [data-size='large'] + * {
-  grid-column: span 2;
-}
-
-.gallery > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 60rem) {
-  .gallery > :nth-child(n) {
+  .gallery > [data-size='large'],
+  .gallery > [data-size='wide'] {
     grid-column: 1 / -1;
   }
 }
 
-/* The compact list: one line per project */
+/* The list: an inventory sheet, one set per ruled line. */
 .list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-strong);
 }
 
 .row {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: var(--space-2xs) var(--space-m);
+  gap: 0.25rem var(--space-m);
   padding-block: var(--space-s);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--border);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
 }
 
 .rowName {
-  font-size: var(--step-3);
-  font-weight: 680;
-  font-stretch: 100%;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-decoration: none;
-  transition: font-stretch 0.45s var(--ease-out);
+  font-size: var(--step-1);
+  font-weight: 800;
 }
 
-.rowName::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.row:hover .rowName,
-.rowName:focus-visible {
-  font-stretch: 125%;
-}
-
-.rowSector,
-.rowMeta {
+.rowSector {
   color: var(--fg-soft);
 }
 
 .rowMeta {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: var(--space-s);
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  font-weight: 650;
 }
 
 .rowStatus {
-  color: var(--mark);
+  padding: 0 0.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .archives {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-xl);
 }
 
 .archives summary {
-  margin-block: 0 var(--space-xs);
   cursor: pointer;
-}
-
-.archives ul {
-  margin-top: var(--space-m);
-}
-
-@media (max-width: 46rem) {
-  .row {
-    grid-template-columns: 1fr auto;
-  }
-
-  .rowSector {
-    display: none;
-  }
-
-  .views {
-    margin-left: 0;
-  }
 }

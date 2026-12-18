@@ -5,8 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { TOPICS, topicName, whatsappWith } from '@/lib/contact';
-import { getCopy } from '@/lib/copy';
+import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
+import type { Copy } from '@/lib/copy';
 import { track } from '@/lib/track';
 import type { Lang } from '@/lib/types';
 import styles from './ContactForm.module.css';
@@ -14,6 +14,14 @@ import styles from './ContactForm.module.css';
 type Field = 'name' | 'email' | 'message';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
+const MESSAGE_MAX = CONTACT_LIMITS.message;
+
+// Cloudflare's widget, present once its script has loaded.
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Cloudflare Turnstile, only when its keys are configured.
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -23,18 +31,29 @@ interface Direct {
   whatsapp?: string;
 }
 
+/** The form's wording, in the page's language: `{name}` in `aboutProject` is the project's name. */
+export interface ContactFormCopy {
+  form: Copy['contact']['form'];
+  aboutProject: string;
+}
+
 interface Props {
   lang: Lang;
+  copy: ContactFormCopy;
   /** Project names by slug, to start the message when coming from a case study. */
   projects: Record<string, string>;
   /** Other ways to send the same text, offered if the form fails. */
   direct: Direct;
+  /** The form's title is a level-3 heading inside a page section. */
+  headingLevel?: 2 | 3;
 }
 
 /** The form, starting the message with the project the visitor came from (?projet=slug). */
-export function ContactFormFromLink({ lang, projects, direct }: Props) {
+export function ContactFormFromLink({ lang, copy, projects, direct, headingLevel }: Props) {
   const slug = useSearchParams()?.get('projet') || '';
-  return <ContactForm lang={lang} direct={direct} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />;
+  return (
+    <ContactForm lang={lang} copy={copy} direct={direct} headingLevel={headingLevel} project={projects[slug] ? { slug, name: projects[slug] } : undefined} />
+  );
 }
 
 const KEPT = ['name', 'email', 'phone', 'message'] as const;
@@ -63,16 +82,31 @@ function writeDraft(key: string, form: HTMLFormElement | null) {
   }
 }
 
-export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct?: Direct; project?: { slug: string; name: string } }) {
-  const copy = getCopy(lang);
-  const t = copy.contact.form;
+export function ContactForm({
+  lang,
+  copy,
+  direct = {},
+  project,
+  headingLevel = 2,
+}: {
+  lang: Lang;
+  copy: ContactFormCopy;
+  direct?: Direct;
+  project?: { slug: string; name: string };
+  headingLevel?: 2 | 3;
+}) {
+  const Title = headingLevel === 3 ? 'h3' : 'h2';
+  const t = copy.form;
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const fromProject = project?.name;
   const [status, setStatus] = useState<Status>('idle');
   const [typedText, setTypedText] = useState('');
+  const [sentTo, setSentTo] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  // Only near the limit does the count appear (and get read out).
+  const [messageLength, setMessageLength] = useState(0);
 
   const draftKey = `contact:${project?.slug || ''}`;
 
@@ -113,6 +147,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
     }
 
     setTypedText(String(data.get('message') || ''));
+    setSentTo(String(data.get('email') || '').trim());
     setStatus('sending');
     setServerError('');
     try {
@@ -131,7 +166,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
       setStatus('error');
       setServerError(error instanceof Error && error.message ? error.message : t.error);
       // A Turnstile token works once: ask for a fresh one.
-      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      window.turnstile?.reset();
     }
   };
 
@@ -140,6 +175,20 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
       <div className={styles.sent} role="status">
         <Icon name="check" size={40} />
         <p className={styles.sentText}>{t.sent}</p>
+        {sentTo ? <p className={styles.sentTo}>{t.sentTo.replace('{email}', sentTo)}</p> : null}
+        {direct.whatsapp ? (
+          <a
+            className={styles.faster}
+            href={whatsappWith(direct.whatsapp, typedText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            data-track-props='{"from":"sent"}'
+          >
+            <Icon name="whatsapp" size={18} />
+            {t.faster}
+          </a>
+        ) : null}
         <Button variant="outline" onClick={() => setStatus('idle')}>
           {t.again}
         </Button>
@@ -158,9 +207,9 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
       noValidate
       aria-labelledby={`${id}-title`}
     >
-      <h2 id={`${id}-title`} className={styles.title}>
+      <Title id={`${id}-title`} className={styles.title}>
         {t.title}
-      </h2>
+      </Title>
 
       <fieldset className={styles.topics}>
         <legend className={styles.label}>
@@ -184,7 +233,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
             className={styles.input}
             name="name"
             autoComplete="name"
-            maxLength={120}
+            maxLength={CONTACT_LIMITS.name}
             required
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy('name')}
@@ -206,7 +255,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
             type="email"
             inputMode="email"
             autoComplete="email"
-            maxLength={254}
+            maxLength={CONTACT_LIMITS.email}
             required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy('email')}
@@ -223,7 +272,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
         <label className={styles.label} htmlFor={`${id}-phone`}>
           {t.phone} <span className={styles.optional}>({t.optional})</span>
         </label>
-        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} />
+        <input id={`${id}-phone`} className={styles.input} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={CONTACT_LIMITS.phone} />
       </div>
 
       <div className={styles.field}>
@@ -234,13 +283,19 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
           id={`${id}-message`}
           className={styles.input}
           name="message"
-          maxLength={5000}
+          maxLength={MESSAGE_MAX}
           required
           placeholder={t.messagePlaceholder}
-          defaultValue={fromProject ? copy.project.aboutProject(fromProject) : undefined}
+          defaultValue={fromProject ? copy.aboutProject.replace('{name}', fromProject) : undefined}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy('message')}
+          onInput={(event) => setMessageLength(event.currentTarget.value.length)}
         />
+        {MESSAGE_MAX - messageLength <= 500 ? (
+          <p className={styles.counter} aria-live="polite">
+            {t.left.replace('{n}', String(MESSAGE_MAX - messageLength))}
+          </p>
+        ) : null}
         {errors.message ? (
           <p id={`${id}-message-error`} className={styles.error}>
             {errors.message}
@@ -251,7 +306,7 @@ export function ContactForm({ lang, direct = {}, project }: { lang: Lang; direct
       {TURNSTILE_KEY ? (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="light" aria-label={t.captcha} />
+          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="auto" aria-label={t.captcha} />
         </>
       ) : null}
 

@@ -1,95 +1,151 @@
+/* The signature: the first name set full, the last name drawn in outline. */
 .footer {
-  position: relative;
-  padding-block: var(--space-xl) var(--space-l);
+  padding: 0 1rem 2rem;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-l) var(--space-xl);
+@media (min-width: 64rem) {
+  .footer {
+    padding: 0 1.5rem 2.5rem;
+  }
+
+  /* On the home page the footer lines up with the column beside the card. */
+  :global(body:has(#card)) .footer {
+    padding: 0 var(--rail-w) 2.5rem calc(var(--card-w) + 1.25rem);
+  }
+
+  :global(body:has(#card)) .inner {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
 }
 
-.name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font-size: var(--step-1);
-  font-weight: 680;
-  font-stretch: 115%;
-  letter-spacing: -0.02em;
+.inner {
+  width: 100%;
+  max-width: 47rem;
+  margin-inline: auto;
 }
 
-.role {
-  margin-top: var(--space-2xs);
-  color: var(--fg-soft);
+:global(body:not(:has(#card))) .inner {
+  max-width: var(--max);
 }
 
-.mail {
+.links {
+  border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2xs) var(--space-s);
-  margin-top: var(--space-s);
-  overflow-wrap: anywhere;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-top: 2.25rem;
 }
 
-.list {
-  display: grid;
-  align-content: start;
-  gap: 0.15rem;
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
-.list a {
+.pages a {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  min-height: 2rem;
+  min-height: 2.75rem;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
   text-decoration: none;
 }
 
-.list a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+.pages a:hover {
+  color: var(--text);
 }
 
-.settings {
+.socials {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin-top: var(--space-xl);
+  gap: 0.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.socials a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.word {
+  position: relative;
+  display: grid;
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 0.5rem + 12vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  overflow-wrap: normal;
+}
+
+.solid {
+  justify-self: start;
+  color: var(--text-soft);
+}
+
+.hollow {
+  justify-self: end;
+  margin-top: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-mute);
+}
+
+.seal {
+  position: absolute;
+  top: 0.06em;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* On a phone the two words nearly touch: a smaller seal stays clear of the second. */
+@media (max-width: 40rem) {
+  .seal {
+    top: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .bottom {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-s);
-  margin-top: var(--space-m);
-  padding-top: var(--space-m);
-  border-top: 1px solid var(--line);
-  color: var(--fg-soft);
-  font-size: var(--step--1);
+  gap: 1rem 2rem;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-.top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  color: var(--fg);
+.updated {
+  color: var(--text-mute);
 }
 
-@media (max-width: 46rem) {
-  .list a {
-    min-height: 2.75rem;
-  }
-
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .about {
-    grid-column: 1 / -1;
+@media (forced-colors: active) {
+  .hollow {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
   }
 }

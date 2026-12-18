@@ -1,260 +1,211 @@
+/* Phones: a bar that stays at the top. Wide screens: the mark on inner pages only. */
 .header {
   position: sticky;
+  z-index: 40;
   top: 0;
-  z-index: 50;
-  height: var(--bar);
-  view-transition-name: site-header;
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
-}
-
-.header[data-clear='true'] {
-  background-color: transparent;
-}
-
-/* At night the flight passes behind the name: darken what is under it. */
-.header[data-clear='true'][data-hour='night']::before {
-  position: absolute;
-  inset: 0 0 -1.5rem;
-  z-index: -1;
-  background: linear-gradient(to bottom, rgb(15 26 43 / 0.92) 55%, transparent);
-  content: '';
-  pointer-events: none;
-}
-
-.inner {
   display: flex;
   align-items: center;
-  gap: var(--space-l);
-  height: 100%;
+  gap: 1rem;
+  height: 3.5rem;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  /* Solid, not blurred: a blur over the moving background would cost every frame,
+     and a see-through bar lets the big headings show through it. */
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.2s;
+}
+
+/* Reading down, the bar steps away; it never does while the menu is open. */
+.header[data-away]:not([data-open]) {
+  transform: translateY(-100%);
+}
+
+.header[data-open] {
+  border-bottom-color: var(--border);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  margin-right: auto;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.name {
-  font-weight: 680;
-  font-stretch: 112%;
-  letter-spacing: -0.02em;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-}
-
-.navLink {
-  display: inline-flex;
-  align-items: center;
+  gap: 0.7rem;
   min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 550;
 }
 
-/* A word opens to full width when pointed at; its widest form holds the place. */
-.navLink > span {
-  display: inline-grid;
-  justify-items: center;
-  font-stretch: 100%;
-  transition: font-stretch 0.35s var(--ease-out);
-}
-
-.navLink > span::after {
-  content: attr(data-label) / '';
-  height: 0;
+/* On a phone the mark stands alone; the name still names the link. */
+.name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  visibility: hidden;
-  font-stretch: 125%;
-  font-weight: 700;
-}
-
-.navLink:hover > span {
-  font-stretch: 125%;
-}
-
-.navLink[aria-current='page'] > span {
-  font-stretch: 125%;
-  font-weight: 700;
-}
-
-.tools {
-  display: flex;
-  align-items: center;
-  gap: var(--space-s);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .clock {
-  color: var(--fg-soft);
-  font-size: var(--step--1);
+  display: grid;
+  justify-items: end;
+  margin-left: auto;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
-.lang {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2.75rem;
-  height: 2.75rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.lang:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.motion {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-}
-
-.motion:hover {
-  background: var(--raise);
-}
-
-/* On a phone the CV takes the place of the name as soon as the page moves. */
-.cvMobile {
-  display: none;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  margin-right: var(--space-2xs);
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  font-weight: 650;
-  text-decoration: none;
+.clock time {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .menuButton {
-  display: none;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--action);
-  color: var(--on-action);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
+@media (min-width: 64rem) {
+  .header {
+    position: static;
+    height: auto;
+    padding: 1.5rem 1.5rem 0;
+    background: none;
+    transform: none;
+  }
+
+  .header[data-away]:not([data-open]) {
+    transform: none;
+  }
+
+  .header[data-home] {
+    display: none;
+  }
+
+  .name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .clock,
+  .menuButton {
+    display: none;
+  }
+}
+
+/* The menu on phones: the sections, the CV, the language, the switches. */
 .sheet {
   position: fixed;
-  inset: 0;
-  z-index: 49;
+  inset: 3.5rem 0 0;
+  z-index: 39;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--bar) + var(--space-m)) var(--gutter) var(--space-l);
+  gap: 1.5rem;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
   overflow-y: auto;
-  animation: open 0.65s var(--ease-in-out);
+  overscroll-behavior: contain;
+  background: var(--bg);
 }
 
-/* Opens from the menu button itself. */
-@keyframes open {
-  from {
-    clip-path: circle(0 at calc(100% - var(--gutter) - 1.4rem) calc(var(--bar) / 2));
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: fade-in 0.2s var(--ease-out) both;
   }
-  to {
-    clip-path: circle(150vmax at calc(100% - var(--gutter) - 1.4rem) calc(var(--bar) / 2));
+
+  /* The sections come in one after the other. */
+  .sheetList li {
+    animation: rise 0.45s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 35ms + 40ms);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
 .sheetList {
   display: grid;
-  margin-block: auto;
 }
 
 .sheetLink {
-  display: block;
-  padding-block: 0.35rem;
-  font-size: clamp(2.5rem, 12vw, 4rem);
-  font-weight: 680;
-  font-stretch: 100%;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
   text-decoration: none;
 }
 
-.sheetLink[aria-current='page'] {
-  color: var(--mark);
-  font-stretch: 125%;
+.sheetLink [data-icon] {
+  color: var(--accent-text);
 }
 
-.sheetFoot {
+/* The section being read when the menu opened. */
+.sheetLink[aria-current] {
+  color: var(--accent-text);
+}
+
+.sheetLink[aria-current]::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.sheetSettings {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sheetLang {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-s);
-  margin-top: var(--space-l);
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.sheetPrefs {
-  margin-top: var(--space-m);
+.sheetLangCode {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
-.cvDesktop {
-  display: inline-flex;
-}
-
-@media (max-width: 70rem) {
-  .clock {
-    display: none;
-  }
-}
-
-@media (max-width: 60rem) {
-  .nav,
-  .motion,
-  .cvDesktop {
-    display: none;
-  }
-
-  .header[data-clear='false'] .cvMobile {
-    display: inline-flex;
-  }
-
-  .menuButton {
-    display: inline-flex;
-  }
-
-  .inner {
-    gap: var(--space-2xs);
-  }
-}
-
-@media (max-width: 34rem) {
-  /* Out of sight, still the link's name for screen readers. */
-  .header[data-clear='false'] .name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
-@media (max-width: 26rem) {
-  .name {
-    font-size: 0.9375rem;
-    font-stretch: 100%;
-  }
-
-  .tools {
-    gap: 0;
-  }
+/* The CV stays at hand at the foot of the menu, however long it is. */
+.sheetCta {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  margin-top: auto;
+  padding: 0.75rem 0 max(1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--bg) 0.75rem);
 }

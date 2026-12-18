@@ -23,6 +23,16 @@ export function missingAlt(fields: FieldConfig[], entry: Entry): number {
     .filter((image) => image?.url && !text(image.alt?.fr)).length;
 }
 
+/** An entry with a gallery and nothing in it: its card and its share image fall back to a drawing. */
+export function missingPicture(fields: FieldConfig[], entry: Entry): boolean {
+  const galleries = fields.filter((field) => field.type === 'gallery');
+  if (galleries.length === 0) return false;
+  return galleries.every((field) => {
+    const images = Array.isArray(entry[field.key]) ? (entry[field.key] as GalleryImage[]) : [];
+    return !images.some((image) => image?.url);
+  });
+}
+
 const LINK_FIELDS = [
   'demo',
   'video',

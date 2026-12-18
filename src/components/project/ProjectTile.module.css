@@ -1,320 +1,211 @@
-/* A gallery tile: picture above, name below, and a sheet of essentials that
-   opens over the picture on hover, focus or tap. */
-
+/* A set box: a paper panel keyed in ink, the screen framed inside it. */
 .tile {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  height: 100%;
-  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+  padding: var(--space-s);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+  box-shadow: none;
+  transition:
+    transform 0.3s var(--ease-click),
+    box-shadow 0.3s var(--ease-click),
+    opacity 0.3s var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-within,
+.tile[data-lit] {
+  transform: translateY(-6px);
+  box-shadow: none;
+}
+
+.tile[data-lit] {
+  outline: 3px solid var(--active);
+  outline-offset: 3px;
+}
+
+/* While a part of the inventory is pointed at, the sets without it step back. */
+:root[data-lighting] .tile:not([data-lit]) {
+  opacity: 0.38;
+}
+
+@media (min-width: 60rem) {
+  .tile:is([data-size='large'], [data-size='wide']),
+  :is([data-size='large'], [data-size='wide']) > .tile {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-m);
+  }
 }
 
 .media {
   position: relative;
-  isolation: isolate;
-  /* Grows to match a taller neighbour in the same row. */
-  flex: 1 0 auto;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  background: var(--raise);
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius) - 5px);
+  background: var(--surface-2);
 }
 
-.tile[data-size='large'] .media {
-  aspect-ratio: 16 / 9;
+.screen {
+  position: absolute;
+  inset: 0;
 }
 
 .image {
   object-fit: cover;
-  /* Screenshots of websites: keep the top left, where the logo and title sit. */
   object-position: left top;
-  transition: transform 0.9s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
 }
 
-/* No picture yet: a small flight holding a shape, in its own sky. */
+.tile:hover .image {
+  transform: scale(1.035);
+}
+
+/* Without a screenshot, the set's own model on the stud grid. */
 .cover {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(to top, var(--sky-1), var(--sky-2) 55%, var(--sky-3));
+  background-size: var(--stud) var(--stud);
 }
 
-.figure {
-  width: 74%;
-  height: auto;
+.model {
+  width: min(58%, 15rem);
 }
 
-/* Alone on its row: a wide frame instead of a huge one. */
-@media (min-width: 60rem) {
-  .tile:last-child:nth-child(odd) .media {
-    aspect-ratio: 21 / 9;
-  }
-
-  .tile:last-child:nth-child(odd) .figure {
-    width: auto;
-    height: 82%;
-  }
+/* Delivered: a filled stud. Anything else: a dashed outline, still being built. */
+.status {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 750;
+  line-height: 1.2;
 }
 
-/* The essentials, opening like night from a corner */
-.sheet {
+.stud {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+}
+
+.status[data-done='true'] .stud {
+  border-style: solid;
+  background: var(--accent);
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-inline: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.name {
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .name {
+  font-size: var(--step-3);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.link {
+  --icon-tone: var(--accent);
+  --icon-tone-opacity: 1;
+  display: inline;
+  text-decoration: none;
+}
+
+/* The whole box is the link. */
+.link::after {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  overflow-y: auto;
-  padding: var(--space-m);
-  background: #0a121f;
-  color: var(--glow);
-  opacity: 0;
-  clip-path: circle(0 at 92% 100%);
-  pointer-events: none;
-  transition:
-    clip-path 0.65s var(--ease-in-out),
-    opacity 0.2s ease 0.45s;
+  border-radius: var(--radius);
 }
 
-/* Content sits at the bottom, but stays reachable when it is taller than the picture. */
-.sheet > :first-child {
-  margin-top: auto;
+.link:focus-visible {
+  outline: none;
 }
 
-.sheet > * {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
+.link:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 
-@media (hover: hover) {
-  .tile:hover .sheet {
-    opacity: 1;
-    clip-path: circle(150% at 92% 100%);
-    pointer-events: auto;
-    transition-delay: 0s;
-  }
-
-  .tile:hover .sheet > * {
-    opacity: 1;
-    transform: none;
-    transition-delay: calc(140ms + var(--i, 0) * 50ms);
-  }
-
-  .tile:hover .image {
-    transform: scale(1.05);
-  }
+.arrow {
+  display: inline-block;
+  margin-left: 0.35em;
+  vertical-align: -0.12em;
+  transition: transform 0.3s var(--ease-click);
 }
 
-/* Keyboard focus on the name or inside the sheet opens it; a click on "×" closes it. */
-.tile:has(.nameLink:focus-visible) .sheet,
-.tile:has(.sheet :focus-visible) .sheet,
-.tile[data-open='true'] .sheet {
-  opacity: 1;
-  clip-path: circle(150% at 92% 100%);
-  pointer-events: auto;
-  transition-delay: 0s;
+.tile:hover .arrow {
+  transform: translateX(5px);
 }
 
-.tile:has(.nameLink:focus-visible) .sheet > *,
-.tile:has(.sheet :focus-visible) .sheet > *,
-.tile[data-open='true'] .sheet > * {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(140ms + var(--i, 0) * 50ms);
+.sector {
+  color: var(--panel-soft);
+  font-size: var(--step--1);
+  font-weight: 650;
 }
 
 .summary {
-  display: -webkit-box;
-  overflow: hidden;
+  max-width: 48ch;
+  margin-top: var(--space-3xs);
+  line-height: 1.5;
+}
+
+:is(.tile[data-size='large'], [data-size='large'] > .tile) .summary {
   font-size: var(--step-1);
-  font-weight: 600;
-  line-height: 1.25;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  text-wrap: pretty;
-}
-
-.facts {
-  display: grid;
-  gap: 0.35rem;
-  font-size: var(--step--1);
   line-height: 1.45;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: var(--space-2xs);
-}
-
-.facts dt {
-  color: #b6c2d1;
-}
-
-.facts dd {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
 
 .tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.9rem;
-  color: #ff9d78;
-  font-size: var(--step--1);
-  font-weight: 600;
+  gap: 0.4rem;
+  margin-top: var(--space-xs);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin-top: var(--space-3xs);
-}
-
-.primary,
-.secondary {
+.tech li {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.45rem 1.1rem;
-  border-radius: 999px;
+  padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--step--1);
   font-weight: 650;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
-.primary {
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.primary:hover {
-  background: var(--sun-hover);
-}
-
-.secondary {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-  color: var(--glow);
-}
-
-.secondary:hover {
-  background: var(--glow);
-  color: var(--ink);
-}
-
-/* Name and sector, always visible under the picture. */
-.caption {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xs);
-}
-
-.name {
-  font-size: var(--step-2);
-  line-height: 1.05;
-}
-
-.tile[data-size='large'] .name {
-  font-size: var(--step-3);
-}
-
-.nameLink {
-  color: inherit;
-  text-decoration: none;
-}
-
-.nameLink:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-s);
-  margin-top: 0.35rem;
-  color: var(--fg-soft);
-}
-
-/* "+" that turns into "×": the way in on touch screens, and for anyone who prefers a click. */
-.peek {
-  position: relative;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--fg);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.plus::before,
-.plus::after {
+.tech li::before {
   content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.95rem;
-  height: 2px;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-  transition: transform 0.3s var(--ease-out);
-}
-
-.plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.peek:hover,
-.tile[data-open='true'] .peek {
-  border-color: var(--sun);
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.tile[data-open='true'] .plus::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.tile[data-open='true'] .plus::after {
-  transform: translate(-50%, -50%) rotate(135deg);
-}
-
-/* Touch screens: "+" swaps the picture for the essentials, at their natural height. */
-@media (hover: none) {
-  .tile[data-open='true'] .media {
-    aspect-ratio: auto;
-  }
-
-  .tile[data-open='true'] .image,
-  .tile[data-open='true'] .cover {
-    display: none;
-  }
-
-  .tile[data-open='true'] .sheet {
-    position: static;
-  }
-
-  .tile[data-open='true'] .sheet > :first-child {
-    margin-top: 0;
-  }
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
 }

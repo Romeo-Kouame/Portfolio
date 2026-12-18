@@ -1,0 +1,388 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+  /* Out of sight, the ribbon and the turning badge are neither drawn nor animated. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56rem;
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    min-height: 100svh;
+    padding-top: clamp(3rem, 2rem + 4vh, 5.5rem);
+  }
+}
+
+.title {
+  max-width: 13.5em;
+  font-size: clamp(2.4rem, 1.3rem + 3.2vw, 4rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Under the tagline, the proof: the job held now, and the project that shows it best. */
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  color: var(--text-soft);
+  font-size: var(--step-0);
+}
+
+.now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.now::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.lead [data-icon] {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.lead:hover [data-icon] {
+  transform: translateX(3px);
+}
+
+.pillGreen,
+.pillDark {
+  padding: 0 0.16em 0.02em;
+  border-radius: 0.34em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.pillGreen {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left center / 100% 100%;
+  color: var(--on-accent);
+}
+
+.pillDark {
+  background: var(--pill-soft);
+  color: var(--accent-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pillGreen {
+    animation: wipe 1s var(--ease-out) 0.35s both;
+  }
+
+  /* The green wipe greets the first page of a visit only. */
+  :root[data-seen] .pillGreen {
+    animation: none;
+  }
+}
+
+@keyframes wipe {
+  from {
+    background-size: 0% 100%;
+    color: var(--text);
+  }
+  60% {
+    color: var(--text);
+  }
+}
+
+/* ---------- The ribbon, the badge, the figures ---------- */
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 380;
+  margin-top: clamp(0rem, -1.5rem + 2.5vw, 1rem);
+}
+
+/* A tablet keeps the ribbon to the size of a phone's turned sideways. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .stage {
+    max-width: 34rem;
+  }
+}
+
+/* On a short screen the ribbon follows the height, so the figures stay above the fold. */
+@media (min-width: 64rem) {
+  .stage {
+    width: min(100%, calc((100svh - 26rem) * 1.9));
+    min-width: 22rem;
+  }
+}
+
+.ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ribbon path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.ribbonBody {
+  stroke-width: 54;
+}
+
+.ribbonEdge {
+  stroke-width: 9;
+}
+
+.ribbonShade {
+  stroke: #000;
+  stroke-opacity: 0.35;
+  stroke-width: 48;
+}
+
+:root[data-theme='light'] .ribbonShade {
+  stroke-opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon path {
+    animation: draw 2s var(--ease-out) 0.2s both;
+  }
+
+  .ribbonEdge {
+    animation-delay: 0.35s !important;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.badge {
+  position: absolute;
+  left: 48.9%;
+  top: 33.7%;
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 3rem + 7vw, 10rem);
+  text-decoration: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a2a2a, #0d0d0d 70%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 18px 40px -12px rgb(0 0 0 / 0.75);
+  transform: translate(-50%, -50%);
+  color: #f5f5f5;
+}
+
+.badgeText {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.badge:hover .badgeMark {
+  border-color: var(--accent);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.badgeText text {
+  fill: #f5f5f5;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badgeText {
+    animation: turn 28s linear infinite;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badgeMark {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 50%;
+  background: #0f0f0f;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+/* The figures, under the ribbon, each one a way into its section. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  margin-top: 0.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 2rem + 2.6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  transition: color 0.25s var(--ease-out);
+}
+
+.statLabel {
+  max-width: 12em;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.25s var(--ease-out);
+}
+
+.stat:hover .statValue {
+  color: var(--accent-text);
+}
+
+.stat:hover .statLabel {
+  text-decoration-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stats li {
+    animation: stat-in 0.8s var(--ease-out) both;
+    animation-delay: 0.6s;
+  }
+
+  .stats li + li {
+    animation-delay: 0.72s;
+  }
+}
+
+@keyframes stat-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* On a phone the ribbon is drawn in one stroke, without its light and its shadow. */
+@media (max-width: 40rem) {
+  .ribbonEdge,
+  .ribbonShade {
+    display: none;
+  }
+}
+
+/* ---------- Where I have worked ---------- */
+
+.worked {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: clamp(2.5rem, 1.5rem + 2vw, 3rem);
+  padding-bottom: 1rem;
+}
+
+.workedTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  flex: none;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: slide 34s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.company [data-icon] {
+  color: var(--text-mute);
+}
+
+.company:hover {
+  color: var(--text);
+}

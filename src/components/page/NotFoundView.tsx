@@ -2,21 +2,22 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FlockFigure } from '@/components/sky/FlockFigure';
+import { Model } from '@/components/brick/Model';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { getCopy } from '@/lib/copy';
+import { langOfPath, NOT_FOUND } from '@/lib/fallbackCopy';
 import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
 import styles from './NotFound.module.css';
 
 export function NotFoundView({ suggestions = [] }: { suggestions?: { slug: string; name: string }[] }) {
   const pathname = usePathname() || '/';
-  const lang: Lang = /^\/en(\/|$)/.test(pathname) ? 'en' : 'fr';
-  const copy = getCopy(lang);
+  const lang: Lang = langOfPath(pathname);
+  const copy = { notFound: NOT_FOUND[lang] };
 
   return (
-    <div className={styles.page} data-hour="night" data-sky="" data-scatter="">
+    <div className={styles.page} data-field="sky" data-studs="">
       <div className={`container ${styles.grid}`}>
         <div>
           <h1 className={styles.title}>{copy.notFound.title}</h1>
@@ -45,7 +46,7 @@ export function NotFoundView({ suggestions = [] }: { suggestions?: { slug: strin
             </nav>
           ) : null}
         </div>
-        <FlockFigure name="lost" count={420} className={styles.figure} />
+        <Model bricks={HEAD_SCENES.missing} unit={40} lift={0} className={styles.figure} />
       </div>
     </div>
   );

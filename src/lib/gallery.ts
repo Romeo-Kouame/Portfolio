@@ -1,6 +1,7 @@
 import { firstSentence } from './format';
 import { pick } from './i18n';
-import type { Lang, Project } from './types';
+import { partsOf } from './parts';
+import type { Lang, Project, Skill } from './types';
 
 /** The hour of a tile without a picture. One per sector, so the same sector always looks the same. */
 export const TONES = ['dusk', 'dawn', 'sunrise'] as const;
@@ -10,6 +11,34 @@ export function toneFor(key: string): Tone {
   let hash = 0;
   for (const char of key.toLowerCase()) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   return TONES[hash % TONES.length];
+}
+
+/** What a gallery card needs of a project. The case study stays on the server. */
+export type CardProject = Pick<Project, 'projectName' | 'date' | 'status' | 'sector' | 'domain' | 'tags' | 'summary' | 'images' | 'imageUrl'> & {
+  slug: string;
+  /** The keys of the stack's parts it uses, for the inventory to light it. */
+  parts?: string;
+};
+
+/**
+ * A project trimmed to its card: the sentence already chosen in `lang` and the
+ * cover picture only. The gallery page then carries cards, not every case study.
+ */
+export function toCard(project: CardProject & Pick<Project, 'projectDesc'>, lang: Lang, skills?: Skill[]): CardProject {
+  const cover = project.images?.find((image) => image?.url);
+  return {
+    ...(skills ? { parts: partsOf(project.tags, skills) } : {}),
+    slug: project.slug,
+    projectName: project.projectName,
+    date: project.date,
+    status: project.status,
+    sector: project.sector,
+    domain: project.domain,
+    tags: project.tags,
+    summary: projectSummary(project, lang),
+    images: cover ? [cover] : undefined,
+    imageUrl: project.imageUrl,
+  };
 }
 
 /** "What it does": the summary if written, otherwise the first sentence of the description. */

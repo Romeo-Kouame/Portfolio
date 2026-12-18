@@ -42,14 +42,18 @@ test('the removed projects are gone', async ({ page }) => {
   expect((await page.goto('/projets/elephant-sante'))?.status()).toBe(404);
 });
 
-test('a project page tells problem, solution, stack and why, duration and link', async ({ page }) => {
+test('a project page tells problem, solution and result, and keeps how it was built one click away', async ({ page }) => {
   await page.goto('/projets/polo-esatic');
-  for (const name of ['Le problème', 'La solution', 'La stack, et pourquoi']) {
+  for (const name of ['Le problème', 'La solution', 'Le résultat']) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
   }
+  const stack = page.getByRole('heading', { level: 2, name: 'La stack, et pourquoi' });
+  await expect(stack).toBeHidden();
+  await page.getByText('Comment je l’ai construit').click();
+  await expect(stack).toBeVisible();
   await expect(page.getByText('Durée').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Voir le projet/ })).toHaveAttribute('href', /^https:\/\//);
-  await expect(page.getByRole('navigation', { name: 'Fil d’Ariane' })).toBeVisible();
+  await expect(page.getByText(/min de lecture/)).toHaveCount(0);
 });
 
 test('the addresses made for machines answer', async ({ request }) => {

@@ -21,13 +21,14 @@ Le back-office numérote ces champs dans cet ordre et affiche, pour chaque proje
 
 ## La galerie des projets
 
-`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon un petit vol de chauves-souris qui dessine le secteur). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Une vue « Liste » reste disponible, avec un tri par sélection ou par date.
+`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon le modèle de briques du projet). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
 
 ## Stack
 
 - **Next.js 16** (App Router, TypeScript strict), React 19.
 - **Rendu** : pages pré-rendues (ISR). Le contenu est lu en base côté serveur et mis en cache ; chaque publication dans `/admin` invalide ce cache (`revalidateTag`). Les brouillons se prévisualisent avec le Draft Mode de Next.js.
-- **Animations** : le ciel et ses chauves-souris en WebGL2 écrit à la main (`src/lib/flight`), la scène d'ouverture épinglée au défilement avec `motion`, le reste en CSS. Le ciel se charge après la page, baisse sa qualité puis s'arrête si la machine ne suit pas, se met en pause hors de l'écran, pendant la saisie et après une minute d'inactivité. Tout se coupe avec `prefers-reduced-motion`, le bouton en haut de page ou celui du pied de page.
+- **Dessins** : des briques isométriques en SVG, calculées depuis une géométrie partagée (`src/components/brick/geometry.ts`) par la page comme par l'image de partage. Le HTML contient le dessin fini ; la charge React ne transporte que les briques qui le composent.
+- **Animations** : en CSS seulement, sur `transform` et `opacity`, avec un nombre de répétitions fini : la pièce qui descend sur son emplacement, les étapes qui se posent au défilement (`animation-timeline: view()`). Tout se coupe avec `prefers-reduced-motion`, le bouton en haut de page ou celui du pied de page.
 - **Données** : Postgres (Neon), historique des 30 dernières versions de chaque section. Fichiers (images, CV) sur Vercel Blob.
 - **Validation** : chaque section est vérifiée par un schéma zod avant d'être enregistrée.
 - **E-mail** : Resend ou Gmail (Nodemailer), accusé de réception au visiteur, anti-robot Cloudflare Turnstile facultatif. Chaque message est d'abord enregistré en base : il reste lisible dans `/admin` même si l'e-mail ne part pas.
@@ -117,8 +118,8 @@ src/app/[lang]/         pages publiques (fr, en) : accueil, projets, fiche proje
 src/app/api/            API : contenu, historique, aperçu, authentification, fichiers, contact, messages, journal, liens
 src/app/admin/          back-office (client)
 src/app/og/             images de partage générées
-src/components/         composants du site (ciel, en-tête, sections, animations, formulaire…)
-src/lib/flight/         le ciel WebGL : moteur, formations, couleurs des heures
+src/components/         composants du site (briques, en-tête, sections, formulaire…)
+src/components/brick/   géométrie et rendu des dessins de briques, scènes de chaque page
 src/lib/                contenu, langues, textes de l'interface, formats, SEO
 src/server/             base, sessions, TOTP, schémas, limites de débit, e-mail
 src/data/               contenu par défaut
@@ -129,4 +130,13 @@ tests/                  unitaires (Vitest), bout en bout et visuels (Playwright)
 docs/                   bio courte, signature d'e-mail, protocole de test recruteurs
 ```
 
-Le design (« Le vol du soir » : un soir sur le Plateau, à Abidjan, du crépuscule au lever du soleil) est décrit dans [DESIGN.md](DESIGN.md) ; le cadrage produit dans [PRODUCT.md](PRODUCT.md).
+## Design : la notice de montage
+
+Le site se lit comme un livret d'instructions de construction : chaque page montre des pièces posées étape par étape.
+
+- **Champs de couleur** : chaque section est une feuille (`data-field="sky|paper|yellow|blue"`, plus `data-studs` pour la trame de tenons) qui fixe ses propres couleurs de texte, de lien et de focus.
+- **Pièces** : chaque technologie est une pièce colorée selon son domaine (back-end bleu, front-end jaune, base de données blanche, design rouge) ; l'inventaire de l'accueil compte les projets qui l'utilisent.
+- **Thèmes** : clair par défaut ; le thème sombre « plan de nuit » est un choix mémorisé. Contraste renforcé (`prefers-contrast`) et thèmes de contraste Windows (`forced-colors`) pris en charge.
+- **Typographie** : Archivo variable (graisse et largeur) pour tout le site public ; Mona Sans pour l'admin seulement.
+
+Le détail est décrit dans [DESIGN.md](DESIGN.md) ; le cadrage produit dans [PRODUCT.md](PRODUCT.md).
