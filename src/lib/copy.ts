@@ -1,3 +1,4 @@
+import { ERROR, NOT_FOUND } from './fallbackCopy';
 import type { Lang } from './types';
 
 // Interface wording in both languages. Content itself (projects, career,
@@ -14,7 +15,7 @@ const fr = {
     about: 'À propos',
     contact: 'Contact',
     label: 'Navigation principale',
-    keysHint: 'Touches 0 à 4 du clavier pour naviguer, ? pour l’aide',
+    keysHint: 'Touches 0 à 4 du clavier pour aller aux sections, ? pour l’aide',
   },
   prefs: {
     label: 'Préférences d’affichage',
@@ -34,7 +35,7 @@ const fr = {
     open: 'Afficher les raccourcis clavier',
     keys: [
       ['0', 'Accueil'],
-      ['1', 'Projets'],
+      ['1', 'Réalisations'],
       ['2', 'Parcours'],
       ['3', 'À propos'],
       ['4', 'Contact'],
@@ -56,6 +57,50 @@ const fr = {
   writeMe: 'Écrire un message',
   available: 'Disponible',
   busy: 'Non disponible',
+  folio: {
+    hello: 'Salut, je suis',
+    words: ['Roméo', 'développeur', 'à Abidjan'],
+    based: 'Basé à',
+    talk: 'Discutons',
+    highlights: ['besoin métier', 'logiciel'],
+    statProjects: (n: number): string => (n > 1 ? 'projets présentés ici' : 'projet présenté ici'),
+    statTech: (n: number): string => (n > 1 ? 'technologies dans ma boîte à outils' : 'technologie dans ma boîte à outils'),
+    worked: (span: string) => `Là où j’ai travaillé (${span})`,
+    badge: 'Disponible · CDI et freelance · ',
+    sections: {
+      home: 'Accueil',
+      about: 'À propos',
+      career: 'Parcours',
+      work: 'Réalisations',
+      method: 'Méthode',
+      stack: 'Outils',
+      quotes: 'Témoignages',
+      contact: 'Contact',
+    },
+    diplomas: 'Diplômes',
+    since: (year: string) => `Depuis ${year}`,
+    at: (company: string) => `chez ${company}`,
+    year: 'Année',
+    role: 'Rôle',
+    sector: 'Secteur',
+    open: 'Lire l’étude de cas',
+    allProjects: (n: number) => `Voir les ${n} projets`,
+    position: (i: number, n: number) => `Projet ${i} sur ${n}`,
+    stackLead: 'Les technologies avec lesquelles je construis, et le nombre de projets présentés ici où chacune sert.',
+    stackMore: 'Aussi dans ma boîte à outils',
+    usedIn: (n: number): string => (n > 1 ? `${n} projets` : n === 1 ? '1 projet' : 'Aucun projet listé'),
+    stackAll: 'Tout le détail dans le parcours',
+    careerAll: 'Le parcours complet',
+    contactLead: 'Un poste, une mission, une question\u00a0: écrivez-moi par e-mail ou avec ce formulaire. Je réponds par e-mail.',
+    rights: 'Tous droits réservés',
+    settings: 'Réglages',
+    toLight: 'Passer en thème clair',
+    toDark: 'Passer en thème sombre',
+    up: 'Revenir en haut',
+    sectionsLabel: 'Sections de la page',
+    prevQuote: 'Témoignage précédent',
+    nextQuote: 'Témoignage suivant',
+  },
   ticker: [
     'Domaines : paiement mobile money, marketplace, santé, éducation, médias',
     'Master 2 Big Data & IA, ESATIC',
@@ -72,6 +117,20 @@ const fr = {
       { title: 'Le développement', text: 'Construire par petites étapes vérifiables, avec des tests, une revue de code et une branche par tâche.' },
       { title: 'La production', text: 'Livrer, déployer proprement, puis accompagner le produit dans le temps.' },
     ],
+  },
+  build: {
+    parts: 'Les pièces de ce set',
+    partsHint: 'Le chiffre : projets de ce portfolio qui s’en servent.',
+    allParts: 'Tout l’inventaire',
+    steps: 'Les étapes de la méthode',
+    stepLink: (n: number, total: number, title: string) => `Étape ${n} sur ${total} : ${title}`,
+    inventoryTitle: 'L’inventaire des pièces',
+    inventoryIntro: 'Les technologies que j’utilise, par domaine, avec les projets de ce portfolio où chacune sert.',
+    usedBy: (n: number) => (n > 1 ? `${n} projets` : n === 1 ? '1 projet' : 'Pas encore dans un projet listé'),
+    lastStep: 'Dernière étape',
+    status: 'État',
+    delivered: 'Livré : la pièce est posée',
+    building: 'En cours de montage',
   },
   projects: {
     title: 'Projets',
@@ -138,6 +197,8 @@ const fr = {
     video: 'Voir la vidéo',
     readingTime: (n: number) => `${n} min de lecture`,
     breadcrumb: 'Fil d’Ariane',
+    reading: (minutes: number) => `Lecture\u00a0: ${minutes}\u00a0min`,
+    piecesLink: (name: string) => `Les projets construits avec ${name}`,
     home: 'Accueil',
     progress: 'Progression de la lecture',
     toc: 'Dans cette étude de cas',
@@ -220,6 +281,7 @@ const fr = {
       optional: 'facultatif',
       message: 'Message',
       messagePlaceholder: 'Votre besoin, le contexte, vos délais…',
+      left: 'Encore {n} caractères possibles',
       send: 'Envoyer le message',
       sending: 'Envoi en cours…',
       sent: 'Message envoyé. Merci, je vous réponds par e-mail dès que possible.',
@@ -290,18 +352,8 @@ const fr = {
     report: 'Signaler un problème',
     reportText: 'Quelque chose vous bloque ? Dites-moi sur quelle page et avec quel outil, je corrigerai.',
   },
-  notFound: {
-    title: 'Cette page s’est envolée.',
-    text: 'La page demandée n’existe pas ou a changé d’adresse.',
-    home: 'Revenir à l’accueil',
-    suggestions: 'Quelques projets à regarder',
-  },
-  error: {
-    title: 'Quelque chose a mal tourné.',
-    text: 'Une erreur inattendue s’est produite. Elle a été signalée.',
-    retry: 'Réessayer',
-    home: 'Revenir à l’accueil',
-  },
+  notFound: NOT_FOUND.fr,
+  error: ERROR.fr,
   meta: {
     homeTitle: 'Adjoussou Roméo Kouamé · Développeur Full-Stack, Big Data & IA',
     description:
@@ -341,7 +393,7 @@ const en: Copy = {
     open: 'Show keyboard shortcuts',
     keys: [
       ['0', 'Home'],
-      ['1', 'Projects'],
+      ['1', 'Work'],
       ['2', 'Career'],
       ['3', 'About'],
       ['4', 'Contact'],
@@ -363,6 +415,50 @@ const en: Copy = {
   writeMe: 'Send a message',
   available: 'Available',
   busy: 'Not available',
+  folio: {
+    hello: 'Hey, I’m',
+    words: ['Roméo', 'a developer', 'in Abidjan'],
+    based: 'Based in',
+    talk: 'Let’s talk',
+    highlights: ['business need', 'software'],
+    statProjects: (n: number): string => (n > 1 ? 'projects shown here' : 'project shown here'),
+    statTech: (n: number): string => (n > 1 ? 'technologies in my toolbox' : 'technology in my toolbox'),
+    worked: (span: string) => `Where I’ve worked (${span})`,
+    badge: 'Available · full-time and freelance · ',
+    sections: {
+      home: 'Home',
+      about: 'About',
+      career: 'Career',
+      work: 'Work',
+      method: 'Method',
+      stack: 'Tools',
+      quotes: 'Testimonials',
+      contact: 'Contact',
+    },
+    diplomas: 'Degrees',
+    since: (year: string) => `Since ${year}`,
+    at: (company: string) => `at ${company}`,
+    year: 'Year',
+    role: 'Role',
+    sector: 'Sector',
+    open: 'Read the case study',
+    allProjects: (n: number) => `See all ${n} projects`,
+    position: (i: number, n: number) => `Project ${i} of ${n}`,
+    stackLead: 'The technologies I build with, and how many of the projects shown here use each one.',
+    stackMore: 'Also in my toolbox',
+    usedIn: (n: number) => (n > 1 ? `${n} projects` : n === 1 ? '1 project' : 'No listed project'),
+    stackAll: 'The full detail in my career page',
+    careerAll: 'My full career',
+    contactLead: 'A role, a project, a question: write to me by email or with this form. I reply by email.',
+    rights: 'All rights reserved',
+    settings: 'Settings',
+    toLight: 'Switch to the light theme',
+    toDark: 'Switch to the dark theme',
+    up: 'Back to top',
+    sectionsLabel: 'Page sections',
+    prevQuote: 'Previous testimonial',
+    nextQuote: 'Next testimonial',
+  },
   ticker: [
     'Domains: mobile money payments, marketplace, healthcare, education, media',
     'Master’s in Big Data & AI, ESATIC',
@@ -379,6 +475,20 @@ const en: Copy = {
       { title: 'The build', text: 'Build in small, verifiable steps, with tests, code review and one branch per task.' },
       { title: 'Production', text: 'Ship, deploy cleanly, then look after the product over time.' },
     ],
+  },
+  build: {
+    parts: 'Parts in this set',
+    partsHint: 'The number: projects in this portfolio that use it.',
+    allParts: 'Full inventory',
+    steps: 'The steps of the method',
+    stepLink: (n: number, total: number, title: string) => `Step ${n} of ${total}: ${title}`,
+    inventoryTitle: 'The parts inventory',
+    inventoryIntro: 'The technologies I use, by area, with the projects of this portfolio where each one is used.',
+    usedBy: (n: number) => (n > 1 ? `${n} projects` : n === 1 ? '1 project' : 'Not yet in a listed project'),
+    lastStep: 'Last step',
+    status: 'Status',
+    delivered: 'Delivered: the piece is in place',
+    building: 'Being built',
   },
   projects: {
     title: 'Projects',
@@ -445,6 +555,8 @@ const en: Copy = {
     video: 'Watch the video',
     readingTime: (n: number) => `${n} min read`,
     breadcrumb: 'Breadcrumb',
+    reading: (minutes: number) => `${minutes} min read`,
+    piecesLink: (name: string) => `Projects built with ${name}`,
     home: 'Home',
     progress: 'Reading progress',
     toc: 'In this case study',
@@ -527,6 +639,7 @@ const en: Copy = {
       optional: 'optional',
       message: 'Message',
       messagePlaceholder: 'Your need, the context, your timeline…',
+      left: '{n} characters left',
       send: 'Send the message',
       sending: 'Sending…',
       sent: 'Message sent. Thank you, I will reply by email as soon as I can.',
@@ -583,18 +696,8 @@ const en: Copy = {
     report: 'Report a problem',
     reportText: 'Is something in your way? Tell me which page and which tool, and I will fix it.',
   },
-  notFound: {
-    title: 'This page has flown away.',
-    text: 'The page you asked for does not exist or has moved.',
-    home: 'Back to the home page',
-    suggestions: 'A few projects to look at',
-  },
-  error: {
-    title: 'Something went wrong.',
-    text: 'An unexpected error occurred. It has been reported.',
-    retry: 'Try again',
-    home: 'Back to the home page',
-  },
+  notFound: NOT_FOUND.en,
+  error: ERROR.en,
   meta: {
     homeTitle: 'Adjoussou Roméo Kouamé · Full-Stack Developer, Big Data & AI',
     description:
@@ -603,6 +706,32 @@ const en: Copy = {
 };
 
 const dictionaries: Record<Lang, Copy> = { fr, en };
+
+/**
+ * Only the wording the site header shows. Client components get their strings
+ * as props: importing this dictionary there would send both languages to the browser.
+ */
+export type HeaderCopy = Pick<Copy, 'nav' | 'menu' | 'lang' | 'prefs' | 'cv' | 'cvShort' | 'cvFile' | 'clock'> & {
+  folio: Pick<Copy['folio'], 'sections' | 'settings' | 'toLight' | 'toDark' | 'up' | 'sectionsLabel'>;
+  shortcutsOpen: string;
+};
+
+export function headerCopy(copy: Copy): HeaderCopy {
+  const { nav, menu, lang, prefs, cv, cvShort, cvFile, clock } = copy;
+  const { sections, settings, toLight, toDark, up, sectionsLabel } = copy.folio;
+  return {
+    nav,
+    menu,
+    lang,
+    prefs,
+    cv,
+    cvShort,
+    cvFile,
+    clock,
+    folio: { sections, settings, toLight, toDark, up, sectionsLabel },
+    shortcutsOpen: copy.shortcuts.open,
+  };
+}
 
 export function getCopy(lang: Lang): Copy {
   return dictionaries[lang];

@@ -1,0 +1,144 @@
+/* Wide screens only: phones get the top bar and its menu. */
+.rail {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .rail {
+    display: block;
+  }
+}
+
+.clock {
+  position: fixed;
+  z-index: 30;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: grid;
+  justify-items: end;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock time {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.column {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  transform: translateY(-50%);
+}
+
+.round,
+.navLink {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.round {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.round:hover,
+.navLink:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.lang {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.navLink {
+  width: 2.15rem;
+  height: 2.15rem;
+  color: var(--text-mute);
+}
+
+.navLink[aria-current] {
+  color: var(--accent-text);
+  background: var(--surface-3);
+  --icon-tone-opacity: 0.35;
+}
+
+/* The name of each button, shown on its left when it is pointed at or focused. */
+.tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.7rem);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.round:hover .tip,
+.round:focus-visible .tip,
+.navLink:hover .tip,
+.navLink:focus-visible .tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.popover {
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  right: calc(var(--rail-w) + 0.25rem);
+  width: 19rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transform: translateY(-50%);
+}
+
+.popover > * + * {
+  margin-top: 0.4rem;
+}

@@ -150,7 +150,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
       {config.preview ? config.preview(work.entry) : null}
       <EntryForm fields={fields} entry={work.entry} onChange={edit} />
       <div className="admin-editor--actions admin-editor--sticky">
-        <button type="button" className="admin-btn" onClick={saveWork} disabled={saving}>
+        <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
           {work.id === null ? 'Ajouter et publier' : 'Publier'}
         </button>
         <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} />

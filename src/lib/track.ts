@@ -1,6 +1,6 @@
 import { track as send } from '@vercel/analytics';
 
-type EventName = 'cv_download' | 'contact_sent' | 'email_copied' | 'case_study_cta' | 'project_shared' | 'whatsapp';
+export type EventName = 'cv_download' | 'contact_sent' | 'email_copied' | 'case_study_cta' | 'project_shared' | 'whatsapp';
 
 // Named events, so the design can be judged on what visitors do.
 // Vercel Web Analytics is cookieless; without it enabled, nothing is sent.

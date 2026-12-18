@@ -1,0 +1,65 @@
+.smoke {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke span {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--smoke) / 0.07), rgb(var(--smoke) / 0.028) 52%, transparent);
+  will-change: transform;
+}
+
+.smoke span:nth-child(1) {
+  top: -22vmax;
+  left: -12vmax;
+  animation: drift-a 52s ease-in-out infinite alternate;
+}
+
+.smoke span:nth-child(2) {
+  top: 18vh;
+  right: -24vmax;
+  width: 70vmax;
+  height: 48vmax;
+  animation: drift-b 64s ease-in-out infinite alternate;
+}
+
+.smoke span:nth-child(3) {
+  bottom: -30vmax;
+  left: 18vw;
+  width: 56vmax;
+  height: 56vmax;
+  animation: drift-c 58s ease-in-out infinite alternate;
+}
+
+.smoke span:nth-child(4) {
+  top: 34vh;
+  left: 30vw;
+  width: 34vmax;
+  height: 26vmax;
+  background: radial-gradient(closest-side, rgb(var(--smoke) / 0.05), transparent);
+  animation: drift-b 40s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(22vmax, 18vmax, 0) scale(1.15) rotate(18deg);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(-26vmax, -10vmax, 0) scale(0.9) rotate(-14deg);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate3d(16vmax, -22vmax, 0) scale(1.2);
+  }
+}

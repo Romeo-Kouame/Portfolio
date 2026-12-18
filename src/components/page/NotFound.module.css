@@ -1,53 +1,70 @@
+/* The 404 and the error page: the model is there, one piece is not. */
 .page {
   display: grid;
   align-items: center;
-  min-height: 92svh;
-  margin-top: calc(var(--bar) * -1);
-  padding-block: calc(var(--bar) + var(--space-l)) var(--space-xl);
-  background: linear-gradient(to top, var(--sky-1), var(--sky-2) 45%, var(--sky-3));
+  min-height: calc(92svh - var(--bar));
+  padding-block: var(--space-xl);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: var(--space-xl);
   align-items: center;
 }
 
 .title {
+  max-width: 11em;
   font-size: var(--step-5);
+  font-weight: 400;
+  font-stretch: 110%;
   line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .text {
+  max-width: 36rem;
   margin-top: var(--space-m);
+  color: var(--fg-soft);
   font-size: var(--step-1);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--space-s);
   margin-top: var(--space-l);
 }
 
 .figure {
   width: 100%;
+  max-width: 30rem;
   height: auto;
+  justify-self: center;
 }
 
+/* Other sets to look at, in a paper call-out. */
 .suggestions {
+  max-width: 32rem;
   margin-top: var(--space-xl);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
 }
 
 .suggestionsTitle {
   margin-bottom: var(--space-2xs);
-  font-size: var(--step-1);
-  letter-spacing: -0.02em;
+  font-size: var(--step--1);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.suggestions li {
-  border-top: 1px solid var(--line);
+.suggestions li + li {
+  border-top: 2px dashed var(--border);
 }
 
 .suggestions a {
@@ -55,11 +72,12 @@
   align-items: center;
   justify-content: space-between;
   min-height: 3rem;
-  font-weight: 600;
+  font-weight: 750;
   text-decoration: none;
 }
 
 .suggestions a:hover {
+  color: var(--link);
   text-decoration: underline;
 }
 
@@ -76,6 +94,7 @@
 
   .figure {
     grid-row: 1;
-    max-width: 24rem;
+    max-width: 18rem;
+    justify-self: start;
   }
 }

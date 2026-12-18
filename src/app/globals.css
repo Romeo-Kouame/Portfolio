@@ -1,29 +1,51 @@
 /*
- * An evening over the Plateau, in Abidjan. The colour of a section is the time
- * of day it stands in: dusk, night, dawn, sunrise. Components only ever read
- * the hour's own tokens, so any of them works at any hour.
+ * Night studio. A near-black page with slow smoke behind it, a portrait card
+ * that stays put on the left, the work scrolling on the right and a rail of
+ * round controls at the edge. One green, #00de51, for what can be acted on
+ * and for the words that matter; everything else is greys. Headlines in Apfel
+ * Grotezk, reading in Inter. A light theme keeps the same layout and green.
  */
 
 :root {
-  /* Fixed pigments */
-  --ink: #141a26;
-  --glow: #fbe9d7;
-  --sun: #ff6a3a;
-  --sun-hover: #ff855c;
-  --danger: #9c1c0c;
+  /* Brick pigments for the project drawings, in the site's green and greys. */
+  --white: #ececec;
+  --ink: #111111;
+  --paper: #ffffff;
+  --sky: #aee1ff;
+  --brick: #00de51;
+  --brick-top: #4df08a;
+  --brick-side: #00a83d;
+  --yellow: #b8b8b8;
+  --yellow-top: #dadada;
+  --yellow-side: #8c8c8c;
+  --blue: #4e4e4e;
+  --blue-top: #6a6a6a;
+  --blue-side: #353535;
+  --plate: #2f2f2f;
+  --plate-top: #3c3c3c;
+  --plate-side: #232323;
+  --white-top: #ffffff;
+  --white-side: #c2c2c2;
+
+  /* The green, and what reads on it */
+  --accent: #00de51;
+  --accent-hover: #2cf077;
+  --on-accent: #04140a;
 
   /* Type */
-  --font-sans: var(--font-mona), 'Mona Sans Fallback', system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-apfel), var(--font-inter), system-ui, sans-serif;
 
-  --step--1: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --step-1: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
-  --step-2: clamp(1.5rem, 1.25rem + 1.05vw, 2.125rem);
-  --step-3: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
-  --step-4: clamp(2.125rem, 1.35rem + 3.5vw, 4.75rem);
-  --step-5: clamp(2.375rem, 1.05rem + 5.9vw, 7rem);
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --step-2: clamp(1.4375rem, 1.25rem + 0.9vw, 1.875rem);
+  --step-3: clamp(1.875rem, 1.45rem + 1.9vw, 2.5rem);
+  --step-4: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --step-5: clamp(2.5rem, 1.6rem + 3.8vw, 4.75rem);
 
-  /* Space: one rhythm for the whole site */
+  /* Space */
+  --stud: 1.5rem;
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
@@ -31,154 +53,92 @@
   --space-m: 1.5rem;
   --space-l: 2.5rem;
   --space-xl: clamp(3rem, 2rem + 4vw, 5.5rem);
-  --space-2xl: clamp(5rem, 3rem + 8vw, 10rem);
+  --space-2xl: clamp(4.5rem, 3rem + 6vw, 8.5rem);
 
   --gutter: clamp(1.25rem, 0.75rem + 2.6vw, 3.5rem);
-  --max: 92rem;
-  --bar: 4.25rem;
-  --radius: 14px;
+  --max: 80rem;
+  --bar: 4.5rem;
+  --radius: 22px;
+  --radius-s: 14px;
+  --keyline: 1px;
+  /* The fixed parts: portrait card on the left, rail on the right (wide screens) */
+  --card-w: clamp(22rem, 31vw, 30rem);
+  --rail-w: 5.5rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  color-scheme: light;
+  --ease-click: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
-/* ---------- The hours ---------- */
+/* ---------- Night (default) ---------- */
 
-:root,
-[data-hour='dusk'] {
-  --ground: #f3b483;
-  --raise: #f9cda6;
-  --fg: #141a26;
-  --fg-soft: #4b3128;
-  --line: rgb(20 26 38 / 0.26);
-  --mark: #8f2206;
-  --action: #141a26;
-  --on-action: #fbe9d7;
-  --action-hover: #2b3548;
-  --focus: #141a26;
-  --sky-1: #ffd9a6;
-  --sky-2: #f6b582;
-  --sky-3: #ee9f75;
-}
-
-[data-hour='night'] {
-  --ground: #0f1a2b;
-  --raise: #192941;
-  --fg: #fbe9d7;
-  --fg-soft: #b6c2d1;
-  --line: rgb(251 233 215 / 0.22);
-  --mark: #ff9d78;
-  --action: #ff6a3a;
-  --on-action: #141a26;
-  --action-hover: #ff855c;
-  --focus: #ffc9a3;
-  --sky-1: #41566d;
-  --sky-2: #1c2f4a;
-  --sky-3: #0f1a2b;
-}
-
-[data-hour='dawn'] {
-  --ground: #c9d7db;
-  --raise: #dde8ea;
-  --fg: #141a26;
-  --fg-soft: #3b4a58;
-  --line: rgb(20 26 38 / 0.24);
-  --mark: #8f2206;
-  --action: #141a26;
-  --on-action: #fbe9d7;
-  --action-hover: #2b3548;
-  --focus: #141a26;
-  --sky-1: #f4d3bd;
-  --sky-2: #d5d9d6;
-  --sky-3: #b4c8cf;
-}
-
-[data-hour='sunrise'] {
-  --ground: #ff8150;
-  --raise: #ffa27c;
-  --fg: #141a26;
-  --fg-soft: #3f170b;
-  --line: rgb(20 26 38 / 0.3);
-  --mark: #141a26;
-  --action: #141a26;
-  --on-action: #fbe9d7;
-  --action-hover: #2b3548;
-  --focus: #141a26;
-  --sky-1: #ffc487;
-  --sky-2: #ff9d64;
-  --sky-3: #ff8150;
-}
-
-/* Dark theme. */
-:root[data-theme='dark'] {
+:root {
   color-scheme: dark;
+  --bg: #0f0f0f;
+  --surface: #151515;
+  --surface-2: #1c1c1c;
+  --surface-3: #262626;
+  --border: #262626;
+  --border-strong: #363636;
+  --text: #f5f5f5;
+  --text-soft: #a8a8a8;
+  --text-mute: #8c8c8c;
+  --accent-text: #00de51;
+  --pill-soft: #242424;
+  --smoke: 255 255 255;
+  --danger: #ff7a6e;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
 }
 
-/* One night over the city. The hours only tint it (plum at dusk, blue at
-   night, slate before dawn, embers at sunrise) and the sun stays the one
-   bright colour, so no section turns muddy brown or brick. */
-:root[data-theme='dark'],
-:root[data-theme='dark'] [data-hour='dusk'] {
-  --ground: #171427;
-  --raise: #231d38;
-  --fg: #fbe9d7;
-  --fg-soft: #d4c5cc;
-  --line: rgb(251 233 215 / 0.18);
-  --mark: #ff9d78;
-  --action: #ff6a3a;
-  --on-action: #141a26;
-  --action-hover: #ff855c;
-  --focus: #ffc9a3;
-  --sky-1: #9c4630;
-  --sky-2: #3f2741;
-  --sky-3: #171427;
+/* ---------- Day ---------- */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f2ef;
+  --surface: #ffffff;
+  --surface-2: #e9e9e5;
+  --surface-3: #dfdfda;
+  --border: #dcdcd6;
+  --border-strong: #c8c8c1;
+  --text: #0f0f0f;
+  --text-soft: #4a4a4a;
+  --text-mute: #5e5e5e;
+  --accent-text: #00792c;
+  --pill-soft: #e3e3de;
+  --smoke: 0 0 0;
+  --danger: #b3261e;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 24px 48px -28px rgb(0 0 0 / 0.25);
 }
 
-:root[data-theme='dark'] [data-hour='night'] {
-  --ground: #0b1220;
-  --raise: #16213a;
-  --sky-1: #2b3f57;
-  --sky-2: #132238;
-  --sky-3: #0b1220;
+/* The names the pages were written with, pointed at the studio's values. */
+:root,
+[data-field] {
+  --ground: var(--bg);
+  --fg: var(--text);
+  --fg-soft: var(--text-soft);
+  --line: var(--border);
+  --panel: var(--surface);
+  --panel-fg: var(--text);
+  --panel-soft: var(--text-soft);
+  --dot: transparent;
+  --link: var(--accent-text);
+  --mark: var(--accent-text);
+  --focus: var(--accent);
+  --chip: var(--surface-2);
+  --action: var(--accent);
+  --action-side: var(--accent);
+  --active: var(--accent);
 }
 
-:root[data-theme='dark'] [data-hour='dawn'] {
-  --ground: #0f1b26;
-  --raise: #182a38;
-  --fg: #eef3f2;
-  --fg-soft: #b4c3cc;
-  --line: rgb(238 243 242 / 0.18);
-  --mark: #ffb392;
-  --action: #ff6a3a;
-  --on-action: #141a26;
-  --action-hover: #ff855c;
-  --focus: #ffc9a3;
-  --sky-1: #5e4a5a;
-  --sky-2: #1f3444;
-  --sky-3: #0f1b26;
-}
-
-:root[data-theme='dark'] [data-hour='sunrise'] {
-  --ground: #1f1418;
-  --raise: #2e1c21;
-  --fg: #ffeede;
-  --fg-soft: #e8c9ba;
-  --line: rgb(255 238 222 / 0.2);
-  --mark: #ff9d78;
-  --action: #ff6a3a;
-  --on-action: #141a26;
-  --action-hover: #ff855c;
-  --focus: #ffc9a3;
-  --sky-1: #c2552c;
-  --sky-2: #5a2a26;
-  --sky-3: #1f1418;
-}
-
-[data-hour] {
-  background-color: var(--ground);
+[data-field] {
+  background-color: transparent;
   color: var(--fg);
+}
+
+/* Sections below the fold are laid out and painted only when they come near the screen. */
+[data-defer] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56rem;
 }
 
 /* ---------- Base ---------- */
@@ -192,8 +152,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: #0f1a2b;
-  scrollbar-color: #ff6a3a #0f1a2b;
+  background: var(--bg);
+  scrollbar-color: var(--surface-3) var(--bg);
+  scrollbar-width: thin;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -205,8 +166,9 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--ground);
-  color: var(--fg);
+  /* Transparent: the smoke (Smoke.tsx) is painted between the page colour and the content. */
+  background: transparent;
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--step-0);
   line-height: 1.6;
@@ -219,10 +181,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 680;
-  font-stretch: 125%;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -244,7 +206,8 @@ blockquote {
 
 img,
 svg,
-canvas {
+canvas,
+video {
   display: block;
   max-width: 100%;
 }
@@ -252,7 +215,11 @@ canvas {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
 }
 
 button,
@@ -267,50 +234,52 @@ button {
   cursor: pointer;
 }
 
-/* On the targets, not on the page: scroll-padding would shift every scroll-driven animation. */
 [id] {
-  scroll-margin-top: calc(var(--bar) + var(--space-m));
+  scroll-margin-top: var(--space-l);
 }
 
 main:focus {
   outline: none;
 }
 
+/* Wide screens: the inner pages keep clear of the rail on the right. */
+@media (min-width: 64rem) {
+  body:not(:has(#card)) > main {
+    padding-right: calc(var(--rail-w) - 1rem);
+  }
+}
+
 ::selection {
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0f1a2b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #ff6a3a;
-  border: 4px solid #0f1a2b;
-  border-radius: 999px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 input,
 textarea {
-  caret-color: var(--mark);
+  caret-color: var(--accent);
 }
 
 time,
 dt,
-dd {
+dd,
+kbd {
   font-variant-numeric: tabular-nums;
+}
+
+/* Duotone icons: the tone shape is a light wash of the current colour. */
+[data-icon] {
+  flex: none;
+}
+
+[data-icon] [data-tone] {
+  fill: var(--icon-tone, currentColor);
+  opacity: var(--icon-tone-opacity, 0.2);
 }
 
 .visually-hidden {
@@ -331,9 +300,9 @@ dd {
   left: var(--space-s);
   z-index: 100;
   padding: var(--space-xs) var(--space-s);
-  background: var(--ink);
-  color: var(--glow);
-  font-weight: 650;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
   border-radius: 999px;
   transform: translateY(-200%);
   transition: transform 0.2s var(--ease-out);
@@ -348,6 +317,30 @@ dd {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* ---------- Motion kept from the former pages ---------- */
+
+@keyframes piece-drop {
+  from {
+    transform: translateY(-1.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -370,56 +363,24 @@ dd {
   scroll-behavior: auto !important;
 }
 
-/* ---------- Screenshots ---------- */
-
-/* A screenshot shown in a browser window: three lights on a dark bar. */
-:root {
-  --browser-bar: 1.75rem;
-  --browser:
-    radial-gradient(circle at 1.1rem 0.875rem, #ff6a3a 0.22rem, transparent 0.26rem),
-    radial-gradient(circle at 1.85rem 0.875rem, #ffc9a3 0.22rem, transparent 0.26rem),
-    radial-gradient(circle at 2.6rem 0.875rem, rgb(251 233 215 / 0.5) 0.22rem, transparent 0.26rem), #0a121f;
-}
-
-/* Uncovered from the top, like a curtain going up, as it comes into view. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='off']) [data-reveal] {
-      animation: unveil linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
-}
-
-@keyframes unveil {
-  from {
-    clip-path: inset(0 0 100% round var(--radius));
-  }
-  to {
-    clip-path: inset(0 0 0 round var(--radius));
-  }
-}
-
-/* ---------- Between pages: the old page slips up, the next one fades in over it ---------- */
+/* ---------- Between pages ---------- */
 
 ::view-transition {
   pointer-events: none;
 }
 
 ::view-transition-old(.page) {
-  animation: page-out 0.55s var(--ease-in-out) both;
+  animation: page-out 0.2s var(--ease-in-out) both;
 }
 
 ::view-transition-new(.page) {
-  /* Laid over the old page, not added to it: no flash of light halfway. */
   mix-blend-mode: normal;
-  animation: page-in 0.6s var(--ease-out) 0.05s both;
+  animation: page-in 0.3s var(--ease-out) both;
 }
 
 ::view-transition-group(.project) {
   z-index: 5;
-  animation-duration: 0.85s;
+  animation-duration: 0.6s;
   animation-timing-function: var(--ease-in-out);
 }
 
@@ -430,20 +391,17 @@ dd {
   object-position: left top;
 }
 
-::view-transition-group(site-header) {
-  z-index: 10;
-}
-
 @keyframes page-out {
   to {
-    transform: translateY(-2.5rem);
+    opacity: 0;
+    transform: translateY(-1rem);
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(3rem);
+    transform: translateY(1.5rem);
   }
 }
 
@@ -462,6 +420,10 @@ dd {
 }
 
 @media print {
+  [data-defer] {
+    content-visibility: visible;
+  }
+
   html,
   body {
     background: #fff;
@@ -471,5 +433,24 @@ dd {
   [data-print='hide'],
   .skip-link {
     display: none !important;
+  }
+}
+
+/* ---------- When the visitor asks for more contrast ---------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --keyline: 2px;
+    --text-soft: var(--text) !important;
+    --text-mute: var(--text) !important;
+    --border: var(--text-soft) !important;
+  }
+}
+
+/* Windows contrast themes: the system colours take over. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
   }
 }

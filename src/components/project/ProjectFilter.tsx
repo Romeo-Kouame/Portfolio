@@ -1,26 +1,59 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import wallStyles from '@/components/home/Sections.module.css';
-import { getCopy } from '@/lib/copy';
-import { formatMonth, isoMonth, shortName } from '@/lib/format';
-import { localePath, pick } from '@/lib/i18n';
-import { byRecent, type CardProject } from '@/lib/gallery';
+import { byRecent } from '@/lib/gallery';
 import { allTags } from '@/lib/tech';
-import type { Lang } from '@/lib/types';
-import { ProjectTile } from './ProjectTile';
 import styles from './ProjectFilter.module.css';
 
 const VIEWS = ['gallery', 'list'] as const;
 type View = (typeof VIEWS)[number];
 type Order = 'featured' | 'recent';
 
+/** What the tray needs to know about a project to sort it, filter it and list it. */
+export interface FilterEntry {
+  slug: string;
+  name: string;
+  href: string;
+  sector: string;
+  tags: string[];
+  date?: string;
+  dateLabel: string;
+  isoDate?: string;
+  status: string;
+}
+
+/** The tray's wording, already in the page's language: `{n}` stands for the number of projects. */
+export interface FilterCopy {
+  countOne: string;
+  countMany: string;
+  archives: string;
+  archivesIntro: string;
+  featured: string;
+  others: string;
+  filterAll: string;
+  filterEmpty: string;
+  filterLabel: string;
+  reset: string;
+  sectorAll: string;
+  sectorLabel: string;
+  sortFeatured: string;
+  sortLabel: string;
+  sortRecent: string;
+  view: string;
+  viewGallery: string;
+  viewList: string;
+}
+
 interface Props {
-  lang: Lang;
-  featured: CardProject[];
-  others: CardProject[];
-  archived: CardProject[];
+  copy: FilterCopy;
+  locale: string;
+  featured: FilterEntry[];
+  others: FilterEntry[];
+  archived: FilterEntry[];
+  /** Every card, drawn on the server: the tray only orders and hides them. */
+  tiles: Record<string, ReactNode>;
 }
 
 // The chosen view is remembered between visits.
@@ -48,7 +81,6 @@ const viewStore = {
   },
 };
 
-/** Projects as a gallery or a compact list, narrowed by sector and technology. */
 /** The lead opens large; then pairs, and a card left alone takes the whole row. */
 function tileSize(index: number, count: number, lead: boolean): 'large' | 'wide' | 'regular' {
   if (lead && index === 0) return 'large';
@@ -57,52 +89,77 @@ function tileSize(index: number, count: number, lead: boolean): 'large' | 'wide'
   return paired % 2 === 1 && at === paired - 1 ? 'wide' : 'regular';
 }
 
-export function ProjectFilter({ lang, featured, others, archived }: Props) {
-  const copy = getCopy(lang);
+// The filters live in the address too, so a filtered list can be shared or bookmarked.
+const TECH_PARAM = 'tech';
+const SECTOR_PARAM = 'secteur';
+
+/** Projects as a gallery or a compact list, narrowed by sector and technology. */
+export function ProjectFilter({ copy, locale, featured, others, archived, tiles }: Props) {
   const [tag, setTag] = useState<string | null>(null);
   const [sector, setSector] = useState('');
   const [order, setOrder] = useState<Order>('featured');
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => 'gallery' as View);
 
-  const sectorOf = (project: CardProject) => pick(project.sector, lang) || pick(project.domain, lang);
   const live = useMemo(() => [...featured, ...others], [featured, others]);
   const tags = useMemo(() => allTags(live.map((project) => project.tags)), [live]);
-  const sectors = [...new Set(live.map(sectorOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
+  const sectors = [...new Set(live.map((project) => project.sector).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale));
 
-  const keep = (project: CardProject) =>
-    (!tag || (project.tags || []).some((t) => t.toLowerCase() === tag.toLowerCase())) && (!sector || sectorOf(project) === sector);
+  // A shared address opens on its filters; unknown values are ignored.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wantedTag = params.get(TECH_PARAM);
+    const wantedSector = params.get(SECTOR_PARAM);
+    const knownTag = wantedTag ? tags.find((t) => t.toLowerCase() === wantedTag.toLowerCase()) : undefined;
+    const knownSector = wantedSector ? sectors.find((s) => s.toLowerCase() === wantedSector.toLowerCase()) : undefined;
+    // Reading the address can only happen in the browser, after the first render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (knownTag) setTag(knownTag);
+    if (knownSector) setSector(knownSector);
+    // Only on arrival: later changes come from the tray itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (tag) url.searchParams.set(TECH_PARAM, tag.toLowerCase());
+    else url.searchParams.delete(TECH_PARAM);
+    if (sector) url.searchParams.set(SECTOR_PARAM, sector.toLowerCase());
+    else url.searchParams.delete(SECTOR_PARAM);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }, [tag, sector]);
+
+  const keep = (project: FilterEntry) => (!tag || project.tags.some((t) => t.toLowerCase() === tag.toLowerCase())) && (!sector || project.sector === sector);
   const recent = order === 'recent';
   // "Most recent" puts every project in one run, newest first.
   const shownFeatured = recent ? [] : featured.filter(keep);
   const shownOthers = recent ? byRecent(live.filter(keep)) : others.filter(keep);
   const total = shownFeatured.length + shownOthers.length;
   const filtered = Boolean(tag || sector);
+  const count = (total > 1 ? copy.countMany : copy.countOne).replace('{n}', String(total));
 
-  const wall = (list: CardProject[], lead = false) =>
+  const wall = (list: FilterEntry[], lead = false) =>
     view === 'gallery' ? (
       <div className={styles.gallery}>
         {list.map((project, i) => (
-          <ProjectTile key={project.slug} project={project} lang={lang} size={tileSize(i, list.length, lead)} />
+          <div key={project.slug} className={styles.cell} data-size={tileSize(i, list.length, lead)}>
+            {tiles[project.slug]}
+          </div>
         ))}
       </div>
     ) : (
       <ol className={styles.list}>
-        {list.map((project) => {
-          const date = formatMonth(project.date, lang, copy.career.present);
-          const status = project.status ? copy.status[project.status] : '';
-          return (
-            <li key={project.slug} className={styles.row}>
-              <Link className={styles.rowName} href={localePath(lang, `/projets/${project.slug}`)}>
-                {shortName(project)}
-              </Link>
-              <span className={styles.rowSector}>{sectorOf(project)}</span>
-              <span className={styles.rowMeta}>
-                {status ? <span className={styles.rowStatus}>{status}</span> : null}
-                {date ? <time dateTime={isoMonth(project.date)}>{date}</time> : null}
-              </span>
-            </li>
-          );
-        })}
+        {list.map((project) => (
+          <li key={project.slug} className={styles.row}>
+            <Link className={styles.rowName} href={project.href}>
+              {project.name}
+            </Link>
+            <span className={styles.rowSector}>{project.sector}</span>
+            <span className={styles.rowMeta}>
+              {project.status ? <span className={styles.rowStatus}>{project.status}</span> : null}
+              {project.dateLabel ? <time dateTime={project.isoDate}>{project.dateLabel}</time> : null}
+            </span>
+          </li>
+        ))}
       </ol>
     );
 
@@ -111,9 +168,9 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
       <div className={styles.bar}>
         {sectors.length > 1 ? (
           <label className={styles.select}>
-            <span className={styles.legend}>{copy.projects.sectorLabel}</span>
+            <span className={styles.legend}>{copy.sectorLabel}</span>
             <select value={sector} onChange={(event) => setSector(event.target.value)}>
-              <option value="">{copy.projects.sectorAll}</option>
+              <option value="">{copy.sectorAll}</option>
               {sectors.map((name) => (
                 <option key={name} value={name}>
                   {name}
@@ -124,38 +181,40 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
         ) : null}
 
         <label className={styles.select}>
-          <span className={styles.legend}>{copy.projects.sortLabel}</span>
+          <span className={styles.legend}>{copy.sortLabel}</span>
           <select value={order} onChange={(event) => setOrder(event.target.value as Order)}>
-            <option value="featured">{copy.projects.sortFeatured}</option>
-            <option value="recent">{copy.projects.sortRecent}</option>
+            <option value="featured">{copy.sortFeatured}</option>
+            <option value="recent">{copy.sortRecent}</option>
           </select>
         </label>
 
-        <div className={styles.views} role="group" aria-label={copy.projects.view}>
+        <div className={styles.views} role="group" aria-label={copy.view}>
           {VIEWS.map((name) => (
             <button key={name} type="button" className={styles.chip} aria-pressed={view === name} onClick={() => viewStore.set(name)}>
-              {name === 'list' ? copy.projects.viewList : copy.projects.viewGallery}
+              {name === 'list' ? copy.viewList : copy.viewGallery}
             </button>
           ))}
         </div>
       </div>
 
       {tags.length > 0 ? (
-        <div className={styles.tags} role="group" aria-label={copy.projects.filterLabel}>
-          <span className={styles.legend}>{copy.projects.filterLabel}</span>
-          <button type="button" className={styles.chip} aria-pressed={tag === null} onClick={() => setTag(null)}>
-            {copy.projects.filterAll}
-          </button>
-          {tags.map((t) => (
-            <button key={t} type="button" className={styles.chip} aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
-              {t}
+        <div className={styles.tags} role="group" aria-label={copy.filterLabel}>
+          <span className={styles.legend}>{copy.filterLabel}</span>
+          <div className={styles.tagRow}>
+            <button type="button" className={styles.chip} aria-pressed={tag === null} onClick={() => setTag(null)}>
+              {copy.filterAll}
             </button>
-          ))}
+            {tags.map((t) => (
+              <button key={t} type="button" className={styles.chip} aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 
       <p className={styles.count} aria-live="polite">
-        {copy.projects.count(total)}
+        {count}
         {filtered ? (
           <button
             type="button"
@@ -165,17 +224,17 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
               setSector('');
             }}
           >
-            {copy.projects.reset}
+            {copy.reset}
           </button>
         ) : null}
       </p>
 
-      {total === 0 ? <p className={styles.empty}>{copy.projects.filterEmpty}</p> : null}
+      {total === 0 ? <p className={styles.empty}>{copy.filterEmpty}</p> : null}
 
       {shownFeatured.length > 0 ? (
         <section aria-labelledby="featured-title">
           <h2 id="featured-title" className={`${styles.subhead} ${styles.first}`}>
-            {copy.projects.featured}
+            {copy.featured}
           </h2>
           {wall(shownFeatured, true)}
         </section>
@@ -184,7 +243,7 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
       {shownOthers.length > 0 ? (
         <section aria-labelledby="others-title">
           <h2 id="others-title" className={`${styles.subhead} ${shownFeatured.length === 0 ? styles.first : ''}`}>
-            {recent ? copy.projects.sortRecent : copy.projects.others}
+            {recent ? copy.sortRecent : copy.others}
           </h2>
           {wall(shownOthers)}
         </section>
@@ -193,18 +252,16 @@ export function ProjectFilter({ lang, featured, others, archived }: Props) {
       {archived.length > 0 && !filtered ? (
         <details className={styles.archives}>
           <summary className={styles.subhead}>
-            {copy.projects.archives} ({archived.length})
+            {copy.archives} ({archived.length})
           </summary>
-          <p className={styles.legend}>{copy.projects.archivesIntro}</p>
+          <p className={styles.legend}>{copy.archivesIntro}</p>
           <ul className={wallStyles.lines}>
             {archived.map((project) => (
               <li key={project.slug} className={wallStyles.line}>
-                <Link className={wallStyles.lineMain} href={localePath(lang, `/projets/${project.slug}`)}>
-                  {shortName(project)}
+                <Link className={wallStyles.lineMain} href={project.href}>
+                  {project.name}
                 </Link>
-                <span className={wallStyles.lineSide}>
-                  {[sectorOf(project), formatMonth(project.date, lang, copy.career.present)].filter(Boolean).join(' · ')}
-                </span>
+                <span className={wallStyles.lineSide}>{[project.sector, project.dateLabel].filter(Boolean).join(' · ')}</span>
               </li>
             ))}
           </ul>

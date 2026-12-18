@@ -3,12 +3,9 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import type { Content } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { externalUrl, formatDate } from '@/lib/format';
-import { localePath, pick } from '@/lib/i18n';
+import { localePath } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
-import { CopyButton } from '@/components/contact/CopyButton';
 import { Mark } from './Mark';
-import { Preferences } from './Preferences';
-import { ShortcutsButton } from './ShortcutsButton';
 import styles from './SiteFooter.module.css';
 
 const SOCIAL_ICONS: Record<string, IconName> = { github: 'github', linkedIn: 'linkedin', whatsapp: 'whatsapp' };
@@ -24,86 +21,72 @@ export function socialLinks(content: Content, labels: Record<string, string>) {
     .filter((link) => link.href);
 }
 
+/** "Adjoussou Roméo Kouamé" -> ["Roméo", "Kouamé"]: the name the footer sets large. */
+function bigName(name: string): [string, string] {
+  const words = name.trim().split(/\s+/);
+  if (words.length === 1) return [words[0], ''];
+  return [words[words.length - 2], words[words.length - 1]];
+}
+
 export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) {
   const copy = getCopy(lang);
   const socials = socialLinks(content, copy.socials);
   const year = new Date().getFullYear();
+  const [first, last] = bigName(content.header.name);
+  const pages = [
+    { href: '/projets', label: copy.nav.projects },
+    { href: '/parcours', label: copy.nav.career },
+    { href: '/a-propos', label: copy.nav.about },
+    { href: '/contact', label: copy.nav.contact },
+    ...(content.uses.length > 0 ? [{ href: '/outils', label: copy.uses.title }] : []),
+    { href: '/cv', label: copy.cvPage.title },
+    { href: '/accessibilite', label: copy.accessibility.title },
+  ];
 
   return (
-    <footer className={styles.footer} data-hour="night" data-print="hide">
-      <div className="container">
-        <div className={styles.grid}>
-          <div className={styles.about}>
-            <p className={styles.name}>
-              <Mark size={30} />
-              {content.header.name}
-            </p>
-            <p className={styles.role}>{pick(content.header.title, lang)}</p>
-            {content.contact.email ? (
-              <p className={styles.mail}>
-                <a href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
-                <CopyButton value={content.contact.email} label={copy.contact.copy} doneLabel={copy.contact.copied} accessibleLabel={copy.contact.copyEmail} />
-              </p>
-            ) : null}
-          </div>
+    <footer className={styles.footer} data-print="hide">
+      <div className={styles.inner}>
+        <div className={styles.links}>
           <nav aria-label={copy.nav.label}>
-            <ul className={styles.list}>
-              <li>
-                <Link href={localePath(lang, '/')}>{copy.nav.home}</Link>
-              </li>
-              <li>
-                <Link href={localePath(lang, '/projets')}>{copy.nav.projects}</Link>
-              </li>
-              <li>
-                <Link href={localePath(lang, '/parcours')}>{copy.nav.career}</Link>
-              </li>
-              <li>
-                <Link href={localePath(lang, '/a-propos')}>{copy.nav.about}</Link>
-              </li>
-              <li>
-                <Link href={localePath(lang, '/contact')}>{copy.nav.contact}</Link>
-              </li>
-              {content.uses.length > 0 ? (
-                <li>
-                  <Link href={localePath(lang, '/outils')}>{copy.uses.title}</Link>
+            <ul className={styles.pages}>
+              {pages.map((page) => (
+                <li key={page.href}>
+                  <Link href={localePath(lang, page.href)}>{page.label}</Link>
                 </li>
-              ) : null}
-              <li>
-                <Link href={localePath(lang, '/cv')}>{copy.cvPage.title}</Link>
-              </li>
-              <li>
-                <Link href={localePath(lang, '/accessibilite')}>{copy.accessibility.title}</Link>
-              </li>
+              ))}
             </ul>
           </nav>
-          <ul className={styles.list} aria-label={copy.contact.channels}>
-            {socials.map((social) => (
-              <li key={social.key}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer">
-                  <Icon name={social.icon} size={18} />
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {socials.length > 0 ? (
+            <ul className={styles.socials} aria-label={copy.contact.channels}>
+              {socials.map((social) => (
+                <li key={social.key}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label}>
+                    <Icon name={social.icon} size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
-        <div className={styles.settings}>
-          <Preferences lang={lang} withKeys />
-          <ShortcutsButton label={copy.shortcuts.open} />
+
+        <div className={styles.word} aria-hidden="true">
+          <span className={styles.solid}>{first}</span>
+          {last ? <span className={styles.hollow}>{last}</span> : null}
+          <span className={styles.seal}>
+            <Mark size={34} />
+          </span>
         </div>
+
         <div className={styles.bottom}>
           <p>
-            © {year} {content.header.name}.{' '}
-            {content.updatedAt ? (
-              <>
-                {copy.footer.updated} <time dateTime={content.updatedAt}>{formatDate(content.updatedAt, lang)}</time>.
-              </>
-            ) : null}
+            {copy.folio.rights}
+            <br />© {year} {content.header.name}
           </p>
-          <a href="#top" className={styles.top}>
-            <Icon name="arrowUp" size={16} />
-            {copy.footer.top}
-          </a>
+          {content.updatedAt ? (
+            <p className={styles.updated}>
+              {copy.footer.updated} <time dateTime={content.updatedAt}>{formatDate(content.updatedAt, lang)}</time>
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

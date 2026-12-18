@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { HEAD_SCENES } from '@/components/brick/scenes';
 import styles from '@/components/page/About.module.css';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
@@ -15,23 +16,17 @@ import { isLang, localePath, pick, shownLang } from '@/lib/i18n';
 import { canOptimize } from '@/lib/image';
 import { personSchema } from '@/lib/person';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/a-propos'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang);
-  const image = `/og?lang=${lang}&page=a-propos`;
   return {
     title: copy.about.title,
     description: copy.about.intro,
     alternates: alternates(lang, '/a-propos'),
-    openGraph: {
-      title: copy.about.title,
-      description: copy.about.intro,
-      url: localePath(lang, '/a-propos'),
-      images: [{ url: image, width: 1200, height: 630 }],
-    },
-    twitter: { card: 'summary_large_image', images: [image] },
+    ...(await share(lang, { title: copy.about.title, description: copy.about.intro, path: '/a-propos', image: { page: 'a-propos' } })),
   };
 }
 
@@ -65,9 +60,9 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
-      <PageHead hour="dusk" title={copy.about.title} intro={copy.about.intro} />
+      <PageHead title={copy.about.title} intro={copy.about.intro} scene={HEAD_SCENES.about} />
 
-      <div className={styles.page} data-hour="dusk">
+      <div className={styles.page} data-field="paper">
         <div className={`container ${styles.layout}`}>
           {header.photoUrl ? (
             <div className={styles.portrait}>
@@ -93,7 +88,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
         </div>
       </div>
 
-      <section className={styles.seekingBand} data-hour="night" aria-labelledby="seeking-title">
+      <section className={styles.seekingBand} data-field="yellow" data-studs="" aria-labelledby="seeking-title">
         <div className={`container ${styles.seekingGrid}`}>
           <div>
             <h2 id="seeking-title" className={styles.title}>
@@ -120,7 +115,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/a-propos'
       </section>
 
       {interests.length > 0 ? (
-        <section className={styles.interestsBand} data-hour="dawn" aria-labelledby="interests-title">
+        <section className={styles.interestsBand} data-field="sky" data-studs="" aria-labelledby="interests-title">
           <div className="container">
             <h2 id="interests-title" className={styles.subtitle}>
               {copy.about.interests}

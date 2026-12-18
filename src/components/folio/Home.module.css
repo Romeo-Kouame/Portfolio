@@ -1,0 +1,19 @@
+/* The column of the home page: phones, one column under the card; wide screens,
+   centred in the room left between the fixed card and the rail. */
+.column {
+  width: 100%;
+  max-width: 47rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .home {
+    padding-left: calc(var(--card-w) + 1.25rem);
+    padding-right: var(--rail-w);
+  }
+
+  .column {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+}

@@ -9,12 +9,18 @@ import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
 import { isLang, localePath } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
+import { share } from '@/lib/share';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/accessibilite'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const copy = getCopy(lang).accessibility;
-  return { title: copy.title, description: copy.intro, alternates: alternates(lang, '/accessibilite') };
+  return {
+    title: copy.title,
+    description: copy.intro,
+    alternates: alternates(lang, '/accessibilite'),
+    ...(await share(lang, { title: copy.title, description: copy.intro, path: '/accessibilite', image: { page: 'accessibilite' } })),
+  };
 }
 
 export default async function AccessibilityPage({ params }: PageProps<'/[lang]/accessibilite'>) {
@@ -23,8 +29,8 @@ export default async function AccessibilityPage({ params }: PageProps<'/[lang]/a
   const copy = getCopy(lang).accessibility;
   return (
     <PageTransition>
-      <PageHead hour="dawn" flight={550} title={copy.title} intro={copy.intro} />
-      <div className={body.body} data-hour="dawn">
+      <PageHead title={copy.title} intro={copy.intro} />
+      <div className={body.body} data-field="paper">
         <div className={`container ${styles.parts}`}>
           {copy.sections.map((section) => (
             <section key={section.title} className={styles.part}>

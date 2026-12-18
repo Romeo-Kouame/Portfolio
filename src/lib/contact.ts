@@ -34,3 +34,6 @@ export function whatsappUrl(contact: Pick<ContactInfo, 'whatsapp' | 'phone'>): s
 export function whatsappWith(url: string, text: string): string {
   return /^https:\/\/wa\.me\//.test(url) ? `${url.split('?')[0]}?text=${encodeURIComponent(text)}` : url;
 }
+
+/** The longest each field may be: the form stops there and the server refuses beyond it. */
+export const CONTACT_LIMITS = { name: 120, email: 254, phone: 40, message: 5000 } as const;

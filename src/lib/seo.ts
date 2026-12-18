@@ -8,6 +8,8 @@ export function alternates(lang: Lang, path: string): Metadata['alternates'] {
   return {
     canonical: localePath(lang, path),
     languages: { fr: localePath('fr', path), en: localePath('en', path), 'x-default': localePath('fr', path) },
+    // The projects as a feed, for readers that follow the site.
+    types: { 'application/feed+json': '/feed.json' },
   };
 }
 
