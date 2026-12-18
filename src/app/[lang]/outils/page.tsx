@@ -7,7 +7,8 @@ import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { isLang, localePath, pick } from '@/lib/i18n';
+import { homeTrail } from '@/lib/crumbs';
+import { isLang, pick } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
 
@@ -39,7 +40,7 @@ export default async function UsesPage({ params }: PageProps<'/[lang]/outils'>) 
 
   return (
     <PageTransition>
-      <PageHead title={copy.uses.title} intro={copy.uses.intro} scene={HEAD_SCENES.tools} />
+      <PageHead crumbs={homeTrail(getCopy(lang), lang, copy.uses.title)} title={copy.uses.title} intro={copy.uses.intro} scene={HEAD_SCENES.tools} />
       <div className={body.body} data-field="paper">
         <div className="container">
           {[...groups.entries()].map(([group, items]) => (

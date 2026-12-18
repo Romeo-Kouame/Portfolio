@@ -53,5 +53,26 @@ export function VisitPing() {
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
+
+  // How far the page of arrival is read: half way, then to its end. Each mark is sent once.
+  useEffect(() => {
+    const marks = [50, 90];
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const depth = ((window.scrollY + window.innerHeight) / root.scrollHeight) * 100;
+      while (marks.length && depth >= marks[0]) track('scroll_depth', { depth: marks.shift() as number, path: window.location.pathname });
+      if (!marks.length) window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
   return null;
 }

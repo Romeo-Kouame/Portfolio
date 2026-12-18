@@ -4,6 +4,12 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  transition: opacity 1.6s var(--ease-out);
+}
+
+/* Once the silk is drawn, the smoke steps back: it only covers the wait, or a browser that cannot draw it. */
+:global(html[data-silk]) .smoke {
+  opacity: 0;
 }
 
 .smoke span {

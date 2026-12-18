@@ -1,19 +1,28 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { CopyButton } from '@/components/contact/CopyButton';
+import { Clock } from '@/components/layout/Clock';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import type { Lang } from '@/lib/types';
 import { blurProps, canOptimize } from '@/lib/image';
 import { QuoteSlider } from './QuoteSlider';
 import type { WorkItem } from './work';
 import styles from './Sections.module.css';
 
-/** A section opens on its name, set in a small pill with its icon. */
-function Head({ id, icon, children }: { id: string; icon: IconName; children: ReactNode }) {
+/** A section opens on its name, set in a small pill with its icon; a link to it shows on hover. */
+function Head({ id, icon, section, children }: { id: string; icon: IconName; section: string; children: ReactNode }) {
   return (
-    <h2 id={id} className={styles.pill}>
-      <Icon name={icon} size={16} />
-      {children}
-    </h2>
+    <div className={styles.head}>
+      <h2 id={id} className={styles.pill}>
+        <Icon name={icon} size={16} />
+        {children}
+      </h2>
+      {/* For the mouse: the rail already leads the keyboard to each section. */}
+      <a className={styles.anchor} href={`#${section}`} tabIndex={-1} aria-hidden="true">
+        <Icon name="link" size={16} />
+      </a>
+    </div>
   );
 }
 
@@ -40,7 +49,7 @@ interface AboutProps {
 export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutProps) {
   return (
     <section id="a-propos" className={styles.section} aria-labelledby="about-title" data-defer="">
-      <Head id="about-title" icon="user">
+      <Head id="about-title" icon="user" section="a-propos">
         {title}
       </Head>
       <p className={styles.lead}>{lead}</p>
@@ -84,12 +93,12 @@ export function Career({ title, events, more }: CareerProps) {
   if (events.length === 0) return null;
   return (
     <section id="parcours" className={styles.section} aria-labelledby="career-title" data-defer="">
-      <Head id="career-title" icon="briefcase">
+      <Head id="career-title" icon="path" section="parcours">
         {title}
       </Head>
       <ol className={styles.timeline}>
         {events.map((event) => (
-          <li key={event.key} className={styles.event}>
+          <li key={event.key} id={`exp-${event.key}`} className={styles.event}>
             <p className={styles.when}>{event.when}</p>
             <div className={styles.what}>
               <span className={styles.logo} aria-hidden="true">
@@ -121,7 +130,7 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
   const total = items.length;
   return (
     <section id="realisations" className={styles.section} aria-labelledby="work-title">
-      <Head id="work-title" icon="sparkle">
+      <Head id="work-title" icon="squaresFour" section="realisations">
         {title}
       </Head>
       <div className={styles.works} data-work-list="">
@@ -133,7 +142,7 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
                 src={item.image.url}
                 alt={item.image.alt}
                 fill
-                sizes="(min-width: 64rem) 46rem, 100vw"
+                sizes="(min-width: 64rem) 46rem, (min-width: 48rem) 50vw, 100vw"
                 unoptimized={!canOptimize(item.image.url)}
                 {...blurProps(item.image.blur)}
               />
@@ -195,7 +204,7 @@ interface MethodProps {
 export function Method({ title, steps, example }: MethodProps) {
   return (
     <section id="methode" className={styles.section} aria-labelledby="method-title" data-defer="">
-      <Head id="method-title" icon="stack">
+      <Head id="method-title" icon="stack" section="methode">
         {title}
       </Head>
       <div className={styles.steps}>
@@ -245,7 +254,8 @@ export function Method({ title, steps, example }: MethodProps) {
 interface StackProps {
   title: string;
   lead: string;
-  tools: { name: string; description: string; icon?: string; used: string; share: number }[];
+  /** Each technology leads to the projects that use it. */
+  tools: { name: string; description: string; icon?: string; used: string; share: number; href?: string }[];
   moreTitle: string;
   others: string[];
   more: { href: string; label: string };
@@ -255,7 +265,7 @@ export function Stack({ title, lead, tools, moreTitle, others, more }: StackProp
   if (tools.length === 0) return null;
   return (
     <section id="outils" className={styles.section} aria-labelledby="stack-title" data-defer="">
-      <Head id="stack-title" icon="wrench">
+      <Head id="stack-title" icon="wrench" section="outils">
         {title}
       </Head>
       <p className={styles.lead}>{lead}</p>
@@ -268,7 +278,13 @@ export function Stack({ title, lead, tools, moreTitle, others, more }: StackProp
               {tool.icon ? <img src={tool.icon} alt="" width={26} height={26} loading="lazy" decoding="async" /> : null}
             </span>
             <span className={styles.toolText}>
-              <span className={styles.toolName}>{tool.name}</span>
+              {tool.href ? (
+                <Link className={styles.toolName} href={tool.href}>
+                  {tool.name}
+                </Link>
+              ) : (
+                <span className={styles.toolName}>{tool.name}</span>
+              )}
               {tool.description ? <span className={styles.toolDesc}>{tool.description}</span> : null}
             </span>
             <span className={styles.meter}>
@@ -301,21 +317,27 @@ interface ContactProps {
   lead: string;
   email?: string;
   form: ReactNode;
+  lang: Lang;
+  copyLabels: { copy: string; copied: string; copyEmail: string };
+  /** The time in Abidjan, said once, so a reply can be expected. */
+  clock: { label: string; text: string; open: string; closed: string };
 }
 
-export function Contact({ title, lead, email, form }: ContactProps) {
+export function Contact({ title, lead, email, form, lang, copyLabels, clock }: ContactProps) {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
-      <Head id="contact-title" icon="plane">
+      <Head id="contact-title" icon="mail" section="contact">
         {title}
       </Head>
       <p className={`${styles.lead} ${styles.leadBright}`}>{lead}</p>
       <div className={styles.form}>{form}</div>
       {email ? (
-        <p className={styles.mail}>
+        <div className={styles.mail}>
           <a href={`mailto:${email}`}>{email}</a>
-        </p>
+          <CopyButton value={email} label={copyLabels.copy} doneLabel={copyLabels.copied} accessibleLabel={copyLabels.copyEmail} />
+        </div>
       ) : null}
+      <Clock className={styles.clock} label={clock.label} lang={lang} say={clock} />
     </section>
   );
 }
@@ -333,7 +355,7 @@ export function Quotes({ title, items, prev, next }: QuotesProps) {
   if (items.length === 0) return null;
   return (
     <section id="temoignages" className={styles.section} aria-labelledby="quotes-title" data-defer="">
-      <Head id="quotes-title" icon="quotes">
+      <Head id="quotes-title" icon="quotes" section="temoignages">
         {title}
       </Head>
       <QuoteSlider items={items} prev={prev} next={next} />

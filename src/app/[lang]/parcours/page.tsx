@@ -11,7 +11,8 @@ import { StackBoard } from '@/components/page/StackBoard';
 import { getLanguageLevelLabel } from '@/data/languageLevels';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { isLang, localePath, pick } from '@/lib/i18n';
+import { homeTrail } from '@/lib/crumbs';
+import { isLang, pick } from '@/lib/i18n';
 import { externalUrl, formatMonth } from '@/lib/format';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
@@ -36,7 +37,12 @@ export default async function CareerPage({ params }: PageProps<'/[lang]/parcours
 
   return (
     <PageTransition>
-      <PageHead title={copy.career.title} intro={pick(content.header.description, lang) || copy.career.intro} scene={HEAD_SCENES.career} />
+      <PageHead
+        crumbs={homeTrail(getCopy(lang), lang, copy.career.title)}
+        title={copy.career.title}
+        intro={pick(content.header.description, lang) || copy.career.intro}
+        scene={HEAD_SCENES.career}
+      />
 
       <div className={body.body} data-field="paper">
         <div className="container">

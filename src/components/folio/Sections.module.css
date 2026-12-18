@@ -1,6 +1,39 @@
 .section {
   --lead: color-mix(in oklab, var(--text) 78%, var(--bg));
-  padding-block: clamp(4rem, 2.5rem + 3.5vw, 6.25rem);
+  padding-block: clamp(3rem, 2rem + 2.5vw, 4.75rem);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.anchor {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--text-mute);
+  opacity: 0;
+  transition:
+    opacity 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.head:hover .anchor {
+  opacity: 1;
+}
+
+.anchor:hover {
+  color: var(--accent-text);
+}
+
+@media (hover: none) {
+  .anchor {
+    display: none;
+  }
 }
 
 /* The section's name, in a pill: it is the heading itself. */
@@ -13,7 +46,7 @@
   background: var(--pill-soft);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.04em;
@@ -279,7 +312,28 @@
 
 .work {
   display: grid;
+  align-content: start;
   gap: 0.75rem;
+  container-type: inline-size;
+}
+
+/* A tablet holds two projects side by side. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+
+/* A narrow card stacks its foot: the link first, then the count. */
+@container (max-width: 22rem) {
+  .infoFoot {
+    flex-wrap: wrap;
+  }
+
+  .infoFacts {
+    gap: 0.6rem 1.5rem;
+  }
 }
 
 .shot {
@@ -290,6 +344,15 @@
   border: 6px solid var(--surface-2);
   border-radius: 28px;
   background: var(--surface);
+}
+
+/* Phones: a taller frame shows more of each site. */
+@media (max-width: 40rem) {
+  .shot {
+    aspect-ratio: 4 / 3.3;
+    border-width: 4px;
+    border-radius: 20px;
+  }
 }
 
 .shotImage {
@@ -601,8 +664,16 @@
 }
 
 .toolName {
+  justify-self: start;
   font-size: 1.0625rem;
   font-weight: 600;
+  text-decoration: none;
+}
+
+a.toolName:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .toolDesc {
@@ -635,7 +706,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: var(--bg);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -675,6 +746,29 @@
   }
 }
 
+/* A tablet lays the tools out in two columns, each meter under its name. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .tool {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.9rem 1rem;
+  }
+
+  .toolIcon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .meter {
+    grid-column: 1 / -1;
+  }
+}
+
 .others {
   display: grid;
   gap: 1rem;
@@ -696,15 +790,45 @@
 }
 
 .mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
   margin-top: 2.5rem;
+}
+
+.mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
-.mail a {
-  text-decoration: none;
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--text-mute);
+}
+
+.clock[data-open]::before {
+  background: var(--accent);
 }
 
 .mail a:hover {

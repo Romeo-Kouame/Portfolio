@@ -11,8 +11,6 @@
 
   position: relative;
   isolation: isolate;
-  height: min(86svh, 46rem);
-  min-height: 34rem;
   margin: 0.25rem 0.75rem 0;
   overflow: hidden;
   border: 6px solid #1b1b1b;
@@ -28,26 +26,58 @@
     z-index: 20;
     top: 1.25rem;
     bottom: 1.25rem;
-    left: 1.25rem;
+    left: calc(var(--frame) + 1.25rem);
     width: var(--card-w);
-    height: auto;
-    min-height: 0;
     margin: 0;
   }
 }
 
+/*
+ * The portrait side, laid out on a grid over the photo. Wide screens: the mark
+ * and the availability up top, the socials down the right, the words at the
+ * foot. Tablets: the photo on the left, the words on the right. Phones: the
+ * availability up top, the words, then the socials in a row.
+ */
 .profile {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(13rem, 1fr) auto auto;
+  grid-template-areas: 'tab' '.' 'foot' 'socials';
+  min-height: min(72svh, 36rem);
   transition:
     opacity 0.6s var(--ease-out),
     visibility 0s;
+}
+
+@media (min-width: 64rem) {
+  .profile {
+    position: absolute;
+    inset: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'mark tab socials' '. . socials' 'foot foot foot';
+    min-height: 0;
+  }
+}
+
+.photoBox {
+  position: absolute;
+  inset: 0;
 }
 
 .photo {
   object-fit: cover;
   object-position: center 18%;
   filter: grayscale(1) contrast(1.08) brightness(0.92);
+  transition: filter 0.9s var(--ease-out);
+}
+
+/* Under a pointer, the portrait takes its colours back. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .photo {
+    filter: grayscale(0) contrast(1.02) brightness(0.95);
+  }
 }
 
 .shade {
@@ -59,21 +89,38 @@
 }
 
 .mark {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  display: grid;
+  grid-area: mark;
+  position: relative;
+  display: none;
   place-items: center;
+  align-self: start;
+  margin: 1.5rem 0 0 1.5rem;
   color: var(--text);
   border-radius: 10px;
 }
 
+/* The header of phones already carries the mark. */
+@media (min-width: 64rem) {
+  .mark {
+    display: grid;
+  }
+}
+
 .socials {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  display: grid;
+  grid-area: socials;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
+  padding: 0 1.75rem 1.6rem;
+}
+
+@media (min-width: 64rem) {
+  .socials {
+    display: grid;
+    align-content: start;
+    padding: 1.5rem 1.5rem 0 0;
+  }
 }
 
 .round {
@@ -97,24 +144,62 @@
   transform: translateY(-1px);
 }
 
-/* "Available": a tab set into the left edge, read bottom to top. */
+/* "Available · full-time or freelance": a pill up top. */
 .tab {
-  position: absolute;
-  left: -6px;
-  top: 52%;
+  grid-area: tab;
+  position: relative;
   display: flex;
   align-items: center;
+  justify-self: start;
+  align-self: start;
   gap: 0.55rem;
-  padding: 1.1rem 0.5rem;
-  border: 6px solid #1b1b1b;
-  border-left: 0;
-  border-radius: 0 16px 16px 0;
-  background: #151515;
+  margin: 1.25rem 0 0 1.25rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(18 18 18 / 0.72);
   color: var(--text);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg) translateY(50%);
+  white-space: nowrap;
+}
+
+.tabDetail {
+  margin-left: -0.3rem;
+  color: var(--text-soft);
+}
+
+/* Beside the mark the room is short: the turning badge already says what kind of work. */
+@media (min-width: 64rem) {
+  .tab {
+    margin: 1.75rem 0 0 0.75rem;
+  }
+
+  .tabDetail {
+    display: none;
+  }
+}
+
+/* A tall screen has room for the tab set into the left edge, read bottom to top. */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .tab {
+    grid-area: auto;
+    position: absolute;
+    left: -6px;
+    top: 52%;
+    margin: 0;
+    padding: 1.1rem 0.5rem;
+    border: 6px solid #1b1b1b;
+    border-left: 0;
+    border-radius: 0 16px 16px 0;
+    background: #151515;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(50%);
+  }
+
+  .tabDetail {
+    display: none;
+  }
 }
 
 .dot {
@@ -141,17 +226,62 @@
 }
 
 .foot {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  grid-area: foot;
+  position: relative;
   display: grid;
   gap: 0.9rem;
-  padding: 1.5rem 1.75rem 1.6rem;
+  padding: 1.5rem 1.75rem 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .foot {
+    padding-bottom: 1.6rem;
+  }
+}
+
+/* Tablets: the photo on the left, the words beside it. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .profile {
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: auto minmax(1rem, 1fr) auto auto;
+    grid-template-areas: '. tab' '. .' '. foot' '. socials';
+    min-height: 26rem;
+  }
+
+  .photoBox {
+    right: 56%;
+  }
+
+  .shade {
+    background: linear-gradient(to right, transparent 55%, #121212);
+  }
+
+  .tab {
+    margin-left: 1.75rem;
+  }
+}
+
+/* A short wide screen: the card keeps its name, its words and its actions. */
+@media (min-width: 64rem) and (max-height: 44rem) {
+  .bio {
+    display: none;
+  }
+
+  .foot {
+    gap: 0.6rem;
+    padding-top: 1rem;
+  }
+
+  .socials {
+    gap: 0.45rem;
+  }
+
+  .actions {
+    padding-top: 0.9rem;
+  }
 }
 
 .hello {
-  min-height: 1.2em;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.125rem);
   line-height: 1.15;
@@ -175,40 +305,33 @@
   border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 
-/* The main action: a green disc with an arrow, and its green pill. */
+/* The main action: one green pill, its arrow in a darker disc. */
 .talk {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  background: var(--accent);
   color: var(--on-accent);
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 999px;
-}
-
-.talkIcon,
-.talkLabel {
-  display: inline-grid;
-  place-items: center;
-  height: 2.6rem;
-  border-radius: 999px;
-  background: var(--accent);
-  transition:
-    background-color 0.25s var(--ease-out),
-    transform 0.35s var(--ease-out);
+  transition: background-color 0.25s var(--ease-out);
 }
 
 .talkIcon {
-  width: 2.6rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.14);
+  transition: transform 0.35s var(--ease-out);
 }
 
-.talkLabel {
-  padding-inline: 1.25rem;
-}
-
-.talk:hover .talkIcon,
-.talk:hover .talkLabel {
+.talk:hover {
   background: var(--accent-hover);
 }
 
@@ -244,7 +367,7 @@
 }
 
 @media (min-width: 64rem) {
-  .panes {
+  .card[data-armed] .panes {
     position: absolute;
     inset: 0;
     display: block;
