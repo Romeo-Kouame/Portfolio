@@ -57,6 +57,8 @@ async function openAdmin(page: Page, { conflict = false } = {}) {
 /** Opens a screen the way the layout offers it: the side menu on a computer, the tabs on a phone. */
 async function go(page: Page, name: string) {
   const starts = new RegExp(`^${name}`);
+  // Wait for the back-office to be drawn (after a reload too) before telling the layouts apart.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const tabs = page.getByRole('navigation', { name: 'Onglets' });
   if (await tabs.isVisible()) {
     const tab = name === 'Messages' ? 'Messages' : ['Fichiers', 'Sécurité'].includes(name) ? 'Plus' : 'Contenu';
@@ -65,6 +67,12 @@ async function go(page: Page, name: string) {
     return;
   }
   // A computer: the side menu, whose themes stay folded until opened.
+  // What concerns the account sits in the menu under the photo.
+  if (name === 'Sécurité') {
+    await page.getByRole('button', { name: 'Mon compte' }).click();
+    await page.locator('#admin-account').getByRole('button', { name: starts }).click();
+    return;
+  }
   const side = page.getByRole('complementary');
   const item = side.getByRole('button', { name: starts });
   if (!(await item.isVisible())) {

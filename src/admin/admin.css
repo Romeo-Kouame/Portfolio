@@ -331,22 +331,103 @@
   display: none;
 }
 
-.admin-round--dot {
+/* How many messages wait to be read, on the corner of the envelope. */
+.admin-round--count {
   position: absolute;
-  top: 0.45rem;
-  right: 0.5rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
+  top: -0.35rem;
+  right: -0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  box-sizing: border-box;
+  padding: 0 0.3rem;
+  border-radius: 999px;
   background: var(--admin-primary);
-  box-shadow: 0 0 0 2px var(--admin-panel);
+  color: var(--admin-on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--admin-bg);
 }
 
+/* The photo opens the account's menu. */
 .admin-avatar {
+  align-items: center;
+  justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
   border-radius: 50%;
+  background: var(--admin-panel-alt);
+  color: var(--admin-text);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.admin-avatar img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.admin-avatar:hover {
+  box-shadow: 0 0 0 2px var(--admin-field);
+}
+
+.admin-avatar[aria-expanded='true'] {
+  box-shadow: 0 0 0 2px var(--admin-link);
+}
+
+.admin-account {
+  position: fixed;
+  inset: calc(var(--admin-bar) - 0.4rem) 2.5rem auto auto;
+  width: 19rem;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 18px;
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-account--who {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0 0 0.35rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-account--who span {
+  color: var(--admin-text-dim);
+  font-size: 0.85rem;
+}
+
+.admin-account ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-account--leave {
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--admin-line);
+}
+
+.admin-account--leave .admin-nav-item {
+  color: var(--admin-danger);
 }
 
 .admin-badge {
@@ -2083,8 +2164,7 @@ p.admin-field--hint:not(:last-child) {
     letter-spacing: -0.01em;
   }
 
-  .admin-nav,
-  .admin-side--foot {
+  .admin-nav {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
@@ -2203,11 +2283,6 @@ p.admin-field--hint:not(:last-child) {
     overflow-wrap: anywhere;
   }
 
-  .admin-side--foot {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--admin-line);
-  }
-
   .admin-btn--small {
     min-height: 2.5rem;
     padding: 0 1.1rem;
@@ -2239,7 +2314,7 @@ p.admin-field--hint:not(:last-child) {
   }
 
   .admin-avatar {
-    display: block;
+    display: inline-flex;
   }
 
   .admin-main {
@@ -2636,6 +2711,7 @@ p.admin-field--hint:not(:last-child) {
   .admin-nav-group > summary > svg:last-child,
   .admin-btn,
   .admin-round,
+  .admin-avatar,
   .admin-kpi button,
   .admin-chart--bar,
   .admin-meter--track > span {
