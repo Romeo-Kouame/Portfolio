@@ -62,7 +62,7 @@ Le terme « Product Designer » est volontairement abandonné.
 - **Langues :** français (professionnel), anglais (intermédiaire).
 - **Compétences :** Laravel, PHP, Django, Node.js, Python ; React, Angular, Tailwind CSS, Vite ; MySQL, PostgreSQL, SQL Server ; Git, Docker, GitHub Actions, Vercel.
 - **Projet documenté en détail : Polo ESATIC** (API de vente et paiement mobile money vérifié, novembre 2026), avec problème, architecture, solution, difficultés et résultats (138 tests, livraison en 3 jours, travail en binôme). C'est le modèle à suivre pour les études de cas.
-- **Autres projets, description courte seulement :** AUKAZ (marketplace automobile), DocOnline, EDU-CI (edtech), CINEDROME (streaming), SIRAWAY (GED / GEC), site institutionnel Mission Les Amis du Christ, IT Gala. ERP / CRM et ELEPHANT Santé ont été retirés à la demande de Roméo.
+- **Autres projets, description courte seulement :** AUKAZ (marketplace automobile), EDU-CI (edtech), site institutionnel Mission Les Amis du Christ, IT Gala. ERP / CRM et ELEPHANT Santé ont été retirés à la demande de Roméo, puis DocOnline, CINEDROME et SIRAWAY le 22 décembre 2026 : leurs dépôts restent seulement sur GitHub.
 - **Absences à ne pas combler en inventant :** aucun témoignage ; problème, rôle et résultats non rédigés pour les projets autres que Polo ESATIC ; pas de capture pour certains projets (un vol dessiné les remplace).
 - Ancien brief de référence : `Mes_infos/prompt-claude-code-portfolio.md`. Le positionnement et le ton y restent valables avec les ajustements ci-dessus. Sa stack (Astro + Sanity) est écartée.
 

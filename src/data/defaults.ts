@@ -425,38 +425,6 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: 4,
-    projectName: 'DocOnline',
-    summary: {
-      fr: 'Les patients prennent rendez-vous avec un médecin et le consultent à distance.',
-      en: 'Patients book an appointment with a doctor and see them remotely.',
-    },
-    audience: {
-      fr: 'Les patients et les médecins, avec un espace d’administration.',
-      en: 'Patients and doctors, with an admin area.',
-    },
-    role: {
-      fr: 'Développeur full-stack, projet académique à l’ESATIC, avec la modélisation UML complète (classes, cas d’utilisation, séquences).',
-      en: 'Full-stack developer, academic project at ESATIC, including the full UML model (class, use case and sequence diagrams).',
-    },
-    duration: {
-      fr: 'Année universitaire 2024–2025',
-      en: '2024–2025 academic year',
-    },
-    sector: { fr: 'Santé', en: 'Healthcare' },
-    domain: { fr: 'Téléconsultation médicale', en: 'Medical teleconsultation' },
-    featured: false,
-    status: '',
-    projectDesc: {
-      fr: 'Plateforme de téléconsultation médicale : prise de rendez-vous, architecture MVC, API REST sécurisée par JWT et gestion multi-rôles (médecin/patient/admin).',
-      en: 'Medical teleconsultation platform: appointment booking, MVC architecture, JWT-secured REST API and multi-role management (doctor/patient/admin).',
-    },
-    tags: ['Laravel', 'React', 'MySQL', 'JWT'],
-    code: 'https://github.com/Romeo-Kouame/Api-DocOnline',
-    demo: '',
-    imageUrl: '',
-  },
-  {
     id: 5,
     projectName: 'EDU-CI',
     summary: {
@@ -474,46 +442,6 @@ export const projectsData: Project[] = [
     projectDesc: {
       fr: "Plateforme d'apprentissage en micro-learning pour la préparation au BEPC et au BAC.",
       en: 'Micro-learning platform to help students prepare for the BEPC and BAC exams.',
-    },
-    tags: [],
-    code: '',
-    demo: '',
-    imageUrl: '',
-  },
-  {
-    id: 6,
-    projectName: 'CINEDROME',
-    summary: {
-      fr: 'Regarder des vidéos en streaming, sur une plateforme pensée pour le contexte africain.',
-      en: 'Watch videos online, on a streaming platform designed for the African context.',
-    },
-    sector: { fr: 'Médias', en: 'Media' },
-    domain: { fr: 'Streaming vidéo', en: 'Video streaming' },
-    featured: false,
-    status: '',
-    projectDesc: {
-      fr: 'Plateforme de streaming vidéo adaptée au contexte africain.',
-      en: 'A video streaming platform adapted to the African context.',
-    },
-    tags: [],
-    code: '',
-    demo: '',
-    imageUrl: '',
-  },
-  {
-    id: 7,
-    projectName: 'SIRAWAY',
-    summary: {
-      fr: 'Gérer les documents et le courrier sous forme électronique (GED/GEC).',
-      en: 'Manage documents and mail electronically (EDM/EMM).',
-    },
-    sector: { fr: 'Gestion documentaire', en: 'Document management' },
-    domain: { fr: 'Gestion documentaire', en: 'Document management' },
-    featured: false,
-    status: '',
-    projectDesc: {
-      fr: 'Gestion électronique des documents et des courriers (GED/GEC).',
-      en: 'Electronic document and mail management system (EDM/EMM).',
     },
     tags: [],
     code: '',
