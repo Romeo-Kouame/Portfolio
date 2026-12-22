@@ -12,7 +12,7 @@ Tes choix du 18 décembre 2026 sont appliqués : pas de comparaison « avant / a
 La carte « À compléter » de l'accueil de l'admin te mène à chaque point qui manque.
 
 - **Disponible à partir de** (En-tête et À propos) : par exemple « dès février 2027 ». Laisse vide si c'est tout de suite.
-- **Dates des projets** (Projets › « Date de livraison ») : aujourd'hui seuls Polo ESATIC et Amara Bakayoko en ont une.
+- **Dates des projets** (Projets › « Date de livraison ») : aujourd'hui seuls Polo ESATIC, Amara Bakayoko et Misoua en ont une.
   Avec les dates, le site pourra écrire « Django, depuis 2022 » à côté de chaque outil. Sans elles, il écrirait « depuis 2026 », ce qui est faux. Dis-moi quand c'est rempli et je l'ajoute.
 
 ---
@@ -43,6 +43,7 @@ Seul Polo ESATIC est complet. Pour les autres, l'admin montre ce qui manque sur 
 
 - **Captures manquantes** : DocOnline, EDU-CI, CINEDROME, SIRAWAY, Portfolio v2.
 - **Amara Bakayoko** : relis la fiche, ses textes viennent de tes documents de préparation. Quand le site sera en production, passe le statut sur « Livré » et mets la vraie durée.
+- **Misoua** : relis la fiche, ses textes viennent des trois dépôts (API, site, application Android) et du site en ligne. Quand le paiement en ligne sera ouvert ou l'application publiée, mets à jour « Le résultat » (et le statut si c'est fini).
 
 **Architecture : premiers jets à relire.** Écrits seulement à partir des technologies et du résumé déjà saisis. Corrige, complète, puis colle dans Projets › « Pour aller plus loin : l'architecture ». Le bouton de traduction fait l'anglais.
 
@@ -68,7 +69,7 @@ Seul Polo ESATIC est complet. Pour les autres, l'admin montre ce qui manque sur 
 - **Liens à partager** : ajoute `?ref=linkedin` au lien du site sur LinkedIn et `?ref=whatsapp` dans tes messages. L'accueil de l'admin te dira d'où viennent les visites.
 - **Titre LinkedIn** : « Développeur Full-Stack web et mobile · Big Data & IA · Abidjan », aligné sur le site (voir docs/bio.md).
 
-Déjà fait : le profil GitHub (dépôt `Romeo-Kouame`, avec AUKAZ, Polo ESATIC, Mission Les Amis du Christ, Amara Bakayoko et IT Gala).
+Déjà fait : le profil GitHub (dépôt `Romeo-Kouame`, avec AUKAZ, Polo ESATIC, Mission Les Amis du Christ, Amara Bakayoko, Misoua et IT Gala).
 
 ---
 
