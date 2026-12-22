@@ -8,10 +8,25 @@ import { errorText } from './when';
 // What happens while the owner waits, said in turn: a minute is long without news.
 const STEPS = ['Lecture des dépôts GitHub…', 'Lecture du site…', 'Gemini écrit la fiche, en français et en anglais…', 'Encore un instant…'];
 
-/** A new project sheet, written from the GitHub links and the site's address, for the owner to check. */
-export function DraftFromLinks({ onReady, onCancel }: { onReady: (draft: ProjectDraft) => void; onCancel: () => void }) {
-  const [repos, setRepos] = useState('');
-  const [site, setSite] = useState('');
+/**
+ * A project sheet written from the GitHub links and the site's address, for the
+ * owner to check: a new one, or the empty fields of one already online.
+ */
+export function DraftFromLinks({
+  onReady,
+  onCancel,
+  initial,
+  completing = false,
+}: {
+  onReady: (draft: ProjectDraft) => void;
+  onCancel: () => void;
+  /** The links the sheet already has, ready to send. */
+  initial?: { repos: string[]; site: string };
+  /** Fills the empty fields of an existing sheet instead of starting one. */
+  completing?: boolean;
+}) {
+  const [repos, setRepos] = useState(() => (initial?.repos || []).join('\n'));
+  const [site, setSite] = useState(initial?.site || '');
   const [context, setContext] = useState('');
   const [step, setStep] = useState(-1);
   const [error, setError] = useState('');
@@ -58,9 +73,15 @@ export function DraftFromLinks({ onReady, onCancel }: { onReady: (draft: Project
         void run();
       }}
     >
-      <h3 id="draft-title">Préparer une fiche à partir de liens</h3>
+      <h3 id="draft-title">{completing ? 'Compléter la fiche à partir de liens' : 'Préparer une fiche à partir de liens'}</h3>
       <p className="admin-field--hint">
-        Les dépôts et le site sont lus, puis Gemini remplit la fiche. Rien n’est publié : tu relis, tu corriges, puis tu publies.
+        {completing
+          ? 'Les dépôts et le site sont lus, puis Gemini remplit seulement les rubriques vides. Ce qui est déjà écrit ne change pas, et rien n’est publié.'
+          : 'Les dépôts et le site sont lus, puis Gemini remplit la fiche. Rien n’est publié : tu relis, tu corriges, puis tu publies.'}
+      </p>
+      <p className="admin-field--hint">
+        Des extraits (README, docs, titres des commits, texte du site) partent chez Google. Avec l’offre gratuite, Google peut les relire : pour le dépôt privé
+        d’un client, demande-lui d’abord.
       </p>
       <label className="admin-field">
         <span>Lien(s) GitHub, un par ligne</span>
@@ -97,7 +118,7 @@ export function DraftFromLinks({ onReady, onCancel }: { onReady: (draft: Project
       <div className="admin-editor--actions">
         <button type="submit" className="admin-btn" disabled={busy}>
           <Icon name="sparkle" size={18} />
-          {busy ? 'Préparation…' : 'Préparer la fiche'}
+          {busy ? 'Préparation…' : completing ? 'Compléter la fiche' : 'Préparer la fiche'}
         </button>
         <button
           type="button"

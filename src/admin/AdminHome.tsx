@@ -230,6 +230,7 @@ export function AdminHome({
   messagesError,
   open,
   onAdd,
+  onDraft,
   onRefresh,
 }: {
   content: Record<string, unknown>;
@@ -238,6 +239,8 @@ export function AdminHome({
   messagesError: string;
   open: (key: string) => void;
   onAdd: () => void;
+  /** Opens the projects on the form that prepares a sheet from links. */
+  onDraft: () => void;
   onRefresh: () => void;
 }) {
   const [period, setPeriod] = useState<Period>('week');
@@ -315,10 +318,16 @@ export function AdminHome({
     <div className="admin-home">
       <div className="admin-home--head">
         <h2 className="admin-view--title">Accueil</h2>
-        <button type="button" className="admin-btn" onClick={onAdd}>
-          <Icon name="plus" size={18} />
-          Ajouter un projet
-        </button>
+        <div className="admin-home--add">
+          <button type="button" className="admin-btn" onClick={onAdd}>
+            <Icon name="plus" size={18} />
+            Ajouter un projet
+          </button>
+          <button type="button" className="admin-btn admin-btn--quiet" onClick={onDraft}>
+            <Icon name="sparkle" size={18} />
+            Préparer à partir de liens
+          </button>
+        </div>
         <div className="admin-home--period">
           <div className="admin-pills" role="group" aria-label="Période">
             {PERIODS.map((item) => (

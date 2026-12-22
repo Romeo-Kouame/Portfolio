@@ -116,7 +116,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
   const [error, setError] = useState('');
   const [active, setActive] = useState(screenFromAddress);
   // An entry asked for from elsewhere (« Ajouter un projet », the search), and whether one is open.
-  const [opening, setOpening] = useState<{ add?: boolean; id?: number }>({});
+  const [opening, setOpening] = useState<{ add?: boolean; id?: number; draft?: boolean }>({});
   const [editing, setEditing] = useState(false);
   const [listKey, setListKey] = useState(0);
   const [counts, setCounts] = useState<Counts | null>(null);
@@ -192,7 +192,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
     setListKey((key) => key + 1);
   };
 
-  const open = (key: string, entry: { add?: boolean; id?: number } = {}) => {
+  const open = (key: string, entry: { add?: boolean; id?: number; draft?: boolean } = {}) => {
     const direct = Boolean(entry.add) || entry.id !== undefined;
     if (key === active && !direct) {
       if (editing) closeEntry();
@@ -420,6 +420,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
               messagesError={messagesError}
               open={(key) => open(key)}
               onAdd={() => open('projects', { add: true })}
+              onDraft={() => open('projects', { draft: true })}
               onRefresh={refresh}
             />
           ) : active === 'content' ? (
@@ -459,6 +460,7 @@ export default function AdminDashboard({ twoFactor, onLoggedOut }: { twoFactor: 
               onDirty={setDirty}
               startNew={opening.add}
               openId={opening.id}
+              startDraft={opening.draft}
               onEditing={setEditing}
             />
           )}

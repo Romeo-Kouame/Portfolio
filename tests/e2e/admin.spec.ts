@@ -288,3 +288,46 @@ test('the preview saves a draft first, then opens the page, and offers a link wh
   await expect(page.getByText('Ton navigateur a bloqué le nouvel onglet.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Ouvrir l’aperçu' })).toHaveAttribute('href', /\/api\/preview\?path=/);
 });
+
+test('an existing sheet is completed from links: only its empty fields, to check, unpublished', async ({ page }) => {
+  const saved = await openAdmin(page);
+  let asked: unknown = null;
+  await page.route('**/api/project-draft', (route) => {
+    asked = route.request().postDataJSON();
+    return route.fulfill({
+      json: {
+        entry: {
+          projectName: 'Autre nom',
+          summary: { fr: 'Résumé écrit par Gemini', en: 'Summary by Gemini' },
+          problem: { fr: 'Le problème trouvé', en: 'The problem found' },
+        },
+        review: ['projectName', 'summary', 'problem'],
+        notes: [],
+      },
+    });
+  });
+  await openProjects(page);
+  await page.getByRole('button', { name: 'Modifier' }).nth(1).click();
+  await page.getByRole('button', { name: 'Compléter à partir de liens' }).click();
+  await page.getByLabel('Lien(s) GitHub').fill('Romeo-Kouame/beta');
+  await page.getByRole('button', { name: 'Compléter la fiche' }).click();
+
+  await expect(page.getByText('Rubriques vides complétées à partir de tes liens.')).toBeVisible();
+  expect(asked).toMatchObject({ repos: ['Romeo-Kouame/beta'] });
+  // What was already written stays; only the empty problem is filled, and marked.
+  await expect(summary(page)).toHaveValue('Résumé bêta');
+  await expect(page.locator('[data-field="summary"] .admin-review')).toHaveCount(0);
+  await expect(page.locator('[data-field="problem"] .admin-review')).toHaveText('à vérifier');
+  expect(saved).toHaveLength(0);
+
+  await page.getByRole('button', { name: 'Publier', exact: true }).click();
+  await expect.poll(() => saved.length).toBe(1);
+  expect(saved[0].data[1]).toMatchObject({ id: 2, projectName: 'Beta', summary: { fr: 'Résumé bêta' }, problem: { fr: 'Le problème trouvé' } });
+});
+
+test('the home opens the projects on the form that prepares a sheet from links', async ({ page }) => {
+  await openAdmin(page);
+  await page.getByRole('button', { name: 'Préparer à partir de liens' }).click();
+  await expect(page.getByRole('heading', { level: 3, name: 'Préparer une fiche à partir de liens' })).toBeVisible();
+  await expect(page.getByLabel('Lien(s) GitHub')).toBeVisible();
+});

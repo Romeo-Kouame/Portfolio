@@ -8,6 +8,7 @@ import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
 import type { ProjectDraft } from './adminApi';
 import { DraftFound } from './DraftFound';
 import { DraftFromLinks } from './DraftFromLinks';
+import { fillGaps } from './fillGaps';
 import { Completeness, EntryFields, hasBilingual, LangSwitch, type FieldLang } from './EntryFields';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
@@ -60,11 +61,13 @@ interface Props extends EditorLink {
   startNew?: boolean;
   /** Opens straight on this entry (from the search). */
   openId?: number;
+  /** Opens straight on the form that prepares a sheet from links. */
+  startDraft?: boolean;
   /** Says when an entry is open, so the phone's back button can close it. */
   onEditing?: (editing: boolean) => void;
 }
 
-export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty, startNew, openId, onEditing }: Props) {
+export default function ListEditor({ section, config, initialValue, version, onSaved, onDirty, startNew, openId, startDraft, onEditing }: Props) {
   const { fields, summarize } = config;
   const [items, setItems] = useState<Entry[]>(initialValue || []);
   const [work, setWork] = useState<Work | null>(() => {
@@ -75,7 +78,8 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const [lang, setLang] = useState<FieldLang>('fr');
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
-  const [drafting, setDrafting] = useState(false);
+  const [drafting, setDrafting] = useState(Boolean(startDraft));
+  const [completing, setCompleting] = useState(false);
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
   const { status, error, shown: lastPreview, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? work : null, onDirty);
@@ -130,6 +134,20 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const takeDraft = (draft: ProjectDraft) => {
     setDrafting(false);
     start({ id: null, entry: { ...emptyEntryFor(fields), ...draft.entry }, review: draft.review, notes: draft.notes }, true);
+  };
+
+  /** On a sheet already online, only the empty fields take what the links told. */
+  const takeGaps = (draft: ProjectDraft) => {
+    setCompleting(false);
+    if (!work) return;
+    const { entry, filled } = fillGaps(work.entry, draft.entry);
+    const notes = filled.length > 0 ? draft.notes : ['Les liens n’ont rien appris de plus : aucune rubrique vide n’a pu être remplie.', ...draft.notes];
+    setWork({ ...work, entry, review: [...new Set([...(work.review || []), ...filled])], notes });
+    if (filled.length > 0) {
+      setTouched(true);
+      setFound(null);
+    }
+    window.scrollTo(0, 0);
   };
 
   const duplicate = (item: Entry) => {
@@ -191,11 +209,31 @@ export default function ListEditor({ section, config, initialValue, version, onS
         {config.preview ? <aside className="admin-entry--aside">{config.preview(work.entry)}</aside> : null}
         <div className="admin-entry--main">
           {config.checks ? <Completeness checks={config.checks} entry={work.entry} /> : null}
+          {config.draftFromLinks && work.id !== null && !completing ? (
+            <div className="admin-add-row">
+              <button type="button" className="admin-btn admin-btn--add" onClick={() => setCompleting(true)}>
+                <Icon name="sparkle" size={18} />
+                Compléter à partir de liens
+              </button>
+            </div>
+          ) : null}
+          {completing ? (
+            <DraftFromLinks
+              completing
+              initial={{
+                repos: [work.entry.code].filter((link): link is string => typeof link === 'string' && /github\.com/i.test(link)),
+                site: typeof work.entry.demo === 'string' ? work.entry.demo : '',
+              }}
+              onReady={takeGaps}
+              onCancel={() => setCompleting(false)}
+            />
+          ) : null}
           {work.review?.length || work.notes?.length ? (
             <div className="admin-list-item--new admin-draft--done" role="note">
               <p>
-                <strong>Fiche préparée à partir de tes liens.</strong> Relis chaque champ marqué « à vérifier » : la mention disparaît dès que tu le modifies.
-                Rien n’est en ligne avant « Ajouter et publier ».
+                <strong>{work.id === null ? 'Fiche préparée à partir de tes liens.' : 'Rubriques vides complétées à partir de tes liens.'}</strong> Relis chaque
+                champ marqué « à vérifier » : la mention disparaît dès que tu le modifies. Rien n’est en ligne avant «{' '}
+                {work.id === null ? 'Ajouter et publier' : 'Publier'} ».
               </p>
               {work.notes?.length ? (
                 <>
