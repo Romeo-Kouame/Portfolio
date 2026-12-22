@@ -349,6 +349,82 @@ export const projectsData: Project[] = [
     imageUrl: '',
   },
   {
+    // From the three private repositories (loyer, loyer-frontend, loyer-mobile) and the live site.
+    id: 13,
+    projectName: 'Misoua — Gestion des loyers en Côte d’Ivoire',
+    images: [
+      {
+        url: '/images/projects/misoua.jpg',
+        blur: 'data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABADASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAABv/EACIQAQACAQMDBQAAAAAAAAAAAAECAxEABDEFEiETQVFxgf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQADAQEAAAAAAAAAAAAAAAAAAQIRMf/aAAwDAQACEQMRAD8AM2VVlMJwZxkhk5H50j2XRt4bJ3Cxqr7fVF8qfftovXZNMM5IcC5xptsrbNx0qcbZySmntgDjBh8OOf3S08Dlb0//2Q==',
+        alt: {
+          fr: 'Page d’accueil de Misoua : « Vos loyers, sans vous déplacer », les boutons Commencer gratuitement et Voir la démonstration, et deux écrans de téléphone : un reçu de loyer de 180 000 FCFA marqué Payé et l’accueil d’une propriétaire.',
+          en: 'Misoua home page: “Your rents, without leaving home”, the Start for free and Watch the demo buttons, and two phone screens: a 180,000 FCFA rent receipt marked Paid and a landlord’s home screen.',
+        },
+      },
+    ],
+    date: '2026-12',
+    figures: {
+      fr: '800+ | tests automatisés sur l’API\n3 | applications : l’API, le site et l’application Android',
+      en: '800+ | automated tests on the API\n3 | apps: the API, the website and the Android app',
+    },
+    domain: { fr: 'Gestion locative', en: 'Rental management' },
+    featured: true,
+    status: 'in-progress',
+    sector: { fr: 'Immobilier', en: 'Real estate' },
+    summary: {
+      fr: 'Les propriétaires suivent leurs loyers depuis leur téléphone, et les locataires gardent un reçu de chaque paiement.',
+      en: 'Landlords follow their rents from their phone, and tenants keep a receipt for every payment.',
+    },
+    audience: {
+      fr: 'Les propriétaires en Côte d’Ivoire, souvent loin de leurs logements, leurs locataires, et l’équipe qui vérifie les identités et règle les litiges.',
+      en: 'Landlords in Côte d’Ivoire, often far from their homes, their tenants, and the team that checks identities and settles disputes.',
+    },
+    role: {
+      fr: 'Seul développeur du projet, de l’API au site et à l’application Android.',
+      en: 'Sole developer on the project, from the API to the website and the Android app.',
+    },
+    duration: { fr: 'Depuis août 2026, en cours', en: 'Since August 2026, ongoing' },
+    stackWhy: {
+      fr: 'Node.js, Express et TypeScript | Une seule API pour le site et l’application : un compte créé sur l’un marche sur l’autre.\nPostgreSQL, sans ORM | Des requêtes et des migrations écrites en SQL, pour garder la main sur ce qui touche à l’argent : verrous, contraintes, et un journal que la base refuse de modifier.\nRedis | La limite des essais (connexion, codes) partagée entre les serveurs.\nReact, Vite et Tailwind CSS | Le site public et l’espace connecté, avec un poids de page contrôlé à chaque fabrication.\nReact Native et Expo | L’application Android, mise à jour sans nouvel APK quand seuls les écrans changent.\nGemini | Willy, l’assistant, rédige ses réponses à partir des articles d’aide de Misoua ; sans Gemini, la recherche choisit l’article le plus proche.\nJest et Supertest | Plus de 800 tests sur une vraie base PostgreSQL, lancés par GitHub Actions à chaque envoi.\nVercel | L’API, le site et les tâches planifiées : reversements et rappels de loyer.',
+      en: 'Node.js, Express and TypeScript | A single API for the website and the app: an account made on one works on the other.\nPostgreSQL, no ORM | Queries and migrations written in SQL, to stay in control of everything that touches money: locks, constraints, and a log the database refuses to change.\nRedis | Attempt limits (sign-in, codes) shared between servers.\nReact, Vite and Tailwind CSS | The public website and the signed-in area, with a page weight checked on every build.\nReact Native and Expo | The Android app, updated without a new APK when only the screens change.\nGemini | Willy, the assistant, writes his answers from Misoua’s help articles; without Gemini, the search picks the closest article.\nJest and Supertest | Over 800 tests on a real PostgreSQL database, run by GitHub Actions on every push.\nVercel | The API, the website and the scheduled jobs: payouts and rent reminders.',
+    },
+    proof: { fr: '800+ tests', en: '800+ tests' },
+    flowTitle: { fr: 'Le mois d’un loyer', en: 'A rent’s month' },
+    flow: {
+      fr: 'Une semaine avant la date, le locataire reçoit un rappel avec le montant exact\nLe loyer est payé ; en espèces, le locataire le déclare et le propriétaire confirme\nUn reçu daté est créé pour les deux, avec un code qui prouve qu’il est authentique\nEn ligne, quand le paiement sera ouvert : la part du propriétaire est retenue 48 heures, puis part vers son numéro Mobile Money\nLes retards se listent seuls, avec un message de relance prêt pour WhatsApp\nEn fin de mois, le bilan est à jour et la quittance prête en PDF',
+      en: 'A week before the due date, the tenant gets a reminder with the exact amount\nThe rent is paid; in cash, the tenant declares it and the landlord confirms\nA dated receipt is made for both, with a code that proves it is genuine\nOnline, once payment opens: the landlord’s share is held for 48 hours, then sent to their Mobile Money number\nLate payments are listed automatically, with a reminder message ready for WhatsApp\nAt the end of the month, the summary is up to date and the rent receipt is ready as a PDF',
+    },
+    projectDesc: {
+      fr: 'Plateforme de gestion locative pour la Côte d’Ivoire : les propriétaires suivent leurs loyers, invitent leurs locataires et voient les retards ; les locataires gardent un reçu de chaque paiement et signalent leurs pannes. Une API, un site web et une application Android, en cours de finition.',
+      en: 'A rental management platform for Côte d’Ivoire: landlords follow their rents, invite their tenants and see who is late; tenants keep a receipt for every payment and report repairs. An API, a website and an Android app, which is being finished.',
+    },
+    tags: ['TypeScript', 'React', 'React Native', 'Node.js', 'Express', 'PostgreSQL', 'Redis', 'Vite', 'Expo', 'Tailwind CSS', 'Jest'],
+    code: '',
+    demo: 'https://misoua.vercel.app/',
+    imageUrl: '',
+    codeNote: { fr: 'Le code reste privé.', en: 'The code stays private.' },
+    problem: {
+      fr: 'Beaucoup de loyers se suivent encore dans un cahier : on ne sait plus si le loyer a été payé le 10 ou le 11, le locataire n’a pas toujours de reçu, et le propriétaire qui habite une autre ville doit se déplacer ou faire confiance. Il fallait un outil qui marche depuis un simple téléphone, partout en Côte d’Ivoire, avec le Mobile Money que tout le monde utilise.',
+      en: 'Many rents are still tracked in a notebook: nobody remembers whether the rent was paid on the 10th or the 11th, the tenant does not always get a receipt, and a landlord living in another city has to travel or take it on trust. It needed a tool that works from a simple phone, anywhere in Côte d’Ivoire, with the Mobile Money everyone uses.',
+    },
+    architecture: {
+      fr: 'Trois dépôts qui parlent à la même API : l’API (Express et TypeScript, SQL écrit à la main sur PostgreSQL, Redis pour limiter les essais), le site (React 19 et Vite) et l’application Android (React Native et Expo). Tout ce qui parle au prestataire de paiement tient dans un seul fichier : en changer ne touche pas au reste, protections contre le double paiement comprises. Les reversements et les rappels partent de tâches planifiées chaque matin. Le journal d’audit est chaîné : chaque ligne porte l’empreinte de la précédente, et une vérification quotidienne voit toute ligne changée ou retirée. La connexion en deux étapes est obligatoire pour les administrateurs.',
+      en: 'Three repositories talking to the same API: the API (Express and TypeScript, hand-written SQL on PostgreSQL, Redis for attempt limits), the website (React 19 and Vite) and the Android app (React Native and Expo). Everything that talks to the payment provider fits in a single file: changing provider leaves the rest untouched, double-payment protections included. Payouts and reminders run from scheduled jobs every morning. The audit log is chained: each line carries the fingerprint of the one before, and a daily check spots any line changed or removed. Two-step sign-in is compulsory for administrators.',
+    },
+    solution: {
+      fr: 'Chaque logement a son bail, qui lie au bien un locataire invité par email. Misoua envoie les rappels, compte les retards au jour près et crée un reçu daté à chaque paiement, même en espèces. Chaque document remis (reçu, quittance, bail) porte un code qui permet de vérifier sur le site qu’il est authentique. Le locataire signale une panne avec une photo et la suit jusqu’à la réparation ; chaque logement a sa conversation, avec notes vocales. Willy, l’assistant, répond aux questions à partir des articles d’aide.',
+      en: 'Each home has its lease, which links a tenant invited by email to the property. Misoua sends the reminders, counts late days precisely and makes a dated receipt for every payment, cash included. Every document it gives out (receipt, rent receipt, lease) carries a code that lets anyone check on the site that it is genuine. The tenant reports a repair with a photo and follows it until it is fixed; each home has its own conversation, with voice notes. Willy, the assistant, answers questions from the help articles.',
+    },
+    difficulties: {
+      fr: 'Protéger l’argent avant même qu’il circule : un reversement reste bloqué tant que l’identité du propriétaire et son bien ne sont pas vérifiés, et changer le numéro qui reçoit l’argent demande le mot de passe, prévient par email et suspend les reversements 72 heures. Faire tenir le tout sur un téléphone d’entrée de gamme : le site refuse de se fabriquer si la première visite dépasse 215 Ko, remplace ses vidéos par une image sur une connexion lente, et l’application existe aussi pour les anciens téléphones 32 bits.',
+      en: 'Protecting the money before it even moves: a payout stays blocked until the landlord’s identity and property are verified, and changing the number that receives the money asks for the password, sends a warning email and pauses payouts for 72 hours. Making it all fit an entry-level phone: the website refuses to build if the first visit goes over 215 KB, swaps its videos for a picture on a slow connection, and the app also comes in a build for older 32-bit phones.',
+    },
+    result: {
+      fr: 'Le site et l’API sont en ligne. Tant qu’aucun prestataire de paiement n’est branché, le paiement en ligne reste fermé : les locataires déclarent leurs paiements, que le propriétaire confirme. L’application Android est en cours de finition. Plus de 800 tests automatisés tournent sur une vraie base PostgreSQL à chaque envoi sur GitHub.',
+      en: 'The website and the API are live. Until a payment provider is connected, online payment stays closed: tenants declare their payments, which the landlord confirms. The Android app is being finished. Over 800 automated tests run on a real PostgreSQL database on every push to GitHub.',
+    },
+  },
+  {
     id: 4,
     projectName: 'DocOnline',
     summary: {
