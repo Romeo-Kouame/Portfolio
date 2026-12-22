@@ -22,11 +22,14 @@ function groupsOf(fields: FieldConfig[]): Group[] {
 }
 
 /** What a folded group still lacks, said on its title so nothing hides in a closed block. */
-function lacks(group: Group, entry: Entry, checks: Check[] = []): string {
+function lacks(group: Group, entry: Entry, checks: Check[] = [], review: string[] = []): string {
   const keys = new Set(group.fields.map((field) => field.key));
   const missing = checks.filter((check) => keys.has(check.keys[0]) && !check.done(entry)).length;
   const english = missingEnglish(group.fields, entry).length;
-  return [missing ? `${missing} à remplir` : '', english ? `${english} à traduire` : ''].filter(Boolean).join(' · ');
+  const unchecked = review.filter((key) => keys.has(key)).length;
+  return [missing ? `${missing} à remplir` : '', english ? `${english} à traduire` : '', unchecked ? `${unchecked} à vérifier` : '']
+    .filter(Boolean)
+    .join(' · ');
 }
 
 /** The fields of an entry, folded by group when the section has groups. */
@@ -34,15 +37,19 @@ export function EntryFields({
   fields,
   entry,
   checks,
+  review = [],
   onChange,
 }: {
   fields: FieldConfig[];
   entry: Entry;
   checks?: Check[];
+  /** Fields filled in for the owner, marked until he changes them. */
+  review?: string[];
   onChange: (key: string, value: unknown) => void;
 }) {
   const field = (config: FieldConfig) => (
-    <div key={config.key} data-field={config.key}>
+    <div key={config.key} data-field={config.key} data-review={review.includes(config.key) ? '' : undefined}>
+      {review.includes(config.key) ? <span className="admin-review">à vérifier</span> : null}
       <AdminField field={config} value={entry[config.key]} onChange={(value) => onChange(config.key, value)} />
     </div>
   );
@@ -51,7 +58,7 @@ export function EntryFields({
   return (
     <>
       {groups.map((group, index) => {
-        const note = lacks(group, entry, checks);
+        const note = lacks(group, entry, checks, review);
         return (
           <details key={group.title} className="admin-group" open={index === 0}>
             <summary>

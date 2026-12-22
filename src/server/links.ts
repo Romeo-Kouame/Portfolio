@@ -69,3 +69,49 @@ async function checkLink(raw: string): Promise<LinkResult> {
 export async function checkLinks(urls: string[]): Promise<LinkResult[]> {
   return Promise.all([...new Set(urls)].slice(0, 40).map(checkLink));
 }
+
+export interface Fetched {
+  /** Where the content was found, after redirections. */
+  url: string;
+  contentType: string;
+  body: Buffer;
+}
+
+/**
+ * Reads a public page or picture, at most `maxBytes`, checking every redirection
+ * like checkLinks does. Null when it does not answer, is refused or is too big.
+ */
+export async function fetchPublic(raw: string, { accept, maxBytes, timeoutMs = 10_000 }: { accept: string; maxBytes: number; timeoutMs?: number }) {
+  try {
+    let url = new URL(raw);
+    for (let hop = 0; hop <= MAX_HOPS; hop += 1) {
+      await assertPublic(url);
+      const res = await fetch(url, {
+        redirect: 'manual',
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; portfolio)', Accept: accept },
+      });
+      const next = res.headers.get('location');
+      if (res.status >= 300 && res.status < 400 && next) {
+        await res.body?.cancel();
+        url = new URL(next, url);
+        continue;
+      }
+      if (!res.ok || !res.body || Number(res.headers.get('content-length') || 0) > maxBytes) {
+        await res.body?.cancel();
+        return null;
+      }
+      const chunks: Buffer[] = [];
+      let size = 0;
+      for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+        size += chunk.byteLength;
+        if (size > maxBytes) return null;
+        chunks.push(Buffer.from(chunk));
+      }
+      return { url: url.href, contentType: (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase(), body: Buffer.concat(chunks) } as Fetched;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}

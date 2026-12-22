@@ -5,7 +5,9 @@ import { useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { canOptimize } from '@/lib/image';
 import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
+import type { ProjectDraft } from './adminApi';
 import { DraftFound } from './DraftFound';
+import { DraftFromLinks } from './DraftFromLinks';
 import { Completeness, EntryFields, hasBilingual, LangSwitch, type FieldLang } from './EntryFields';
 import { History } from './History';
 import { LinkCheck } from './LinkCheck';
@@ -39,6 +41,10 @@ function Thumb({ src }: { src?: string }) {
 interface Work {
   id: number | null;
   entry: Entry;
+  /** Fields written from links, still to be checked by the owner. */
+  review?: string[];
+  /** What the links did not tell. */
+  notes?: string[];
 }
 
 // A short list is read at a glance; a longer one gets a search box.
@@ -69,6 +75,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const [lang, setLang] = useState<FieldLang>('fr');
   const [touched, setTouched] = useState(false);
   const [query, setQuery] = useState('');
+  const [drafting, setDrafting] = useState(false);
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
   const { status, error, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? work : null, onDirty);
@@ -103,7 +110,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
     window.scrollTo(0, 0);
   };
   const edit = (key: string, value: unknown) => {
-    setWork((prev) => (prev ? { ...prev, entry: { ...prev.entry, [key]: value } } : prev));
+    setWork((prev) => (prev ? { ...prev, entry: { ...prev.entry, [key]: value }, review: prev.review?.filter((field) => field !== key) } : prev));
     setTouched(true);
     setFound(null);
   };
@@ -117,6 +124,12 @@ export default function ListEditor({ section, config, initialValue, version, onS
 
   const saveWork = async () => {
     if (await persist(withWork())) close(work?.id ?? nextId(items));
+  };
+
+  /** A sheet written from links opens as a new entry, not yet published. */
+  const takeDraft = (draft: ProjectDraft) => {
+    setDrafting(false);
+    start({ id: null, entry: { ...emptyEntryFor(fields), ...draft.entry }, review: draft.review, notes: draft.notes }, true);
   };
 
   const duplicate = (item: Entry) => {
@@ -178,8 +191,26 @@ export default function ListEditor({ section, config, initialValue, version, onS
         {config.preview ? <aside className="admin-entry--aside">{config.preview(work.entry)}</aside> : null}
         <div className="admin-entry--main">
           {config.checks ? <Completeness checks={config.checks} entry={work.entry} /> : null}
+          {work.review?.length || work.notes?.length ? (
+            <div className="admin-list-item--new admin-draft--done" role="note">
+              <p>
+                <strong>Fiche préparée à partir de tes liens.</strong> Relis chaque champ marqué « à vérifier » : la mention disparaît dès que tu le modifies.
+                Rien n’est en ligne avant « Ajouter et publier ».
+              </p>
+              {work.notes?.length ? (
+                <>
+                  <p>À vérifier ou compléter :</p>
+                  <ul>
+                    {work.notes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
+          ) : null}
           {hasBilingual(fields) ? <LangSwitch lang={lang} onChange={setLang} missing={english} /> : null}
-          <EntryFields fields={fields} entry={work.entry} checks={config.checks} onChange={edit} />
+          <EntryFields fields={fields} entry={work.entry} checks={config.checks} review={work.review} onChange={edit} />
           <div className="admin-editor--actions admin-editor--sticky">
             <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
               {work.id === null ? 'Ajouter et publier' : 'Publier'}
@@ -302,10 +333,19 @@ export default function ListEditor({ section, config, initialValue, version, onS
         {items.length > 0 && shown.length === 0 ? <p className="admin-field--hint">Rien ne correspond à cette recherche.</p> : null}
       </div>
 
-      <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
-        <Icon name="plus" size={18} />
-        Ajouter
-      </button>
+      {drafting ? <DraftFromLinks onReady={takeDraft} onCancel={() => setDrafting(false)} /> : null}
+      <div className="admin-add-row">
+        <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
+          <Icon name="plus" size={18} />
+          Ajouter
+        </button>
+        {config.draftFromLinks && !drafting ? (
+          <button type="button" className="admin-btn admin-btn--add" onClick={() => setDrafting(true)}>
+            <Icon name="sparkle" size={18} />
+            Préparer à partir de liens
+          </button>
+        ) : null}
+      </div>
 
       <div className="admin-editor--actions">
         <StatusLine status={status} error={error} />
