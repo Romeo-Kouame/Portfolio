@@ -52,6 +52,8 @@ export interface SectionConfig {
   checks?: Check[];
   /** The picture that stands for an entry in the list. */
   picture?: (item: Entry) => string | undefined;
+  /** Offer to write a new entry from GitHub links and a site (projects). */
+  draftFromLinks?: boolean;
 }
 
 export interface GalleryImage {

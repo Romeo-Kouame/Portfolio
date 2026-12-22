@@ -126,6 +126,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       'Chaque fiche projet raconte, dans cet ordre : le problème rencontré, la solution, la stack utilisée et pourquoi, la durée de réalisation et un lien pour voir le projet. Le compteur en haut indique ce qui manque.',
     fallback: projectsData,
     importDefaults: true,
+    draftFromLinks: true,
     previewPath: (item) => (item && typeof item.projectName === 'string' ? `/projets/${slugify(item.projectName)}` : '/projets'),
     preview: (item) => createElement(ProjectTilePreview, { entry: item }),
     checks: PROJECT_CHECKS,

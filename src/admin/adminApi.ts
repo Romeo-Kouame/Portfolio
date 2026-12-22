@@ -192,3 +192,16 @@ export async function uploadFile(file: File): Promise<string> {
   );
   return json.url;
 }
+
+export interface ProjectDraft {
+  entry: Record<string, unknown>;
+  /** The fields written from the links, to check before publishing. */
+  review: string[];
+  /** What could not be found. */
+  notes: string[];
+}
+
+/** Reads the repositories and the site, and lets Gemini write a project sheet (nothing is saved). */
+export async function draftProject(body: { repos: string[]; site: string; context: string }, signal?: AbortSignal): Promise<ProjectDraft> {
+  return call<ProjectDraft>('/api/project-draft', { ...jsonInit('POST', body), signal }, 'La préparation a échoué.');
+}

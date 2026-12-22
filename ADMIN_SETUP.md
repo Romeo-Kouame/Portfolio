@@ -81,6 +81,14 @@ Deux champs nourrissent la galerie de `/projets` : **Ce que ça fait** (une phra
 
 La liste des projets indique ce qui manque (`4/7`), les textes sans version anglaise et les images sans description. **Dupliquer** part d'un projet existant. **Vérifier les liens** ouvre chaque lien une fois. Les images sont réduites et converties en WebP avant l'envoi. Cocher **Archiver** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
 
+### Préparer un projet à partir de liens
+
+**Préparer à partir de liens** (sous la liste des projets) demande le ou les liens GitHub, le lien du site ou de l'application, et un contexte facultatif (« projet pour un client », « en binôme »…). Le serveur lit les dépôts (README, documents, dépendances, fichiers, commits) et la page du site, puis Gemini rédige la fiche en français et en anglais. Les dates et les liens sont lus, pas écrits par Gemini. L'image de partage du site devient la première capture, si elle est assez grande.
+
+La fiche s'ouvre comme une nouvelle entrée, **non publiée**. Chaque champ rempli porte la mention « à vérifier » jusqu'à ce qu'il soit modifié, et un encadré liste ce qui n'a pas été trouvé. Rien n'est en ligne avant **Ajouter et publier**.
+
+Il faut deux variables dans Vercel (Production) : `GITHUB_TOKEN`, un jeton GitHub « fine-grained » en lecture seule (Contents : Read-only, tous les dépôts), et `GEMINI_API_KEY`, une clé de Google AI Studio. Avec l'offre gratuite de Gemini, Google peut se servir de ce qui lui est envoyé pour améliorer ses produits : seuls des extraits partent (README, documents, dépendances, liste des fichiers, titres des commits, texte du site), jamais le code entier ni les fichiers de secrets. Trente fiches au plus par jour.
+
 ## Brouillon, aperçu et historique
 
 - **Prévisualiser** enregistre un brouillon et ouvre la page concernée dans un nouvel onglet, avec un bandeau « Aperçu ». Le public ne voit rien tant que vous n'avez pas cliqué **Publier**.

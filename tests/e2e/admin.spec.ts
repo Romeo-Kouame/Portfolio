@@ -233,3 +233,37 @@ test('the home shows the visits day by day, and the search opens a project', asy
   await expect(page.getByRole('heading', { level: 2, name: 'Beta' })).toBeVisible();
   await expect(page.getByRole('complementary').getByRole('button', { name: 'Projets' })).toHaveAttribute('aria-current', 'page');
 });
+
+test('a sheet prepared from links opens unpublished, with its written fields to check', async ({ page }) => {
+  const saved = await openAdmin(page);
+  let asked: unknown = null;
+  await page.route('**/api/project-draft', (route) => {
+    asked = route.request().postDataJSON();
+    return route.fulfill({
+      json: {
+        entry: { projectName: 'Gamma — Une appli', summary: { fr: 'Résumé gamma', en: 'Gamma summary' }, tags: ['Vue'], featured: false },
+        review: ['projectName', 'summary', 'tags'],
+        notes: ['Le rôle exact'],
+      },
+    });
+  });
+  await openProjects(page);
+  await page.getByRole('button', { name: 'Préparer à partir de liens' }).click();
+  await page.getByLabel('Lien(s) GitHub').fill('https://github.com/Romeo-Kouame/gamma\nRomeo-Kouame/gamma-web');
+  await page.getByLabel('Lien du site').fill('https://gamma.example.com');
+  await page.getByRole('button', { name: 'Préparer la fiche' }).click();
+
+  await expect(page.getByText('Fiche préparée à partir de tes liens.')).toBeVisible();
+  expect(asked).toEqual({ repos: ['https://github.com/Romeo-Kouame/gamma', 'Romeo-Kouame/gamma-web'], site: 'https://gamma.example.com', context: '' });
+  await expect(page.getByText('Le rôle exact')).toBeVisible();
+  await expect(summary(page)).toHaveValue('Résumé gamma');
+  const marked = page.locator('[data-field="summary"] .admin-review');
+  await expect(marked).toHaveText('à vérifier');
+  await summary(page).fill('Résumé corrigé');
+  await expect(marked).toHaveCount(0);
+  expect(saved).toHaveLength(0);
+
+  await page.getByRole('button', { name: 'Ajouter et publier' }).click();
+  await expect.poll(() => saved.length).toBe(1);
+  expect(saved[0].data.at(-1)).toMatchObject({ id: 3, projectName: 'Gamma — Une appli', summary: { fr: 'Résumé corrigé', en: 'Gamma summary' } });
+});
