@@ -77,7 +77,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const [query, setQuery] = useState('');
   const [drafting, setDrafting] = useState(false);
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
-  const { status, error, publish, preview } = usePublish(section, { version, onSaved });
+  const { status, error, shown: lastPreview, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? work : null, onDirty);
 
   const label = (item: Entry) => (summarize ? summarize(item) : String(item.id));
@@ -215,7 +215,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
             <button type="button" className="admin-btn" onClick={saveWork} disabled={saving} data-publish="" aria-keyshortcuts="Control+S Meta+S">
               {work.id === null ? 'Ajouter et publier' : 'Publier'}
             </button>
-            <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} />
+            <PreviewButtons onPreview={(size) => preview(withWork(), pathFor(work.entry), size)} disabled={status === 'previewing'} shown={lastPreview} />
             <button type="button" className="admin-link-btn" onClick={() => start(null)}>
               Annuler
             </button>
@@ -231,6 +231,21 @@ export default function ListEditor({ section, config, initialValue, version, onS
     <div className="admin-editor">
       <h2>{config.title}</h2>
       {config.intro ? <p className="admin-field--hint">{config.intro}</p> : null}
+
+      {/* First on the screen: adding is what this list is opened for most. */}
+      <div className="admin-add-row">
+        <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
+          <Icon name="plus" size={18} />
+          Ajouter
+        </button>
+        {config.draftFromLinks && !drafting ? (
+          <button type="button" className="admin-btn admin-btn--add" onClick={() => setDrafting(true)}>
+            <Icon name="sparkle" size={18} />
+            Préparer à partir de liens
+          </button>
+        ) : null}
+      </div>
+      {drafting ? <DraftFromLinks onReady={takeDraft} onCancel={() => setDrafting(false)} /> : null}
 
       {found ? (
         <DraftFound
@@ -331,20 +346,6 @@ export default function ListEditor({ section, config, initialValue, version, onS
         })}
         {items.length === 0 ? <p className="admin-field--hint">Aucune entrée pour le moment.</p> : null}
         {items.length > 0 && shown.length === 0 ? <p className="admin-field--hint">Rien ne correspond à cette recherche.</p> : null}
-      </div>
-
-      {drafting ? <DraftFromLinks onReady={takeDraft} onCancel={() => setDrafting(false)} /> : null}
-      <div className="admin-add-row">
-        <button type="button" className="admin-btn admin-btn--add" onClick={() => start({ id: null, entry: emptyEntryFor(fields) })}>
-          <Icon name="plus" size={18} />
-          Ajouter
-        </button>
-        {config.draftFromLinks && !drafting ? (
-          <button type="button" className="admin-btn admin-btn--add" onClick={() => setDrafting(true)}>
-            <Icon name="sparkle" size={18} />
-            Préparer à partir de liens
-          </button>
-        ) : null}
       </div>
 
       <div className="admin-editor--actions">

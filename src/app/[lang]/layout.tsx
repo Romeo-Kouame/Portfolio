@@ -24,8 +24,9 @@ import { SITE_URL } from '@/lib/site';
 import { apfel, inter } from '../fonts';
 import '../globals.css';
 
-export const dynamicParams = false;
-
+// No `dynamicParams = false` here: it would close every page below, so a project
+// published from /admin would answer 404 until the next deploy. Unknown languages
+// are refused below with notFound(), unknown projects by their page.
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
