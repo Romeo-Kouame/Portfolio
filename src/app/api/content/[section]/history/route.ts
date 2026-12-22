@@ -39,7 +39,8 @@ export async function POST(request: Request, ctx: RouteContext<'/api/content/[se
     const data = await getHistoryEntry(section, id);
     if (data === null) return jsonError(404, 'Version introuvable.');
     const version = await setSection(section, data);
-    revalidateTag(CONTENT_TAG, 'max');
+    // Expired at once: the next visit, the owner's own check included, gets the new version.
+    revalidateTag(CONTENT_TAG, { expire: 0 });
     await note('restore', section);
     return Response.json({ ok: true, data, version });
   } catch {

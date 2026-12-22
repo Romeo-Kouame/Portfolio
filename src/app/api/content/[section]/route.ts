@@ -43,7 +43,8 @@ export async function PUT(request: Request, ctx: RouteContext<'/api/content/[sec
     }
     const version = await setSection(section, checked.data, { base: typeof body.base === 'string' ? body.base : null });
     await deleteSection(`draft:${section}`);
-    revalidateTag(CONTENT_TAG, 'max');
+    // Expired at once: the next visit, the owner's own check included, gets the new version.
+    revalidateTag(CONTENT_TAG, { expire: 0 });
     await note('publish', section);
     return Response.json({ ok: true, version });
   } catch (error) {

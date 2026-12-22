@@ -267,3 +267,24 @@ test('a sheet prepared from links opens unpublished, with its written fields to 
   await expect.poll(() => saved.length).toBe(1);
   expect(saved[0].data.at(-1)).toMatchObject({ id: 3, projectName: 'Gamma — Une appli', summary: { fr: 'Résumé corrigé', en: 'Gamma summary' } });
 });
+
+test('the preview saves a draft first, then opens the page, and offers a link when the tab is refused', async ({ page }) => {
+  const saved = await openAdmin(page);
+  await openProjects(page);
+  await expect(page.locator('.admin-add-row')).toBeVisible();
+  await page.getByRole('button', { name: 'Modifier' }).first().click();
+
+  const [tab] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: 'Prévisualiser' }).click()]);
+  // Opened at its real address, not as a blank tab filled in afterwards.
+  await expect.poll(() => tab.url()).toContain('/api/preview?path=%2Fprojets%2Falpha');
+  expect(saved).toHaveLength(1);
+  await expect(page.getByRole('link', { name: 'Rien ne s’affiche ? L’ouvrir ici' })).toHaveAttribute('href', /\/api\/preview\?path=%2Fprojets%2Falpha/);
+  await tab.close();
+
+  await page.evaluate(() => {
+    window.open = () => null;
+  });
+  await page.getByRole('button', { name: 'Prévisualiser' }).click();
+  await expect(page.getByText('Ton navigateur a bloqué le nouvel onglet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ouvrir l’aperçu' })).toHaveAttribute('href', /\/api\/preview\?path=/);
+});

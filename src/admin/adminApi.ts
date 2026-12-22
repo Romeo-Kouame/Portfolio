@@ -66,19 +66,20 @@ export async function saveSection(section: string, data: unknown, base: string):
 
 export type PreviewSize = 'desktop' | 'mobile';
 
+/** An opened preview: its address, and whether the browser let the new tab open. */
+export interface ShownPreview {
+  url: string;
+  opened: boolean;
+}
+
 /** Saves a draft, then opens the page it changes in Draft Mode, full size or as on a phone. */
-export async function previewSection(section: string, data: unknown, path: string, size: PreviewSize = 'desktop'): Promise<void> {
-  // Opened before the request, or the browser would block it as a pop-up.
-  const tab = size === 'mobile' ? window.open('', 'apercu-mobile', 'popup,width=390,height=844') : window.open('', '_blank');
-  try {
-    await call(`/api/content/${section}?draft=1`, jsonInit('PUT', { data }), 'Échec de l’aperçu.');
-    const url = `/api/preview?path=${encodeURIComponent(path)}`;
-    if (tab) tab.location.href = url;
-    else window.open(url, '_blank', 'noopener');
-  } catch (error) {
-    tab?.close();
-    throw error;
-  }
+export async function previewSection(section: string, data: unknown, path: string, size: PreviewSize = 'desktop'): Promise<ShownPreview> {
+  await call(`/api/content/${section}?draft=1`, jsonInit('PUT', { data }), 'Échec de l’aperçu.');
+  // Opened at its real address once the draft is saved: a blank tab filled in
+  // afterwards stayed blank in some browsers. A refused tab gets a link instead.
+  const url = `${window.location.origin}/api/preview?path=${encodeURIComponent(path)}`;
+  const tab = size === 'mobile' ? window.open(url, 'apercu-mobile', 'popup,width=390,height=844') : window.open(url, '_blank');
+  return { url, opened: Boolean(tab) };
 }
 
 export interface HistoryEntry {

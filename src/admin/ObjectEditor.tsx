@@ -22,7 +22,7 @@ export default function ObjectEditor({ section, config, initialValue, version, o
   const [touched, setTouched] = useState(false);
   const [found, setFound] = useState(() => readLocalDraft<Entry>(section));
   const [lang, setLang] = useState<FieldLang>('fr');
-  const { status, error, publish, preview } = usePublish(section, { version, onSaved });
+  const { status, error, shown, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? values : null, onDirty);
   const previewPath = typeof config.previewPath === 'function' ? config.previewPath(values) : config.previewPath || '/';
   const english = missingEnglish(config.fields, values);
@@ -62,7 +62,7 @@ export default function ObjectEditor({ section, config, initialValue, version, o
         <button type="submit" className="admin-btn" disabled={status === 'saving'} data-publish="" aria-keyshortcuts="Control+S Meta+S">
           Publier
         </button>
-        <PreviewButtons onPreview={(size) => preview(values, previewPath, size)} disabled={status === 'previewing'} />
+        <PreviewButtons onPreview={(size) => preview(values, previewPath, size)} disabled={status === 'previewing'} shown={shown} />
         {touched && status === 'idle' ? <span className="admin-field--hint">Modifications non publiées</span> : null}
         <StatusLine status={status} error={error} />
       </div>
