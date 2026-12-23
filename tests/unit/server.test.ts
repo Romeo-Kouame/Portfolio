@@ -77,12 +77,33 @@ describe('signing in', () => {
     const { POST } = await import('@/app/api/auth/login/route');
     expect((await POST(from('4.4.4.4', { password: 'un-mot-de-passe' }))).status).toBe(200);
     await Promise.all(pending);
-    expect(placeInInbox.mock.calls[0][0]).toMatchObject({ to: 'moi@example.com', from: { name: 'Portfolio Romeo' } });
+    expect(placeInInbox.mock.calls[0][0]).toMatchObject({ to: 'moi@example.com', from: { name: 'Portfolio Roméo' } });
     expect(placeInInbox.mock.calls[0][0].from.address).not.toBe('moi@example.com');
     expect(sendMail).not.toHaveBeenCalled();
     await POST(from('4.4.4.4', { password: 'un-mot-de-passe' }));
     await Promise.all(pending);
     expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
+  it('buzzes the phone on a sign-in without saying from which device', async () => {
+    vi.stubEnv('NTFY_TOPIC', 'sujet');
+    const pending: Promise<unknown>[] = [];
+    vi.doMock('next/server', () => ({ after: (task: () => Promise<unknown>) => pending.push(task()) }));
+    const fetchMock = vi.fn().mockRejectedValue(new Error('ntfy down'));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const { POST } = await import('@/app/api/auth/login/route');
+      expect((await POST(from('5.5.5.5', { password: 'un-mot-de-passe' }, { 'user-agent': 'Chrome secret' }))).status).toBe(200);
+      await Promise.all(pending);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe('https://ntfy.sh/sujet');
+      expect(init.headers.Click).toBe('http://localhost/admin');
+      expect(JSON.stringify(init)).not.toContain('Chrome');
+      expect(() => new Headers(init.headers)).not.toThrow();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('also limits guesses spread over many addresses', async () => {
