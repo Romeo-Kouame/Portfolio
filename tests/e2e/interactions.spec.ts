@@ -54,8 +54,8 @@ test('the projects can be shown as a list and filtered by sector', async ({ page
   await page.goto('/projets');
   await page.getByRole('button', { name: 'Liste' }).click();
   await expect(page.locator('ol li').first()).toBeVisible();
-  await page.getByLabel('Domaine').selectOption({ label: 'Éducation' });
-  await expect(page.getByRole('link', { name: 'EDU-CI' })).toBeVisible();
+  await page.getByLabel('Domaine').selectOption({ label: 'Immobilier' });
+  await expect(page.getByRole('link', { name: 'Misoua' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'AUKAZ' })).toHaveCount(0);
 });
 

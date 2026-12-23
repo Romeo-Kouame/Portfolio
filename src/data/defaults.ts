@@ -425,54 +425,6 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: 5,
-    projectName: 'EDU-CI',
-    summary: {
-      fr: 'Les élèves révisent le BEPC et le BAC par courtes leçons (micro-learning).',
-      en: 'Students revise for the BEPC and BAC exams in short lessons (micro-learning).',
-    },
-    audience: {
-      fr: 'Les élèves qui préparent le BEPC ou le BAC.',
-      en: 'Students preparing for the BEPC or BAC exams.',
-    },
-    sector: { fr: 'Éducation', en: 'Education' },
-    domain: { fr: 'Éducation', en: 'Education' },
-    featured: false,
-    status: '',
-    projectDesc: {
-      fr: "Plateforme d'apprentissage en micro-learning pour la préparation au BEPC et au BAC.",
-      en: 'Micro-learning platform to help students prepare for the BEPC and BAC exams.',
-    },
-    tags: [],
-    code: '',
-    demo: '',
-    imageUrl: '',
-  },
-  {
-    id: 8,
-    projectName: 'Portfolio Full Stack v2',
-    summary: {
-      fr: 'Mon précédent site personnel : il présente mon travail et transmet les messages de contact par e-mail.',
-      en: 'My previous personal website: it presents my work and forwards contact messages by email.',
-    },
-    audience: {
-      fr: 'Les recruteurs et les clients qui découvrent mon travail.',
-      en: 'Recruiters and clients discovering my work.',
-    },
-    sector: { fr: 'Site personnel', en: 'Personal website' },
-    domain: { fr: 'Site personnel', en: 'Personal website' },
-    featured: false,
-    status: '',
-    projectDesc: {
-      fr: 'Backend Django avec API REST, formulaire de contact et notifications e-mail (Gmail SMTP). Mode clair/sombre, déploiement sur Render.com.',
-      en: 'Django backend with a REST API, contact form and email notifications (Gmail SMTP). Light/dark mode, deployed on Render.com.',
-    },
-    tags: ['Django', 'Tailwind CSS', 'Render'],
-    code: '',
-    demo: '',
-    imageUrl: '',
-  },
-  {
     id: 9,
     projectName: 'Site Institutionnel — Mission Les Amis du Christ',
     images: [

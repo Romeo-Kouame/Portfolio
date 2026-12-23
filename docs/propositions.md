@@ -39,17 +39,14 @@ La carte « À compléter » de l'accueil de l'admin te mène à chaque point qu
 
 ## 3. Les études de cas
 
-Seul Polo ESATIC est complet. Pour les autres, l'admin montre ce qui manque sur chaque fiche.
+Il reste le site de la Mission Les Amis du Christ à compléter. L'admin montre ce qui manque sur chaque fiche.
 
-- **Captures manquantes** : EDU-CI, Portfolio v2.
 - **Amara Bakayoko** : relis la fiche, ses textes viennent de tes documents de préparation. Quand le site sera en production, passe le statut sur « Livré » et mets la vraie durée.
 - **Misoua** : relis la fiche, ses textes viennent des trois dépôts (API, site, application Android) et du site en ligne. Quand le paiement en ligne sera ouvert ou l'application publiée, mets à jour « Le résultat » (et le statut si c'est fini).
 
 **Architecture : premiers jets à relire.** Écrits seulement à partir des technologies et du résumé déjà saisis. Corrige, complète, puis colle dans Projets › « Pour aller plus loin : l'architecture ». Le bouton de traduction fait l'anglais.
 
-- **Portfolio Full Stack v2** : « Un backend Django expose une API REST et reçoit le formulaire de contact. Chaque message déclenche un e-mail envoyé par le SMTP de Gmail. Les pages sont mises en forme avec Tailwind CSS, en mode clair ou sombre, et le site est déployé sur Render. »
 - **Site Mission Les Amis du Christ** : « Un site Django avec une base PostgreSQL, où sont enregistrés les actualités, les événements et les ressources. Les pages sont mises en forme avec Tailwind CSS et s'adaptent au téléphone. » À préciser : qui publie les contenus, et où le site est hébergé.
-- **AUKAZ, EDU-CI, IT Gala** : aucune technologie n'est saisie. Ajoute-les dans « Technologies » et je propose un texte.
 
 **Le reste, quand tu as le temps :**
 
