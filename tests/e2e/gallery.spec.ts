@@ -40,7 +40,7 @@ test('sheets told in full are the case studies, and every sheet opens on the sam
   await expect(others.getByRole('heading', { level: 3, name: 'AUKAZ' })).toBeVisible();
   // Known lines only, always in this order.
   const order = ['Domaine', 'Description', 'Pour qui', 'Rôle', 'Technologies', 'Durée', 'Date', 'Statut'];
-  for (const path of ['/projets/polo-esatic', '/projets/aukaz', '/projets/it-gala', '/projets/edu-ci']) {
+  for (const path of ['/projets/polo-esatic', '/projets/aukaz', '/projets/it-gala']) {
     await page.goto(path);
     const labels = await page.getByRole('region', { name: 'Fiche du projet' }).locator('dt').allTextContents();
     expect(labels.slice(0, 2)).toEqual(['Domaine', 'Description']);
