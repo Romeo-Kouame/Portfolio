@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ViewTransition } from 'react';
+import { type ReactNode, ViewTransition } from 'react';
 import { modelFor, stagesFor } from '@/components/brick/geometry';
 import { Model, Piece } from '@/components/brick/Model';
 import { PageHead } from '@/components/page/PageHead';
@@ -19,14 +19,14 @@ import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { displayUrl, externalUrl, formatMonth, isoMonth, parseLines, parseStack, shortName, subtitle, truncate } from '@/lib/format';
 import { whatsappWith } from '@/lib/contact';
-import { coverImage, relatedProjects } from '@/lib/gallery';
+import { coverImage, isCaseStudy, relatedProjects } from '@/lib/gallery';
 import { colorOf } from '@/lib/parts';
 import { usesSkill } from '@/lib/tech';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
 import { blurProps, canOptimize } from '@/lib/image';
 import { absoluteUrl, alternates, jsonLd } from '@/lib/seo';
 import { share } from '@/lib/share';
-import type { Lang } from '@/lib/types';
+import type { Lang, Localized } from '@/lib/types';
 
 // Told in full on every project page, in this order.
 const CORE = ['problem', 'solution', 'result'] as const;
@@ -90,8 +90,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const snippet = (project.snippet || '').replace(/\s+$/, '');
   const status = project.status ? copy.status[project.status] : '';
   const date = formatMonth(project.date, lang, copy.career.present);
-  const role = pick(project.role, lang);
-  const duration = pick(project.duration, lang);
+  const study = isCaseStudy(project);
   const images = (project.images || []).filter((image) => image && image.url);
   const cover = coverImage(project, lang);
   // The first screenshot is the cover; the others follow the story.
@@ -125,6 +124,43 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
     ...extra.map((part) => part.title),
     ...(snippet ? [copy.project.snippet] : []),
   ];
+
+  // The same lines on every sheet, in the same order: only what is known is written.
+  const description = pick(project.projectDesc, lang).trim() ? project.projectDesc : project.summary;
+  const known = (label: string, text: Localized | undefined) => ({
+    label,
+    value: pick(text, lang) as ReactNode,
+    lang: shownLang(text, lang),
+  });
+  const identity = [
+    known(copy.project.domain, project.sector),
+    known(copy.project.description, description),
+    known(copy.projects.audience, project.audience),
+    known(copy.project.role, project.role),
+    {
+      label: copy.project.stack,
+      lang: undefined,
+      value: pieces.length > 0 && (
+        <ul className={styles.pieces}>
+          {pieces.map((piece) => (
+            <li key={piece.name}>
+              <Piece color={piece.color} className={styles.piece} />
+              <Link
+                className={styles.pieceLink}
+                href={`${localePath(lang, '/projets')}?tech=${encodeURIComponent(piece.name.toLowerCase())}`}
+                title={copy.project.piecesLink(piece.name)}
+              >
+                {piece.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    known(copy.project.duration, project.duration),
+    { label: copy.project.date, lang: undefined, value: date && <time dateTime={isoMonth(project.date)}>{date}</time> },
+    { label: copy.project.status, lang: undefined, value: status },
+  ].filter((fact) => fact.value);
 
   // The study's own contents, for the side card: only worth it past a couple of parts.
   const contents = [
@@ -164,7 +200,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
       <div className={styles.progress} aria-hidden="true" />
       <PageHead
         title={name}
-        intro={subtitle(project) || pick(project.domain, lang)}
+        intro={subtitle(project) || pick(project.domain, lang) || undefined}
         scene={cover ? undefined : modelFor(project.slug)}
         crumbs={{
           label: copy.project.breadcrumb,
@@ -175,17 +211,55 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
           ],
         }}
       >
-        <p className={styles.meta}>
-          {duration ? (
-            <span>
-              {copy.project.duration} · {duration}
-            </span>
-          ) : null}
-          {date ? <time dateTime={isoMonth(project.date)}>{date}</time> : null}
-          {status ? <span>{status}</span> : null}
-          <span>{copy.project.reading(minutes)}</span>
-        </p>
+        {study ? (
+          <p className={styles.meta}>
+            <span>{copy.project.reading(minutes)}</span>
+          </p>
+        ) : null}
       </PageHead>
+
+      <section className={styles.identity} data-field="paper" aria-labelledby="facts-title">
+        <div className={`container ${styles.identityInner}`}>
+          <h2 id="facts-title" className={styles.factsTitle}>
+            {copy.project.facts}
+          </h2>
+          <dl className={styles.facts}>
+            {identity.map((fact) => (
+              <div key={fact.label} className={styles.fact}>
+                <dt>{fact.label}</dt>
+                <dd lang={fact.lang}>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.links}>
+            {demo ? (
+              <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
+                {copy.project.watch}
+                <Icon name="arrowUpRight" size={18} />
+              </ButtonLink>
+            ) : null}
+            {video ? (
+              <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
+                {copy.project.video}
+                <Icon name="arrowUpRight" size={18} />
+              </ButtonLink>
+            ) : null}
+            {code ? (
+              <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
+                <Icon name="code" size={18} />
+                {copy.project.code}
+              </ButtonLink>
+            ) : null}
+            {!code && pick(project.codeNote, lang) ? (
+              <p className={styles.codeNote}>
+                <strong>{copy.project.codePrivate}</strong>
+                {pick(project.codeNote, lang)}
+              </p>
+            ) : null}
+            <ShareButton title={name} slug={project.slug} label={copy.share} doneLabel={copy.shared} />
+          </div>
+        </div>
+      </section>
 
       {cover ? (
         <div className={styles.opening} data-field="paper">
@@ -208,15 +282,9 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
       ) : null}
 
       <div className={styles.story} data-field="paper">
-        <div className={`container ${styles.layout}`}>
+        <div className={`container ${styles.layout}`} data-contents={contents.length > 2 ? '' : undefined}>
           <div className={styles.body}>
-            {project.projectDesc ? (
-              <p className={styles.lead} lang={shownLang(project.projectDesc, lang)}>
-                {pick(project.projectDesc, lang)}
-              </p>
-            ) : null}
-
-            {core.length === 0 && !hasStack ? <p className={styles.note}>{copy.project.summaryOnly}</p> : null}
+            {!study && core.length === 0 ? <p className={styles.note}>{copy.project.summaryOnly}</p> : null}
 
             {core.map((part, i) => (
               <section key={part.key} id={part.key} className={`${styles.part} ${styles.step}`} aria-labelledby={`${part.key}-title`}>
@@ -342,107 +410,20 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             ) : null}
           </div>
 
-          <aside className={styles.aside} aria-labelledby="facts-title">
-            {contents.length > 2 ? (
-              <nav className={styles.contents} aria-labelledby="contents-title">
-                <h2 id="contents-title" className={styles.factsTitle}>
-                  {copy.project.contents}
-                </h2>
-                <ol>
-                  {contents.map((item) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`}>{item.label}</a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            ) : null}
-            <h2 id="facts-title" className={styles.factsTitle}>
-              {copy.project.facts}
-            </h2>
-            <dl className={styles.facts}>
-              {date ? (
-                <div className={styles.fact}>
-                  <dt>{copy.project.date}</dt>
-                  <dd>
-                    <time dateTime={isoMonth(project.date)}>{date}</time>
-                  </dd>
-                </div>
-              ) : null}
-              {duration ? (
-                <div className={styles.fact}>
-                  <dt>{copy.project.duration}</dt>
-                  <dd>{duration}</dd>
-                </div>
-              ) : null}
-              {project.domain ? (
-                <div className={styles.fact}>
-                  <dt>{copy.project.domain}</dt>
-                  <dd>{pick(project.domain, lang)}</dd>
-                </div>
-              ) : null}
-              {project.audience ? (
-                <div className={styles.fact}>
-                  <dt>{copy.projects.audience}</dt>
-                  <dd lang={shownLang(project.audience, lang)}>{pick(project.audience, lang)}</dd>
-                </div>
-              ) : null}
-              {role ? (
-                <div className={styles.fact}>
-                  <dt>{copy.project.role}</dt>
-                  <dd lang={shownLang(project.role, lang)}>{role}</dd>
-                </div>
-              ) : null}
-            </dl>
-
-            {pieces.length > 0 ? (
-              <>
-                <h3 className={styles.factsTitle}>{copy.build.parts}</h3>
-                <ul className={styles.pieces}>
-                  {pieces.map((piece) => (
-                    <li key={piece.name}>
-                      <Piece color={piece.color} className={styles.piece} />
-                      <Link
-                        className={styles.pieceLink}
-                        href={`${localePath(lang, '/projets')}?tech=${encodeURIComponent(piece.name.toLowerCase())}`}
-                        title={copy.project.piecesLink(piece.name)}
-                      >
-                        {piece.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-
-            <div className={styles.links}>
-              {demo ? (
-                <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
-                  {copy.project.watch}
-                  <Icon name="arrowUpRight" size={18} />
-                </ButtonLink>
-              ) : null}
-              {video ? (
-                <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
-                  {copy.project.video}
-                  <Icon name="arrowUpRight" size={18} />
-                </ButtonLink>
-              ) : null}
-              {code ? (
-                <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
-                  <Icon name="code" size={18} />
-                  {copy.project.code}
-                </ButtonLink>
-              ) : null}
-              {!code && pick(project.codeNote, lang) ? (
-                <p className={styles.codeNote}>
-                  <strong>{copy.project.codePrivate}</strong>
-                  {pick(project.codeNote, lang)}
-                </p>
-              ) : null}
-              <ShareButton title={name} slug={project.slug} label={copy.share} doneLabel={copy.shared} />
-            </div>
-          </aside>
+          {contents.length > 2 ? (
+            <nav className={`${styles.aside} ${styles.contents}`} aria-labelledby="contents-title">
+              <h2 id="contents-title" className={styles.factsTitle}>
+                {copy.project.contents}
+              </h2>
+              <ol>
+                {contents.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
         </div>
       </div>
 

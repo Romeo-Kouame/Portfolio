@@ -29,5 +29,21 @@ test('projects can be ordered by date', async ({ page }) => {
   await page.goto('/projets');
   await page.getByLabel('Ordre').selectOption('recent');
   await expect(page.getByRole('heading', { level: 2, name: 'Plus récents' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Projets phares' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'Études de cas' })).toHaveCount(0);
+});
+
+test('sheets told in full are the case studies, and every sheet opens on the same block', async ({ page }) => {
+  await page.goto('/projets');
+  const studies = page.getByRole('region', { name: 'Études de cas' });
+  const others = page.getByRole('region', { name: 'Autres projets' });
+  await expect(studies.getByRole('heading', { level: 3, name: 'Polo ESATIC' })).toBeVisible();
+  await expect(others.getByRole('heading', { level: 3, name: 'AUKAZ' })).toBeVisible();
+  // Known lines only, always in this order.
+  const order = ['Domaine', 'Description', 'Pour qui', 'Rôle', 'Technologies', 'Durée', 'Date', 'Statut'];
+  for (const path of ['/projets/polo-esatic', '/projets/aukaz', '/projets/it-gala', '/projets/edu-ci']) {
+    await page.goto(path);
+    const labels = await page.getByRole('region', { name: 'Fiche du projet' }).locator('dt').allTextContents();
+    expect(labels.slice(0, 2)).toEqual(['Domaine', 'Description']);
+    expect(labels).toEqual(order.filter((label) => labels.includes(label)));
+  }
 });

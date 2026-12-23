@@ -27,13 +27,16 @@ const filled = (value: unknown): boolean => {
 const fr = (value: unknown): string => (typeof value === 'string' ? value : (value as Bilingual | undefined)?.fr || '');
 
 /**
- * What every project page should tell, as decided with the owner: the problem,
- * the solution, the stack and why, how long it took, and a link to see it.
+ * What every project page should tell, as decided with the owner. The problem, the
+ * solution, the role and the technologies make it a case study (isCaseStudy).
  */
 export const PROJECT_CHECKS: Check[] = [
   { label: 'ce que ça fait', keys: ['summary'], done: (item) => filled(item.summary) },
+  { label: 'domaine', keys: ['sector'], done: (item) => filled(item.sector) },
   { label: 'problème', keys: ['problem'], done: (item) => filled(item.problem) },
   { label: 'solution', keys: ['solution'], done: (item) => filled(item.solution) },
+  { label: 'votre rôle', keys: ['role'], done: (item) => filled(item.role) },
+  { label: 'technologies', keys: ['tags'], done: (item) => Array.isArray(item.tags) && item.tags.length > 0 },
   { label: 'stack et pourquoi', keys: ['stackWhy'], done: (item) => filled(item.stackWhy) },
   { label: 'durée', keys: ['duration'], done: (item) => filled(item.duration) },
   { label: 'lien de visionnage', keys: ['demo', 'video'], done: (item) => filled(item.demo) || filled(item.video) },
@@ -123,7 +126,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     kind: 'list',
     title: 'Projets',
     intro:
-      'Chaque fiche projet raconte, dans cet ordre : le problème rencontré, la solution, la stack utilisée et pourquoi, la durée de réalisation et un lien pour voir le projet. Le compteur en haut indique ce qui manque.',
+      'Toutes les fiches ont la même forme : nom, domaine, description, public, rôle, technologies, durée, statut et liens. Avec le problème, la solution, votre rôle et les technologies, un projet passe dans « Études de cas » ; sinon il reste dans « Autres projets ». Le compteur en haut indique ce qui manque.',
     fallback: projectsData,
     importDefaults: true,
     draftFromLinks: true,
@@ -140,6 +143,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
         type: 'bilingual-text',
         placeholder: 'Les étudiants commandent leur polo et le paient en mobile money.',
       },
+      { key: 'sector', label: 'Domaine (le même mot sur la carte, la fiche et le filtre)', type: 'domain' },
       {
         key: 'audience',
         label: '1 ter. Pour qui : les vrais utilisateurs',
@@ -170,9 +174,8 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       { key: 'video', label: '6 bis. Vidéo de démonstration (YouTube, Vimeo… facultatif)', type: 'text' },
       { key: 'code', label: 'Lien vers le code (GitHub…)', type: 'text' },
       { key: 'codeNote', label: 'Pourquoi le code n’est pas public (affiché seulement sans lien vers le code)', type: 'bilingual-text' },
-      { key: 'projectDesc', group: 'Classement', label: 'Résumé en deux phrases (cartes et partage)', type: 'bilingual-textarea' },
-      { key: 'domain', label: 'Domaine précis (ex : Marketplace automobile)', type: 'bilingual-text' },
-      { key: 'sector', label: 'Secteur, pour le filtre (ex : Santé, Éducation)', type: 'bilingual-text' },
+      { key: 'projectDesc', group: 'Classement', label: 'Description en deux phrases (fiche du projet et partage)', type: 'bilingual-textarea' },
+      { key: 'domain', label: 'Sous-titre, si le nom n’en a pas (ex : Marketplace automobile)', type: 'bilingual-text' },
       { key: 'status', label: 'Statut (un tampon n’apparaît que s’il est renseigné)', type: 'select', options: statusOptions },
       {
         key: 'featured',

@@ -1,10 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { TONES, byRecent, coverImage, projectSummary, toCard, toneFor } from '@/lib/gallery';
+import { domainOf, DOMAINS } from '@/lib/domains';
+import { TONES, byRecent, coverImage, isCaseStudy, projectSummary, toCard, toneFor } from '@/lib/gallery';
 
 describe('toneFor', () => {
   it('always gives the same tone to the same sector, whatever the case', () => {
     expect(toneFor('Santé')).toBe(toneFor('santé'));
     expect(TONES).toContain(toneFor('Éducation'));
+  });
+});
+
+describe('the domain of a project', () => {
+  it('says the earlier words with the list', () => {
+    expect(domainOf({ sector: { fr: 'Paiement et e-commerce', en: 'Payments' } })).toEqual({ fr: 'Commerce', en: 'Commerce' });
+    expect(domainOf({ sector: { fr: 'Sites web' }, domain: { fr: 'Site événementiel' } })).toMatchObject({ fr: 'Événementiel' });
+    for (const domain of DOMAINS) expect(domainOf({ sector: domain })).toEqual(domain);
+  });
+  it('keeps a word of its own, and falls back to the precise one', () => {
+    expect(domainOf({ sector: { fr: 'Transport' } })).toEqual({ fr: 'Transport' });
+    expect(domainOf({ sector: { fr: '', en: '' }, domain: { fr: 'Logistique' } })).toEqual({ fr: 'Logistique' });
+    expect(domainOf({})).toBeUndefined();
+  });
+});
+
+describe('isCaseStudy', () => {
+  const full = { problem: 'p', solution: { fr: 's' }, role: { fr: 'r' }, tags: ['Django'] };
+  it('needs the problem, the solution, the role and the technologies', () => {
+    expect(isCaseStudy(full)).toBe(true);
+    for (const missing of [{ problem: '' }, { solution: { fr: ' ' } }, { role: undefined }, { tags: [] }])
+      expect(isCaseStudy({ ...full, ...missing })).toBe(false);
   });
 });
 

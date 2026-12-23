@@ -57,6 +57,14 @@ export function coverImage(project: Pick<Project, 'images' | 'imageUrl'>, lang: 
   return project.imageUrl ? { url: project.imageUrl, alt: '' } : null;
 }
 
+/**
+ * Told in full: the need, the answer, who did what and with which tools. Such a sheet
+ * stands among the case studies; the others keep the same card, under « Autres projets ».
+ */
+export function isCaseStudy(project: Pick<Project, 'problem' | 'solution' | 'role' | 'tags'>): boolean {
+  return [project.problem, project.solution, project.role].every((text) => pick(text, 'fr').trim()) && Boolean(project.tags?.length);
+}
+
 /** Newest first; undated projects last, in their original order. */
 export function byRecent<T extends Pick<Project, 'date'>>(list: T[]): T[] {
   const key = (project: T) => (project.date && project.date !== 'Present' ? project.date : project.date === 'Present' ? '9999' : '');

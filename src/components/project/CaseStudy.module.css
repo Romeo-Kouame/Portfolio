@@ -73,7 +73,7 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl) clamp(2.5rem, 1rem + 5vw, 6.5rem);
   align-items: start;
 }
@@ -82,14 +82,6 @@
   display: grid;
   gap: var(--space-xl);
   min-width: 0;
-}
-
-.lead {
-  max-width: 30em;
-  font-size: var(--step-2);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
 }
 
 .note {
@@ -384,7 +376,31 @@
   }
 }
 
-/* ---------- The parts call-out ---------- */
+/* ---------- The identity of the project: the same block on every sheet ---------- */
+
+.identity {
+  padding-top: var(--space-l);
+}
+
+.identityInner {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.facts {
+  padding-inline: var(--space-m);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+/* ---------- The contents of a study ---------- */
+
+/* Only on wide, tall enough screens, where the side card has room to stay put. */
+.contents {
+  display: none;
+}
 
 .aside {
   position: sticky;
@@ -394,14 +410,6 @@
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
-}
-
-.facts + /* The contents: only on tall enough screens, where the side card has room to stay put. */
-.contents {
-  display: none;
-  margin-bottom: var(--space-m);
-  padding-bottom: var(--space-s);
-  border-bottom: 1px solid var(--border);
 }
 
 .contents ol {
@@ -440,10 +448,10 @@
   .contents {
     display: block;
   }
-}
 
-.factsTitle {
-  margin-top: var(--space-m);
+  .layout[data-contents] {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  }
 }
 
 .factsTitle {
@@ -456,8 +464,11 @@
 }
 
 .fact {
-  padding-block: 0.65rem;
-  border-top: 2px dashed var(--border);
+  padding-block: 0.9rem;
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--border);
 }
 
 .fact dt {
@@ -466,26 +477,33 @@
 }
 
 .fact dd {
-  font-weight: 700;
-  line-height: 1.4;
+  max-width: 70ch;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* The name of the line on the left, what it says on the right. */
+@media (min-width: 48rem) {
+  .fact {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: baseline;
+  }
 }
 
 /* The set's pieces, as in the parts box of a notice. */
 .pieces {
-  display: grid;
-  margin-bottom: var(--space-s);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem var(--space-m);
 }
 
 .pieces li {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 2.6rem;
-  font-weight: 700;
-}
-
-.pieces li + li {
-  border-top: 2px dashed var(--border);
+  min-height: 2.25rem;
 }
 
 .piece {
@@ -507,9 +525,10 @@
 }
 
 .links {
-  display: grid;
-  gap: var(--space-xs);
-  margin-top: var(--space-m);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
 }
 
 /* ---------- Where to go next ---------- */
@@ -611,14 +630,6 @@
 }
 
 @media (max-width: 60rem) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .aside {
-    position: static;
-  }
-
   .stackLine {
     grid-template-columns: 1fr;
   }
@@ -645,9 +656,11 @@
     display: block;
   }
 
-  .aside {
-    position: static;
-    margin-top: 1.5rem;
+  .contents {
+    display: none;
+  }
+
+  .identity {
     break-inside: avoid;
   }
 

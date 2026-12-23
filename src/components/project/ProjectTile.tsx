@@ -5,6 +5,7 @@ import { modelFor } from '@/components/brick/geometry';
 import { Model } from '@/components/brick/Model';
 import { Icon } from '@/components/ui/Icon';
 import { getCopy } from '@/lib/copy';
+import { domainOf } from '@/lib/domains';
 import { firstSentence, shortName } from '@/lib/format';
 import { type CardProject, coverImage, projectSummary } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
@@ -18,25 +19,20 @@ const TECH = 3;
 interface Props {
   project: CardProject;
   lang: Lang;
-  /**
-   * The lead project opens the gallery large; a card alone on its row is wide.
-   * Without one, the card takes the size of the cell it is placed in ([data-size] around it).
-   */
-  size?: 'large' | 'wide' | 'regular';
   headingLevel?: 'h2' | 'h3';
   /** In /admin, links lead nowhere: the card is only a preview. */
   inert?: boolean;
 }
 
 /**
- * A set box: the screen (or, without one, the set's model), the name, one
- * sentence, three of its parts. Delivered sets show their piece clicked
+ * A set box, the same for every project: the screen (or, without one, the set's
+ * model), the name, the domain, one sentence, three of its parts. Delivered sets show their piece clicked
  * flush; the others still have it hovering. The whole box leads to the study.
  */
-export function ProjectTile({ project, lang, size, headingLevel: Heading = 'h3', inert = false }: Props) {
+export function ProjectTile({ project, lang, headingLevel: Heading = 'h3', inert = false }: Props) {
   const copy = getCopy(lang);
   const name = shortName(project);
-  const sector = pick(project.sector, lang) || pick(project.domain, lang);
+  const sector = pick(domainOf(project), lang);
   const summary = firstSentence(projectSummary(project, lang));
   const image = coverImage(project, lang);
   const href = inert ? '#' : localePath(lang, `/projets/${project.slug}`);
@@ -45,7 +41,7 @@ export function ProjectTile({ project, lang, size, headingLevel: Heading = 'h3',
   const delivered = project.status === 'delivered';
 
   return (
-    <article className={styles.tile} data-size={size} data-parts={project.parts || undefined} data-seat-host="">
+    <article className={styles.tile} data-parts={project.parts || undefined} data-seat-host="">
       <div className={styles.media}>
         {image ? (
           <div className={styles.screen}>
@@ -55,7 +51,7 @@ export function ProjectTile({ project, lang, size, headingLevel: Heading = 'h3',
                 src={image.url}
                 alt={image.alt}
                 fill
-                sizes={size === 'regular' ? '(min-width: 60rem) 45vw, 100vw' : '(min-width: 60rem) 60vw, 100vw'}
+                sizes="(min-width: 48rem) 45vw, 100vw"
                 unoptimized={!canOptimize(image.url)}
                 {...blurProps(image.blur)}
               />

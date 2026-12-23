@@ -10,7 +10,7 @@ import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { homeTrail } from '@/lib/crumbs';
 import { formatMonth, isoMonth, shortName } from '@/lib/format';
-import { type CardProject, toCard } from '@/lib/gallery';
+import { type CardProject, isCaseStudy, toCard } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
@@ -35,8 +35,9 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
   // The cards are drawn here, on the server; the tray in the browser only gets
   // what it sorts and filters on, and its own wording, in this page's language.
   const cards = (list: typeof content.featured) => list.map((project) => toCard(project, lang, content.skills));
-  const featured = cards(content.featured);
-  const others = cards(content.others);
+  const listed = [...content.featured, ...content.others];
+  const studies = cards(listed.filter(isCaseStudy));
+  const others = cards(listed.filter((project) => !isCaseStudy(project)));
   const archived = cards(content.archived);
   const entry = (project: CardProject): FilterEntry => ({
     slug: project.slug,
@@ -49,14 +50,14 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
     isoDate: isoMonth(project.date),
     status: project.status ? copy.status[project.status] || '' : '',
   });
-  const tiles = Object.fromEntries([...featured, ...others].map((project) => [project.slug, <ProjectTile key={project.slug} project={project} lang={lang} />]));
+  const tiles = Object.fromEntries([...studies, ...others].map((project) => [project.slug, <ProjectTile key={project.slug} project={project} lang={lang} />]));
   const p = copy.projects;
   const filterCopy: FilterCopy = {
     countOne: p.count(1).replace('1', '{n}'),
     countMany: p.count(2).replace('2', '{n}'),
     archives: p.archives,
     archivesIntro: p.archivesIntro,
-    featured: p.featured,
+    studies: p.studies,
     others: p.others,
     filterAll: p.filterAll,
     filterEmpty: p.filterEmpty,
@@ -84,14 +85,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
       />
       <div className={body.body} data-field="paper">
         <div className="container">
-          <ProjectFilter
-            copy={filterCopy}
-            locale={lang}
-            featured={featured.map(entry)}
-            others={others.map(entry)}
-            archived={archived.map(entry)}
-            tiles={tiles}
-          />
+          <ProjectFilter copy={filterCopy} locale={lang} studies={studies.map(entry)} others={others.map(entry)} archived={archived.map(entry)} tiles={tiles} />
         </div>
       </div>
     </PageTransition>
