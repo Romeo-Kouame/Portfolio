@@ -185,8 +185,7 @@ const fr = {
   },
   projects: {
     title: 'Projets',
-    intro:
-      'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré. Les études de cas racontent le problème, la solution et le résultat ; les autres projets sont présentés en bref.',
+    intro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré. Les études de cas en détail, les autres projets en bref.',
     homeTitle: 'Projets choisis',
     homeIntro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré.',
     all: 'Tous les projets',
@@ -649,8 +648,7 @@ const en: Copy = {
   },
   projects: {
     title: 'Projects',
-    intro:
-      'What I designed and built, from business need to shipped code. The case studies tell the problem, the solution and the result; the other projects are shown in brief.',
+    intro: 'What I designed and built, from business need to shipped code. Case studies in detail, other projects in brief.',
     homeTitle: 'Selected projects',
     homeIntro: 'What I designed and built, from business need to shipped code.',
     all: 'All projects',

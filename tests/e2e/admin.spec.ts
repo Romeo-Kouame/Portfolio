@@ -220,7 +220,7 @@ test('a project can be started from the home screen', async ({ page }) => {
   await page.getByRole('button', { name: 'Ajouter un projet' }).click();
   await expect(page.getByRole('heading', { level: 2, name: /Nouvelle entrée/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Ajouter et publier' })).toBeVisible();
-  await expect(page.getByText('0 sur 7')).toBeVisible();
+  await expect(page.getByText('0 sur 10')).toBeVisible();
 });
 
 test('the home shows the visits day by day, and the search opens a project', async ({ page, isMobile }) => {
