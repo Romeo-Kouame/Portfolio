@@ -133,3 +133,52 @@ test('a message survives a reload, and a failed send offers other ways', async (
   await expect(form.getByRole('link', { name: 'Par e-mail' })).toHaveAttribute('href', /^mailto:.*Bonjour%20depuis%20le%20test/);
   await expect(form.getByLabel('Message', { exact: true })).toHaveValue('Bonjour depuis le test');
 });
+
+test('the questions of each reason survive a reload and travel with the message', async ({ page }) => {
+  const sent: Record<string, string>[] = [];
+  await page.route('**/api/contact', (route) => {
+    sent.push(route.request().postDataJSON() as Record<string, string>);
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/contact');
+  const form = page.locator('main form');
+  await expect(form.getByLabel('Budget')).toBeHidden();
+  // Side by side, the two lines to write on sit at the same height.
+  const [name, email] = await Promise.all(['Nom', 'E-mail'].map((label) => form.getByLabel(label, { exact: true }).boundingBox()));
+  if (name && email && email.x > name.x) expect(Math.abs(name.y + name.height - email.y - email.height)).toBeLessThan(1);
+  await form.getByRole('radio', { name: 'Une mission' }).check();
+  await form.getByLabel('Budget').fill('500 000 FCFA');
+  await page.reload();
+  await expect(form.getByLabel('Budget')).toHaveValue('500 000 FCFA');
+  await expect(form.getByLabel('Budget')).toBeVisible();
+
+  // Another reason: its own questions, and only their answers.
+  await form.getByRole('radio', { name: 'Un poste' }).check();
+  await expect(form.getByLabel('Budget')).toBeHidden();
+  await form.getByLabel('Entreprise').fill('ACME');
+  await form.getByLabel('Nom', { exact: true }).fill('Awa');
+  await form.getByLabel('E-mail', { exact: true }).fill('awa@example.com');
+  await form.getByLabel('Message', { exact: true }).fill('Bonjour');
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(page.getByText('sous 48 heures').first()).toBeVisible();
+  expect(sent[0].message).toBe('Entreprise : ACME\n\nBonjour');
+  expect(sent[0]).not.toHaveProperty('budget');
+
+  // A second message starts clean.
+  await page.getByRole('button', { name: 'Écrire un autre message' }).click();
+  await expect(form.getByLabel('Budget')).toBeHidden();
+  await expect(form.getByLabel('Entreprise')).toBeHidden();
+});
+
+test('a mistyped address is pointed out, and a corrected mistake disappears', async ({ page }) => {
+  await page.goto('/contact');
+  const form = page.locator('main form');
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
+  await expect(form.getByLabel('E-mail', { exact: true })).toHaveAttribute('aria-invalid', 'true');
+  await form.getByLabel('E-mail', { exact: true }).fill('awa@gmial.com');
+  await expect(form.getByLabel('E-mail', { exact: true })).toHaveAttribute('aria-invalid', 'false');
+  await form.getByLabel('Message', { exact: true }).focus();
+  await form.getByRole('button', { name: 'awa@gmail.com' }).click();
+  await expect(form.getByLabel('E-mail', { exact: true })).toHaveValue('awa@gmail.com');
+  await expect(form.getByRole('button', { name: 'awa@gmail.com' })).toHaveCount(0);
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageName, whatsappFrom, whatsappUrl, whatsappWith } from '@/lib/contact';
+import { pageName, suggestEmail, whatsappFrom, whatsappOf, whatsappUrl, whatsappWith } from '@/lib/contact';
 import { vcard } from '@/lib/vcard';
 import { sniffType, svgHasCode } from '@/server/fileType';
 import { checkLinks, isPrivateAddress } from '@/server/links';
@@ -14,6 +14,32 @@ describe('WhatsApp address', () => {
   });
   it('writes the first line', () => {
     expect(whatsappWith('https://wa.me/225?text=x', 'À propos de')).toBe('https://wa.me/225?text=%C3%80%20propos%20de');
+  });
+});
+
+describe('a mistyped e-mail address', () => {
+  it('suggests the usual provider', () => {
+    expect(suggestEmail('Awa@gmial.com')).toBe('Awa@gmail.com');
+    for (const typed of ['gmai.com', 'gmaill.com', 'gmail.con', 'gmail.co', 'gmail.fr']) expect(suggestEmail(`a@${typed}`)).toBe('a@gmail.com');
+    expect(suggestEmail('a@yaho.fr')).toBe('a@yahoo.fr');
+    expect(suggestEmail('a@hotmial.com')).toBe('a@hotmail.com');
+  });
+  it('leaves real addresses alone', () => {
+    for (const real of ['gmail.com', 'ymail.com', 'mail.com', 'yahoo.com', 'esatic.edu.ci', 'entreprise.ci', 'live.fr', ''])
+      expect(suggestEmail(`a@${real}`)).toBe('');
+    expect(suggestEmail('pas-une-adresse')).toBe('');
+  });
+});
+
+describe('answering on WhatsApp', () => {
+  it('reads the number a visitor typed', () => {
+    expect(whatsappOf('07 98 41 97 30')).toBe('https://wa.me/2250798419730');
+    expect(whatsappOf('+225 07 98 41 97 30')).toBe('https://wa.me/2250798419730');
+    expect(whatsappOf('2250798419730')).toBe('https://wa.me/2250798419730');
+    expect(whatsappOf('0033 6 12 34 56 78')).toBe('https://wa.me/33612345678');
+  });
+  it('offers nothing when the country is unknown', () => {
+    for (const phone of ['', '612345678', '98419730', '+225']) expect(whatsappOf(phone)).toBe('');
   });
 });
 

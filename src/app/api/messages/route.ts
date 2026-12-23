@@ -1,6 +1,6 @@
 import { requireAuth } from '@/server/auth';
 import { jsonError, readJson } from '@/server/http';
-import { deleteMessage, listMessages, setRead } from '@/server/messages';
+import { deleteMessage, listMessages, setRead, setReplied } from '@/server/messages';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +18,11 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   const denied = await requireAuth(request);
   if (denied) return denied;
-  const body = await readJson<{ id: number; read: boolean }>(request);
+  const body = await readJson<{ id: number; read: boolean; replied: boolean }>(request);
   if (!Number.isInteger(body?.id)) return jsonError(400, 'Message inconnu.');
   try {
-    await setRead(Number(body?.id), Boolean(body?.read));
+    if (typeof body?.replied === 'boolean') await setReplied(Number(body.id), body.replied);
+    else await setRead(Number(body?.id), Boolean(body?.read));
     return Response.json({ ok: true });
   } catch {
     return jsonError(500, 'Erreur serveur.');

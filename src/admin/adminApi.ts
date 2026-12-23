@@ -129,6 +129,7 @@ export interface Message {
   lang: string;
   mailed: boolean;
   read: boolean;
+  replied: boolean;
   at: string;
 }
 
@@ -138,6 +139,10 @@ export async function fetchMessages(): Promise<Message[]> {
 
 export async function markRead(id: number, read: boolean): Promise<void> {
   await call('/api/messages', jsonInit('PATCH', { id, read }), 'Modification impossible.');
+}
+
+export async function markReplied(id: number, replied: boolean): Promise<void> {
+  await call('/api/messages', jsonInit('PATCH', { id, replied }), 'Modification impossible.');
 }
 
 export async function removeMessage(id: number): Promise<void> {

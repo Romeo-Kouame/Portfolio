@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { topicName } from '@/lib/contact';
+import { topicName, whatsappOf, whatsappWith } from '@/lib/contact';
 import { formatPhone, telHref } from '@/lib/format';
-import { markRead, removeMessage, type Message } from './adminApi';
+import { markRead, markReplied, removeMessage, type Message } from './adminApi';
 import { errorText, when } from './when';
 
 interface Props {
@@ -21,7 +21,7 @@ function cell(value: string | boolean | undefined): string {
 }
 
 function downloadCsv(messages: Message[]) {
-  const head = ['Date', 'Nom', 'E-mail', 'Téléphone', 'Sujet', 'Langue', 'Lu', 'E-mail parti', 'Message'];
+  const head = ['Date', 'Nom', 'E-mail', 'Téléphone', 'Sujet', 'Langue', 'Lu', 'Répondu', 'E-mail parti', 'Message'];
   const rows = messages.map((m) => [
     m.at,
     m.name,
@@ -30,6 +30,7 @@ function downloadCsv(messages: Message[]) {
     topicName(m.topic, 'fr'),
     m.lang,
     m.read ? 'oui' : 'non',
+    m.replied ? 'oui' : 'non',
     m.mailed ? 'oui' : 'non',
     m.message,
   ]);
@@ -48,10 +49,14 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
   const [problem, setProblem] = useState('');
   const [query, setQuery] = useState('');
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [waitingOnly, setWaitingOnly] = useState(false);
   const all = messages || [];
   const needle = query.trim().toLowerCase();
   const list = all.filter(
-    (m) => (!unreadOnly || !m.read) && (!needle || [m.name, m.email, m.phone, m.message].some((field) => (field || '').toLowerCase().includes(needle))),
+    (m) =>
+      (!unreadOnly || !m.read) &&
+      (!waitingOnly || !m.replied) &&
+      (!needle || [m.name, m.email, m.phone, m.message].some((field) => (field || '').toLowerCase().includes(needle))),
   );
 
   const attempt = async (task: () => Promise<void>, next: Message[]) => {
@@ -67,7 +72,10 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
   return (
     <div className="admin-editor">
       <h2>Messages reçus</h2>
-      <p className="admin-field--hint">Les messages du formulaire de contact sont gardés ici, même si l’e-mail n’est pas parti.</p>
+      <p className="admin-field--hint">
+        Les messages du formulaire de contact sont gardés ici, même si l’e-mail n’est pas parti. Le site promet une réponse sous 48 heures : votre téléphone
+        vous rappelle ceux qui attendent depuis un jour.
+      </p>
       {error || problem ? (
         <p className="admin-editor--error" role="alert">
           {problem || error}
@@ -85,6 +93,10 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
             <input type="checkbox" checked={unreadOnly} onChange={(event) => setUnreadOnly(event.target.checked)} />
             Non lus seulement
           </label>
+          <label className="admin-check">
+            <input type="checkbox" checked={waitingOnly} onChange={(event) => setWaitingOnly(event.target.checked)} />
+            Sans réponse
+          </label>
           <button type="button" className="admin-link-btn" onClick={() => downloadCsv(list)}>
             Exporter en CSV ({list.length})
           </button>
@@ -101,7 +113,12 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
               <time dateTime={message.at}>{when(message.at)}</time>
             </header>
             <p className="admin-field--hint">
-              {[topicName(message.topic, 'fr'), message.lang === 'en' ? 'écrit depuis les pages en anglais' : '', message.read ? '' : 'non lu']
+              {[
+                topicName(message.topic, 'fr'),
+                message.lang === 'en' ? 'écrit depuis les pages en anglais' : '',
+                message.read ? '' : 'non lu',
+                message.replied ? 'répondu' : '',
+              ]
                 .filter(Boolean)
                 .join(' · ')}
             </p>
@@ -115,11 +132,38 @@ export function MessagesPanel({ messages, error, onChange }: Props) {
               <a className="admin-btn" href={`mailto:${message.email}?subject=${encodeURIComponent(message.lang === 'en' ? 'Your message' : 'Votre message')}`}>
                 Répondre par e-mail
               </a>
+              {whatsappOf(message.phone) ? (
+                <a
+                  className="admin-btn"
+                  href={whatsappWith(
+                    whatsappOf(message.phone),
+                    message.lang === 'en'
+                      ? `Hello ${message.name}, this is Roméo Kouamé. Thank you for your message on my portfolio. `
+                      : `Bonjour ${message.name}, c’est Roméo Kouamé. Merci pour votre message sur mon portfolio. `,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Répondre sur WhatsApp
+                </a>
+              ) : null}
               {message.phone ? (
                 <a className="admin-btn admin-btn--quiet" href={telHref(message.phone)}>
                   Appeler
                 </a>
               ) : null}
+              <button
+                type="button"
+                className="admin-btn admin-btn--quiet"
+                onClick={() =>
+                  attempt(
+                    () => markReplied(message.id, !message.replied),
+                    all.map((item) => (item.id === message.id ? { ...item, replied: !item.replied, read: item.read || !item.replied } : item)),
+                  )
+                }
+              >
+                {message.replied ? 'Marquer comme sans réponse' : 'Marquer comme répondu'}
+              </button>
               <button
                 type="button"
                 className="admin-btn admin-btn--quiet"

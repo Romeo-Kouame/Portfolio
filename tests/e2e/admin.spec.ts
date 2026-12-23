@@ -10,12 +10,13 @@ const MESSAGE = {
   id: 7,
   name: 'Awa Test',
   email: 'awa@example.com',
-  phone: '',
+  phone: '07 00 00 00 00',
   topic: 'role',
   message: 'Bonjour, un poste à pourvoir.',
   lang: 'fr',
   mailed: false,
   read: false,
+  replied: false,
   at: '2026-12-01T10:00:00.000Z',
 };
 
@@ -158,6 +159,10 @@ test('messages, files and journal open, and are accessible', async ({ page }) =>
   await check();
   await page.getByRole('button', { name: 'Marquer comme lu' }).click();
   await expect(page.getByRole('button', { name: 'Marquer comme non lu' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Répondre sur WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/2250700000000\?text=Bonjour%20Awa/);
+  await page.getByRole('button', { name: 'Marquer comme répondu' }).click();
+  await page.getByRole('checkbox', { name: 'Sans réponse' }).check();
+  await expect(page.getByText('Bonjour, un poste à pourvoir.')).toBeHidden();
   await open('Fichiers');
   await expect(page.getByRole('link', { name: 'cv.pdf' })).toBeVisible();
   await check();

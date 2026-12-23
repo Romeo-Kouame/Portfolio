@@ -137,8 +137,8 @@ export function buildAutoReply(lang: 'fr' | 'en', ownerName: string): { subject:
   const fr = lang === 'fr';
   const subject = fr ? 'Votre message est bien arrivé' : 'Your message has arrived';
   const lines = fr
-    ? ['Bonjour,', `Votre message est bien arrivé. Je le lis et je vous réponds par e-mail dès que possible.`, `${ownerName}`]
-    : ['Hello,', 'Your message has arrived. I will read it and reply by email as soon as I can.', `${ownerName}`];
+    ? ['Bonjour,', `Votre message est bien arrivé. Je le lis et je vous réponds par e-mail sous 48 heures.`, `${ownerName}`]
+    : ['Hello,', 'Your message has arrived. I will read it and reply by email within 48 hours.', `${ownerName}`];
   const owner = escapeHtml(ownerName);
   const projects = `${SITE_URL}${localePath(lang, '/projets')}`;
   const invite = fr ? 'En attendant, voici mes projets' : 'Meanwhile, here are my projects';
