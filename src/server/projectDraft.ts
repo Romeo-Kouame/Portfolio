@@ -3,6 +3,7 @@ import { put } from '@vercel/blob';
 import sharp from 'sharp';
 import type { Entry, GalleryImage } from '@/admin/types';
 import { projectsData } from '@/data/defaults';
+import { DOMAINS } from '@/lib/domains';
 import { slugify } from '@/lib/format';
 import { BILINGUAL_KEYS, countTests, parseRepo, pickFiles, readHtml, structure, toEntry, type AiDraft, type RepoRef, type SiteFacts } from './draftParts';
 import { fetchPublic } from './links';
@@ -245,7 +246,7 @@ Les champs :
 - projectName : « Nom — sous-titre court », avec le nom que le projet se donne.
 - summary : ce que ça fait, en une phrase simple, du point de vue de ceux qui s’en servent.
 - audience : pour qui, les vrais utilisateurs.
-- sector : un secteur large pour un filtre (Santé, Éducation, Immobilier, Paiement et e-commerce, Sites web…).
+- sector : un seul de ces domaines, recopié tel quel : ${DOMAINS.map((domain) => domain.fr).join(', ')}.
 - domain : le domaine précis (Gestion locative, Marketplace automobile…).
 - role : seul ou avec d’autres, et sur quelles parties.
 - duration : d’après le premier et le dernier commit, par exemple « Depuis août 2026, en cours » ou « 3 semaines (mars 2026) ».

@@ -2,7 +2,7 @@
 .tile {
   position: relative;
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr;
   gap: var(--space-m);
   padding: var(--space-s);
   border: 1px solid var(--border-strong);
@@ -31,16 +31,6 @@
 /* While a part of the inventory is pointed at, the sets without it step back. */
 :root[data-lighting] .tile:not([data-lit]) {
   opacity: 0.38;
-}
-
-@media (min-width: 60rem) {
-  .tile:is([data-size='large'], [data-size='wide']),
-  :is([data-size='large'], [data-size='wide']) > .tile {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-l);
-    padding: var(--space-m);
-  }
 }
 
 .media {
@@ -111,7 +101,8 @@
 }
 
 .caption {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-2xs);
   padding-inline: 0.25rem;
   padding-bottom: 0.25rem;
@@ -121,12 +112,6 @@
   font-size: var(--step-2);
   font-weight: 400;
   line-height: 1.05;
-}
-
-:is(.tile[data-size='large'], [data-size='large'] > .tile) .name {
-  font-size: var(--step-3);
-  font-weight: 400;
-  letter-spacing: -0.04em;
 }
 
 .link {
@@ -176,16 +161,13 @@
   line-height: 1.5;
 }
 
-:is(.tile[data-size='large'], [data-size='large'] > .tile) .summary {
-  font-size: var(--step-1);
-  line-height: 1.45;
-}
-
 .tech {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: var(--space-xs);
+  /* At the foot of the card, level with its neighbour's. */
+  margin-top: auto;
+  padding-top: var(--space-xs);
 }
 
 .tech li {

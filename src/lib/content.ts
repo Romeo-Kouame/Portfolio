@@ -15,6 +15,7 @@ import {
 import { connectionString, getAllSections } from '@/server/db';
 import { CONTENT_TAG } from '@/server/sections';
 import { whatsappUrl } from './contact';
+import { domainOf } from './domains';
 import { slugify } from './format';
 import { normalizeTags } from './tech';
 import type { ContactInfo, Header, Project, SiteContent } from './types';
@@ -112,6 +113,7 @@ export async function getContent(): Promise<Content> {
 
   const all = withSlugs(asList<Project>(sections.projects, projectsData)).map((project) => ({
     ...project,
+    sector: domainOf(project),
     logoUrl: liveUrl(project.logoUrl, undefined),
   }));
   const archived = all.filter((project) => project.archived);

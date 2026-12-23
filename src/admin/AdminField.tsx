@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState, type ChangeEvent } from 'react';
+import { DOMAINS, domainOf } from '@/lib/domains';
 import { uploadFile } from './adminApi';
 import { prepareImage } from './prepareImage';
 import { translateFrToEn } from './translate';
@@ -155,6 +156,33 @@ function SelectField({ label, value, onChange, options }: Props<string | undefin
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
             {opt.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+// One choice in the closed list of domains, kept in both languages.
+function DomainField({ label, value, onChange }: Props<Bilingual | string | undefined>) {
+  const now = domainOf({ sector: value });
+  const chosen = DOMAINS.find((domain) => typeof now === 'object' && domain.fr === now.fr);
+  // A word from before the list: named, so that nobody thinks the field was empty.
+  const typed = typeof value === 'string' ? value : value?.fr;
+  return (
+    <label className="admin-field">
+      <span>{label}</span>
+      <select
+        value={chosen?.fr || ''}
+        onChange={(e) => {
+          const domain = DOMAINS.find((item) => item.fr === e.target.value);
+          onChange(domain ? { fr: domain.fr, en: domain.en } : { fr: '', en: '' });
+        }}
+      >
+        <option value="">{typed ? `À choisir (aujourd’hui : ${typed})` : 'À choisir'}</option>
+        {DOMAINS.map((domain) => (
+          <option key={domain.fr} value={domain.fr}>
+            {domain.fr}
           </option>
         ))}
       </select>
@@ -319,6 +347,8 @@ export default function AdminField({ field, value, onChange }: { field: FieldCon
       return <TagsField {...common} value={value as string[]} />;
     case 'select':
       return <SelectField {...common} value={value as string} options={field.options || []} />;
+    case 'domain':
+      return <DomainField {...common} value={value as Bilingual} />;
     case 'month':
       return <MonthField {...common} value={value as string} allowPresent={field.allowPresent} />;
     case 'text':

@@ -30,7 +30,7 @@ export interface FilterCopy {
   countMany: string;
   archives: string;
   archivesIntro: string;
-  featured: string;
+  studies: string;
   others: string;
   filterAll: string;
   filterEmpty: string;
@@ -51,7 +51,7 @@ export interface FilterCopy {
 interface Props {
   copy: FilterCopy;
   locale: string;
-  featured: FilterEntry[];
+  studies: FilterEntry[];
   others: FilterEntry[];
   archived: FilterEntry[];
   /** Every card, drawn on the server: the tray only orders and hides them. */
@@ -83,14 +83,6 @@ const viewStore = {
   },
 };
 
-/** The lead opens large; then pairs, and a card left alone takes the whole row. */
-function tileSize(index: number, count: number, lead: boolean): 'large' | 'wide' | 'regular' {
-  if (lead && index === 0) return 'large';
-  const paired = lead ? count - 1 : count;
-  const at = lead ? index - 1 : index;
-  return paired % 2 === 1 && at === paired - 1 ? 'wide' : 'regular';
-}
-
 // The filters live in the address too, so a filtered list can be shared or bookmarked.
 const TECH_PARAM = 'tech';
 const SECTOR_PARAM = 'secteur';
@@ -104,14 +96,14 @@ const fold = (text: string) =>
     .toLowerCase();
 
 /** Projects as a gallery or a compact list, narrowed by sector and technology. */
-export function ProjectFilter({ copy, locale, featured, others, archived, tiles }: Props) {
+export function ProjectFilter({ copy, locale, studies, others, archived, tiles }: Props) {
   const [tag, setTag] = useState<string | null>(null);
   const [sector, setSector] = useState('');
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState<Order>('featured');
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => 'gallery' as View);
 
-  const live = useMemo(() => [...featured, ...others], [featured, others]);
+  const live = useMemo(() => [...studies, ...others], [studies, others]);
   const tags = useMemo(() => allTags(live.map((project) => project.tags)), [live]);
   const sectors = [...new Set(live.map((project) => project.sector).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale));
 
@@ -157,17 +149,17 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
   const tagCount = (name: string) => pool.filter((project) => hasTag(project, name)).length;
   const recent = order === 'recent';
   // "Most recent" puts every project in one run, newest first.
-  const shownFeatured = recent ? [] : featured.filter(keep);
+  const shownStudies = recent ? [] : studies.filter(keep);
   const shownOthers = recent ? byRecent(live.filter(keep)) : others.filter(keep);
-  const total = shownFeatured.length + shownOthers.length;
+  const total = shownStudies.length + shownOthers.length;
   const filtered = Boolean(tag || sector || words.length);
   const count = (total > 1 ? copy.countMany : copy.countOne).replace('{n}', String(total));
 
-  const wall = (list: FilterEntry[], lead = false) =>
+  const wall = (list: FilterEntry[]) =>
     view === 'gallery' ? (
       <div className={styles.gallery}>
-        {list.map((project, i) => (
-          <div key={project.slug} className={styles.cell} data-size={tileSize(i, list.length, lead)}>
+        {list.map((project) => (
+          <div key={project.slug} className={styles.cell}>
             {tiles[project.slug]}
           </div>
         ))}
@@ -287,18 +279,18 @@ export function ProjectFilter({ copy, locale, featured, others, archived, tiles 
 
       {total === 0 ? <p className={styles.empty}>{copy.filterEmpty}</p> : null}
 
-      {shownFeatured.length > 0 ? (
-        <section aria-labelledby="featured-title">
-          <h2 id="featured-title" className={`${styles.subhead} ${styles.first}`}>
-            {copy.featured}
+      {shownStudies.length > 0 ? (
+        <section aria-labelledby="studies-title">
+          <h2 id="studies-title" className={`${styles.subhead} ${styles.first}`}>
+            {copy.studies}
           </h2>
-          {wall(shownFeatured, true)}
+          {wall(shownStudies)}
         </section>
       ) : null}
 
       {shownOthers.length > 0 ? (
         <section aria-labelledby="others-title">
-          <h2 id="others-title" className={`${styles.subhead} ${shownFeatured.length === 0 ? styles.first : ''}`}>
+          <h2 id="others-title" className={`${styles.subhead} ${shownStudies.length === 0 ? styles.first : ''}`}>
             {recent ? copy.sortRecent : copy.others}
           </h2>
           {wall(shownOthers)}

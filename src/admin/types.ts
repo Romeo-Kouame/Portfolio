@@ -2,7 +2,8 @@
 
 import type { ReactNode } from 'react';
 
-export type FieldType = 'text' | 'textarea' | 'bilingual-text' | 'bilingual-textarea' | 'image' | 'file' | 'tags' | 'select' | 'month' | 'checkbox' | 'gallery';
+export type FieldType =
+  'text' | 'textarea' | 'bilingual-text' | 'bilingual-textarea' | 'image' | 'file' | 'tags' | 'select' | 'month' | 'checkbox' | 'gallery' | 'domain';
 
 export interface FieldOption {
   value: string;
