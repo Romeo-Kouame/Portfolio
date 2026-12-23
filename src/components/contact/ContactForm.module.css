@@ -10,8 +10,38 @@
 
 .row {
   display: grid;
+  align-items: start;
   grid-template-columns: 1fr 1fr;
   gap: 1.75rem;
+}
+
+/* The questions that go with a reason for writing, once it is ticked. */
+.row[data-for] {
+  display: none;
+}
+
+.form:has([name='topic'][value='role']:checked) .row[data-for='role'],
+.form:has([name='topic'][value='mission']:checked) .row[data-for='mission'] {
+  display: grid;
+}
+
+.meant {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.meant button {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
 .topics {

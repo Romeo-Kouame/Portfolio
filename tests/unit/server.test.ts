@@ -207,6 +207,51 @@ describe('the contact form', () => {
     expect((await res.json()).error).toBe('This email address is not valid.');
   });
 
+  it('takes a full-length message with its details, and refuses beyond', async () => {
+    const { POST } = await import('@/app/api/contact/route');
+    expect((await POST(from('1.1.1.1', { ...message, message: 'a'.repeat(5400) }))).status).toBe(200);
+    expect((await POST(from('1.1.1.1', { ...message, message: 'a'.repeat(5501) }))).status).toBe(400);
+  });
+
+  it('checks for robots only once both keys are set', async () => {
+    const { verifyTurnstile } = await import('@/server/turnstile');
+    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', '');
+    vi.stubEnv('TURNSTILE_SECRET_KEY', 'secret');
+    expect(await verifyTurnstile('', null)).toBe(true);
+    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site');
+    expect(await verifyTurnstile('', null)).toBe(false);
+  });
+
+  it('rings once for a message left a day without an answer, never for an answered one', async () => {
+    vi.stubEnv('NTFY_TOPIC', '');
+    const { storeMessage, setReplied, listMessages } = await import('@/server/messages');
+    const { getSql } = await import('@/server/db');
+    const { GET } = await import('@/app/api/relance/route');
+    const call = () => GET(new Request('http://localhost/api/relance'));
+    const note = { name: 'Awa', email: 'a@b.co', phone: '', topic: '', message: 'x', lang: 'fr' };
+    const [waiting, answered, old] = [await storeMessage(note), await storeMessage(note), await storeMessage(note)];
+    await storeMessage(note); // Just arrived.
+    await setReplied(answered, true);
+    await getSql()`UPDATE contact_messages SET created_at = now() - interval '30 hours' WHERE id = ${waiting} OR id = ${answered}`;
+    await getSql()`UPDATE contact_messages SET created_at = now() - interval '20 days' WHERE id = ${old}`;
+    expect((await listMessages()).find((m) => m.id === answered)).toMatchObject({ replied: true, read: true });
+
+    const fetchMock = vi.fn().mockResolvedValue(new Response());
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      // Without a phone to ring, nothing is used up.
+      await call();
+      expect(fetchMock).not.toHaveBeenCalled();
+      vi.stubEnv('NTFY_TOPIC', 'sujet');
+      expect((await call()).status).toBe(200);
+      await call();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock.mock.calls[0][1].body).toMatch(/^Un message/);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('ignores what a bot sends', async () => {
     const { POST } = await import('@/app/api/contact/route');
     const { listMessages } = await import('@/server/messages');

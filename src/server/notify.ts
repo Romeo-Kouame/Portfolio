@@ -31,6 +31,16 @@ export async function pushNewMessage(adminUrl: string, mailFailed = false): Prom
   );
 }
 
+/** Messages have waited a day: still time to answer within the 48 hours promised on the site. */
+export async function pushOverdue(adminUrl: string, count: number): Promise<void> {
+  await push(
+    count > 1
+      ? `${count} messages du portfolio attendent une réponse depuis plus de 24 heures. Touchez pour les ouvrir.`
+      : 'Un message du portfolio attend une réponse depuis plus de 24 heures. Touchez pour l’ouvrir.',
+    { Title: 'Portfolio - message sans reponse', Tags: 'hourglass', Priority: 'default', Click: adminUrl },
+  );
+}
+
 /** Someone has just opened the admin: Gmail does not ring for the notice placed in the inbox. */
 export async function pushLogin(adminUrl: string): Promise<void> {
   await push('Une connexion à votre back-office vient d’avoir lieu. Si ce n’est pas vous, touchez pour ouvrir l’admin, puis Sécurité.', {

@@ -53,3 +53,42 @@ export function pageName(title: string, siteName: string): string {
 
 /** The longest each field may be: the form stops there and the server refuses beyond it. */
 export const CONTACT_LIMITS = { name: 120, email: 254, phone: 40, message: 5000 } as const;
+
+/** What each reason for writing also asks. The answers travel at the head of the message. */
+export const DETAILS = { role: ['company', 'offer'], mission: ['budget', 'delay'], question: [] } as const satisfies Record<Topic, readonly string[]>;
+export const DETAIL_LIMITS = { company: 80, offer: 300, budget: 60, delay: 60 } as const;
+/** Room for those answers, on top of the message the visitor may type. */
+export const DETAILS_ROOM = 500;
+
+// The mailboxes people here write from. Real providers one letter away from another
+// (ymail.com, mail.com…) are listed so that nobody is « corrected » out of their address.
+const MAIL_DOMAINS = ['gmail.com', 'yahoo.fr', 'yahoo.com', 'outlook.com', 'outlook.fr', 'hotmail.com', 'hotmail.fr', 'icloud.com', 'live.fr', 'live.com'];
+const REAL_DOMAINS = new Set([...MAIL_DOMAINS, 'mail.com', 'ymail.com', 'email.com', 'gmx.com', 'gmx.fr', 'yahoo.ca', 'hotmail.ca', 'hotmail.it', 'live.ca']);
+
+/** Whether one slip of the finger (a letter added, lost, changed, or two swapped) separates two words. */
+function oneSlip(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i += 1;
+  if (a.length !== b.length) return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+/** The address that was probably meant, when its domain looks mistyped; '' otherwise. */
+export function suggestEmail(email: string): string {
+  const [local, domain, ...rest] = email.trim().toLowerCase().split('@');
+  if (!local || !domain || rest.length || REAL_DOMAINS.has(domain)) return '';
+  const meant = domain === 'gmail.fr' ? 'gmail.com' : MAIL_DOMAINS.find((known) => oneSlip(domain, known));
+  return meant ? `${email.trim().split('@')[0]}@${meant}` : '';
+}
+
+/**
+ * The WhatsApp address of someone who left a phone number: as typed with its country
+ * code, or a ten-digit Ivorian number. '' when the country can't be told.
+ */
+export function whatsappOf(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  if (/^\s*(\+|00)/.test(phone)) return digits.length >= 10 ? `https://wa.me/${digits.replace(/^00/, '')}` : '';
+  if (/^2250\d{9}$/.test(digits)) return `https://wa.me/${digits}`;
+  return /^0\d{9}$/.test(digits) ? `https://wa.me/225${digits}` : '';
+}

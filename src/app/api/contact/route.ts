@@ -1,6 +1,6 @@
 import { after } from 'next/server';
 import { headerData } from '@/data/defaults';
-import { isTopic, topicName, CONTACT_LIMITS } from '@/lib/contact';
+import { isTopic, topicName, CONTACT_LIMITS, DETAILS_ROOM } from '@/lib/contact';
 import { buildAutoReply, buildEmail } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
 import { mailerConfigured, ownerAddress, placeInInbox, sendMail } from '@/server/mailer';
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   const topic = isTopic(body.topic) ? body.topic : '';
   if (!name || !email || !message) return jsonError(400, say.required);
   if (!EMAIL_PATTERN.test(email)) return jsonError(400, say.email);
-  if (name.length > LIMITS.name || email.length > LIMITS.email || phone.length > LIMITS.phone || message.length > LIMITS.message) {
+  if (name.length > LIMITS.name || email.length > LIMITS.email || phone.length > LIMITS.phone || message.length > LIMITS.message + DETAILS_ROOM) {
     return jsonError(400, say.long);
   }
 

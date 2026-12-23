@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { CONTACT_LIMITS, TOPICS, topicName, whatsappWith } from '@/lib/contact';
+import { CONTACT_LIMITS, DETAIL_LIMITS, DETAILS, isTopic, suggestEmail, TOPICS, topicName, whatsappWith } from '@/lib/contact';
 import type { Copy } from '@/lib/copy';
 import { localePath } from '@/lib/i18n';
 import { track } from '@/lib/track';
@@ -20,7 +20,7 @@ const MESSAGE_MAX = CONTACT_LIMITS.message;
 // Cloudflare's widget, present once its script has loaded.
 declare global {
   interface Window {
-    turnstile?: { reset: () => void };
+    turnstile?: { render: (box: HTMLElement, options: Record<string, string>) => string; reset: (id?: string) => void; remove: (id: string) => void };
   }
 }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -57,7 +57,7 @@ export function ContactFormFromLink({ lang, copy, projects, direct, headingLevel
   );
 }
 
-const KEPT = ['name', 'email', 'phone', 'message'] as const;
+const KEPT = ['name', 'email', 'phone', 'message', 'company', 'offer', 'budget', 'delay'] as const;
 
 // What was typed survives a reload or a wrong turn, until the tab is closed.
 function readDraft(key: string): Record<string, string> {
@@ -106,7 +106,9 @@ export function ContactForm({
   const [sentTo, setSentTo] = useState('');
   const [serverError, setServerError] = useState('');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [topic, setTopic] = useState('');
+  const [meant, setMeant] = useState('');
+  const captchaRef = useRef<HTMLDivElement>(null);
+  const captchaId = useRef<string | undefined>(undefined);
   // Only near the limit does the count appear (and get read out).
   const [messageLength, setMessageLength] = useState(0);
 
@@ -123,6 +125,14 @@ export function ContactForm({
     const topic = form.elements.namedItem('topic');
     if (draft.topic && topic instanceof RadioNodeList) topic.value = draft.topic;
   }, [draftKey, status]);
+
+  // Drawn by hand rather than found by Cloudflare's script: that one looks at the page
+  // once, and would miss a form reached by a link or opened again after a message.
+  const drawCaptcha = () => {
+    const box = captchaRef.current;
+    if (!box || box.childElementCount || !window.turnstile || !TURNSTILE_KEY) return;
+    captchaId.current = window.turnstile.render(box, { sitekey: TURNSTILE_KEY, language: lang, theme: 'auto' });
+  };
 
   const validate = (data: FormData) => {
     const next: Partial<Record<Field, string>> = {};
@@ -148,15 +158,11 @@ export function ContactForm({
       return;
     }
 
-    // A mission's budget and deadline travel at the head of the message itself.
-    const terms = [
-      [t.budget, String(data.get('budget') || '').trim()],
-      [t.delay, String(data.get('delay') || '').trim()],
-    ].filter(([, value]) => value);
-    data.delete('budget');
-    data.delete('delay');
-    if (terms.length && data.get('topic') === 'mission')
-      data.set('message', `${terms.map(([label, value]) => `${label} : ${value}`).join('\n')}\n\n${data.get('message')}`);
+    // What the chosen reason also asked travels at the head of the message itself.
+    const chosen = data.get('topic');
+    const terms = (isTopic(chosen) ? DETAILS[chosen] : []).map((key) => [t[key], String(data.get(key) || '').trim()]).filter(([, value]) => value);
+    for (const key of Object.values(DETAILS).flat()) data.delete(key);
+    if (terms.length) data.set('message', `${terms.map(([label, value]) => `${label} : ${value}`).join('\n')}\n\n${data.get('message')}`);
 
     setTypedText(String(data.get('message') || ''));
     setSentTo(String(data.get('email') || '').trim());
@@ -172,6 +178,9 @@ export function ContactForm({
       if (res.status === 429) throw new Error(t.tooMany);
       if (!res.ok) throw new Error(json?.error || t.error);
       writeDraft(draftKey, null);
+      setMeant('');
+      if (captchaId.current) window.turnstile?.remove(captchaId.current);
+      captchaId.current = undefined;
       setStatus('sent');
       // A short buzz where the phone allows it: the message has left.
       navigator.vibrate?.(12);
@@ -180,7 +189,7 @@ export function ContactForm({
       setStatus('error');
       setServerError(error instanceof Error && error.message ? error.message : t.error);
       // A Turnstile token works once: ask for a fresh one.
-      window.turnstile?.reset();
+      if (captchaId.current) window.turnstile?.reset(captchaId.current);
     }
   };
 
@@ -220,7 +229,13 @@ export function ContactForm({
       ref={formRef}
       className={styles.form}
       onSubmit={onSubmit}
-      onInput={(event) => writeDraft(draftKey, event.currentTarget)}
+      onInput={(event) => {
+        writeDraft(draftKey, event.currentTarget);
+        // A mistake stops being shown as soon as it is put right.
+        const field = (event.target as HTMLInputElement).name as Field;
+        if (errors[field] && !validate(new FormData(event.currentTarget))[field])
+          setErrors((shown) => Object.fromEntries(Object.entries(shown).filter(([name]) => name !== field)));
+      }}
       noValidate
       aria-labelledby={`${id}-title`}
     >
@@ -241,7 +256,7 @@ export function ContactForm({
         </div>
       ) : null}
 
-      <fieldset className={styles.topics} onChange={(event) => setTopic(event.target instanceof HTMLInputElement ? event.target.value : '')}>
+      <fieldset className={styles.topics}>
         <legend className={styles.label}>
           {t.topic} <span className={styles.optional}>({t.optional})</span>
         </legend>
@@ -253,22 +268,27 @@ export function ContactForm({
         ))}
       </fieldset>
 
-      {topic === 'mission' ? (
-        <div className={styles.row}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={`${id}-budget`}>
-              {t.budget} <span className={styles.optional}>({t.optional})</span>
-            </label>
-            <input id={`${id}-budget`} className={styles.input} name="budget" maxLength={60} enterKeyHint="next" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor={`${id}-delay`}>
-              {t.delay} <span className={styles.optional}>({t.optional})</span>
-            </label>
-            <input id={`${id}-delay`} className={styles.input} name="delay" maxLength={60} enterKeyHint="next" />
-          </div>
+      {/* Always in the form, shown by the stylesheet for the reason ticked: nothing typed is lost on a change of mind or a reload. */}
+      {(['role', 'mission'] as const).map((reason) => (
+        <div key={reason} className={styles.row} data-for={reason}>
+          {DETAILS[reason].map((key) => (
+            <div key={key} className={styles.field}>
+              <label className={styles.label} htmlFor={`${id}-${key}`}>
+                {t[key]} <span className={styles.optional}>({t.optional})</span>
+              </label>
+              <input
+                id={`${id}-${key}`}
+                className={styles.input}
+                name={key}
+                inputMode={key === 'offer' ? 'url' : undefined}
+                autoComplete={key === 'company' ? 'organization' : 'off'}
+                maxLength={DETAIL_LIMITS[key]}
+                enterKeyHint="next"
+              />
+            </div>
+          ))}
         </div>
-      ) : null}
+      ))}
 
       <div className={styles.row}>
         <div className={styles.field}>
@@ -308,12 +328,35 @@ export function ContactForm({
             required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy('email')}
+            onBlur={(event) => setMeant(suggestEmail(event.currentTarget.value))}
+            onInput={() => setMeant('')}
           />
           {errors.email ? (
             <p id={`${id}-email-error`} className={styles.error}>
               {errors.email}
             </p>
           ) : null}
+          <div role="status">
+            {meant ? (
+              <p className={styles.meant}>
+                {t.didYouMean}{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const field = formRef.current?.elements.namedItem('email');
+                    if (!(field instanceof HTMLInputElement)) return;
+                    field.value = meant;
+                    // Told like typing, so the draft and the error follow.
+                    field.dispatchEvent(new Event('input', { bubbles: true }));
+                    field.focus();
+                  }}
+                >
+                  {meant}
+                </button>
+                {lang === 'fr' ? '\u00a0?' : '?'}
+              </p>
+            ) : null}
+          </div>
         </div>
       </div>
 
@@ -363,8 +406,8 @@ export function ContactForm({
 
       {TURNSTILE_KEY ? (
         <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className={`cf-turnstile ${styles.captcha}`} data-sitekey={TURNSTILE_KEY} data-language={lang} data-theme="auto" aria-label={t.captcha} />
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={drawCaptcha} />
+          <div ref={captchaRef} className={styles.captcha} role="group" aria-label={t.captcha} />
         </>
       ) : null}
 
