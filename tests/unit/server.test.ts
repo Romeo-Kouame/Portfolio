@@ -68,6 +68,23 @@ describe('signing in', () => {
     expect(codes).toEqual([401, 401, 401, 401, 401, 429]);
   });
 
+  it('announces a sign-in under the name of the portfolio, sent the usual way if the inbox refuses', async () => {
+    const pending: Promise<unknown>[] = [];
+    vi.doMock('next/server', () => ({ after: (task: () => Promise<unknown>) => pending.push(task()) }));
+    const sendMail = vi.fn().mockResolvedValue(undefined);
+    const placeInInbox = vi.fn().mockResolvedValueOnce(true).mockRejectedValueOnce(new Error('imap down'));
+    vi.doMock('@/server/mailer', () => ({ mailerConfigured: () => true, ownerAddress: () => 'moi@example.com', placeInInbox, sendMail }));
+    const { POST } = await import('@/app/api/auth/login/route');
+    expect((await POST(from('4.4.4.4', { password: 'un-mot-de-passe' }))).status).toBe(200);
+    await Promise.all(pending);
+    expect(placeInInbox.mock.calls[0][0]).toMatchObject({ to: 'moi@example.com', from: { name: 'Portfolio Romeo' } });
+    expect(placeInInbox.mock.calls[0][0].from.address).not.toBe('moi@example.com');
+    expect(sendMail).not.toHaveBeenCalled();
+    await POST(from('4.4.4.4', { password: 'un-mot-de-passe' }));
+    await Promise.all(pending);
+    expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
   it('also limits guesses spread over many addresses', async () => {
     const { hitAll } = await import('@/server/rateLimit');
     for (let i = 0; i < 60; i += 1) await hitAll('login', 60, 900);

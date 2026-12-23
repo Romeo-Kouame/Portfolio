@@ -3,10 +3,11 @@ import { createSessionCookie } from '@/server/auth';
 import { buildLoginNotice } from '@/server/email';
 import { jsonError, readJson } from '@/server/http';
 import { note } from '@/server/journal';
-import { mailerConfigured, ownerAddress, sendMail } from '@/server/mailer';
+import { mailerConfigured, ownerAddress, placeInInbox, sendMail } from '@/server/mailer';
 import { verifyAdminPassword } from '@/server/password';
 import { hit, hitAll, reset, tooMany } from '@/server/rateLimit';
 import { totpSecret, verifyTotp } from '@/server/totp';
+import { SITE_HOST } from '@/lib/site';
 
 // 5 attempts per address per 15 minutes; a successful login clears the count.
 const MAX_ATTEMPTS = 5;
@@ -18,8 +19,13 @@ const MAX_ATTEMPTS_ALL = 60;
 async function announce(device: string) {
   await note('login', device);
   if (!mailerConfigured()) return;
+  const mail = { to: ownerAddress(), ...buildLoginNotice(device) };
   try {
-    await sendMail({ to: ownerAddress(), ...buildLoginNotice(device) });
+    // Gmail shows « moi » for anything from the owner's own address, whatever the name:
+    // the notice carries the site's address instead (a label, nobody reads mail there).
+    const from = { name: 'Portfolio Romeo', address: `portfolio@${SITE_HOST}` };
+    const placed = await placeInInbox({ ...mail, from }).catch(() => false);
+    if (!placed) await sendMail(mail);
   } catch {
     // The journal keeps the trace.
   }
