@@ -13,13 +13,29 @@ import type { Lang } from '@/lib/types';
 import { QuoteSlider } from './QuoteSlider';
 import styles from './Sections.module.css';
 
-/** A section opens on its name, set in a small pill with its icon. */
+/** A section opens on its name, large, beside its icon. */
 function Head({ id, icon, children }: { id: string; icon: IconName; children: ReactNode }) {
   return (
-    <h2 id={id} className={styles.pill}>
-      <Icon name={icon} size={16} />
+    <h2 id={id} className={styles.title}>
+      <span className={styles.badge}>
+        <Icon name={icon} size={22} />
+      </span>
       {children}
     </h2>
+  );
+}
+
+/** A sentence with the first of `words` it holds passed over with a highlighter. */
+function Highlighted({ text, words }: { text: string; words: string[] }) {
+  const found = words.find((word) => text.includes(word));
+  if (!found) return text;
+  const at = text.indexOf(found);
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className={styles.mark}>{found}</mark>
+      {text.slice(at + found.length)}
+    </>
   );
 }
 
@@ -37,19 +53,22 @@ function More({ href, children }: { href: string; children: ReactNode }) {
 interface AboutProps {
   title: string;
   lead: string;
+  marks: string[];
   paragraphs: string[];
   rowsTitle: string;
   rows: { title: string; sub: string; when: string; mark: PlaceMark }[];
   more: { href: string; label: string };
 }
 
-export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutProps) {
+export function About({ title, lead, marks, paragraphs, rowsTitle, rows, more }: AboutProps) {
   return (
     <section id="a-propos" className={styles.section} aria-labelledby="about-title" data-defer="">
       <Head id="about-title" icon="user">
         {title}
       </Head>
-      <p className={styles.lead}>{lead}</p>
+      <p className={styles.lead}>
+        <Highlighted text={lead} words={marks} />
+      </p>
       {paragraphs.length > 0 ? (
         <div className={styles.prose}>
           {paragraphs.map((text) => (
@@ -160,19 +179,24 @@ interface MethodProps {
   title: string;
   /** The way of working in one sentence. */
   lead: string;
+  marks: string[];
   givesLabel: string;
+  /** French puts a space before it, English does not. */
+  colon: string;
   steps: { title: string; question: string; output: string; example?: { label: string; href: string; text: string } }[];
   more: { href: string; label: string };
 }
 
 /** Every step open, short: the question asked, what comes out of it, and what it gave on a real project. */
-export function Method({ title, lead, givesLabel, steps, more }: MethodProps) {
+export function Method({ title, lead, marks, givesLabel, colon, steps, more }: MethodProps) {
   return (
     <section id="methode" className={styles.section} aria-labelledby="method-title" data-defer="">
       <Head id="method-title" icon="stack">
         {title}
       </Head>
-      <p className={styles.lead}>{lead}</p>
+      <p className={styles.lead}>
+        <Highlighted text={lead} words={marks} />
+      </p>
       <ol className={styles.steps}>
         {steps.map((step, i) => (
           <li key={step.title} className={styles.step}>
@@ -183,13 +207,14 @@ export function Method({ title, lead, givesLabel, steps, more }: MethodProps) {
             <div className={styles.stepBody}>
               <p className={styles.stepQuestion}>{step.question}</p>
               <p className={styles.stepText}>
-                <span className="visually-hidden">{givesLabel} : </span>
+                <span className="visually-hidden">{givesLabel + colon}</span>
                 <Icon name="arrowRight" size={16} />
                 {step.output}
               </p>
               {step.example ? (
                 <p className={styles.example}>
-                  <Link href={step.example.href}>{step.example.label}</Link> : {step.example.text}
+                  <Link href={step.example.href}>{step.example.label}</Link>
+                  {colon + step.example.text}
                 </p>
               ) : null}
             </div>
@@ -268,6 +293,7 @@ export function Stack({ title, lead, tools, moreTitle, others, more }: StackProp
 interface ContactProps {
   title: string;
   lead: string;
+  marks: string[];
   email?: string;
   /** Dialled in one tap on a phone. */
   phone?: string;
@@ -278,13 +304,15 @@ interface ContactProps {
   clock: { label: string; text: string; open: string; closed: string };
 }
 
-export function Contact({ title, lead, email, phone, form, lang, copyLabels, clock }: ContactProps) {
+export function Contact({ title, lead, marks, email, phone, form, lang, copyLabels, clock }: ContactProps) {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-title">
       <Head id="contact-title" icon="mail">
         {title}
       </Head>
-      <p className={`${styles.lead} ${styles.leadBright}`}>{lead}</p>
+      <p className={`${styles.lead} ${styles.leadBright}`}>
+        <Highlighted text={lead} words={marks} />
+      </p>
       <div className={styles.form}>{form}</div>
       {email ? (
         <div className={styles.mail}>

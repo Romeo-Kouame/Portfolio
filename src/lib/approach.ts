@@ -63,6 +63,12 @@ export function points(text: string): { intro: string; items: string[] } {
   return { intro: lines.slice(0, first).join('\n'), items: lines.slice(first).map((line) => line.replace(BULLET, '')) };
 }
 
+/** « Prix : comparé aux annonces… »: the word that names a point, and the rest. */
+export function namedPoint(item: string): { name: string; text: string } {
+  const match = /^([^:.,;]{2,28}?)\s?:\s+(.+)$/s.exec(item);
+  return match ? { name: match[1].trim(), text: match[2] } : { name: '', text: item };
+}
+
 /** The sentence of a card: the problem when it was written in one line, otherwise what the project does. */
 export function hookOf(project: Pick<Project, 'hook' | 'summary' | 'projectDesc'>, lang: Lang): string {
   return pick(project.hook, lang).trim() || projectSummary(project, lang);
@@ -70,13 +76,13 @@ export function hookOf(project: Pick<Project, 'hook' | 'summary' | 'projectDesc'
 
 /** The project in three lines, for whoever reads nothing else: only what is known is said. */
 export function briefOf(
-  project: Pick<Project, 'hook' | 'problem' | 'decisions' | 'result'>,
+  project: Pick<Project, 'hook' | 'problem' | 'decisions' | 'result'> & { outcome?: Localized },
   lang: Lang,
 ): { problem: string; decision: string; result: string } {
   const short = (field: Localized | undefined) => truncate(tellingSentence(points(pick(field, lang)).items[0] || pick(field, lang)), 150);
   return {
     problem: pick(project.hook, lang).trim() || short(project.problem),
     decision: parseStack(project.decisions, lang)[0]?.name.replace(BULLET, '') ?? '',
-    result: short(project.result),
+    result: pick(project.outcome, lang).trim() || short(project.result),
   };
 }

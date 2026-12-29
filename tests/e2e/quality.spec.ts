@@ -16,6 +16,16 @@ test('the technology filter lives in the address and can be shared', async ({ pa
   await expect(page).toHaveURL(/\?tech=python$/);
 });
 
+test('six technologies first, the others on demand', async ({ page }) => {
+  await page.goto('/projets');
+  const chips = page.getByRole('group', { name: 'Filtrer par technologie' }).locator('button[aria-pressed]');
+  await expect(chips).toHaveCount(7);
+  await page.getByRole('button', { name: 'Plus de filtres' }).click();
+  expect(await chips.count()).toBeGreaterThan(7);
+  await page.getByRole('button', { name: 'Moins de filtres' }).click();
+  await expect(chips).toHaveCount(7);
+});
+
 test('switching language keeps the page', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the language link sits in the menu on phones');
   await page.goto('/parcours');

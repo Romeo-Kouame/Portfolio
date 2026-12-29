@@ -62,6 +62,11 @@
   animation: drift-b 40s ease-in-out infinite alternate-reverse;
 }
 
+/* By day the ground stays calm under the words. */
+:global(:root[data-theme='light']) .smoke span {
+  opacity: 0.45;
+}
+
 @keyframes drift-a {
   to {
     transform: translate3d(22vmax, 18vmax, 0) scale(1.15) rotate(18deg);

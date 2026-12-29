@@ -40,7 +40,12 @@
   :global(:root:not([data-motion='off'])) .pile > li {
     position: sticky;
     top: calc(var(--pile-top) + var(--i) * var(--step));
-    box-shadow: 0 -0.75rem 2rem rgb(0 0 0 / 0.22);
+    /* Kept above the card's own edge: ten shadows that spread sideways would add up to a black halo. */
+    box-shadow: 0 -0.75rem 1rem -0.85rem rgb(0 0 0 / var(--shade, 0.45));
+  }
+
+  :global(:root[data-theme='light']) .pile {
+    --shade: 0.16;
   }
 }
 

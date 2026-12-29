@@ -10,8 +10,13 @@
   background: var(--surface-2);
 }
 
+/* By day, a white sheet on the table: its outline shows, and its points are in full ink. */
 :global(:root[data-theme='light']) .card {
   --tint: oklch(0.64 0.12 var(--tint-h, 180));
+  --point: var(--text);
+  border-inline: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .card[data-tint='1'] {
@@ -54,6 +59,15 @@
   overflow: hidden;
   border-radius: 10px;
   background: var(--surface-3);
+}
+
+/* By day a white screenshot would melt into the white card: a hairline holds it. */
+:global(:root[data-theme='light']) .shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: inherit;
 }
 
 .image {
@@ -135,7 +149,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.6rem;
-  color: var(--text-soft);
+  color: var(--point, var(--text-soft));
   font-size: 0.9375rem;
   line-height: 1.35;
 }

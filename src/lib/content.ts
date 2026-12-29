@@ -17,12 +17,13 @@ import { CONTENT_TAG } from '@/server/sections';
 import { whatsappUrl } from './contact';
 import { domainOf } from './domains';
 import { slugify } from './format';
+import { plainProject, type PlainProject } from './plain';
 import { normalizeTags } from './tech';
 import type { ContactInfo, Header, Project, SiteContent } from './types';
 
 const MAX_FEATURED = 4;
 
-export interface SluggedProject extends Project {
+export interface SluggedProject extends Project, PlainProject {
   slug: string;
 }
 
@@ -112,7 +113,7 @@ export async function getContent(): Promise<Content> {
   const contact: ContactInfo = { ...savedContact, whatsapp: whatsappUrl(savedContact) };
 
   const all = withSlugs(asList<Project>(sections.projects, projectsData)).map((project) => ({
-    ...project,
+    ...plainProject(project),
     sector: domainOf(project),
     logoUrl: liveUrl(project.logoUrl, undefined),
   }));
