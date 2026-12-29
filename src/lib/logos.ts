@@ -5,6 +5,8 @@ export interface PlaceLogo {
   alt: string;
   width: number;
   height: number;
+  /** A round or square crest needs more height than a word to be read; "full" has its own background. */
+  crest?: 'paper' | 'full';
 }
 
 export interface PlaceMark {
@@ -12,12 +14,14 @@ export interface PlaceMark {
   letters: string;
 }
 
-// Official files: SAID's press kit, mandigo-sarl.com, esatic.ci, estia.fr.
-const KNOWN = [
+// Official files: SAID's press kit, mandigo-sarl.com, esatic.ci, estia.fr; the owner's own for EPCT and the lycée.
+const KNOWN: (Omit<PlaceLogo, 'alt'> & { name: string; match: RegExp })[] = [
   { name: 'SAID', match: /\bSAID\b/, src: '/images/logos/said.svg', width: 1602, height: 299 },
   { name: 'Mandigo', match: /\bmandigo\b/i, src: '/images/logos/mandigo.webp', width: 198, height: 112 },
   { name: 'ESATIC', match: /\bESATIC\b/, src: '/images/logos/esatic.webp', width: 449, height: 112 },
   { name: 'ESTIA', match: /\bESTIA\b/, src: '/images/logos/estia.webp', width: 257, height: 112 },
+  { name: 'EPCT', match: /\bEPCT\b/, src: '/images/logos/epct.webp', width: 236, height: 214, crest: 'full' },
+  { name: 'LMGOK', match: /lycée moderne.*katiola|\bLMGOK\b/i, src: '/images/logos/lmgok.webp', width: 166, height: 170, crest: 'paper' },
 ];
 
 /** "EPCT, Bouaké" gives EPCT, "Hôpital Général (EPHR)" gives EPHR, "Lycée Moderne G. O. Koné" gives LMGOK. */

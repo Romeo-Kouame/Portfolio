@@ -4,7 +4,7 @@ import { lettersOf, partnerSchool, placeMark } from '@/lib/logos';
 
 describe('the logos of the career', () => {
   it('finds the official logo in the name of the place', () => {
-    for (const place of ['SAID', 'Mandigo', 'ESATIC, Abidjan']) {
+    for (const place of ['SAID', 'Mandigo', 'ESATIC, Abidjan', 'EPCT, Bouaké', 'Lycée Moderne G. O. Koné, Katiola']) {
       const { logos } = placeMark(place);
       expect(logos).toHaveLength(1);
       expect(logos[0].alt).toBe('');
@@ -19,7 +19,7 @@ describe('the logos of the career', () => {
   });
 
   it('keeps the letters of a place whose logo is unknown', () => {
-    expect(placeMark('EPCT, Bouaké').logos).toEqual([]);
+    expect(placeMark('Hôpital Général de Katiola (EPHR)').logos).toEqual([]);
     expect(lettersOf('EPCT, Bouaké')).toBe('EPCT');
     expect(lettersOf('Hôpital Général de Katiola (EPHR)')).toBe('EPHR');
     expect(lettersOf('Lycée Moderne G. O. Koné, Katiola')).toBe('LMGOK');

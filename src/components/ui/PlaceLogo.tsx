@@ -13,7 +13,7 @@ export function PlaceLogo({ mark }: { mark: PlaceMark }) {
   return (
     <span className={styles.logos}>
       {mark.logos.map((logo) => (
-        <span key={logo.src} className={styles.paper}>
+        <span key={logo.src} className={styles.paper} data-crest={logo.crest}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
         </span>

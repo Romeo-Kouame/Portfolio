@@ -77,7 +77,7 @@ test('a first visit is dark, even on a device set to light; the device is follow
 test('the career shows the logos of the schools and companies', async ({ page }) => {
   await page.goto('/parcours');
   const logos = page.locator('main img[src^="/images/logos/"]');
-  await expect(logos).toHaveCount(5);
+  await expect(logos).toHaveCount(7);
   await expect(page.getByRole('img', { name: 'ESTIA' })).toHaveCount(1);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
