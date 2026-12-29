@@ -55,6 +55,8 @@ export interface SectionConfig {
   picture?: (item: Entry) => string | undefined;
   /** Offer to write a new entry from GitHub links and a site (projects). */
   draftFromLinks?: boolean;
+  /** Offer to import a sheet written in a file, and the address of its blank model (projects). */
+  sheetModel?: string;
 }
 
 export interface GalleryImage {

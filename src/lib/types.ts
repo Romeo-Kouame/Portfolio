@@ -152,6 +152,12 @@ export interface Project {
   solution?: Localized;
   difficulties?: Localized;
   result?: Localized;
+  /** How the subject was tackled, step by step. */
+  approach?: Localized;
+  /** What weighed on the choices: time, budget, network, devices. */
+  constraints?: Localized;
+  /** One decision per line, "This rather than that | why". */
+  decisions?: Localized;
   /** What would be done differently today. */
   lessons?: Localized;
   /** Why the code can't be shown, when there is no link to it. */

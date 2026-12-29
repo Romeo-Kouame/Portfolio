@@ -81,6 +81,16 @@ Deux champs nourrissent la galerie de `/projets` : **Ce que ça fait** (une phra
 
 La liste des projets indique ce qui manque (`4/7`), les textes sans version anglaise et les images sans description. **Dupliquer** part d'un projet existant. **Vérifier les liens** ouvre chaque lien une fois. Les images sont réduites et converties en WebP avant l'envoi. Cocher **Archiver** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
 
+### Importer une fiche projet
+
+La fiche s'écrit dans le projet lui-même, pendant qu'on le construit : elle garde ce que ni le code ni GitHub ne disent (démarche, contraintes, décisions, recul).
+
+1. Copier [public/files/modele-fiche-projet.md](public/files/modele-fiche-projet.md) à la racine du projet sous le nom `FICHE-PROJET.md` (ou **Télécharger le modèle**, au-dessus de la liste des projets), puis la remplir.
+2. **Importer une fiche** l'ouvre dans le formulaire, **non publiée** : les champs remplis portent « à vérifier », et ce qui reste à compléter est listé.
+3. Si un projet porte déjà ce nom, il est mis à jour : ce que dit la fiche remplace l'ancien texte ; les captures et l'ordre ne bougent pas.
+
+Une ligne qui contient `[À compléter]` n'est jamais importée. Le fichier est lu dans le navigateur : rien ne part chez un tiers.
+
 ### Préparer un projet à partir de liens
 
 **Préparer à partir de liens** (sous la liste des projets) demande le ou les liens GitHub, le lien du site ou de l'application, et un contexte facultatif (« projet pour un client », « en binôme »…). Le serveur lit les dépôts (README, documents, dépendances, fichiers, commits) et la page du site, puis Gemini rédige la fiche en français et en anglais. Les dates et les liens sont lus, pas écrits par Gemini. L'image de partage du site devient la première capture, si elle est assez grande.

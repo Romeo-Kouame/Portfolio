@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { canOptimize } from '@/lib/image';
+import { mergeSheet, parseProjectSheet, sameProject } from '@/lib/projectSheet';
 import { linksOf, missingAlt, missingEnglish, missingPicture } from './checks';
 import type { ProjectDraft } from './adminApi';
 import { DraftFound } from './DraftFound';
@@ -16,6 +17,7 @@ import { dropLocalDraft, readLocalDraft } from './localDraft';
 import type { Entry, FieldConfig, SectionConfig } from './types';
 import { PreviewButtons, StatusLine, usePublish, type EditorLink } from './usePublish';
 import { useUnsaved } from './useUnsaved';
+import { errorText } from './when';
 
 function emptyEntryFor(fields: FieldConfig[]): Entry {
   const entry: Entry = {};
@@ -38,15 +40,26 @@ function Thumb({ src }: { src?: string }) {
   return <Image src={src} alt="" width={72} height={48} className="admin-thumb" unoptimized={!canOptimize(src)} />;
 }
 
+/** Where the fields « à vérifier » come from. */
+function origin(work: Work): string {
+  if (work.imported) return work.id === null ? 'Fiche importée.' : 'Projet mis à jour avec ta fiche : ce qu’elle dit remplace ce qui était écrit.';
+  return work.id === null ? 'Fiche préparée à partir de tes liens.' : 'Rubriques vides complétées à partir de tes liens.';
+}
+
 /** The entry being written: an existing one (id) or a new one. */
 interface Work {
   id: number | null;
   entry: Entry;
-  /** Fields written from links, still to be checked by the owner. */
+  /** Fields written from links or from a sheet, still to be checked by the owner. */
   review?: string[];
-  /** What the links did not tell. */
+  /** What the links or the sheet did not tell. */
   notes?: string[];
+  /** Read from a FICHE-PROJET.md file. */
+  imported?: boolean;
 }
+
+// A sheet is a few pages of text: anything bigger is another file.
+const MAX_SHEET = 200_000;
 
 // A short list is read at a glance; a longer one gets a search box.
 const SEARCH_FROM = 7;
@@ -80,6 +93,8 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const [query, setQuery] = useState('');
   const [drafting, setDrafting] = useState(Boolean(startDraft));
   const [completing, setCompleting] = useState(false);
+  const [sheetError, setSheetError] = useState('');
+  const sheetInput = useRef<HTMLInputElement>(null);
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
   const { status, error, shown: lastPreview, publish, preview } = usePublish(section, { version, onSaved });
   useUnsaved(section, touched ? work : null, onDirty);
@@ -134,6 +149,26 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const takeDraft = (draft: ProjectDraft) => {
     setDrafting(false);
     start({ id: null, entry: { ...emptyEntryFor(fields), ...draft.entry }, review: draft.review, notes: draft.notes }, true);
+  };
+
+  /** A FICHE-PROJET.md file: a new entry, or the project of that name brought up to date. Nothing is published. */
+  const takeSheet = async (file: File | undefined) => {
+    if (!file) return;
+    setSheetError('');
+    try {
+      if (file.size > MAX_SHEET) throw new Error('Ce fichier est trop lourd pour une fiche (200 Ko au plus).');
+      const sheet = parseProjectSheet(await file.text());
+      const known = sameProject(items, sheet);
+      if (known) {
+        const { entry, review } = mergeSheet(known, sheet);
+        const notes = review.length > 0 ? sheet.notes : ['La fiche ne change rien à ce projet.', ...sheet.notes];
+        start({ id: Number(known.id), entry, review, notes, imported: true }, review.length > 0);
+      } else {
+        start({ id: null, entry: { ...emptyEntryFor(fields), ...sheet.entry }, review: sheet.review, notes: sheet.notes, imported: true }, true);
+      }
+    } catch (err) {
+      setSheetError(errorText(err, 'La fiche n’a pas pu être lue.'));
+    }
   };
 
   /** On a sheet already online, only the empty fields take what the links told. */
@@ -231,9 +266,8 @@ export default function ListEditor({ section, config, initialValue, version, onS
           {work.review?.length || work.notes?.length ? (
             <div className="admin-list-item--new admin-draft--done" role="note">
               <p>
-                <strong>{work.id === null ? 'Fiche préparée à partir de tes liens.' : 'Rubriques vides complétées à partir de tes liens.'}</strong> Relis chaque
-                champ marqué « à vérifier » : la mention disparaît dès que tu le modifies. Rien n’est en ligne avant «{' '}
-                {work.id === null ? 'Ajouter et publier' : 'Publier'} ».
+                <strong>{origin(work)}</strong> Relis chaque champ marqué « à vérifier » : la mention disparaît dès que tu le modifies. Rien n’est en ligne
+                avant « {work.id === null ? 'Ajouter et publier' : 'Publier'} ».
               </p>
               {work.notes?.length ? (
                 <>
@@ -282,7 +316,39 @@ export default function ListEditor({ section, config, initialValue, version, onS
             Préparer à partir de liens
           </button>
         ) : null}
+        {config.sheetModel ? (
+          <>
+            <button type="button" className="admin-btn admin-btn--add" onClick={() => sheetInput.current?.click()}>
+              <Icon name="download" size={18} className="admin-flip" />
+              Importer une fiche
+            </button>
+            <input
+              ref={sheetInput}
+              type="file"
+              accept=".md,.txt,text/markdown,text/plain"
+              aria-label="Fichier de la fiche projet"
+              hidden
+              onChange={(event) => {
+                void takeSheet(event.target.files?.[0]);
+                event.target.value = '';
+              }}
+            />
+          </>
+        ) : null}
       </div>
+      {config.sheetModel ? (
+        <p className="admin-field--hint">
+          La fiche est le fichier FICHE-PROJET.md rempli dans ton projet.{' '}
+          <a href={config.sheetModel} download="FICHE-PROJET.md">
+            Télécharger le modèle
+          </a>
+        </p>
+      ) : null}
+      {sheetError ? (
+        <p className="admin-field--error" role="alert">
+          {sheetError}
+        </p>
+      ) : null}
       {drafting ? <DraftFromLinks onReady={takeDraft} onCancel={() => setDrafting(false)} /> : null}
 
       {found ? (
