@@ -34,9 +34,9 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/blob": "^3.0.0",
+    "@vercel/blob": "^3.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "imapflow": "^2.15.1",
+    "imapflow": "^2.15.2",
     "jsonwebtoken": "^9.0.3",
     "next": "^16.5.3",
     "nodemailer": "^10.6.8",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.66.1",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
@@ -59,7 +59,7 @@
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
