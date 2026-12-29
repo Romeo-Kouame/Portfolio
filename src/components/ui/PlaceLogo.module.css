@@ -1,0 +1,68 @@
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.paper,
+.letters {
+  display: inline-grid;
+  place-items: center;
+  height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+
+/* White in both themes: the logos are drawn for it. */
+.paper {
+  padding-inline: 0.7rem;
+  background: var(--paper);
+}
+
+.paper img {
+  width: auto;
+  max-width: 8.5rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+/* Two logos hold on one line on a phone. */
+@media (max-width: 30rem) {
+  .paper {
+    padding-inline: 0.6rem;
+  }
+
+  .paper img {
+    height: 1.5rem;
+  }
+}
+
+/* A crest is read at twice the height of a word. */
+.paper[data-crest] {
+  height: 4.5rem;
+  padding-inline: 0.4rem;
+  overflow: hidden;
+}
+
+.paper[data-crest] img {
+  height: 3.9rem;
+}
+
+.paper[data-crest='full'] {
+  padding: 0;
+}
+
+.paper[data-crest='full'] img {
+  /* The tile less its borders. */
+  height: calc(4.5rem - 2px);
+}
+
+.letters {
+  min-width: 2.75rem;
+  padding-inline: 0.6rem;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

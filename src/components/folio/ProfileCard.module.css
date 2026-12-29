@@ -454,10 +454,16 @@
   letter-spacing: -0.03em;
 }
 
-.paneSummary {
-  color: var(--text-soft);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+.paneShot {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.paneShot img {
+  object-fit: cover;
+  object-position: left top;
 }
 
 .paneFacts {
@@ -515,7 +521,7 @@
 }
 
 @media (max-height: 44rem) and (min-width: 64rem) {
-  .paneSummary {
+  .paneShot {
     display: none;
   }
 

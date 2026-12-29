@@ -21,11 +21,11 @@ Facultatif, pour aller plus loin : l'avant et l'après, ce que je croyais au dé
 
 Une fiche peut s'écrire dans le projet lui-même (`FICHE-PROJET.md`, à partir de [ce modèle](public/files/modele-fiche-projet.md)), puis s'importer dans `/admin`.
 
-Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/11`), avec un aperçu du dossier (téléphone) et de la vignette de galerie pendant la saisie. L'accueil de `/admin` montre aussi les projets les plus ouverts.
+Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/11`), avec un aperçu de sa carte pendant la saisie. L'accueil de `/admin` montre aussi les projets les plus ouverts.
 
 ## La galerie des projets
 
-`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon le modèle de briques du projet). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Sur téléphone, les projets sont des dossiers fermés, rangés par domaine, qu'on ouvre un par un ; sur l'accueil, ils s'empilent au défilement (`FolderStack`). Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
+`/projets` s'ouvre sur une pile de cartes, les mêmes que les trois de l'accueil (`ProjectCard`) : un liseré de couleur, la première capture (sinon le modèle de briques), le nom, le domaine, l'année et le statut, une phrase et trois points sur ce que le projet permet de faire. Au défilement, chaque carte se pose sur la précédente et laisse voir son liseré (`CardPile`) ; un clic sur un liseré ramène sa carte. Les trois points viennent du champ « En trois points » de `/admin`, sinon de `src/data/projectPoints.ts`. Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
 
 ## Stack
 
@@ -141,7 +141,7 @@ Le site se lit comme un livret d'instructions de construction : chaque page mont
 
 - **Champs de couleur** : chaque section est une feuille (`data-field="sky|paper|yellow|blue"`, plus `data-studs` pour la trame de tenons) qui fixe ses propres couleurs de texte, de lien et de focus.
 - **Pièces** : chaque technologie est une pièce colorée selon son domaine (back-end bleu, front-end jaune, base de données blanche, design rouge) ; l'inventaire de l'accueil compte les projets qui l'utilisent.
-- **Thèmes** : clair par défaut ; le thème sombre « plan de nuit » est un choix mémorisé. Contraste renforcé (`prefers-contrast`) et thèmes de contraste Windows (`forced-colors`) pris en charge.
+- **Thèmes** : sombre par défaut sur tous les appareils ; le thème clair et le mode automatique sont des choix mémorisés. Contraste renforcé (`prefers-contrast`) et thèmes de contraste Windows (`forced-colors`) pris en charge.
 - **Typographie** : Archivo variable (graisse et largeur) pour tout le site public ; Mona Sans pour l'admin seulement.
 
 Le détail est décrit dans [DESIGN.md](DESIGN.md) ; le cadrage produit dans [PRODUCT.md](PRODUCT.md).

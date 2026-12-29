@@ -8,14 +8,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2f2ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f0f0f' },
-  ],
+  themeColor: '#0f0f0f',
 };
 
 // The same choice of theme as the public site (localStorage "theme"), set before the first paint.
-const THEME_SCRIPT = `try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t}catch(e){}`;
+const THEME_SCRIPT = `try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t==='light'?t:'dark'}catch(e){}`;
 
 // The back-office has its own document: no public header, footer or analytics.
 export default function AdminLayout({ children }: { children: ReactNode }) {

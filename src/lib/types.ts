@@ -62,6 +62,8 @@ export interface Skill {
 export interface Experience {
   id: number;
   company: string;
+  /** Logo file; without one, the official logo known by the code shows (lib/logos.ts). */
+  logoUrl?: string;
   jobtitle?: Localized;
   startYear?: string;
   endYear?: string;
@@ -78,6 +80,8 @@ export interface Education {
   course?: Localized;
   field?: Localized;
   institution?: Localized;
+  /** Logo file; without one, the official logo known by the code shows (lib/logos.ts). */
+  logoUrl?: string;
   level?: Localized;
   specialization?: Localized;
   startYear?: string;
@@ -154,6 +158,8 @@ export interface Project {
   result?: Localized;
   /** The problem in one short sentence, for the cards: « Vendre sans compte client ». */
   hook?: Localized;
+  /** What it lets people do, three short lines, for its card. */
+  points?: Localized;
   /** Who else worked on it, and on what: the owner's part is in `role`. */
   team?: Localized;
   /** One step per line, "Comprendre | what was really done" (the steps of copy.method). */

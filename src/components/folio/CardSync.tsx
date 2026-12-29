@@ -4,19 +4,19 @@ import { useEffect, useRef } from 'react';
 
 /**
  * While the list of projects crosses the middle of the screen (wide screens
- * only), the portrait card shows the sheet of the project nearest to that
- * middle; elsewhere it shows the portrait. Scroll work runs only meanwhile.
+ * only), the portrait card shows the sheet of the project on top of the pile;
+ * elsewhere it shows the portrait. Scroll work runs only meanwhile.
  */
 export function CardSync() {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const card = ref.current?.closest<HTMLElement>('aside');
-    const list = document.querySelector<HTMLElement>('[data-work-list]');
+    const list = document.querySelector<HTMLElement>('[data-pile="home"]');
     if (!card || !list) return undefined;
-    const items = [...list.querySelectorAll<HTMLElement>('[data-work]')];
+    const cards = [...list.children];
     const panes = [...card.querySelectorAll<HTMLElement>('[data-pane]')];
-    if (!items.length || !panes.length) return undefined;
+    if (!cards.length || !panes.length) return undefined;
     const wide = matchMedia('(min-width: 64rem)');
     // The sheets and their pictures wait for the first scroll: the first screen loads the portrait alone.
     const arm = () => {
@@ -42,18 +42,13 @@ export function CardSync() {
         show(-1);
         return;
       }
-      const middle = window.innerHeight / 2;
-      let best = 0;
-      let distance = Infinity;
-      items.forEach((item, i) => {
-        const box = item.getBoundingClientRect();
-        const d = box.top > middle ? box.top - middle : box.bottom < middle ? middle - box.bottom : 0;
-        if (d < distance) {
-          distance = d;
-          best = i;
-        }
-      });
-      show(best);
+      const line = window.innerHeight * 0.3;
+      // The last card to have reached the upper third lies over the others.
+      const top = Math.max(
+        cards.findLastIndex((item) => item.getBoundingClientRect().top <= line),
+        0,
+      );
+      show(top < panes.length ? top : -1);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

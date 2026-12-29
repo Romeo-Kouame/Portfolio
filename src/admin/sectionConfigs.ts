@@ -147,9 +147,15 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       },
       {
         key: 'hook',
-        label: '1 ter. Le problème en une phrase : c’est la phrase de la carte sur téléphone (90 signes au plus)',
+        label: '1 ter. Le problème en une phrase : c’est la phrase de la carte (90 signes au plus)',
         type: 'bilingual-text',
         placeholder: 'Vendre un polo sans compte client et sans faux paiements.',
+      },
+      {
+        key: 'points',
+        label: 'En trois points : ce que le projet permet de faire, une ligne courte par point (45 signes au plus)',
+        type: 'bilingual-textarea',
+        placeholder: 'Commander sans créer de compte\nRepérer les paiements suspects\nSuivre sa commande',
       },
       { key: 'sector', label: 'Domaine (le même mot sur la carte, la fiche et le filtre)', type: 'domain' },
       {
@@ -284,6 +290,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     fallback: experienceData,
     fields: [
       { key: 'company', label: 'Entreprise', type: 'text' },
+      { key: 'logoUrl', label: 'Logo (facultatif, sur fond blanc ou transparent)', type: 'image' },
       { key: 'jobtitle', label: 'Poste', type: 'bilingual-text' },
       { key: 'startYear', label: 'Début', type: 'month' },
       { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
@@ -303,6 +310,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     fields: [
       { key: 'diploma', label: 'Diplôme', type: 'bilingual-text' },
       { key: 'institution', label: 'Établissement', type: 'bilingual-text' },
+      { key: 'logoUrl', label: 'Logo (facultatif, sur fond blanc ou transparent)', type: 'image' },
       { key: 'field', label: 'Filière (facultatif)', type: 'bilingual-text' },
       { key: 'level', label: 'Niveau (facultatif, ex : Bac+5)', type: 'bilingual-text' },
       { key: 'specialization', label: 'Spécialisation (facultatif)', type: 'bilingual-text' },

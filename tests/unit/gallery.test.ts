@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { domainOf, DOMAINS } from '@/lib/domains';
-import { TONES, byRecent, coverImage, isCaseStudy, projectSummary, toCard, toneFor } from '@/lib/gallery';
+import { TONES, byRecent, coverImage, isCaseStudy, projectSummary, toneFor } from '@/lib/gallery';
+import { projectPoints } from '@/data/projectPoints';
+import { cardPoints, toCard } from '@/lib/card';
 
 describe('toneFor', () => {
   it('always gives the same tone to the same sector, whatever the case', () => {
@@ -71,6 +73,27 @@ describe('toCard', () => {
     expect(card.snippet).toBeUndefined();
     expect(card.projectDesc).toBeUndefined();
     expect(card.tags).toEqual(['Node.js', 'PostgreSQL']);
+  });
+});
+
+describe('cardPoints', () => {
+  it('takes the lines typed first, three at most', () => {
+    expect(cardPoints({ slug: 'aukaz', points: { fr: '• Un\nDeux\nTrois\nQuatre' } }, 'fr')).toEqual(['Un', 'Deux', 'Trois']);
+  });
+
+  it('knows the published projects in both languages', () => {
+    for (const [slug, known] of Object.entries(projectPoints)) {
+      expect(cardPoints({ slug }, 'fr')).toHaveLength(3);
+      expect(cardPoints({ slug }, 'en')).toHaveLength(3);
+      expect(known).toHaveProperty('en');
+    }
+  });
+
+  it('falls back on short points of the solution, then on the figures, then on nothing', () => {
+    const slug = 'nouveau';
+    expect(cardPoints({ slug, solution: { fr: 'Une phrase.\n• Court' }, figures: { fr: '12 | tests' } }, 'fr')).toEqual(['Court']);
+    expect(cardPoints({ slug, solution: { fr: 'Une phrase.' }, figures: { fr: '12 | tests' } }, 'fr')).toEqual(['12 tests']);
+    expect(cardPoints({ slug }, 'fr')).toEqual([]);
   });
 });
 

@@ -52,6 +52,8 @@ const FACTS: Record<string, string> = {
 
 /** « ## Titre », the same words as on the site. */
 const SECTIONS: Record<string, string> = {
+  'en trois points': 'points',
+  'in three points': 'points',
   'le probleme': 'problem',
   'the problem': 'problem',
   'ma demarche': 'approach',
@@ -83,7 +85,7 @@ const SECTIONS: Record<string, string> = {
 
 const STATUSES: Record<string, string> = { livre: 'delivered', 'en cours': 'in-progress', prototype: 'prototype', concept: 'concept' };
 // One idea per line on the site; everything else is prose.
-const BY_LINE = new Set(['approach', 'decisions', 'stackWhy', 'flow', 'change', 'timeline']);
+const BY_LINE = new Set(['points', 'approach', 'decisions', 'stackWhy', 'flow', 'change', 'timeline']);
 const LINKS = new Set(['demo', 'video', 'code']);
 const TO_FILL = /\[\s*(à compléter|to complete)/i;
 const BULLET = /^\s*(?:[-*•]|\d+[.)])\s+/;

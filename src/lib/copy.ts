@@ -135,8 +135,6 @@ const fr = {
     sector: 'Domaine',
     open: 'Lire l’étude de cas',
     allProjects: (n: number) => `Voir les ${n} projets`,
-    allFolder: 'Tous les projets',
-    allFolderText: 'Le reste est rangé par domaine, avec la même façon de raconter\u00a0: le problème, ma démarche, le résultat.',
     position: (i: number, n: number) => `Projet ${i} sur ${n}`,
     stackLead: 'Mes outils, et le nombre de projets où chacun sert.',
     stackMore: 'Aussi dans ma boîte à outils',
@@ -224,7 +222,6 @@ const fr = {
   projects: {
     title: 'Projets',
     intro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré.',
-    unfiled: 'Autre domaine',
     homeTitle: 'Projets choisis',
     homeIntro: 'Ce que j’ai conçu et construit, du besoin métier jusqu’au code livré.',
     all: 'Tous les projets',
@@ -654,8 +651,6 @@ const en: Copy = {
     sector: 'Domain',
     open: 'Read the case study',
     allProjects: (n: number) => `See all ${n} projects`,
-    allFolder: 'All projects',
-    allFolderText: 'The others are filed by domain and told the same way: the problem, my approach, the result.',
     position: (i: number, n: number) => `Project ${i} of ${n}`,
     stackLead: 'My tools, and how many projects each one serves.',
     stackMore: 'Also in my toolbox',
@@ -742,7 +737,6 @@ const en: Copy = {
   projects: {
     title: 'Projects',
     intro: 'What I designed and built, from business need to shipped code.',
-    unfiled: 'Other domain',
     homeTitle: 'Selected projects',
     homeIntro: 'What I designed and built, from business need to shipped code.',
     all: 'All projects',

@@ -111,17 +111,6 @@
   font-weight: 600;
 }
 
-.count {
-  color: var(--text-mute);
-  font-size: 1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.count span {
-  color: var(--text);
-}
-
 /* ---------- About: degrees as a ruled list ---------- */
 
 .rows {
@@ -271,18 +260,7 @@
 }
 
 .logo {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
   margin-bottom: 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  background: var(--surface-2);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .job {
@@ -326,423 +304,32 @@
   }
 }
 
-/* ---------- Work: big framed shots; the card on the left tells each one ---------- */
+/* ---------- Work: three cards that pile up, then the way to all of them ---------- */
 
 .works {
-  display: grid;
-  gap: clamp(2.5rem, 1rem + 4vw, 4rem);
-  margin-top: 3rem;
+  margin-top: clamp(1.75rem, 1rem + 2vw, 3rem);
 }
 
-.work {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-  container-type: inline-size;
+.all {
+  margin-top: 2.25rem;
+  text-align: center;
 }
 
-/* A halo in the screenshot's own colours, behind the frame, when the pointer is on it. */
-.work::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  aspect-ratio: 16 / 10.5;
-  border-radius: 28px;
-  background: var(--glow, none) center / cover no-repeat;
-  filter: blur(42px) saturate(1.6);
-  opacity: 0;
-  transform: scale(0.94);
-  transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out);
-  pointer-events: none;
-}
-
-@media (hover: hover) and (min-width: 48rem) {
-  .work:has(.shot:hover)::before,
-  .work:has(.shot:focus-visible)::before {
-    opacity: 0.5;
-    transform: scale(1.02);
-  }
-}
-
-:global(html[data-theme='light']) .work::before {
-  filter: blur(42px) saturate(1.3);
-}
-
-/* A tablet holds two projects side by side. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .works {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.25rem;
-  }
-}
-
-/* A narrow card stacks its foot: the link first, then the count. */
-@container (max-width: 22rem) {
-  .infoFoot {
-    flex-wrap: wrap;
-  }
-
-  .infoFacts {
-    gap: 0.6rem 1.5rem;
-  }
-}
-
-.shot {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10.5;
-  overflow: hidden;
-  border: 6px solid var(--surface-2);
-  border-radius: 28px;
-  background: var(--surface);
-}
-
-.shotImage {
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 1.2s var(--ease-out);
-}
-
-.shot:hover .shotImage {
-  transform: scale(1.035);
-}
-
-.shotGo {
-  position: absolute;
-  right: 1.1rem;
-  bottom: 1.1rem;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  opacity: 0;
-  transform: translateY(0.5rem) scale(0.9);
-  transition:
-    opacity 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
-}
-
-.shot:hover .shotGo,
-.shot:focus-visible .shotGo {
-  opacity: 1;
-  transform: none;
-}
-
-.info {
-  display: grid;
-  gap: 0.9rem;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: var(--surface);
-}
-
-/* What only the phone's folders need. */
-.mark,
-.tabHit,
-.infoHook,
-.lastFolder {
-  display: none;
-}
-
-.infoName {
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-}
-
-/* On a tablet the name reads under the picture, as the card below it. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .shot {
-    order: -1;
-  }
-}
-
-.infoSummary {
-  color: var(--text-soft);
-}
-
-.infoFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2.25rem;
-}
-
-.infoFacts dt {
-  color: var(--text-mute);
-  font-size: 0.875rem;
-}
-
-.infoFacts dd {
-  font-variant-numeric: normal;
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-.infoFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.open {
+.allLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 2.75rem;
-  color: var(--text);
-  font-size: 0.9375rem;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
 }
 
-.openIcon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-@media (min-width: 64rem) {
-  .works {
-    gap: 7rem;
-  }
-
-  /* The card on the left shows these facts; they stay here for screen readers. */
-  .infoName,
-  .info {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .infoFoot {
-    display: none;
-  }
-}
-
-/*
- * ---------- Phones: the projects as folders in a pile ----------
- * Each folder sticks under the header, one tab lower than the one before, and the next
- * slides over it. The tabs stay out, so every project covered keeps its name in sight.
- */
-
-@media (max-width: 47.99rem) {
-  .works {
-    --tab: 2.5rem;
-    --pile-top: 4rem;
-    display: block;
-    margin-top: 1.75rem;
-  }
-
-  .mark {
-    display: block;
-    scroll-margin-top: calc(var(--pile-top) + var(--i) * var(--tab));
-  }
-
-  .work {
-    --folder: var(--shade, var(--surface-2));
-    --folder-edge: color-mix(in oklab, var(--folder) 72%, var(--text));
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    /* Always shorter than the screen, whatever the phone: header, tabs and bottom bar set aside. */
-    min-height: clamp(19rem, 100svh - var(--pile-top) - 5 * var(--tab) - 5rem, 24rem);
-    margin-bottom: 1rem;
-    pointer-events: none;
-  }
-
-  .work[data-beyond],
-  .allLink {
-    display: none;
-  }
-
-  .lastFolder {
-    margin-bottom: 0;
-  }
-
-  /* The folder's body, one sheet under everything it holds. */
-  .work::before,
-  :global(html[data-theme='light']) .work::before {
-    inset: var(--tab) 0 0;
-    aspect-ratio: auto;
-    border-radius: 20px;
-    background: var(--folder);
-    filter: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .work > * {
-    pointer-events: auto;
-  }
-
-  /* A thin edge parts two folders of the same colour, one lying on the other. */
-  .work::before,
-  :global(html[data-theme='light']) .work::before,
-  .infoName {
-    box-shadow: 0 -1px 0 0 var(--folder-edge);
-  }
-
-  /* The tab: left, centre, right, as in a drawer. */
-  .infoName {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 64%;
-    height: var(--tab);
-    padding-inline: 1rem;
-    border-radius: 14px 14px 0 0;
-    background: var(--folder);
-    font-size: 1.0625rem;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-
-  .work[data-tab='1'] .infoName {
-    margin-left: 18%;
-  }
-
-  .work[data-tab='2'] .infoName {
-    margin-left: 36%;
-  }
-
-  /* The body's corner under a tab set flush to a side would show a notch: it is filled. */
-  .work[data-tab='0']::before {
-    border-top-left-radius: 0;
-  }
-
-  .work[data-tab='2']::before {
-    border-top-right-radius: 0;
-  }
-
-  .tabHit {
-    position: absolute;
-    z-index: 1;
-    display: block;
-    inset: 0 0 auto;
-    height: var(--tab);
-    border-radius: 14px;
-  }
-
-  .shot {
-    flex: 1 1 9rem;
-    aspect-ratio: auto;
-    margin: 0.75rem 0.75rem 0;
-    border: 0;
-    border-radius: 12px;
-  }
-
-  .info {
-    gap: 0;
-    padding: 0.9rem 1rem 0.75rem;
-    border: 0;
-    border-radius: 0;
-    background: none;
-  }
-
-  .infoHook {
-    display: block;
-    color: var(--text);
-    font-size: 1.0625rem;
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
-
-  /* A name, a picture, a sentence, a link: the rest is in the study. */
-  .infoSummary,
-  .infoFacts,
-  .info .tags,
-  .count {
-    display: none;
-  }
-
-  .infoFoot {
-    padding-top: 0.35rem;
-    border-top: 0;
-  }
-
-  .openIcon {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-
-  .lastFolder {
-    --folder: var(--surface-3);
-  }
-
-  .lastFolder .info {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1.25rem 1rem 0.75rem;
-  }
-
-  .lastFolder .infoHook {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  /* The projects that are not in the pile, by name. */
-  .lastNames {
-    margin-top: 0.75rem;
-    color: var(--text-soft);
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-}
-
-/* The pile itself: only on a screen tall enough to hold it, and never when motion is off. */
-@media (max-width: 47.99rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion='off'])) .work {
-    position: sticky;
-    top: calc(var(--pile-top) + var(--i) * var(--tab));
-    transition: scale 0.35s var(--ease-out);
-    transform-origin: 50% 0;
-  }
-
-  .shot,
-  .info {
-    transition: opacity 0.3s var(--ease-out);
-  }
-
-  /* Under another one: a touch smaller and darker, and nothing shows but its tab. */
-  .work[data-under] {
-    --folder: color-mix(in oklab, var(--shade, var(--surface-2)) 82%, black);
-    scale: 0.975;
-  }
-
-  .work[data-under] .infoName {
-    color: var(--text-soft);
-  }
-
-  .work[data-under] .shot,
-  .work[data-under] .info {
-    opacity: 0;
-  }
+.allLink:hover {
+  background: var(--accent-hover);
 }
 
 /* ---------- Method: five short steps, all open ---------- */

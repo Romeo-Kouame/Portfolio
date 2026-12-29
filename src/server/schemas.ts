@@ -89,6 +89,7 @@ const project = z.looseObject({
   lessons: localized.optional(),
   approach: localized.optional(),
   hook: localized.optional(),
+  points: localized.optional(),
   team: localized.optional(),
   assumption: localized.optional(),
   change: localized.optional(),
@@ -114,6 +115,7 @@ const skill = z.looseObject({
 const experience = z.looseObject({
   id,
   company: z.string().max(200),
+  logoUrl: optionalLink,
   jobtitle: localized.optional(),
   startYear: month,
   endYear: month,
@@ -128,6 +130,7 @@ const education = z.looseObject({
   id,
   diploma: localized.optional(),
   institution: localized.optional(),
+  logoUrl: optionalLink,
   field: localized.optional(),
   level: localized.optional(),
   specialization: localized.optional(),

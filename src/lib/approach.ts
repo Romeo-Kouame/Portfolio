@@ -1,5 +1,4 @@
 import { getCopy } from './copy';
-import { DOMAINS, domainOf } from './domains';
 import { parseLines, parseStack, tellingSentence, truncate } from './format';
 import { projectSummary } from './gallery';
 import { LANGS, pick } from './i18n';
@@ -80,10 +79,4 @@ export function briefOf(
     decision: parseStack(project.decisions, lang)[0]?.name.replace(BULLET, '') ?? '',
     result: short(project.result),
   };
-}
-
-/** The place of the project's domain in the list, which gives its folder its shade; -1 outside of the list. */
-export function domainIndex(project: Pick<Project, 'sector' | 'domain'>): number {
-  const domain = domainOf(project);
-  return DOMAINS.findIndex((item) => typeof domain === 'object' && item.fr === domain.fr);
 }

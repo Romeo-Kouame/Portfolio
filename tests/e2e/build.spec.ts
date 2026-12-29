@@ -27,33 +27,38 @@ test('the five steps of the method are all told, before the projects, each with 
   await expect(page).toHaveURL(/\/methode$/, { timeout: 15_000 });
 });
 
-test('on a phone the projects pile up like folders, and a tab brings its project back', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'The pile belongs to phones.');
+test('three projects settle on one another, and the edge of a covered one brings it back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const folders = page.locator('[data-folder]:visible');
-  // Four projects at most, then the folder that leads to all of them.
-  expect(await folders.count()).toBeLessThanOrEqual(5);
-  const last = page.locator('[data-folder]').last();
+  const cards = page.locator('[data-pile="home"] > li');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first().getByRole('listitem')).toHaveCount(3);
+  await expect(page.locator('#realisations').getByRole('link', { name: /^Voir les \d+ projets$/ })).toHaveAttribute('href', /\/projets$/);
+  const top = async (i: number) => (await cards.nth(i).boundingBox())?.y ?? 0;
   // The sections above take their real height as they are met, which can move the pile: aim again until it holds.
   await expect(async () => {
-    await last.evaluate((node) => node.scrollIntoView({ block: 'end', behavior: 'instant' }));
-    await expect(folders.first()).toHaveAttribute('data-under', '', { timeout: 1500 });
+    await cards.last().evaluate((node) => node.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await page.evaluate(() => {
+      const list = document.querySelector('[data-pile="home"]') as HTMLElement;
+      const last = list.lastElementChild as HTMLElement;
+      const height = last.offsetHeight + parseFloat(getComputedStyle(list).rowGap);
+      window.scrollTo({ top: window.scrollY + list.getBoundingClientRect().top + 2 * height - parseFloat(getComputedStyle(last).top), behavior: 'instant' });
+    });
+    // Each one shows its coloured edge, twelve pixels above the next.
+    expect(Math.abs((await top(1)) - (await top(0)) - 12)).toBeLessThan(2);
+    expect(Math.abs((await top(2)) - (await top(1)) - 12)).toBeLessThan(2);
   }).toPass({ timeout: 15_000 });
-  // Covered, the first folder still shows its tab, inside the screen.
-  const tab = folders.first().getByRole('heading', { level: 3 });
-  await expect(tab).toBeInViewport();
-  const at = await tab.boundingBox();
-  await page.mouse.click((at?.x ?? 0) + 30, (at?.y ?? 0) + 12);
-  await expect(folders.first()).not.toHaveAttribute('data-under', '');
+  const box = await cards.first().boundingBox();
+  await page.mouse.click((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 6);
+  await expect.poll(async () => (await top(1)) - (await top(0))).toBeGreaterThan(150);
   // It was only brought back: the page did not change.
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('without animations the folders are a plain list', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'The pile belongs to phones.');
+test('without animations the projects are a plain list', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('motion', 'off'));
   await page.goto('/');
-  await expect(page.locator('[data-folder]').first()).not.toHaveCSS('position', 'sticky');
+  await expect(page.locator('[data-pile] > li').first()).not.toHaveCSS('position', 'sticky');
 });
 
 test('the card follows the projects as they cross the screen', async ({ page, isMobile }) => {
@@ -62,9 +67,14 @@ test('the card follows the projects as they cross the screen', async ({ page, is
   await page.goto('/');
   const card = page.locator('#card');
   await expect(card).not.toHaveAttribute('data-mode', 'work');
-  await page.locator('[data-work="1"]').evaluate((node) => node.scrollIntoView({ block: 'center' }));
-  await expect(card).toHaveAttribute('data-mode', 'work');
-  await expect(card.locator('[data-pane="1"]')).toHaveAttribute('data-on', '');
+  await expect(async () => {
+    await page
+      .locator('[data-pile="home"] > li')
+      .nth(1)
+      .evaluate((node) => node.scrollIntoView({ block: 'center' }));
+    await expect(card).toHaveAttribute('data-mode', 'work', { timeout: 1500 });
+    await expect(card.locator('[data-pane="1"]')).toHaveAttribute('data-on', '', { timeout: 1500 });
+  }).toPass({ timeout: 15_000 });
   await page.locator('#accueil').evaluate((node) => node.scrollIntoView({ block: 'start' }));
   await expect(card).not.toHaveAttribute('data-mode', 'work');
 });

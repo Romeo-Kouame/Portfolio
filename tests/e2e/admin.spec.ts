@@ -383,14 +383,14 @@ test('several sheets are read at once and published together', async ({ page }) 
   await expect(page.getByText('3 fiches lues.')).toHaveCount(0);
 });
 
-test('the form shows the card of a phone and says when its sentence is too long', async ({ page }) => {
+test('the form shows the card of the project and says when its sentence is too long', async ({ page }) => {
   await openAdmin(page);
   await openProjects(page);
   await page.getByRole('button', { name: 'Modifier' }).first().click();
   const hook = page.locator('[data-field="hook"] input, [data-field="hook"] textarea').first();
   await hook.fill('Une phrase courte.');
-  const phone = page.locator('.admin-tile-preview--phone');
-  await expect(phone.getByText('Une phrase courte.')).toBeVisible();
+  const card = page.locator('.admin-tile-preview--stage');
+  await expect(card.getByText('Une phrase courte.')).toBeVisible();
   await hook.fill('Une phrase beaucoup trop longue '.repeat(4));
   await expect(page.getByText(/La phrase de la carte fait \d+ signes/)).toBeVisible();
 });
