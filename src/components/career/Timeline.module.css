@@ -91,6 +91,10 @@
   font-weight: 600;
 }
 
+.mark {
+  margin-bottom: 0.75rem;
+}
+
 .detail {
   max-width: 60ch;
   margin-top: var(--space-2xs);

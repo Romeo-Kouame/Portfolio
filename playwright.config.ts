@@ -14,7 +14,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     channel: process.env.CI ? undefined : 'chrome',
-    // The theme follows the system on a first visit: the tests start at night, as most visitors do.
+    // The site opens at night whatever the device says (tested in interactions.spec.ts).
     colorScheme: 'dark',
     // A French browser, as most visitors have: an English one is offered the English pages.
     locale: 'fr-FR',

@@ -27,13 +27,14 @@ test('the five steps of the method are all told, before the projects, each with 
   await expect(page).toHaveURL(/\/methode$/, { timeout: 15_000 });
 });
 
-test('on a phone the projects pile up like folders, and a tab brings its project back', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'The pile belongs to phones.');
+test('three projects pile up like folders, each over the one before, and a tab brings its project back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const folders = page.locator('[data-folder]:visible');
-  // Four projects at most, then the folder that leads to all of them.
-  expect(await folders.count()).toBeLessThanOrEqual(5);
-  const last = page.locator('[data-folder]').last();
+  // Three projects, then the folder that leads to all of them.
+  await expect(folders).toHaveCount(4);
+  const last = folders.last();
+  await expect(last.getByRole('link', { name: /^Voir les \d+ projets$/ })).toHaveAttribute('href', /\/projets$/);
   // The sections above take their real height as they are met, which can move the pile: aim again until it holds.
   await expect(async () => {
     await last.evaluate((node) => node.scrollIntoView({ block: 'end', behavior: 'instant' }));
@@ -49,8 +50,7 @@ test('on a phone the projects pile up like folders, and a tab brings its project
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('without animations the folders are a plain list', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'The pile belongs to phones.');
+test('without animations the folders are a plain list', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('motion', 'off'));
   await page.goto('/');
   await expect(page.locator('[data-folder]').first()).not.toHaveCSS('position', 'sticky');

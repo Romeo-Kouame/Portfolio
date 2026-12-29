@@ -55,23 +55,24 @@ export function setPreference(key: Exclude<Key, 'theme'>, value: string) {
   store(key, value);
 }
 
-/** Back to how a first visit sees the site: the device's theme, everything else on its default. */
+/** Back to how a first visit sees the site: the night theme, everything else on its default. */
 export function resetPreferences() {
   const root = document.documentElement;
   for (const key of STORED) {
     if (key !== 'theme') delete root.dataset[key];
     store(key, null);
   }
-  setTheme('auto');
+  setTheme('dark');
+  store('theme', null);
 }
 
-/** Light, dark, or the device's own setting (the default on a first visit). */
+/** Dark (the default on a first visit), light, or the device's own setting. */
 export function setTheme(choice: ThemeChoice) {
   const root = document.documentElement;
   if (choice === 'auto') {
     root.dataset.themeAuto = '';
     root.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    store('theme', null);
+    store('theme', 'auto');
   } else {
     delete root.dataset.themeAuto;
     root.dataset.theme = choice;
@@ -93,7 +94,7 @@ export function useThemeChoice(): ThemeChoice {
   return useSyncExternalStore(
     subscribe,
     () => (document.documentElement.dataset.themeAuto !== undefined ? 'auto' : read('theme') === 'light' ? 'light' : 'dark'),
-    () => 'auto' as const,
+    () => 'dark' as const,
   );
 }
 
@@ -155,7 +156,7 @@ export function Preferences({ copy, className, theme = 'choice', withKeys = fals
             {copy.theme}
           </span>
           <div className={styles.segments} role="radiogroup" aria-labelledby="pref-theme">
-            {(['auto', 'light', 'dark'] as const).map((value) => (
+            {(['dark', 'light', 'auto'] as const).map((value) => (
               <button key={value} type="button" role="radio" aria-checked={choice === value} className={styles.segment} onClick={() => setTheme(value)}>
                 {value === 'auto' ? copy.auto : value === 'light' ? copy.light : copy.dark}
               </button>

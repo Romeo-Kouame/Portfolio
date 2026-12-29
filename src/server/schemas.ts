@@ -114,6 +114,7 @@ const skill = z.looseObject({
 const experience = z.looseObject({
   id,
   company: z.string().max(200),
+  logoUrl: optionalLink,
   jobtitle: localized.optional(),
   startYear: month,
   endYear: month,
@@ -128,6 +129,7 @@ const education = z.looseObject({
   id,
   diploma: localized.optional(),
   institution: localized.optional(),
+  logoUrl: optionalLink,
   field: localized.optional(),
   level: localized.optional(),
   specialization: localized.optional(),

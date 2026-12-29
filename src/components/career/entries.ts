@@ -2,6 +2,7 @@ import type { Content } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { formatPeriod } from '@/lib/format';
 import { pick } from '@/lib/i18n';
+import { partnerSchool, placeMark } from '@/lib/logos';
 import type { Lang } from '@/lib/types';
 import type { TimelineGroup } from './Timeline';
 
@@ -20,6 +21,7 @@ export function careerGroups(lang: Lang, content: Content, brief = false): Timel
         period: formatPeriod(item.startYear, item.endYear, lang, copy.present),
         title: pick(item.jobtitle, lang),
         place: item.company,
+        mark: placeMark(item.company, item.logoUrl),
         details: brief ? [] : [item.context, item.role, item.responsibilities, item.results].map((value) => pick(value, lang)).filter(Boolean),
         tech: brief ? [] : item.technologies || [],
       })),
@@ -35,6 +37,11 @@ export function careerGroups(lang: Lang, content: Content, brief = false): Timel
           period: formatPeriod(item.startYear, item.endYear, lang, copy.present),
           title: [pick(item.diploma, lang) || pick(item.course, lang), pick(item.field, lang)].filter(Boolean).join(', '),
           place: pick(item.institution, lang),
+          mark: placeMark(
+            pick(item.institution, lang),
+            item.logoUrl,
+            partnerSchool(pick(item.diploma, lang), pick(item.field, lang), pick(item.institution, lang)),
+          ),
           details: thesis ? [`${copy.thesis} : ${thesis}`] : [],
         };
       }),

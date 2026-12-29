@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 const still = () => document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * On a phone the projects pile up like folders (position: sticky, in the stylesheet). This
+ * The projects pile up like folders (position: sticky, in the stylesheet). This
  * marks the ones that lie under another, so that only their tab shows, and takes the reader
  * back to a covered project when its tab is tapped or when the keyboard enters it.
  */
@@ -15,8 +15,7 @@ export function FolderStack() {
   useEffect(() => {
     const list = ref.current?.parentElement;
     if (!list) return undefined;
-    const phone = matchMedia('(max-width: 47.99rem)');
-    const folders = [...list.querySelectorAll<HTMLElement>('[data-folder]')].filter((folder) => !folder.hasAttribute('data-beyond'));
+    const folders = [...list.querySelectorAll<HTMLElement>('[data-folder]')];
     let frame = 0;
 
     const update = () => {
@@ -24,7 +23,7 @@ export function FolderStack() {
       const boxes = folders.map((folder) => folder.getBoundingClientRect());
       folders.forEach((folder, i) => {
         const next = boxes[i + 1];
-        const under = phone.matches && Boolean(next) && getComputedStyle(folder).position === 'sticky' && next.top - boxes[i].top < boxes[i].height * 0.4;
+        const under = Boolean(next) && getComputedStyle(folder).position === 'sticky' && next.top - boxes[i].top < boxes[i].height * 0.4;
         folder.toggleAttribute('data-under', under);
       });
     };
@@ -53,7 +52,7 @@ export function FolderStack() {
 
     // Scroll work runs only while the pile is on screen.
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && phone.matches) window.addEventListener('scroll', onScroll, { passive: true });
+      if (entry.isIntersecting) window.addEventListener('scroll', onScroll, { passive: true });
       else window.removeEventListener('scroll', onScroll);
       update();
     });
@@ -61,14 +60,12 @@ export function FolderStack() {
     // A section above that takes its real height moves the pile without a scroll (Safari).
     const moved = new ResizeObserver(onScroll);
     moved.observe(document.body);
-    phone.addEventListener('change', update);
     list.addEventListener('click', onClick, true);
     list.addEventListener('focusin', onFocus);
     return () => {
       observer.disconnect();
       moved.disconnect();
       window.removeEventListener('scroll', onScroll);
-      phone.removeEventListener('change', update);
       list.removeEventListener('click', onClick, true);
       list.removeEventListener('focusin', onFocus);
       cancelAnimationFrame(frame);

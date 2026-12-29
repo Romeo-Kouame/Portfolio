@@ -62,6 +62,8 @@ export interface Skill {
 export interface Experience {
   id: number;
   company: string;
+  /** Logo file; without one, the official logo known by the code shows (lib/logos.ts). */
+  logoUrl?: string;
   jobtitle?: Localized;
   startYear?: string;
   endYear?: string;
@@ -78,6 +80,8 @@ export interface Education {
   course?: Localized;
   field?: Localized;
   institution?: Localized;
+  /** Logo file; without one, the official logo known by the code shows (lib/logos.ts). */
+  logoUrl?: string;
   level?: Localized;
   specialization?: Localized;
   startYear?: string;

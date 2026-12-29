@@ -4,7 +4,9 @@ import type { CSSProperties, ReactNode } from 'react';
 import { CopyButton } from '@/components/contact/CopyButton';
 import { Clock } from '@/components/layout/Clock';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { PlaceLogo } from '@/components/ui/PlaceLogo';
 import { formatPhone, telHref } from '@/lib/format';
+import type { PlaceMark } from '@/lib/logos';
 import type { Lang } from '@/lib/types';
 import { blurProps, canOptimize } from '@/lib/image';
 import { QuoteSlider } from './QuoteSlider';
@@ -38,7 +40,7 @@ interface AboutProps {
   lead: string;
   paragraphs: string[];
   rowsTitle: string;
-  rows: { title: string; sub: string; when: string }[];
+  rows: { title: string; sub: string; when: string; mark: PlaceMark }[];
   more: { href: string; label: string };
 }
 
@@ -63,6 +65,9 @@ export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutP
             {rows.map((row) => (
               <li key={row.title + row.when} className={styles.row}>
                 <div>
+                  <div className={styles.logo}>
+                    <PlaceLogo mark={row.mark} />
+                  </div>
                   <p className={styles.rowTitle}>{row.title}</p>
                   {row.sub ? <p className={styles.rowSub}>{row.sub}</p> : null}
                 </div>
@@ -81,7 +86,7 @@ export function About({ title, lead, paragraphs, rowsTitle, rows, more }: AboutP
 
 interface CareerProps {
   title: string;
-  events: { key: string; when: string; job: string; where: string; text?: string; initials: string; current?: boolean }[];
+  events: { key: string; when: string; job: string; where: string; text?: string; mark: PlaceMark; current?: boolean }[];
   currentLabel: string;
   more: { href: string; label: string };
 }
@@ -98,9 +103,9 @@ export function Career({ title, events, currentLabel, more }: CareerProps) {
           <li key={event.key} id={`exp-${event.key}`} className={styles.event} data-current={event.current ? '' : undefined}>
             <p className={styles.when}>{event.when}</p>
             <div className={styles.what}>
-              <span className={styles.logo} aria-hidden="true">
-                {event.initials}
-              </span>
+              <div className={styles.logo}>
+                <PlaceLogo mark={event.mark} />
+              </div>
               <h3 className={styles.job}>
                 {event.job}
                 {event.current ? <span className={styles.now}>{currentLabel}</span> : null}
@@ -121,20 +126,21 @@ export function Career({ title, events, currentLabel, more }: CareerProps) {
 interface WorkProps {
   title: string;
   items: WorkItem[];
+  /** The names of the projects that are not in the pile. */
+  others: string[];
   openLabel: string;
   all: { href: string; label: string };
-  /** The folder that closes the pile, on phones. */
+  /** The folder that closes the pile. */
   last: { title: string; text: string };
 }
 
-/** On a phone, the pile holds this many projects; the folder under them leads to the others. */
-const PILE = 4;
-
-/** Wide screens: framed shots, told by the card on the left. Phones: folders that pile up (FolderStack). */
-export function Work({ title, items, openLabel, all, last }: WorkProps) {
+/**
+ * Folders that pile up as the page scrolls, each over the one before (FolderStack); the last leads
+ * to every project. On wide screens the card on the left tells the project on top.
+ */
+export function Work({ title, items, others, openLabel, all, last }: WorkProps) {
   if (items.length === 0) return null;
   const total = items.length;
-  const piled = Math.min(total, PILE);
   return (
     <section id="realisations" className={styles.section} aria-labelledby="work-title">
       <Head id="work-title" icon="squaresFour">
@@ -149,25 +155,23 @@ export function Work({ title, items, openLabel, all, last }: WorkProps) {
             className={styles.work}
             data-work={i}
             data-folder=""
-            data-beyond={i >= PILE ? '' : undefined}
             data-tab={i % 3}
             data-shade={item.shade}
             aria-labelledby={`work-${item.slug}`}
-            // The tiny blurred copy of the screenshot lights the frame in its own colours on hover.
-            style={{ '--i': i, ...(item.image.blur ? { '--glow': `url("${item.image.blur}")` } : {}) } as CSSProperties}
+            style={{ '--i': i } as CSSProperties}
           >
             <h3 id={`work-${item.slug}`} className={styles.infoName}>
               {item.name}
             </h3>
             {/* The whole tab answers to the finger; the links below say the same to everyone else. */}
             <Link className={styles.tabHit} href={item.href} tabIndex={-1} aria-hidden="true" />
-            <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`} data-tilt="">
+            <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`}>
               <Image
                 className={styles.shotImage}
                 src={item.image.url}
                 alt={item.image.alt}
                 fill
-                sizes="(min-width: 64rem) 46rem, (min-width: 48rem) 50vw, 100vw"
+                sizes="(min-width: 64rem) 46rem, 100vw"
                 unoptimized={!canOptimize(item.image.url)}
                 {...blurProps(item.image.blur)}
               />
@@ -203,28 +207,18 @@ export function Work({ title, items, openLabel, all, last }: WorkProps) {
                   {openLabel}
                   <span className="visually-hidden"> : {item.name}</span>
                 </Link>
-                <p className={styles.count} aria-hidden="true">
-                  <span>{String(i + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
-                </p>
               </div>
             </div>
           </article>,
         ])}
-        <span className={styles.mark} style={{ '--i': piled } as CSSProperties} aria-hidden="true" />
-        <div className={`${styles.work} ${styles.lastFolder}`} data-folder="" data-tab={piled % 3} style={{ '--i': piled } as CSSProperties}>
+        <span className={styles.mark} style={{ '--i': total } as CSSProperties} aria-hidden="true" />
+        <div className={`${styles.work} ${styles.lastFolder}`} data-folder="" data-tab={total % 3} style={{ '--i': total } as CSSProperties}>
           <h3 className={styles.infoName}>{last.title}</h3>
           <Link className={styles.tabHit} href={all.href} tabIndex={-1} aria-hidden="true" />
           <div className={styles.info}>
             <div>
               <p className={styles.infoHook}>{last.text}</p>
-              {total > PILE ? (
-                <p className={styles.lastNames}>
-                  {items
-                    .slice(PILE)
-                    .map((item) => item.name)
-                    .join(', ')}
-                </p>
-              ) : null}
+              {others.length > 0 ? <p className={styles.lastNames}>{others.join(', ')}</p> : null}
             </div>
             <div className={styles.infoFoot}>
               <Link className={styles.open} href={all.href}>
@@ -237,9 +231,6 @@ export function Work({ title, items, openLabel, all, last }: WorkProps) {
           </div>
         </div>
         <FolderStack />
-      </div>
-      <div className={styles.allLink}>
-        <More href={all.href}>{all.label}</More>
       </div>
     </section>
   );

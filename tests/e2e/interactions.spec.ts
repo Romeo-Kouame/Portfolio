@@ -59,6 +59,32 @@ test('the projects can be shown as a list and filtered by sector', async ({ page
   await expect(page.getByRole('link', { name: 'AUKAZ' })).toHaveCount(0);
 });
 
+test('a first visit is dark, even on a device set to light; the device is followed when asked', async ({ page, isMobile }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  test.skip(!isMobile, 'The three choices are in the menu of phones.');
+  await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu.getByRole('radio', { name: 'Sombre' })).toBeChecked();
+  await menu.getByRole('radio', { name: 'Auto' }).check();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+});
+
+test('the career shows the logos of the schools and companies', async ({ page }) => {
+  await page.goto('/parcours');
+  const logos = page.locator('main img[src^="/images/logos/"]');
+  await expect(logos).toHaveCount(5);
+  await expect(page.getByRole('img', { name: 'ESTIA' })).toHaveCount(1);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
 test('the theme and animation switches are remembered', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

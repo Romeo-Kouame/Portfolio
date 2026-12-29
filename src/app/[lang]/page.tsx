@@ -13,6 +13,7 @@ import { getContent, leadProject, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { sentences, shortName } from '@/lib/format';
 import { isLang, localePath, pick } from '@/lib/i18n';
+import { partnerSchool, placeMark } from '@/lib/logos';
 import { inventory } from '@/lib/parts';
 import { personSchema } from '@/lib/person';
 import { alternates, jsonLd } from '@/lib/seo';
@@ -23,6 +24,9 @@ import { resumeNote } from '@/server/resume';
 
 /** Technologies given a row with a meter; the others are listed after them. */
 const TOOL_ROWS = 6;
+
+/** Projects shown on the home page; the others are one link away, on /projets. */
+const HOME_PROJECTS = 3;
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -47,14 +51,6 @@ function span(start: string | undefined, end: string | undefined, present: strin
   return from || to;
 }
 
-/** Two letters for a company's tile: its acronym in brackets, or its first words. */
-function initials(company: string): string {
-  const acronym = /\(([A-Z0-9]{2,5})\)/.exec(company);
-  if (acronym) return acronym[1];
-  const words = company.split(/\s+/).filter((word) => /^[A-ZÀ-Ý0-9]/.test(word));
-  return words.length > 1 ? words[0][0] + words[1][0] : company.slice(0, 2);
-}
-
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const { lang: raw } = await params;
   if (!isLang(raw)) notFound();
@@ -64,7 +60,8 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const content = await getContent();
   const { header } = content;
   const listed = [...content.featured, ...content.others];
-  const work = workItems(content, lang, copy);
+  const allWork = workItems(content, lang, copy);
+  const work = allWork.slice(0, HOME_PROJECTS);
 
   // The card
   const busy = header.availabilityStatus === 'busy';
@@ -103,6 +100,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const degrees = content.education.map((item) => ({
     title: [pick(item.diploma, lang), pick(item.field, lang)].filter(Boolean).join(' · '),
     sub: pick(item.institution, lang),
+    mark: placeMark(pick(item.institution, lang), item.logoUrl, partnerSchool(pick(item.diploma, lang), pick(item.field, lang), pick(item.institution, lang))),
     when: span(item.startYear, item.endYear, copy.career.present, f.since),
   }));
 
@@ -113,7 +111,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
     job: pick(item.jobtitle, lang) || item.company,
     where: item.company,
     text: pick(item.context, lang) || pick(item.role, lang),
-    initials: initials(item.company),
+    mark: placeMark(item.company, item.logoUrl),
     current: item.endYear === 'Present',
   }));
 
@@ -204,6 +202,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <Work
           title={f.sections.work}
           items={work}
+          others={allWork.slice(HOME_PROJECTS).map((item) => item.name)}
           openLabel={f.open}
           all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }}
           last={{ title: f.allFolder, text: f.allFolderText }}

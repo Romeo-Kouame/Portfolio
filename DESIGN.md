@@ -107,7 +107,7 @@ components:
 
 Key characteristics:
 
-- Dark by default, with an optional day theme. The card stays dark in both.
+- Dark by default on every device, with an optional day theme; following the device is a choice in the settings. The card stays dark in both.
 - One bright colour, green `#00de51`, for what can be acted on and for the few words that matter. Everything else is grey.
 - Large, light headings (Apfel Grotezk 400, tight tracking) over Inter for reading.
 - Each section opens with a small pill that is its h2, with an icon. Nothing sits above a heading.
@@ -140,7 +140,7 @@ The older names (`--ground`, `--fg`, `--panel`, `--line`, `--action`…) are kep
 
 ## Elevation & Depth
 
-Flat surfaces separated by 1px borders. The only shadow is the card's, and the soft glow around a green node.
+Flat surfaces separated by 1px borders. The only shadows are the card's, the one a folder casts on the folder it covers, and the soft glow around a green node.
 
 ## Shapes
 
@@ -162,11 +162,13 @@ Two words in pills (green, then dark with green text), a drawn green ribbon, a r
 
 ### Sections
 
-About (lead, text, diplomas), career (dates column, green nodes, initials tiles), method (five open steps: a question, what comes out of it, a fact from a real project), work (framed screenshots; folders on a phone), tools (icon, name, a meter of how many projects use it), contact (form and e-mail), testimonials (only when there are some).
+About (lead, text, diplomas), career (dates column, green nodes, logo tiles), method (five open steps: a question, what comes out of it, a fact from a real project), work (folders that pile up), tools (icon, name, a meter of how many projects use it), contact (form and e-mail), testimonials (only when there are some).
 
-### Folders (phones)
+### Folders
 
-Under 48rem a project is a folder: a tab with its name, then a picture, one sentence and one link. On the home page four of them pile up as the page scrolls (`position: sticky`), covered ones a touch smaller and darker, and a tap on a tab brings its project back. On `/projets` they are closed, filed by domain, open one at a time. Each domain has a muted shade (`[data-shade]`, `--shade`): one lightness, low chroma, never as strong as the green. With animations off, the pile is a plain list.
+On the home page a project is a folder: a tab with its name, then a picture, one sentence and one link (on wide screens the card on the left tells the project on top). Three of them pile up as the page scrolls, on every screen (`position: sticky`), each over the one before; covered ones are a touch smaller and darker, and a click on a tab brings its project back. The last folder leads to all the projects. On `/projets`, under 48rem, they are closed, filed by domain, open one at a time. Each domain has a muted shade (`[data-shade]`, `--shade`): one lightness, low chroma, never as strong as the green. With the site's animations off, the pile is a plain list; a device set to reduce motion keeps the pile without the shrinking.
+
+Schools and companies show their official logo on a white tile in both themes (`PlaceLogo`, `lib/logos.ts`), or their letters when no official file is known. A logo is never redrawn or guessed.
 
 ### Project drawings
 

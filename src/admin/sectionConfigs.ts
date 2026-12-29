@@ -284,6 +284,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     fallback: experienceData,
     fields: [
       { key: 'company', label: 'Entreprise', type: 'text' },
+      { key: 'logoUrl', label: 'Logo (facultatif, sur fond blanc ou transparent)', type: 'image' },
       { key: 'jobtitle', label: 'Poste', type: 'bilingual-text' },
       { key: 'startYear', label: 'Début', type: 'month' },
       { key: 'endYear', label: 'Fin', type: 'month', allowPresent: true },
@@ -303,6 +304,7 @@ export const sectionConfigs: Record<string, SectionConfig> = {
     fields: [
       { key: 'diploma', label: 'Diplôme', type: 'bilingual-text' },
       { key: 'institution', label: 'Établissement', type: 'bilingual-text' },
+      { key: 'logoUrl', label: 'Logo (facultatif, sur fond blanc ou transparent)', type: 'image' },
       { key: 'field', label: 'Filière (facultatif)', type: 'bilingual-text' },
       { key: 'level', label: 'Niveau (facultatif, ex : Bac+5)', type: 'bilingual-text' },
       { key: 'specialization', label: 'Spécialisation (facultatif)', type: 'bilingual-text' },

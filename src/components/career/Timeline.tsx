@@ -1,4 +1,6 @@
 import { Icon } from '@/components/ui/Icon';
+import { PlaceLogo } from '@/components/ui/PlaceLogo';
+import type { PlaceMark } from '@/lib/logos';
 import styles from './Timeline.module.css';
 
 export interface TimelineEntry {
@@ -7,6 +9,7 @@ export interface TimelineEntry {
   period: string;
   title: string;
   place: string;
+  mark: PlaceMark;
   details?: string[];
   tech?: string[];
 }
@@ -37,6 +40,9 @@ export function Timeline({ groups }: { groups: TimelineGroup[] }) {
                   <p className={styles.period}>{entry.period}</p>
                 </div>
                 <div className={styles.body}>
+                  <div className={styles.mark}>
+                    <PlaceLogo mark={entry.mark} />
+                  </div>
                   <h4 className={styles.title}>{entry.title}</h4>
                   <p className={styles.place}>{entry.place}</p>
                   {entry.details?.map((line) => (
