@@ -29,9 +29,9 @@ import { share } from '@/lib/share';
 import type { Lang, Localized } from '@/lib/types';
 
 // Told in full on every project page, in this order.
-const CORE = ['problem', 'solution', 'result'] as const;
+const CORE = ['problem', 'approach', 'solution', 'result'] as const;
 // For whoever wants to know how it was built, behind one button.
-const EXTRA = ['architecture', 'difficulties', 'lessons'] as const;
+const EXTRA = ['constraints', 'architecture', 'difficulties', 'lessons'] as const;
 
 export async function generateStaticParams() {
   const { projects } = await getContent();
@@ -70,7 +70,6 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
 
   const name = shortName(project);
   const flow = parseLines(project.flow, lang);
-  const stack = parseStack(project.stackWhy, lang);
   const tags = project.tags || [];
   // The set's pieces: each technology in the colour of its area.
   const pieces = tags.map((tag) => {
@@ -86,7 +85,11 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   });
   const core = CORE.map(toPart).filter((part) => part.text);
   const extra = EXTRA.map(toPart).filter((part) => part.text);
-  const hasStack = stack.length > 0;
+  // Choices with their reason, a line each: what was decided, then what it was built with.
+  const reasons = [
+    { key: 'decisions' as const, lines: parseStack(project.decisions, lang), lang: shownLang(project.decisions, lang) },
+    { key: 'stack' as const, lines: parseStack(project.stackWhy, lang), lang: shownLang(project.stackWhy, lang) },
+  ].filter((part) => part.lines.length > 0);
   const snippet = (project.snippet || '').replace(/\s+$/, '');
   const status = project.status ? copy.status[project.status] : '';
   const date = formatMonth(project.date, lang, copy.career.present);
@@ -119,7 +122,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
 
   // What waits behind « Comment je l’ai construit », named on the button itself.
   const deeper = [
-    ...(hasStack ? [copy.project.sections.stack] : []),
+    ...reasons.map((part) => copy.project.sections[part.key]),
     ...(flow.length > 0 ? [pick(project.flowTitle, lang) || copy.project.flow] : []),
     ...extra.map((part) => part.title),
     ...(snippet ? [copy.project.snippet] : []),
@@ -341,13 +344,13 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                   <span className={styles.deeperIcon} aria-hidden="true" />
                 </summary>
                 <div className={styles.deeperBody}>
-                  {hasStack ? (
-                    <section id="stack" className={styles.part} aria-labelledby="stack-title">
-                      <h2 id="stack-title" className={styles.partTitle}>
-                        {copy.project.sections.stack}
+                  {reasons.map((part) => (
+                    <section key={part.key} id={part.key} className={styles.part} aria-labelledby={`${part.key}-title`}>
+                      <h2 id={`${part.key}-title`} className={styles.partTitle}>
+                        {copy.project.sections[part.key]}
                       </h2>
-                      <dl className={styles.stack} lang={shownLang(project.stackWhy, lang)}>
-                        {stack.map((line) => (
+                      <dl className={styles.stack} lang={part.lang}>
+                        {part.lines.map((line) => (
                           <div key={line.name} className={styles.stackLine}>
                             <dt>{line.name}</dt>
                             {line.why ? <dd>{line.why}</dd> : null}
@@ -355,7 +358,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                         ))}
                       </dl>
                     </section>
-                  ) : null}
+                  ))}
 
                   {flow.length > 0 ? (
                     <section id="flow" className={styles.part} aria-labelledby="flow-title">

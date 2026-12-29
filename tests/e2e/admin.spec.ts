@@ -330,6 +330,33 @@ test('an existing sheet is completed from links: only its empty fields, to check
   expect(saved[0].data[1]).toMatchObject({ id: 2, projectName: 'Beta', summary: { fr: 'Résumé bêta' }, problem: { fr: 'Le problème trouvé' } });
 });
 
+test('a sheet file opens unpublished, updates the project of that name, and a wrong file is refused', async ({ page }) => {
+  const saved = await openAdmin(page);
+  await openProjects(page);
+  const pickSheet = (text: string) =>
+    page.getByLabel('Fichier de la fiche projet').setInputFiles({ name: 'FICHE-PROJET.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
+
+  await pickSheet('bonjour');
+  await expect(page.getByRole('alert').filter({ hasText: 'Nom du projet introuvable' })).toBeVisible();
+
+  await pickSheet('# Gamma\n- Ce que ça fait : Résumé gamma\n## Ma démarche\n- Comprendre\n- Construire\n## Contraintes\n[À compléter]');
+  await expect(page.getByText('Fiche importée.')).toBeVisible();
+  await expect(page.getByText('À compléter dans la fiche : Contraintes.')).toBeVisible();
+  await expect(summary(page)).toHaveValue('Résumé gamma');
+  await expect(page.locator('[data-field="approach"] .admin-review')).toHaveText('à vérifier');
+  expect(saved).toHaveLength(0);
+  await page.getByRole('button', { name: 'Ajouter et publier' }).click();
+  await expect.poll(() => saved.length).toBe(1);
+  expect(saved[0].data.at(-1)).toMatchObject({ id: 3, projectName: 'Gamma', approach: { fr: '• Comprendre\n• Construire' } });
+
+  await pickSheet('# Beta\n- Ce que ça fait : Bêta corrigé');
+  await expect(page.getByText('Projet mis à jour avec ta fiche')).toBeVisible();
+  await page.getByRole('button', { name: 'Publier', exact: true }).click();
+  await expect.poll(() => saved.length).toBe(2);
+  expect(saved[1].data).toHaveLength(3);
+  expect(saved[1].data[1]).toMatchObject({ id: 2, summary: { fr: 'Bêta corrigé', en: 'Beta summary' }, tags: ['React'] });
+});
+
 test('the home opens the projects on the form that prepares a sheet from links', async ({ page }) => {
   await openAdmin(page);
   await page.getByRole('button', { name: 'Préparer à partir de liens' }).click();

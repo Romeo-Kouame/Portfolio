@@ -15,7 +15,9 @@ Chaque étude de cas suit le même ordre, pour qu'un recruteur trouve les répon
 5. **Durée de réalisation** ;
 6. **Lien de visionnage** : démo en ligne, vidéo, code.
 
-Facultatif, pour aller plus loin : architecture, difficultés, résultat, **ce que je ferais autrement**, un extrait de code, et la raison pour laquelle le code n'est pas public. Quand les textes sont longs, la page affiche d'elle-même un « En bref » tiré de leurs premières phrases.
+Facultatif, pour aller plus loin : **ma démarche** (entre le problème et la solution), contraintes, décisions (`Ceci plutôt que cela | pourquoi`), architecture, difficultés, résultat, **ce que je ferais autrement**, un extrait de code, et la raison pour laquelle le code n'est pas public. Quand les textes sont longs, la page affiche d'elle-même un « En bref » tiré de leurs premières phrases.
+
+Une fiche peut s'écrire dans le projet lui-même (`FICHE-PROJET.md`, à partir de [ce modèle](public/files/modele-fiche-projet.md)), puis s'importer dans `/admin`.
 
 Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/7`), avec un aperçu de la vignette de galerie pendant la saisie.
 
