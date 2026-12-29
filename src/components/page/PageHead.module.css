@@ -44,6 +44,14 @@
     width: min(55%, 11rem);
     order: -1;
   }
+
+  .head:has([data-compact]) {
+    padding-block: var(--space-l) var(--space-m);
+  }
+
+  .inner[data-compact] .figure {
+    display: none;
+  }
 }
 
 .trail {

@@ -32,8 +32,12 @@ const FACTS: Record<string, string> = {
   domaine: 'sector',
   'pour qui': 'audience',
   'who for': 'audience',
+  'le probleme en une phrase': 'hook',
+  'the problem in one sentence': 'hook',
   'mon role': 'role',
   'my role': 'role',
+  'l equipe': 'team',
+  'the team': 'team',
   technologies: 'tags',
   duree: 'duration',
   duration: 'duration',
@@ -56,6 +60,12 @@ const SECTIONS: Record<string, string> = {
   'the solution': 'solution',
   'le resultat': 'result',
   'the result': 'result',
+  'avant et apres': 'change',
+  'before and after': 'change',
+  'ce que je croyais au depart': 'assumption',
+  'what i believed at first': 'assumption',
+  'date par date': 'timeline',
+  'date by date': 'timeline',
   contraintes: 'constraints',
   constraints: 'constraints',
   decisions: 'decisions',
@@ -73,7 +83,7 @@ const SECTIONS: Record<string, string> = {
 
 const STATUSES: Record<string, string> = { livre: 'delivered', 'en cours': 'in-progress', prototype: 'prototype', concept: 'concept' };
 // One idea per line on the site; everything else is prose.
-const BY_LINE = new Set(['decisions', 'stackWhy', 'flow']);
+const BY_LINE = new Set(['approach', 'decisions', 'stackWhy', 'flow', 'change', 'timeline']);
 const LINKS = new Set(['demo', 'video', 'code']);
 const TO_FILL = /\[\s*(à compléter|to complete)/i;
 const BULLET = /^\s*(?:[-*•]|\d+[.)])\s+/;

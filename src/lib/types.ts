@@ -152,8 +152,20 @@ export interface Project {
   solution?: Localized;
   difficulties?: Localized;
   result?: Localized;
-  /** How the subject was tackled, step by step. */
+  /** The problem in one short sentence, for the cards: « Vendre sans compte client ». */
+  hook?: Localized;
+  /** Who else worked on it, and on what: the owner's part is in `role`. */
+  team?: Localized;
+  /** One step per line, "Comprendre | what was really done" (the steps of copy.method). */
   approach?: Localized;
+  /** An idea held at the start that turned out wrong, and what showed it. */
+  assumption?: Localized;
+  /** What it changed for the user, on one line: "before | after". */
+  change?: Localized;
+  /** One date per line, "18 nov. | what was done". */
+  timeline?: Localized;
+  /** Sketches, boards, diagrams: the work before the screens. */
+  traces?: ProjectImage[];
   /** What weighed on the choices: time, budget, network, devices. */
   constraints?: Localized;
   /** One decision per line, "This rather than that | why". */

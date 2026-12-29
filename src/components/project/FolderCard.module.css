@@ -1,0 +1,47 @@
+.inside {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+}
+
+.sentence {
+  padding-inline: 0.25rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}

@@ -34,6 +34,7 @@ interface Props {
 const PAGES: Record<string, string> = {
   '/parcours': 'parcours',
   '/projets': 'realisations',
+  '/methode': 'methode',
   '/a-propos': 'a-propos',
   '/contact': 'contact',
   '/outils': 'outils',

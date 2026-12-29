@@ -270,9 +270,26 @@ export const projectsData: Project[] = [
       fr: 'Les étudiants de l’ESATIC, et les trésorières qui vérifient chaque paiement.',
       en: 'ESATIC students, and the treasurers who check every payment.',
     },
+    hook: { fr: 'Vendre un polo sans compte client et sans faux paiements.', en: 'Selling a polo shirt with no customer account and no fake payments.' },
     role: {
-      fr: 'Lead back-end, en binôme avec Ange Samuel ABOU ABIALY (revue de code croisée) ; une équipe front React travaillait en parallèle.',
-      en: 'Back-end lead, paired with Ange Samuel ABOU ABIALY (cross code review); a React front-end team worked in parallel.',
+      fr: 'Lead back-end : le socle de l’API, l’espace des trésorières et la mise en production.',
+      en: 'Back-end lead: the foundations of the API, the treasurers’ area and the release.',
+    },
+    team: {
+      fr: 'Ange Samuel ABOU ABIALY au back-end (parcours de l’acheteur, protections contre les abus), en revue de code croisée ; une équipe React au front.',
+      en: 'Ange Samuel ABOU ABIALY on the back end (the buyer’s journey, protections against abuse), with cross code review; a React team on the front end.',
+    },
+    approach: {
+      fr: 'Comprendre | J’ai suivi le trajet d’une commande : l’étudiant paie par mobile money et envoie sa capture, la trésorière vérifie. Deux risques : la fausse capture et la commande traitée deux fois.\nCadrer | Trois jours seulement : j’ai fixé les états d’une commande et qui a le droit de la faire avancer. L’équipe front a reçu le contrat de l’API dès le départ.\nConstruire | Le socle d’abord, puis le parcours de l’acheteur et celui de la trésorière, avec une branche et une revue de code par tâche.\nVérifier | 138 tests automatisés sur le projet, et une relecture croisée de chaque ajout avant de l’accepter.\nLivrer | Le site est en ligne, avec un guide de déploiement et un état d’avancement écrit pour l’équipe.',
+      en: 'Understand | I followed an order from end to end: the student pays with mobile money and sends a screenshot, the treasurer checks it. Two risks: a fake screenshot, and an order handled twice.\nFrame | Only three days: I set the states of an order and who may move it forward. The front-end team got the API contract from the start.\nBuild | The foundations first, then the buyer’s journey and the treasurer’s, with one branch and one code review per task.\nCheck | 138 automated tests across the project, and a cross review of every addition before accepting it.\nShip | The site is live, with a deployment guide and a written progress report for the team.',
+    },
+    decisions: {
+      fr: 'Une vérification humaine des paiements plutôt qu’une API de paiement | Aucune intégration simple n’existait pour un petit projet. En échange, chaque paiement demande le regard d’une trésorière : trois alertes l’aident à repérer une fraude.',
+      en: 'Human checking of payments rather than a payment API | There was no simple integration for a small project. In return, a treasurer has to look at every payment: three alerts help her spot a fraud.',
+    },
+    timeline: {
+      fr: '18 novembre | Le socle de l’API, la base de données et les documents pour l’équipe.\n19 novembre | Le parcours de l’acheteur, puis l’espace des trésorières.\n20 novembre | Le mot de passe oublié et les protections contre les abus.',
+      en: '18 November | The foundations of the API, the database and the documents for the team.\n19 November | The buyer’s journey, then the treasurers’ area.\n20 November | Password reset and protections against abuse.',
     },
     duration: { fr: '3 jours (18–20 novembre 2026)', en: '3 days (18–20 November 2026)' },
     stackWhy: {
@@ -302,16 +319,16 @@ export const projectsData: Project[] = [
       en: 'Django REST API split into apps, PostgreSQL, JWT authentication for treasurers, an OpenAPI/Swagger contract shared with the React front-end team (so they could work in parallel), a single error format and server-side permissions that deny by default. GitHub Actions CI with ruff, served by gunicorn.',
     },
     solution: {
-      fr: "Cycle de vie des commandes en 7 statuts, piloté par une table des actions permises (depuis quel statut, par qui) et une fonction unique, appliquer_transition, qui verrouille la commande en base pour que deux trésorières ne décident pas en même temps ; chaque décision est historisée et aucune commande n'est supprimée. Espace trésorière : fiche commande avec 3 alertes anti-fraude (capture déjà utilisée repérée par empreinte SHA-256, référence de transaction déjà utilisée, stock insuffisant), tableau de bord calculé en base, export CSV compatible Excel protégé contre l'injection de formules, téléchargement des captures journalisé et clôture automatique des commandes sans réponse après 7 jours. Prix toujours recalculés par le serveur, stock réservé à la validation seulement.",
-      en: "A 7-status order lifecycle, driven by a table of allowed actions (from which status, by whom) and a single function, appliquer_transition, which locks the order row so two treasurers can't decide at the same time; every decision is logged and no order is ever deleted. Treasurer area: order sheet with 3 fraud alerts (reused screenshot detected by SHA-256 fingerprint, reused transaction reference, insufficient stock), a dashboard computed in the database, an Excel-friendly CSV export protected against formula injection, logged access to payment screenshots, and automatic closing of orders left unanswered for 7 days. Prices are always recomputed server-side and stock is only reserved on approval.",
+      fr: '• L’étudiant commande sans compte, paie par Wave, Orange, MTN ou Moov Money et joint la capture de son paiement.\n• La trésorière voit la commande avec trois alertes : capture déjà utilisée, référence déjà utilisée, stock insuffisant.\n• Une seule règle fait avancer une commande et la verrouille : deux personnes ne peuvent pas décider en même temps.',
+      en: '• The student orders without an account, pays with Wave, Orange, MTN or Moov Money and attaches a screenshot of the payment.\n• The treasurer sees the order with three alerts: screenshot already used, reference already used, not enough stock.\n• A single rule moves an order forward and locks it: two people can’t decide at the same time.',
     },
     difficulties: {
       fr: "Choisir une vérification humaine des paiements plutôt qu'une API de paiement, adaptée à l'usage local du mobile money, et la rendre sûre : vérification du type réel des fichiers envoyés, limite du nombre d'essais, aucune donnée personnelle dans les logs, verrouillage contre les décisions concurrentes. Travail en binôme avec Ange Samuel ABOU ABIALY, avec revue de code croisée.",
       en: 'Choosing human payment verification over a payment API, to fit how mobile money is used locally, and making it safe: checking the real type of uploaded files, rate limiting, no personal data in logs, locking against concurrent decisions. Worked in pair with Ange Samuel ABOU ABIALY, with cross code review.',
     },
     result: {
-      fr: '138 tests automatisés au vert sur le projet, environ 6 300 lignes écrites de ma part, livraison en 3 jours (18–20 novembre 2026). Prêt pour la mise en production : HTTPS forcé, cookies sécurisés, check --deploy sans erreur et guide de déploiement. Organisation en kanban, une branche et une Pull Request par tâche.',
-      en: '138 passing automated tests across the project, about 6,300 lines written by me, delivered in 3 days (18–20 November 2026). Ready for deployment: forced HTTPS, secure cookies, a clean check --deploy and a deployment guide. Kanban workflow with one branch and one pull request per task.',
+      fr: 'Le site est en ligne, livré en trois jours. L’équipe front a pu avancer en même temps que nous grâce au contrat de l’API. 138 tests automatisés couvrent le projet.',
+      en: 'The site is live, delivered in three days. The front-end team could work alongside us thanks to the API contract. 138 automated tests cover the project.',
     },
   },
   {
@@ -378,6 +395,14 @@ export const projectsData: Project[] = [
     audience: {
       fr: 'Les propriétaires en Côte d’Ivoire, souvent loin de leurs logements, leurs locataires, et l’équipe qui vérifie les identités et règle les litiges.',
       en: 'Landlords in Côte d’Ivoire, often far from their homes, their tenants, and the team that checks identities and settles disputes.',
+    },
+    hook: {
+      fr: 'Suivre ses loyers et garder une preuve de chaque paiement, depuis un simple téléphone.',
+      en: 'Following rents and keeping proof of every payment, from a simple phone.',
+    },
+    change: {
+      fr: 'Un cahier, des dates contestées et un locataire souvent sans reçu. | Un reçu daté à chaque paiement, même en espèces, et les retards comptés au jour près.',
+      en: 'A notebook, disputed dates and a tenant often left without a receipt. | A dated receipt for every payment, cash included, and late days counted precisely.',
     },
     role: {
       fr: 'Seul développeur du projet, de l’API au site et à l’application Android.',

@@ -9,6 +9,7 @@ import { SITE_URL } from '@/lib/site';
 const PAGES: Record<string, string[]> = {
   '/': ['header', 'projects', 'experiences', 'education', 'contactInfo', 'testimonials'],
   '/projets': ['projects'],
+  '/methode': ['projects'],
   '/parcours': ['experiences', 'education', 'skills', 'languages', 'certifications'],
   '/a-propos': ['header', 'languages'],
   '/contact': ['contactInfo'],

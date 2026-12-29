@@ -1,10 +1,12 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { sourceOf } from '@/lib/sources';
 import { type EventName, track } from '@/lib/track';
 
 const KEY = 'portfolio-last-visit';
+const OPENED = 'portfolio-opened';
 
 /** Once the page has settled: the count must never compete with what the visitor came for. */
 function whenIdle(task: () => void): () => void {
@@ -21,6 +23,24 @@ function whenIdle(task: () => void): () => void {
  * records the named events of links marked with data-track (TrackedLink).
  */
 export function VisitPing() {
+  const pathname = usePathname();
+
+  // Which projects are opened, once each per visit: the owner learns which ones draw people in.
+  useEffect(() => {
+    const slug = /\/projets\/([a-z0-9-]+)$/.exec(pathname)?.[1];
+    if (!slug) return undefined;
+    return whenIdle(() => {
+      try {
+        const opened = (sessionStorage.getItem(OPENED) || '').split(' ');
+        if (opened.includes(slug)) return;
+        sessionStorage.setItem(OPENED, [...opened, slug].join(' ').trim());
+      } catch {
+        return;
+      }
+      fetch(`/api/visit?kind=projet&slug=${slug}`, { method: 'POST', keepalive: true }).catch(() => {});
+    });
+  }, [pathname]);
+
   useEffect(
     () =>
       whenIdle(() => {

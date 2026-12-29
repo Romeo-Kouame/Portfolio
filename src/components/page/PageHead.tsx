@@ -15,16 +15,18 @@ interface Props {
   field?: 'sky' | 'paper' | 'yellow';
   /** The drawing beside the title; its new piece comes down on arrival. */
   scene?: BrickSpec[];
+  /** On a phone, no drawing: what the page lists starts higher. */
+  compact?: boolean;
   /** A breadcrumb trail; the last item is the current page. */
   crumbs?: { label: string; items: Crumb[] };
   children?: ReactNode;
 }
 
 /** The opening of an inner page: a big title on its sheet, and a model being built beside it. */
-export function PageHead({ title, intro, field = 'sky', scene, crumbs, children }: Props) {
+export function PageHead({ title, intro, field = 'sky', scene, compact, crumbs, children }: Props) {
   return (
     <header className={styles.head} data-field={field} data-studs="">
-      <div className={`container ${styles.inner}`} data-scene={scene ? '' : undefined}>
+      <div className={`container ${styles.inner}`} data-scene={scene ? '' : undefined} data-compact={compact ? '' : undefined}>
         <div className={styles.copy}>
           {crumbs ? (
             <nav aria-label={crumbs.label} className={styles.trail}>

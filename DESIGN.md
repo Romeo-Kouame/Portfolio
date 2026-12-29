@@ -162,7 +162,11 @@ Two words in pills (green, then dark with green text), a drawn green ribbon, a r
 
 ### Sections
 
-About (lead, text, diplomas), career (dates column, green nodes, initials tiles), work (framed screenshots), method (an accordion that opens one step at a time), tools (icon, name, a meter of how many projects use it), contact (form and e-mail), testimonials (only when there are some).
+About (lead, text, diplomas), career (dates column, green nodes, initials tiles), method (five open steps: a question, what comes out of it, a fact from a real project), work (framed screenshots; folders on a phone), tools (icon, name, a meter of how many projects use it), contact (form and e-mail), testimonials (only when there are some).
+
+### Folders (phones)
+
+Under 48rem a project is a folder: a tab with its name, then a picture, one sentence and one link. On the home page four of them pile up as the page scrolls (`position: sticky`), covered ones a touch smaller and darker, and a tap on a tab brings its project back. On `/projets` they are closed, filed by domain, open one at a time. Each domain has a muted shade (`[data-shade]`, `--shade`): one lightness, low chroma, never as strong as the green. With animations off, the pile is a plain list.
 
 ### Project drawings
 
@@ -174,7 +178,7 @@ Page links, socials, the first name set full and the last name in outline, a rou
 
 ## Motion
 
-Typing, the ribbon drawing itself, the badge turning, the marquee, scroll-driven timeline and meters, the accordion opening. All stop or settle with `prefers-reduced-motion` or the “Animations: Réduites” preference. Further animations are expected from the owner's references and will be placed where indicated.
+Typing, the ribbon drawing itself, the badge turning, the marquee, scroll-driven timeline and meters, the pile of folders. All stop or settle with `prefers-reduced-motion` or the “Animations: Réduites” preference. Further animations are expected from the owner's references and will be placed where indicated.
 
 ## Do's and Don'ts
 

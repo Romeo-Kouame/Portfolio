@@ -15,15 +15,17 @@ Chaque étude de cas suit le même ordre, pour qu'un recruteur trouve les répon
 5. **Durée de réalisation** ;
 6. **Lien de visionnage** : démo en ligne, vidéo, code.
 
-Facultatif, pour aller plus loin : **ma démarche** (entre le problème et la solution), contraintes, décisions (`Ceci plutôt que cela | pourquoi`), architecture, difficultés, résultat, **ce que je ferais autrement**, un extrait de code, et la raison pour laquelle le code n'est pas public. Quand les textes sont longs, la page affiche d'elle-même un « En bref » tiré de leurs premières phrases.
+**Ma démarche** suit le problème : cinq étapes, les mêmes partout (`Comprendre | …`, `Cadrer`, `Construire`, `Vérifier`, `Livrer`). La première décision est mise en avant comme **décision clé**.
+
+Facultatif, pour aller plus loin : l'avant et l'après, ce que je croyais au départ, les dates, les traces du travail, contraintes, décisions (`Ceci plutôt que cela | pourquoi`), architecture, difficultés, résultat, **ce que je ferais autrement**, un extrait de code, et la raison pour laquelle le code n'est pas public. Quand les textes sont longs, la page affiche d'elle-même un « En bref » tiré de leurs premières phrases.
 
 Une fiche peut s'écrire dans le projet lui-même (`FICHE-PROJET.md`, à partir de [ce modèle](public/files/modele-fiche-projet.md)), puis s'importer dans `/admin`.
 
-Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/7`), avec un aperçu de la vignette de galerie pendant la saisie.
+Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/11`), avec un aperçu du dossier (téléphone) et de la vignette de galerie pendant la saisie. L'accueil de `/admin` montre aussi les projets les plus ouverts.
 
 ## La galerie des projets
 
-`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon le modèle de briques du projet). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
+`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon le modèle de briques du projet). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Sur téléphone, les projets sont des dossiers fermés, rangés par domaine, qu'on ouvre un par un ; sur l'accueil, ils s'empilent au défilement (`FolderStack`). Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
 
 ## Stack
 
@@ -59,6 +61,7 @@ flowchart LR
 
 | Adresse                     | Contenu                                                        |
 | --------------------------- | -------------------------------------------------------------- |
+| `/methode`                  | ma façon de travailler, étape par étape                        |
 | `/cv.pdf` (et `?lang=en`)   | toujours le dernier CV : à mettre dans un e-mail ou un QR code |
 | `/contact.vcf`              | fiche contact à enregistrer dans un téléphone                  |
 | `/accessibilite`            | ce qui est fait, vérifié, et les limites connues               |

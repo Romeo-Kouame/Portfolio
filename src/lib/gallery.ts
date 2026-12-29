@@ -14,7 +14,7 @@ export function toneFor(key: string): Tone {
 }
 
 /** What a gallery card needs of a project. The case study stays on the server. */
-export type CardProject = Pick<Project, 'projectName' | 'date' | 'status' | 'sector' | 'domain' | 'tags' | 'summary' | 'images' | 'imageUrl'> & {
+export type CardProject = Pick<Project, 'projectName' | 'date' | 'status' | 'sector' | 'domain' | 'tags' | 'summary' | 'hook' | 'images' | 'imageUrl'> & {
   slug: string;
   /** The keys of the stack's parts it uses, for the inventory to light it. */
   parts?: string;
@@ -36,6 +36,7 @@ export function toCard(project: CardProject & Pick<Project, 'projectDesc'>, lang
     domain: project.domain,
     tags: project.tags,
     summary: projectSummary(project, lang),
+    hook: pick(project.hook, lang) || undefined,
     images: cover ? [cover] : undefined,
     imageUrl: project.imageUrl,
   };

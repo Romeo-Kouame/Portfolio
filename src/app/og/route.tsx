@@ -64,6 +64,7 @@ export async function GET(request: Request) {
   // One title per page, so each shared link says where it leads.
   const pages: Record<string, string> = {
     projets: copy.projects.title,
+    methode: copy.methodPage.title,
     parcours: copy.career.title,
     'a-propos': copy.about.title,
     contact: copy.contact.title,

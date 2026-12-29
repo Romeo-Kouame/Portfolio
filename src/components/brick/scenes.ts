@@ -20,7 +20,7 @@ const TOP: BrickSpec[] = [{ x: 2, y: 2, z: 7 / 3, w: 4, d: 2, color: 'yellow' }]
 
 const as = (bricks: BrickSpec[], state: BrickSpec['state']) => bricks.map((b) => ({ ...b, state }));
 
-/** The four steps of the method, in order. */
+/** The model as it grows; the last stage opens the page « Ma façon de travailler ». */
 export const METHOD_STAGES: BrickSpec[][] = [
   as([PLATE], 'new'),
   [...as([PLATE], 'ghost'), ...as(TOWERS, 'new')],

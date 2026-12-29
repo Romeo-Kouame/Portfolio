@@ -266,6 +266,91 @@
   }
 }
 
+/*
+ * Phones: the projects as folders in a drawer, filed by domain. Closed, a folder is its
+ * tab; opened, it shows a picture, a sentence and one link, and closes the one before.
+ */
+.cabinet {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .wide {
+    display: none;
+  }
+
+  .cabinet {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
+  }
+
+  .cabinet section {
+    display: grid;
+    gap: 0.4rem;
+  }
+}
+
+.drawerName {
+  color: var(--text-soft);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.folder {
+  border-radius: 14px;
+  background: var(--shade);
+}
+
+.folderTab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+
+.folderTab::-webkit-details-marker {
+  display: none;
+}
+
+.folderTab h3 {
+  font-size: 1.1875rem;
+  line-height: 1.15;
+}
+
+.folderTab time {
+  flex: none;
+  color: var(--text-soft);
+  font-size: var(--step--1);
+}
+
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:root:not([data-motion='off'])) .folder {
+      interpolate-size: allow-keywords;
+    }
+
+    :global(:root:not([data-motion='off'])) .folder::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.45s var(--ease-out),
+        content-visibility 0.45s allow-discrete;
+    }
+
+    :global(:root:not([data-motion='off'])) .folder[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
 /* The list: an inventory sheet, one set per ruled line. */
 .list {
   border-top: 1px solid var(--border-strong);

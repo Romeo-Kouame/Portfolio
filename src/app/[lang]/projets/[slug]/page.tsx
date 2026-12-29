@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { type ReactNode, ViewTransition } from 'react';
+import { Fragment, type ReactNode, ViewTransition } from 'react';
 import { modelFor, stagesFor } from '@/components/brick/geometry';
 import { Model, Piece } from '@/components/brick/Model';
 import { PageHead } from '@/components/page/PageHead';
@@ -15,11 +15,12 @@ import { ShareButton } from '@/components/site/ShareButton';
 import { TrackedLink } from '@/components/site/TrackedLink';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { approachSteps, beforeAfter, briefOf, keyDecision, points } from '@/lib/approach';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { displayUrl, externalUrl, formatMonth, isoMonth, parseLines, parseStack, shortName, subtitle, truncate } from '@/lib/format';
 import { whatsappWith } from '@/lib/contact';
-import { coverImage, isCaseStudy, relatedProjects } from '@/lib/gallery';
+import { coverImage, isCaseStudy, projectSummary, relatedProjects } from '@/lib/gallery';
 import { colorOf } from '@/lib/parts';
 import { usesSkill } from '@/lib/tech';
 import { isLang, LANGS, localePath, pick, shownLang } from '@/lib/i18n';
@@ -31,7 +32,7 @@ import type { Lang, Localized } from '@/lib/types';
 // Told in full on every project page, in this order.
 const CORE = ['problem', 'approach', 'solution', 'result'] as const;
 // For whoever wants to know how it was built, behind one button.
-const EXTRA = ['constraints', 'architecture', 'difficulties', 'lessons'] as const;
+const EXTRA = ['constraints', 'architecture', 'difficulties', 'assumption', 'lessons'] as const;
 
 export async function generateStaticParams() {
   const { projects } = await getContent();
@@ -85,11 +86,24 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   });
   const core = CORE.map(toPart).filter((part) => part.text);
   const extra = EXTRA.map(toPart).filter((part) => part.text);
+  const steps = approachSteps(project.approach, lang);
+  const decision = keyDecision(project.decisions, lang);
+  const change = beforeAfter(project.change, lang);
+  const summary = briefOf(project, lang);
+  const brief = [
+    { label: copy.project.briefProblem, text: summary.problem, lang: shownLang(project.hook ?? project.problem, lang) },
+    { label: copy.project.briefDecision, text: summary.decision, lang: shownLang(project.decisions, lang) },
+    { label: copy.project.briefResult, text: summary.result, lang: shownLang(project.result, lang) },
+  ].filter((line) => line.text);
   // Choices with their reason, a line each: what was decided, then what it was built with.
   const reasons = [
     { key: 'decisions' as const, lines: parseStack(project.decisions, lang), lang: shownLang(project.decisions, lang) },
     { key: 'stack' as const, lines: parseStack(project.stackWhy, lang), lang: shownLang(project.stackWhy, lang) },
-  ].filter((part) => part.lines.length > 0);
+    { key: 'timeline' as const, lines: parseStack(project.timeline, lang), lang: shownLang(project.timeline, lang) },
+  ]
+    // The first decision stands in the story: this list is only worth it when there are others.
+    .map((part) => (part.key === 'decisions' ? { ...part, lines: part.lines.slice(1) } : part))
+    .filter((part) => part.lines.length > 0);
   const snippet = (project.snippet || '').replace(/\s+$/, '');
   const status = project.status ? copy.status[project.status] : '';
   const date = formatMonth(project.date, lang, copy.career.present);
@@ -98,6 +112,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const cover = coverImage(project, lang);
   // The first screenshot is the cover; the others follow the story.
   const gallery = images.slice(1);
+  const traces = (project.traces || []).filter((image) => image?.url);
   const listed = content.projects.filter((item) => !item.archived);
   const pool = listed.length > 1 ? listed : content.projects;
   const position = Math.max(
@@ -124,22 +139,29 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
   const deeper = [
     ...reasons.map((part) => copy.project.sections[part.key]),
     ...(flow.length > 0 ? [pick(project.flowTitle, lang) || copy.project.flow] : []),
+    ...(traces.length > 0 ? [copy.project.traces] : []),
     ...extra.map((part) => part.title),
     ...(snippet ? [copy.project.snippet] : []),
   ];
 
   // The same lines on every sheet, in the same order: only what is known is written.
-  const description = pick(project.projectDesc, lang).trim() ? project.projectDesc : project.summary;
   const known = (label: string, text: Localized | undefined) => ({
     label,
     value: pick(text, lang) as ReactNode,
     lang: shownLang(text, lang),
   });
+  // What a recruiter looks for first; the rest waits behind « Voir toute la fiche » on a phone.
   const identity = [
-    known(copy.project.domain, project.sector),
-    known(copy.project.description, description),
-    known(copy.projects.audience, project.audience),
     known(copy.project.role, project.role),
+    known(copy.project.team, project.team),
+    known(copy.project.duration, project.duration),
+    { label: copy.project.date, lang: undefined, value: date && <time dateTime={isoMonth(project.date)}>{date}</time> },
+    { label: copy.project.status, lang: undefined, value: status },
+  ].filter((fact) => fact.value);
+  const details = [
+    known(copy.project.domain, project.sector),
+    { label: copy.project.description, lang: shownLang(project.summary ?? project.projectDesc, lang), value: projectSummary(project, lang) as ReactNode },
+    known(copy.projects.audience, project.audience),
     {
       label: copy.project.stack,
       lang: undefined,
@@ -160,14 +182,67 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         </ul>
       ),
     },
-    known(copy.project.duration, project.duration),
-    { label: copy.project.date, lang: undefined, value: date && <time dateTime={isoMonth(project.date)}>{date}</time> },
-    { label: copy.project.status, lang: undefined, value: status },
   ].filter((fact) => fact.value);
+  const lines = (facts: typeof identity) =>
+    facts.map((fact) => (
+      <div key={fact.label} className={styles.fact} data-short={fact.label === copy.project.role || fact.label === copy.project.team ? undefined : ''}>
+        <dt>{fact.label}</dt>
+        <dd lang={fact.lang}>{fact.value}</dd>
+      </div>
+    ));
+
+  /** A text as typed: prose, or a short list when it was written as points. */
+  const told = (text: string, at: string | undefined) => {
+    const { intro, items } = points(text);
+    return (
+      <>
+        {intro ? (
+          <p className={styles.text} lang={at}>
+            {intro}
+          </p>
+        ) : null}
+        {items.length > 0 ? (
+          <ul className={styles.points} lang={at}>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : null}
+      </>
+    );
+  };
+  const strip = (list: typeof images) => (
+    <div className={styles.gallery}>
+      {list.map((image) => (
+        <figure key={image.url} className={styles.shot}>
+          <div className={styles.frame}>
+            <Zoomable label={copy.project.zoom} closeLabel={copy.project.zoomClose}>
+              <Image
+                src={image.url}
+                alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
+                width={1600}
+                height={1000}
+                sizes="(max-width: 960px) 100vw, 60vw"
+                unoptimized={!canOptimize(image.url)}
+                {...blurProps(image.blur)}
+              />
+            </Zoomable>
+          </div>
+          {image.caption ? <figcaption>{pick(image.caption, lang)}</figcaption> : null}
+        </figure>
+      ))}
+    </div>
+  );
+
+  const keys = core.map((part) => part.key);
+  const decisionAfter = (['approach', 'problem'] as const).find((key) => keys.includes(key)) ?? keys[0];
 
   // The study's own contents, for the side card: only worth it past a couple of parts.
   const contents = [
-    ...core.map((part) => ({ id: part.key, label: part.title })),
+    ...core.flatMap((part) => [
+      { id: part.key as string, label: part.title },
+      ...(decision && part.key === decisionAfter ? [{ id: 'decision', label: copy.project.keyDecision }] : []),
+    ]),
     ...(gallery.length > 0 ? [{ id: 'gallery', label: copy.project.gallery }] : []),
     ...(deeper.length > 0 ? [{ id: 'deeper', label: copy.project.deeper }] : []),
     ...(related.length > 0 ? [{ id: 'related', label: copy.project.related }] : []),
@@ -205,6 +280,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         title={name}
         intro={subtitle(project) || pick(project.domain, lang) || undefined}
         scene={cover ? undefined : modelFor(project.slug)}
+        compact
         crumbs={{
           label: copy.project.breadcrumb,
           items: [
@@ -221,68 +297,88 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         ) : null}
       </PageHead>
 
-      <section className={styles.identity} data-field="paper" aria-labelledby="facts-title">
-        <div className={`container ${styles.identityInner}`}>
-          <h2 id="facts-title" className={styles.factsTitle}>
-            {copy.project.facts}
-          </h2>
-          <dl className={styles.facts}>
-            {identity.map((fact) => (
-              <div key={fact.label} className={styles.fact}>
-                <dt>{fact.label}</dt>
-                <dd lang={fact.lang}>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className={styles.links}>
-            {demo ? (
-              <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
-                {copy.project.watch}
-                <Icon name="arrowUpRight" size={18} />
-              </ButtonLink>
-            ) : null}
-            {video ? (
-              <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
-                {copy.project.video}
-                <Icon name="arrowUpRight" size={18} />
-              </ButtonLink>
-            ) : null}
-            {code ? (
-              <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
-                <Icon name="code" size={18} />
-                {copy.project.code}
-              </ButtonLink>
-            ) : null}
-            {!code && pick(project.codeNote, lang) ? (
-              <p className={styles.codeNote}>
-                <strong>{copy.project.codePrivate}</strong>
-                {pick(project.codeNote, lang)}
-              </p>
-            ) : null}
-            <ShareButton title={name} slug={project.slug} label={copy.share} doneLabel={copy.shared} />
-          </div>
-        </div>
-      </section>
+      {/* On a phone the picture comes before the sheet; on a wide screen, after it. */}
+      <div className={styles.top}>
+        {brief.length > 1 ? (
+          <section className={styles.brief} aria-label={copy.project.brief}>
+            <div className="container">
+              <dl>
+                {brief.map((line) => (
+                  <div key={line.label}>
+                    <dt>{line.label}</dt>
+                    <dd lang={line.lang}>{line.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ) : null}
 
-      {cover ? (
-        <div className={styles.opening} data-field="paper">
-          <div className={styles.cover}>
-            <ViewTransition name={`project-${project.slug}`} share="project" default="none">
-              <Image
-                src={cover.url}
-                alt={cover.alt || name}
-                width={1440}
-                height={1000}
-                sizes="100vw"
-                priority
-                className={styles.coverImage}
-                unoptimized={!canOptimize(cover.url)}
-                {...blurProps(cover.blur)}
-              />
-            </ViewTransition>
+        {cover ? (
+          <div className={styles.opening} data-field="paper">
+            <div className={styles.cover}>
+              <ViewTransition name={`project-${project.slug}`} share="project" default="none">
+                <Image
+                  src={cover.url}
+                  alt={cover.alt || name}
+                  width={1440}
+                  height={1000}
+                  sizes="100vw"
+                  priority
+                  className={styles.coverImage}
+                  unoptimized={!canOptimize(cover.url)}
+                  {...blurProps(cover.blur)}
+                />
+              </ViewTransition>
+            </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+
+        <section className={styles.identity} data-field="paper" aria-labelledby="facts-title">
+          <div className={`container ${styles.identityInner}`}>
+            <h2 id="facts-title" className={styles.factsTitle}>
+              {copy.project.facts}
+            </h2>
+            <dl className={styles.facts}>{lines(identity)}</dl>
+            {details.length > 0 ? (
+              <details className={styles.allFacts}>
+                <summary>
+                  {copy.project.allFacts}
+                  <Icon name="plus" size={18} />
+                </summary>
+                <dl className={styles.facts}>{lines(details)}</dl>
+              </details>
+            ) : null}
+            <div className={styles.links}>
+              {demo ? (
+                <ButtonLink href={demo} variant="primary" target="_blank" rel="noopener noreferrer" title={displayUrl(demo)}>
+                  {copy.project.watch}
+                  <Icon name="arrowUpRight" size={18} />
+                </ButtonLink>
+              ) : null}
+              {video ? (
+                <ButtonLink href={video} variant={demo ? 'outline' : 'primary'} target="_blank" rel="noopener noreferrer">
+                  {copy.project.video}
+                  <Icon name="arrowUpRight" size={18} />
+                </ButtonLink>
+              ) : null}
+              {code ? (
+                <ButtonLink href={code} variant="outline" target="_blank" rel="noopener noreferrer">
+                  <Icon name="code" size={18} />
+                  {copy.project.code}
+                </ButtonLink>
+              ) : null}
+              {!code && pick(project.codeNote, lang) ? (
+                <p className={styles.codeNote}>
+                  <strong>{copy.project.codePrivate}</strong>
+                  {pick(project.codeNote, lang)}
+                </p>
+              ) : null}
+              <ShareButton title={name} slug={project.slug} label={copy.share} doneLabel={copy.shared} />
+            </div>
+          </div>
+        </section>
+      </div>
 
       <div className={styles.story} data-field="paper">
         <div className={`container ${styles.layout}`} data-contents={contents.length > 2 ? '' : undefined}>
@@ -290,20 +386,71 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
             {!study && core.length === 0 ? <p className={styles.note}>{copy.project.summaryOnly}</p> : null}
 
             {core.map((part, i) => (
-              <section key={part.key} id={part.key} className={`${styles.part} ${styles.step}`} aria-labelledby={`${part.key}-title`}>
-                <div className={styles.stepHead} aria-hidden="true">
-                  <span className={styles.numeral}>{i + 1}</span>
-                  <div className={styles.stepFrame}>
-                    <Model bricks={stages[i] || stages[2]} unit={14} lift={1.8} play="scroll" />
+              <Fragment key={part.key}>
+                <section id={part.key} className={`${styles.part} ${styles.step}`} aria-labelledby={`${part.key}-title`}>
+                  <div className={styles.stepHead} aria-hidden="true">
+                    <span className={styles.numeral}>{i + 1}</span>
+                    <div className={styles.stepFrame}>
+                      <Model bricks={stages[i] || stages[2]} unit={14} lift={1.8} play="scroll" />
+                    </div>
                   </div>
-                </div>
-                <h2 id={`${part.key}-title`} className={styles.partTitle}>
-                  {part.title}
-                </h2>
-                <p className={styles.text} lang={part.lang}>
-                  {part.text}
-                </p>
-              </section>
+                  <h2 id={`${part.key}-title`} className={styles.partTitle}>
+                    {part.title}
+                  </h2>
+                  <div className={styles.told}>
+                    {part.key === 'approach' && steps.some((step) => step.name) ? (
+                      <dl className={styles.approach} lang={part.lang}>
+                        {steps.map((step) => (
+                          <div key={step.text}>
+                            {step.name ? <dt>{step.name}</dt> : null}
+                            <dd>{step.text}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      told(part.text, part.lang)
+                    )}
+                    {part.key === 'result' && change ? (
+                      <dl className={styles.change} lang={shownLang(project.change, lang)}>
+                        <div>
+                          <dt>{copy.project.before}</dt>
+                          <dd>{change.before}</dd>
+                        </div>
+                        <div>
+                          <dt>{copy.project.after}</dt>
+                          <dd>{change.after}</dd>
+                        </div>
+                      </dl>
+                    ) : null}
+                  </div>
+                </section>
+                {/* What was decided stands between how it was tackled and what was built. */}
+                {decision && part.key === decisionAfter ? (
+                  <section id="decision" className={`${styles.part} ${styles.decision}`} aria-labelledby="decision-title">
+                    <h2 id="decision-title" className={styles.partTitle}>
+                      {copy.project.keyDecision}
+                    </h2>
+                    <dl lang={shownLang(project.decisions, lang)}>
+                      <div className={styles.chosen}>
+                        <dt>{copy.project.chosen}</dt>
+                        <dd>{decision.chosen}</dd>
+                      </div>
+                      {decision.rejected ? (
+                        <div>
+                          <dt>{copy.project.rejected}</dt>
+                          <dd>{decision.rejected}</dd>
+                        </div>
+                      ) : null}
+                      {decision.why ? (
+                        <div>
+                          <dt>{copy.project.why}</dt>
+                          <dd>{decision.why}</dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                  </section>
+                ) : null}
+              </Fragment>
             ))}
 
             {gallery.length > 0 ? (
@@ -311,26 +458,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                 <h2 id="gallery-title" className={styles.partTitle}>
                   {copy.project.gallery}
                 </h2>
-                <div className={styles.gallery}>
-                  {gallery.map((image) => (
-                    <figure key={image.url} className={styles.shot}>
-                      <div className={styles.frame}>
-                        <Zoomable label={copy.project.zoom} closeLabel={copy.project.zoomClose}>
-                          <Image
-                            src={image.url}
-                            alt={pick(image.alt, lang) || pick(image.caption, lang) || name}
-                            width={1600}
-                            height={1000}
-                            sizes="(max-width: 960px) 100vw, 60vw"
-                            unoptimized={!canOptimize(image.url)}
-                            {...blurProps(image.blur)}
-                          />
-                        </Zoomable>
-                      </div>
-                      {image.caption ? <figcaption>{pick(image.caption, lang)}</figcaption> : null}
-                    </figure>
-                  ))}
-                </div>
+                {strip(gallery)}
               </section>
             ) : null}
 
@@ -374,11 +502,18 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
                       <h2 id={`${part.key}-title`} className={styles.partTitle}>
                         {part.title}
                       </h2>
-                      <p className={styles.text} lang={part.lang}>
-                        {part.text}
-                      </p>
+                      {told(part.text, part.lang)}
                     </section>
                   ))}
+
+                  {traces.length > 0 ? (
+                    <section id="traces" className={styles.part} aria-labelledby="traces-title">
+                      <h2 id="traces-title" className={styles.partTitle}>
+                        {copy.project.traces}
+                      </h2>
+                      {strip(traces)}
+                    </section>
+                  ) : null}
 
                   {snippet ? (
                     <section className={styles.part} aria-labelledby="snippet-title">

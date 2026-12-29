@@ -1,5 +1,6 @@
 import type { Content } from '@/lib/content';
 import type { Copy } from '@/lib/copy';
+import { domainIndex, hookOf } from '@/lib/approach';
 import { shortName } from '@/lib/format';
 import { coverImage, projectSummary } from '@/lib/gallery';
 import { localePath, pick } from '@/lib/i18n';
@@ -11,6 +12,10 @@ export interface WorkItem {
   name: string;
   href: string;
   summary: string;
+  /** The problem in one sentence, for the folder shown on phones. */
+  hook: string;
+  /** The shade of its domain (approach.ts), or -1. */
+  shade: number;
   image: { url: string; alt: string; blur?: string };
   facts: { label: string; value: string }[];
   tags: string[];
@@ -40,6 +45,8 @@ export function workItems(content: Content, lang: Lang, copy: Copy): WorkItem[] 
       name: shortName(project),
       href: localePath(lang, `/projets/${project.slug}`),
       summary: projectSummary(project, lang),
+      hook: hookOf(project, lang),
+      shade: domainIndex(project),
       image: { ...image, alt: image.alt || shortName(project) },
       facts: facts.slice(0, 2),
       tags: (project.tags || []).slice(0, 3),

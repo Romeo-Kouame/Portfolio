@@ -25,12 +25,11 @@ export function missingAlt(fields: FieldConfig[], entry: Entry): number {
 
 /** An entry with a gallery and nothing in it: its card and its share image fall back to a drawing. */
 export function missingPicture(fields: FieldConfig[], entry: Entry): boolean {
-  const galleries = fields.filter((field) => field.type === 'gallery');
-  if (galleries.length === 0) return false;
-  return galleries.every((field) => {
-    const images = Array.isArray(entry[field.key]) ? (entry[field.key] as GalleryImage[]) : [];
-    return !images.some((image) => image?.url);
-  });
+  // The first gallery holds the screenshots; the others (traces of the work) never reach a card.
+  const gallery = fields.find((field) => field.type === 'gallery');
+  if (!gallery) return false;
+  const images = Array.isArray(entry[gallery.key]) ? (entry[gallery.key] as GalleryImage[]) : [];
+  return !images.some((image) => image?.url);
 }
 
 const LINK_FIELDS = [

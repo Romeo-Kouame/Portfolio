@@ -80,6 +80,41 @@ describe('the project sheet', () => {
   });
 });
 
+describe('the lines that tell how a project was approached', () => {
+  const { entry, notes } = parseProjectSheet(`# Delta
+- Le problème en une phrase : Payer sans se déplacer.
+- L'équipe : Deux personnes.
+## Ma démarche
+- Comprendre | Un carnet et des dates.
+- Cadrer | [À compléter]
+- Livrer | En ligne.
+## Avant et après
+- Un carnet. | Un reçu.
+## Date par date
+- 18 novembre | Le socle.
+## Ce que je croyais au départ
+Que tout le monde avait un e-mail.
+# English version
+- The problem in one sentence : Paying without travelling.
+## Before and after
+- A notebook. | A receipt.
+`);
+
+  it('reads them into their own fields, one step per line', () => {
+    expect(entry).toEqual({
+      projectName: 'Delta',
+      hook: { fr: 'Payer sans se déplacer.', en: 'Paying without travelling.' },
+      team: { fr: 'Deux personnes.', en: '' },
+      approach: { fr: 'Comprendre | Un carnet et des dates.\nLivrer | En ligne.', en: '' },
+      change: { fr: 'Un carnet. | Un reçu.', en: 'A notebook. | A receipt.' },
+      timeline: { fr: '18 novembre | Le socle.', en: '' },
+      assumption: { fr: 'Que tout le monde avait un e-mail.', en: '' },
+    });
+    expect(notes).toEqual(['À compléter dans la fiche : Ma démarche.']);
+    expect(validateSection('projects', [{ id: 1, featured: false, ...entry }]).ok).toBe(true);
+  });
+});
+
 describe('a sheet for a project already listed', () => {
   const sheet = parseProjectSheet('# Gamma\n- Ce que ça fait : Après.\n- Technologies : React');
   const known = {

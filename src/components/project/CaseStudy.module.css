@@ -40,6 +40,51 @@
   font-weight: 700;
 }
 
+/* ---------- What a visitor sees first ---------- */
+
+.top {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The project in three lines, for whoever reads nothing else. */
+.brief {
+  padding-top: var(--space-m);
+}
+
+.brief dl {
+  display: grid;
+  gap: 0.75rem var(--space-l);
+}
+
+.brief dt {
+  color: var(--accent-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.brief dd {
+  max-width: 48ch;
+  margin-top: 0.1rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (min-width: 48rem) {
+  .brief dl {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .identity {
+    order: 1;
+  }
+
+  .opening {
+    order: 2;
+  }
+}
+
 /* ---------- Cover ---------- */
 
 .opening {
@@ -63,6 +108,21 @@
   max-height: calc(100svh - var(--bar) - var(--space-xl));
   object-fit: cover;
   object-position: left top;
+}
+
+/* A phone gets a strip of it: the sheet and the problem follow at once. */
+@media (max-width: 47.99rem) {
+  .opening {
+    padding-top: var(--space-m);
+  }
+
+  .coverImage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cover {
+    border-radius: var(--radius-s);
+  }
 }
 
 /* ---------- The story ---------- */
@@ -162,6 +222,177 @@
   }
 }
 
+/* On a phone, the number, the drawing and the title of a step share one line. */
+@media (max-width: 39.99rem) {
+  .story {
+    padding-top: var(--space-l);
+  }
+
+  .body {
+    gap: var(--space-l);
+  }
+
+  .step {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: center;
+  }
+
+  .stepHead {
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .numeral {
+    font-size: 2.25rem;
+  }
+
+  .stepFrame {
+    width: 2.75rem;
+    padding: 0.25rem;
+    border-radius: 10px;
+    background-size: 0.5rem 0.5rem;
+  }
+
+  .step .partTitle {
+    margin-bottom: 0;
+    font-size: var(--step-2);
+  }
+
+  .step .told {
+    grid-column: 1 / -1;
+    margin-top: var(--space-xs);
+  }
+}
+
+.told {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* What was built, in a few points. */
+.points {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 64ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--text-mute);
+}
+
+/* The five steps, on this project: the name of the step, then what was done. */
+.approach {
+  display: grid;
+  max-width: 68ch;
+}
+
+.approach > div {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.approach > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.approach dt {
+  font-weight: 650;
+}
+
+.approach dd {
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* Before and after, side by side: what changed for the user. */
+.change {
+  display: grid;
+  gap: var(--space-s) var(--space-l);
+  max-width: 68ch;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--border);
+}
+
+.change dt,
+.decision dt {
+  color: var(--text-soft);
+  font-size: var(--step--1);
+}
+
+.change dd {
+  line-height: 1.5;
+}
+
+/* The choice that shaped the project, told without having to open anything. */
+.decision {
+  padding: var(--space-m);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+.decision dl {
+  display: grid;
+  gap: var(--space-s) var(--space-l);
+}
+
+.decision dd {
+  max-width: 60ch;
+  margin-top: 0.1rem;
+  line-height: 1.5;
+}
+
+.decision .chosen dd {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.3;
+}
+
+@media (max-width: 39.99rem) {
+  .decision .partTitle {
+    font-size: var(--step-2);
+  }
+}
+
+@media (min-width: 40rem) {
+  .approach > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+
+  .change {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision dl > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
 .text {
   max-width: 68ch;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
@@ -211,6 +442,13 @@
   border-top: var(--keyline) solid var(--line);
 }
 
+/* A phone already gets the next project at the foot of the page: one way on is enough. */
+@media (max-width: 47.99rem) {
+  .part:has(> .related) {
+    display: none;
+  }
+}
+
 .related a {
   display: flex;
   flex-wrap: wrap;
@@ -256,6 +494,35 @@
 .gallery {
   display: grid;
   gap: var(--space-l);
+}
+
+/* On a phone the screenshots slide sideways, the next one showing at the edge. */
+@media (max-width: 47.99rem) {
+  .gallery {
+    grid-auto-columns: 82%;
+    grid-auto-flow: column;
+    gap: var(--space-s);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gallery .shot {
+    scroll-snap-align: start;
+  }
+
+  .gallery .shot:only-child {
+    width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .deeper .gallery {
+    margin-inline: calc(var(--space-m) * -1);
+    padding-inline: var(--space-m);
+  }
 }
 
 /* A screenshot, framed like a call-out of the notice. */
@@ -393,6 +660,78 @@
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--panel-fg);
+}
+
+/* On a phone the short facts (duration, date, status) share one line. */
+@media (max-width: 47.99rem) {
+  .facts:has(+ .allFacts) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-m);
+  }
+
+  .facts:has(+ .allFacts) .fact {
+    flex: 1 1 100%;
+  }
+
+  .facts:has(+ .allFacts) .fact[data-short] {
+    flex: 1 1 auto;
+  }
+}
+
+/* The other lines of the sheet: behind a button on a phone, in full on a wide screen. */
+.allFacts summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.allFacts summary::-webkit-details-marker {
+  display: none;
+}
+
+.allFacts summary [data-icon] {
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.allFacts[open] summary [data-icon] {
+  rotate: 45deg;
+}
+
+@supports selector(::details-content) {
+  @media (min-width: 48rem) {
+    .facts:has(+ .allFacts) {
+      border-bottom: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .allFacts {
+      margin-top: calc(var(--space-s) * -1);
+    }
+
+    .allFacts summary {
+      display: none;
+    }
+
+    .allFacts::details-content {
+      content-visibility: visible;
+      display: block;
+      height: auto;
+    }
+
+    .allFacts .facts {
+      border-top: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .allFacts .fact:first-child {
+      border-top: 1px solid var(--border);
+    }
+  }
 }
 
 /* ---------- The contents of a study ---------- */

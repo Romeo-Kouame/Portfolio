@@ -60,8 +60,8 @@ function homeSections(copy: Copy, quotes: boolean): RailSection[] {
     { id: 'accueil', label: names.home, icon: 'home', shortcut: '0' },
     { id: 'a-propos', label: names.about, icon: 'user', shortcut: '3' },
     { id: 'parcours', label: names.career, icon: 'path', shortcut: '2' },
-    { id: 'realisations', label: names.work, icon: 'squaresFour', shortcut: '1' },
     { id: 'methode', label: names.method, icon: 'stack' },
+    { id: 'realisations', label: names.work, icon: 'squaresFour', shortcut: '1' },
     { id: 'outils', label: names.stack, icon: 'wrench' },
     quotes && { id: 'temoignages', label: names.quotes, icon: 'quotes' },
     { id: 'contact', label: names.contact, icon: 'mail', shortcut: '4' },
@@ -143,6 +143,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<'/[la
           pages={[
             { href: localePath(lang, '/'), label: copy.nav.home },
             { href: localePath(lang, '/projets'), label: copy.nav.projects },
+            { href: localePath(lang, '/methode'), label: copy.methodPage.title },
             { href: localePath(lang, '/parcours'), label: copy.nav.career },
             { href: localePath(lang, '/a-propos'), label: copy.nav.about },
             { href: localePath(lang, '/contact'), label: copy.nav.contact },
