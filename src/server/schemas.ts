@@ -89,6 +89,7 @@ const project = z.looseObject({
   lessons: localized.optional(),
   approach: localized.optional(),
   hook: localized.optional(),
+  points: localized.optional(),
   team: localized.optional(),
   assumption: localized.optional(),
   change: localized.optional(),

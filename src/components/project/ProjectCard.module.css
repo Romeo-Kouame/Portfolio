@@ -1,0 +1,232 @@
+/* A project: a coloured edge that stays in sight under the next card, then two columns. */
+/* Six quiet tints that only tell the cards of a pile apart; the green alone still acts. */
+.card {
+  --tint: oklch(0.78 0.1 var(--tint-h, 180));
+  position: relative;
+  height: 100%;
+  container-type: inline-size;
+  border-top: 4px solid var(--tint);
+  border-radius: 22px;
+  background: var(--surface-2);
+}
+
+:global(:root[data-theme='light']) .card {
+  --tint: oklch(0.64 0.12 var(--tint-h, 180));
+}
+
+.card[data-tint='1'] {
+  --tint-h: 262;
+}
+
+.card[data-tint='2'] {
+  --tint-h: 85;
+}
+
+.card[data-tint='3'] {
+  --tint-h: 5;
+}
+
+.card[data-tint='4'] {
+  --tint-h: 305;
+}
+
+.card[data-tint='5'] {
+  --tint-h: 50;
+}
+
+/* Narrow: the picture beside the name, then one column. */
+.inside {
+  display: grid;
+  grid-template:
+    'shot head' auto
+    'sentence sentence' auto
+    'side side' 1fr / 5.5rem minmax(0, 1fr);
+  gap: 0.75rem 0.9rem;
+  height: 100%;
+  padding: 1.1rem 1.1rem 0.9rem;
+}
+
+.shot {
+  position: relative;
+  grid-area: shot;
+  align-self: center;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-3);
+}
+
+.image {
+  object-fit: cover;
+  object-position: left top;
+}
+
+.model {
+  width: 100%;
+  height: 100%;
+}
+
+.head {
+  grid-area: head;
+  align-self: center;
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.375rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card answers to the pointer. */
+.link::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 18px;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: -6px;
+}
+
+.facts {
+  margin-top: 0.3rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.sentence {
+  display: -webkit-box;
+  grid-area: sentence;
+  overflow: hidden;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  text-wrap: pretty;
+}
+
+.side {
+  display: flex;
+  grid-area: side;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.points {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  color: var(--accent-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.open [data-icon] {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover .open [data-icon] {
+  transform: translateX(0.25rem);
+}
+
+/* Two columns, as wide as the home page's: who it is on the left, what it does on the right. */
+@container (min-width: 36rem) {
+  .inside {
+    grid-template:
+      'shot side' auto
+      'head side' auto
+      'sentence side' auto / minmax(0, 1fr) minmax(0, 1.05fr);
+    align-content: center;
+    gap: 0.9rem 2.25rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .shot {
+    width: 12rem;
+    max-width: 100%;
+  }
+
+  .name {
+    font-size: 1.75rem;
+  }
+
+  .side {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .points {
+    gap: 0.85rem;
+  }
+
+  .points li {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .tick {
+    margin-top: 0.15rem;
+  }
+}
+
+/* A full page: the picture takes its own column. */
+@container (min-width: 60rem) {
+  .inside {
+    grid-template:
+      'shot head side' 1fr
+      'shot sentence side' 1fr / 21rem minmax(0, 1fr) minmax(0, 1.05fr);
+    align-content: stretch;
+    gap: 0.75rem 3rem;
+    padding: 2.25rem 2.5rem;
+  }
+
+  .shot {
+    width: 100%;
+    aspect-ratio: 16 / 10.5;
+    border-radius: 14px;
+  }
+
+  .head {
+    align-self: end;
+  }
+}

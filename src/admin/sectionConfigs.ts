@@ -147,9 +147,15 @@ export const sectionConfigs: Record<string, SectionConfig> = {
       },
       {
         key: 'hook',
-        label: '1 ter. Le problème en une phrase : c’est la phrase de la carte sur téléphone (90 signes au plus)',
+        label: '1 ter. Le problème en une phrase : c’est la phrase de la carte (90 signes au plus)',
         type: 'bilingual-text',
         placeholder: 'Vendre un polo sans compte client et sans faux paiements.',
+      },
+      {
+        key: 'points',
+        label: 'En trois points : ce que le projet permet de faire, une ligne courte par point (45 signes au plus)',
+        type: 'bilingual-textarea',
+        placeholder: 'Commander sans créer de compte\nRepérer les paiements suspects\nSuivre sa commande',
       },
       { key: 'sector', label: 'Domaine (le même mot sur la carte, la fiche et le filtre)', type: 'domain' },
       {

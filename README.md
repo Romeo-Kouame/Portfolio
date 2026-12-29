@@ -21,11 +21,11 @@ Facultatif, pour aller plus loin : l'avant et l'après, ce que je croyais au dé
 
 Une fiche peut s'écrire dans le projet lui-même (`FICHE-PROJET.md`, à partir de [ce modèle](public/files/modele-fiche-projet.md)), puis s'importer dans `/admin`.
 
-Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/11`), avec un aperçu du dossier (téléphone) et de la vignette de galerie pendant la saisie. L'accueil de `/admin` montre aussi les projets les plus ouverts.
+Le back-office numérote ces champs dans cet ordre et affiche, pour chaque projet, ce qui manque encore (`4/11`), avec un aperçu de sa carte pendant la saisie. L'accueil de `/admin` montre aussi les projets les plus ouverts.
 
 ## La galerie des projets
 
-`/projets` s'ouvre sur une galerie : une vignette par projet (la première capture d'écran, sinon le modèle de briques du projet). Au survol, au focus clavier ou d'un toucher sur « + », la vignette affiche l'essentiel : ce que fait le projet, pour qui, le problème (grandes vignettes), la durée, les technologies, et les liens « Lire l'étude de cas » et « Voir le projet ». Sur téléphone, les projets sont des dossiers fermés, rangés par domaine, qu'on ouvre un par un ; sur l'accueil, les trois premiers s'empilent au défilement sur tous les écrans (`FolderStack`), et le dernier dossier mène à tous les projets. Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
+`/projets` s'ouvre sur une pile de cartes, les mêmes que les trois de l'accueil (`ProjectCard`) : un liseré de couleur, la première capture (sinon le modèle de briques), le nom, le domaine, l'année et le statut, une phrase et trois points sur ce que le projet permet de faire. Au défilement, chaque carte se pose sur la précédente et laisse voir son liseré (`CardPile`) ; un clic sur un liseré ramène sa carte. Les trois points viennent du champ « En trois points » de `/admin`, sinon de `src/data/projectPoints.ts`. Une vue « Liste » reste disponible, avec un tri par sélection ou par date. Les filtres (technologie, secteur) vivent dans l'adresse : `/projets?tech=django` se partage tel quel.
 
 ## Stack
 

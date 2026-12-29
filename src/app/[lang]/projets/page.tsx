@@ -4,16 +4,14 @@ import { HEAD_SCENES } from '@/components/brick/scenes';
 import { PageHead } from '@/components/page/PageHead';
 import { PageTransition } from '@/components/page/PageTransition';
 import body from '@/components/page/Body.module.css';
-import { FolderCard } from '@/components/project/FolderCard';
+import { ProjectCard } from '@/components/project/ProjectCard';
 import { type FilterCopy, type FilterEntry, ProjectFilter } from '@/components/project/ProjectFilter';
-import { ProjectTile } from '@/components/project/ProjectTile';
+import { type CardProject, toCard } from '@/lib/card';
 import { getContent } from '@/lib/content';
-import { domainIndex } from '@/lib/approach';
 import { getCopy } from '@/lib/copy';
 import { homeTrail } from '@/lib/crumbs';
-import { domainOf } from '@/lib/domains';
 import { formatMonth, isoMonth, shortName } from '@/lib/format';
-import { type CardProject, isCaseStudy, toCard } from '@/lib/gallery';
+import { isCaseStudy } from '@/lib/gallery';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { share } from '@/lib/share';
@@ -47,17 +45,18 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
     name: shortName(project),
     href: localePath(lang, `/projets/${project.slug}`),
     sector: pick(project.sector, lang) || pick(project.domain, lang),
-    domain: pick(domainOf(project), lang) || copy.projects.unfiled,
-    shade: domainIndex(project),
     tags: project.tags || [],
     date: project.date,
     dateLabel: formatMonth(project.date, lang, copy.career.present),
     isoDate: isoMonth(project.date),
     status: project.status ? copy.status[project.status] || '' : '',
   });
-  const tiles = Object.fromEntries([...studies, ...others].map((project) => [project.slug, <ProjectTile key={project.slug} project={project} lang={lang} />]));
-  // The same projects as folders, for phones: a closed tab each, what is inside once opened.
-  const folders = Object.fromEntries([...studies, ...others].map((project) => [project.slug, <FolderCard key={project.slug} project={project} lang={lang} />]));
+  const tiles = Object.fromEntries(
+    [...studies, ...others].map((project) => [
+      project.slug,
+      <ProjectCard key={project.slug} project={project} lang={lang} tint={listed.findIndex((item) => item.slug === project.slug)} />,
+    ]),
+  );
   const p = copy.projects;
   const filterCopy: FilterCopy = {
     countOne: p.count(1).replace('1', '{n}'),
@@ -93,15 +92,7 @@ export default async function ProjectsPage({ params }: PageProps<'/[lang]/projet
       />
       <div className={body.body} data-field="paper">
         <div className="container">
-          <ProjectFilter
-            copy={filterCopy}
-            locale={lang}
-            studies={studies.map(entry)}
-            others={others.map(entry)}
-            archived={archived.map(entry)}
-            tiles={tiles}
-            folders={folders}
-          />
+          <ProjectFilter copy={filterCopy} locale={lang} studies={studies.map(entry)} others={others.map(entry)} archived={archived.map(entry)} tiles={tiles} />
         </div>
       </div>
     </PageTransition>

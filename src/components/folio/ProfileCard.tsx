@@ -112,7 +112,10 @@ export function ProfileCard({ name, photo, bio, hello, words, availability, soci
               <Image className={styles.paneBack} src={item.image.url} alt="" fill sizes="20vw" quality={40} unoptimized={!canOptimize(item.image.url)} />
               <div className={styles.paneBody}>
                 <p className={styles.paneName}>{item.name}</p>
-                <p className={styles.paneSummary}>{item.summary}</p>
+                {/* The card on the right says what it does; here, its screen in full. */}
+                <div className={styles.paneShot}>
+                  <Image src={item.image.url} alt="" fill sizes="22rem" unoptimized={!canOptimize(item.image.url)} />
+                </div>
                 {item.facts.length > 0 ? (
                   <dl className={styles.paneFacts}>
                     {item.facts.map((fact) => (

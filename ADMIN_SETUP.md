@@ -77,9 +77,9 @@ Chaque projet suit le même modèle, numéroté dans le formulaire :
 5. **Durée de réalisation** (ex. « 3 jours ») ;
 6. **Lien de visionnage** : démo, vidéo, code.
 
-**Le problème en une phrase** (90 signes au plus) est la phrase de la carte sur téléphone. **Ma démarche** s'écrit en cinq lignes, `Comprendre | ce que j'ai vraiment fait`, puis Cadrer, Construire, Vérifier, Livrer. La première ligne de **Décisions** devient la « décision clé » de la page.
+**Le problème en une phrase** (90 signes au plus) est la phrase de la carte. **En trois points** dit ce que le projet permet de faire, une ligne courte par point. **Ma démarche** s'écrit en cinq lignes, `Comprendre | ce que j'ai vraiment fait`, puis Cadrer, Construire, Vérifier, Livrer. La première ligne de **Décisions** devient la « décision clé » de la page.
 
-Deux champs nourrissent la galerie de `/projets` : **Ce que ça fait** (une phrase simple, affichée en premier) et **Pour qui**. La première capture d'écran sert d'image de vignette ; sans capture, une couverture typographique s'affiche. Pendant la saisie, un aperçu du dossier et de la vignette s'affiche en haut du formulaire.
+La carte d'un projet montre sa première capture d'écran (sans capture, un modèle de briques), **Le problème en une phrase** ou, à défaut, **Ce que ça fait**, puis les trois points. Pendant la saisie, un aperçu de la carte s'affiche en haut du formulaire.
 
 La liste des projets indique ce qui manque (`4/11`), les textes sans version anglaise et les images sans description. **Dupliquer** part d'un projet existant. **Vérifier les liens** ouvre chaque lien une fois. Les images sont réduites et converties en WebP avant l'envoi. Cocher **Archiver** retire un projet des listes principales sans le supprimer : il reste dans « Archives » en bas de `/projets`.
 

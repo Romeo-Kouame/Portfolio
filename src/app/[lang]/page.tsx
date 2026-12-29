@@ -9,6 +9,7 @@ import { ProfileCard } from '@/components/folio/ProfileCard';
 import { About, Career, Contact, Method, Quotes, Stack, Work } from '@/components/folio/Sections';
 import { workItems } from '@/components/folio/work';
 import { socialLinks } from '@/components/layout/SiteFooter';
+import { toCard } from '@/lib/card';
 import { getContent, leadProject, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { sentences, shortName } from '@/lib/format';
@@ -60,8 +61,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const content = await getContent();
   const { header } = content;
   const listed = [...content.featured, ...content.others];
-  const allWork = workItems(content, lang, copy);
-  const work = allWork.slice(0, HOME_PROJECTS);
+  const work = workItems(content, lang, copy).slice(0, HOME_PROJECTS);
 
   // The card
   const busy = header.availabilityStatus === 'busy';
@@ -201,11 +201,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
 
         <Work
           title={f.sections.work}
-          items={work}
-          others={allWork.slice(HOME_PROJECTS).map((item) => item.name)}
-          openLabel={f.open}
+          items={work.flatMap((item) => listed.filter((project) => project.slug === item.slug)).map((project) => toCard(project, lang))}
+          lang={lang}
           all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }}
-          last={{ title: f.allFolder, text: f.allFolderText }}
         />
 
         <Stack

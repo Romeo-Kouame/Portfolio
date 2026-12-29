@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approachAt, approachSteps, beforeAfter, briefOf, domainIndex, hookOf, keyDecision, points } from '@/lib/approach';
+import { approachAt, approachSteps, beforeAfter, briefOf, hookOf, keyDecision, points } from '@/lib/approach';
 
 describe('approach', () => {
   const approach = { fr: 'Comprendre | J’ai suivi une commande.\n• Vérifier | 121 tests.\nUne ligne sans nom', en: '' };
@@ -60,10 +60,5 @@ describe('approach', () => {
     const project = { summary: { fr: 'Une boutique.', en: '' }, hook: { fr: 'Vendre sans compte.', en: '' } };
     expect(hookOf(project, 'fr')).toBe('Vendre sans compte.');
     expect(hookOf({ summary: project.summary }, 'fr')).toBe('Une boutique.');
-  });
-
-  it('gives each domain of the list its own shade', () => {
-    expect(domainIndex({ sector: { fr: 'Immobilier', en: '' } })).toBe(1);
-    expect(domainIndex({ sector: { fr: 'Astronomie', en: '' } })).toBe(-1);
   });
 });

@@ -1410,36 +1410,18 @@ p.admin-field--hint:not(:last-child) {
 
 .admin-tile-preview--stage {
   max-width: 24rem;
-  padding: 1.25rem;
-  border-radius: 20px;
+  padding: 0.75rem;
+  border-radius: 26px;
   background: var(--admin-bg);
   color: var(--admin-text);
 }
 
-/* The folder of a phone: a tab, then the sheet it belongs to. */
-.admin-tile-preview--phone {
-  margin-bottom: 0.75rem;
-}
-
-.admin-tile-preview--tab {
-  overflow: hidden;
-  width: 64%;
-  margin: 0;
-  padding: 0.6rem 1rem;
-  border-radius: 14px 14px 0 0;
-  background: var(--surface-3);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.admin-tile-preview--folder {
-  padding-top: 0.75rem;
-  border-radius: 0 20px 20px 20px;
-  background: var(--surface-3);
-}
-
-.admin-tile-preview--folder p {
-  margin: 0;
+/* The card counts on the site's own resets. */
+.admin-tile-preview--stage :is(h3, p, ul) {
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* What a sheet of the pile still lacks. */
@@ -2823,10 +2805,6 @@ p.admin-field--hint:not(:last-child) {
   .admin-entry--aside {
     order: 1;
     margin-top: 1.5rem;
-  }
-
-  .admin-tile-preview--wide {
-    display: none;
   }
 }
 

@@ -50,6 +50,15 @@
         ],
         "createdAt": "2026-12-17T10:01:23.210Z",
         "reason": "Claude: the case study's code sample needs a fixed-width face; this is the system monospace stack (no web font loaded), present on main before this branch"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/project/ProjectCard.module.css"
+        ],
+        "createdAt": "2026-12-29T14:57:56.465Z",
+        "reason": "Claude: the user asked for the same card model as their SAID formations page, whose coloured top edge on a rounded card is the feature that stays visible in the pile"
       }
     ]
   }

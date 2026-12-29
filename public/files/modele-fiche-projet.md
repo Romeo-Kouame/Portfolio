@@ -25,7 +25,7 @@ et pose-moi la question. Rédige ensuite la version anglaise. »
 <!-- La carte et la fiche d'identité.
      Domaine : Commerce, Immobilier, Éducation, Santé, Finance, Associations, Événementiel, Services ou Site personnel.
      Statut : Livré, En cours, Prototype ou Concept. -->
-- Le problème en une phrase : [À compléter : 90 signes au plus, c'est la phrase de la carte sur téléphone. « Vendre un polo sans compte client et sans faux paiements. »]
+- Le problème en une phrase : [À compléter : 90 signes au plus, c'est la phrase de la carte. « Vendre un polo sans compte client et sans faux paiements. »]
 - Ce que ça fait : [À compléter : une phrase simple, « Les étudiants commandent leur polo et le paient en mobile money. »]
 - Description : [À compléter : deux phrases, pour la fiche et le partage]
 - Domaine : [À compléter]
@@ -40,6 +40,12 @@ et pose-moi la question. Rédige ensuite la version anglaise. »
 - Vidéo : [À compléter : https://... ou supprime la ligne]
 - Code : [À compléter : https://github.com/... ou supprime la ligne]
 - Pourquoi le code n'est pas public : [À compléter, seulement s'il est privé]
+
+## En trois points
+<!-- Ce que le projet permet de faire, pour sa carte. Trois lignes courtes, 45 signes au plus, qui commencent par un verbe. -->
+- [À compléter : « Commander sans créer de compte »]
+- [À compléter]
+- [À compléter]
 
 ## Le problème
 <!-- Qui avait besoin de quoi ? Comment faisait-on avant ? Pourquoi était-ce difficile ? 3 à 5 phrases. -->
@@ -116,6 +122,11 @@ et pose-moi la question. Rédige ensuite la version anglaise. »
 - The team : [To complete]
 - Duration : [To complete]
 - Why the code is private : [To complete]
+
+## In three points
+- [To complete]
+- [To complete]
+- [To complete]
 
 ## The problem
 [To complete]

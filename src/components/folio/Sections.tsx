@@ -1,17 +1,16 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { CopyButton } from '@/components/contact/CopyButton';
 import { Clock } from '@/components/layout/Clock';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { PlaceLogo } from '@/components/ui/PlaceLogo';
+import { CardPile } from '@/components/project/CardPile';
+import { ProjectCard } from '@/components/project/ProjectCard';
+import type { CardProject } from '@/lib/card';
 import { formatPhone, telHref } from '@/lib/format';
 import type { PlaceMark } from '@/lib/logos';
 import type { Lang } from '@/lib/types';
-import { blurProps, canOptimize } from '@/lib/image';
 import { QuoteSlider } from './QuoteSlider';
-import { FolderStack } from './FolderStack';
-import type { WorkItem } from './work';
 import styles from './Sections.module.css';
 
 /** A section opens on its name, set in a small pill with its icon. */
@@ -125,113 +124,32 @@ export function Career({ title, events, currentLabel, more }: CareerProps) {
 
 interface WorkProps {
   title: string;
-  items: WorkItem[];
-  /** The names of the projects that are not in the pile. */
-  others: string[];
-  openLabel: string;
+  items: CardProject[];
+  lang: Lang;
   all: { href: string; label: string };
-  /** The folder that closes the pile. */
-  last: { title: string; text: string };
 }
 
-/**
- * Folders that pile up as the page scrolls, each over the one before (FolderStack); the last leads
- * to every project. On wide screens the card on the left tells the project on top.
- */
-export function Work({ title, items, others, openLabel, all, last }: WorkProps) {
+/** The first projects, card over card, then one button to all of them. The card on the left follows on wide screens. */
+export function Work({ title, items, lang, all }: WorkProps) {
   if (items.length === 0) return null;
-  const total = items.length;
   return (
     <section id="realisations" className={styles.section} aria-labelledby="work-title">
       <Head id="work-title" icon="squaresFour">
         {title}
       </Head>
-      <div className={styles.works} data-work-list="">
-        {items.flatMap((item, i) => [
-          // Stays where the folder lay before it stuck: the way back to it.
-          <span key={`${item.slug}-mark`} className={styles.mark} style={{ '--i': i } as CSSProperties} aria-hidden="true" />,
-          <article
-            key={item.slug}
-            className={styles.work}
-            data-work={i}
-            data-folder=""
-            data-tab={i % 3}
-            data-shade={item.shade}
-            aria-labelledby={`work-${item.slug}`}
-            style={{ '--i': i } as CSSProperties}
-          >
-            <h3 id={`work-${item.slug}`} className={styles.infoName}>
-              {item.name}
-            </h3>
-            {/* The whole tab answers to the finger; the links below say the same to everyone else. */}
-            <Link className={styles.tabHit} href={item.href} tabIndex={-1} aria-hidden="true" />
-            <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`}>
-              <Image
-                className={styles.shotImage}
-                src={item.image.url}
-                alt={item.image.alt}
-                fill
-                sizes="(min-width: 64rem) 46rem, 100vw"
-                unoptimized={!canOptimize(item.image.url)}
-                {...blurProps(item.image.blur)}
-              />
-              <span className={styles.shotGo} aria-hidden="true">
-                <Icon name="arrowUpRight" size={22} />
-              </span>
-            </Link>
-            <div className={styles.info}>
-              <p className={styles.infoSummary}>{item.summary}</p>
-              <p className={styles.infoHook}>{item.hook}</p>
-              {item.facts.length > 0 ? (
-                <dl className={styles.infoFacts}>
-                  {item.facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
-              {item.tags.length > 0 ? (
-                <ul className={styles.tags}>
-                  {item.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className={styles.infoFoot}>
-                <Link className={styles.open} href={item.href}>
-                  <span className={styles.openIcon} aria-hidden="true">
-                    <Icon name="arrowUpRight" size={18} />
-                  </span>
-                  {openLabel}
-                  <span className="visually-hidden"> : {item.name}</span>
-                </Link>
-              </div>
-            </div>
-          </article>,
-        ])}
-        <span className={styles.mark} style={{ '--i': total } as CSSProperties} aria-hidden="true" />
-        <div className={`${styles.work} ${styles.lastFolder}`} data-folder="" data-tab={total % 3} style={{ '--i': total } as CSSProperties}>
-          <h3 className={styles.infoName}>{last.title}</h3>
-          <Link className={styles.tabHit} href={all.href} tabIndex={-1} aria-hidden="true" />
-          <div className={styles.info}>
-            <div>
-              <p className={styles.infoHook}>{last.text}</p>
-              {others.length > 0 ? <p className={styles.lastNames}>{others.join(', ')}</p> : null}
-            </div>
-            <div className={styles.infoFoot}>
-              <Link className={styles.open} href={all.href}>
-                <span className={styles.openIcon} aria-hidden="true">
-                  <Icon name="arrowRight" size={18} />
-                </span>
-                {all.label}
-              </Link>
-            </div>
-          </div>
-        </div>
-        <FolderStack />
+      <div className={styles.works}>
+        <CardPile home>
+          {items.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} lang={lang} tint={i} />
+          ))}
+        </CardPile>
       </div>
+      <p className={styles.all}>
+        <Link className={styles.allLink} href={all.href}>
+          {all.label}
+          <Icon name="arrowRight" size={18} data-motion="right" />
+        </Link>
+      </p>
     </section>
   );
 }

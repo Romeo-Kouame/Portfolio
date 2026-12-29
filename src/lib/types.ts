@@ -158,6 +158,8 @@ export interface Project {
   result?: Localized;
   /** The problem in one short sentence, for the cards: « Vendre sans compte client ». */
   hook?: Localized;
+  /** What it lets people do, three short lines, for its card. */
+  points?: Localized;
   /** Who else worked on it, and on what: the owner's part is in `role`. */
   team?: Localized;
   /** One step per line, "Comprendre | what was really done" (the steps of copy.method). */

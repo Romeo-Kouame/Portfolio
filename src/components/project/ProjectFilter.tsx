@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } fr
 import wallStyles from '@/components/home/Sections.module.css';
 import { byRecent } from '@/lib/gallery';
 import { allTags } from '@/lib/tech';
+import { CardPile } from './CardPile';
 import styles from './ProjectFilter.module.css';
 
 const VIEWS = ['gallery', 'list'] as const;
@@ -17,9 +18,6 @@ export interface FilterEntry {
   name: string;
   href: string;
   sector: string;
-  /** The domain from the short list: the group its folder is filed under. */
-  domain: string;
-  shade: number;
   tags: string[];
   date?: string;
   dateLabel: string;
@@ -59,8 +57,6 @@ interface Props {
   archived: FilterEntry[];
   /** Every card, drawn on the server: the tray only orders and hides them. */
   tiles: Record<string, ReactNode>;
-  /** What each folder holds on a phone. */
-  folders: Record<string, ReactNode>;
 }
 
 // The chosen view is remembered between visits.
@@ -100,8 +96,8 @@ const fold = (text: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
-/** Projects as a gallery or a compact list, narrowed by sector and technology. */
-export function ProjectFilter({ copy, locale, studies, others, archived, tiles, folders }: Props) {
+/** Projects as a pile of cards or a compact list, narrowed by sector and technology. */
+export function ProjectFilter({ copy, locale, studies, others, archived, tiles }: Props) {
   const [tag, setTag] = useState<string | null>(null);
   const [sector, setSector] = useState('');
   const [query, setQuery] = useState('');
@@ -162,13 +158,7 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles, 
 
   const wall = (list: FilterEntry[]) =>
     view === 'gallery' ? (
-      <div className={styles.gallery}>
-        {list.map((project) => (
-          <div key={project.slug} className={styles.cell}>
-            {tiles[project.slug]}
-          </div>
-        ))}
-      </div>
+      <CardPile>{list.map((project) => tiles[project.slug])}</CardPile>
     ) : (
       <ol className={styles.list}>
         {list.map((project) => (
@@ -185,31 +175,6 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles, 
         ))}
       </ol>
     );
-
-  // On a phone the gallery is a drawer: the projects filed by domain, one folder open at a time.
-  const kept = [...shownStudies, ...shownOthers];
-  const drawers = recent
-    ? [{ name: '', list: kept }]
-    : [...new Set(kept.map((project) => project.domain))].map((name) => ({ name, list: kept.filter((project) => project.domain === name) }));
-  const cabinet =
-    view === 'gallery' && total > 0 ? (
-      <div className={styles.cabinet}>
-        {drawers.map(({ name, list }) => (
-          <section key={name} aria-label={name || copy.sortRecent}>
-            <h2 className={styles.drawerName}>{name || copy.sortRecent}</h2>
-            {list.map((project) => (
-              <details key={project.slug} className={styles.folder} name="dossiers" data-shade={project.shade}>
-                <summary className={styles.folderTab}>
-                  <h3>{project.name}</h3>
-                  {project.dateLabel ? <time dateTime={project.isoDate}>{project.dateLabel}</time> : null}
-                </summary>
-                {folders[project.slug]}
-              </details>
-            ))}
-          </section>
-        ))}
-      </div>
-    ) : null;
 
   return (
     <>
@@ -309,10 +274,8 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles, 
 
       {total === 0 ? <p className={styles.empty}>{copy.filterEmpty}</p> : null}
 
-      {cabinet}
-
       {shownStudies.length > 0 ? (
-        <section className={cabinet ? styles.wide : undefined} aria-labelledby="studies-title">
+        <section aria-labelledby="studies-title">
           <h2 id="studies-title" className={`${styles.subhead} ${styles.first}`}>
             {copy.studies}
           </h2>
@@ -321,7 +284,7 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles, 
       ) : null}
 
       {shownOthers.length > 0 ? (
-        <section className={cabinet ? styles.wide : undefined} aria-labelledby="others-title">
+        <section aria-labelledby="others-title">
           <h2 id="others-title" className={`${styles.subhead} ${shownStudies.length === 0 ? styles.first : ''}`}>
             {recent ? copy.sortRecent : copy.others}
           </h2>
