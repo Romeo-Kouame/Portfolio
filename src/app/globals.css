@@ -120,6 +120,58 @@
   --shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 24px 48px -28px rgb(0 0 0 / 0.25);
 }
 
+/*
+ * Project folders (phones): one quiet paper shade per domain, in the order of
+ * lib/domains.ts. Barely coloured on purpose: the green stays the only colour that acts.
+ */
+[data-shade] {
+  --shade: oklch(0.29 var(--shade-c, 0.032) var(--shade-h, 0));
+}
+
+:root[data-theme='light'] [data-shade] {
+  --shade: oklch(0.9 var(--shade-c, 0.032) var(--shade-h, 0));
+}
+
+[data-shade='-1'] {
+  --shade-c: 0;
+}
+
+[data-shade='0'] {
+  --shade-h: 75;
+}
+
+[data-shade='1'] {
+  --shade-h: 240;
+}
+
+[data-shade='2'] {
+  --shade-h: 300;
+}
+
+[data-shade='3'] {
+  --shade-h: 190;
+}
+
+[data-shade='4'] {
+  --shade-h: 110;
+}
+
+[data-shade='5'] {
+  --shade-h: 30;
+}
+
+[data-shade='6'] {
+  --shade-h: 340;
+}
+
+[data-shade='7'] {
+  --shade-h: 270;
+}
+
+[data-shade='8'] {
+  --shade-h: 150;
+}
+
 /* Selected text takes the green. */
 ::selection {
   background: color-mix(in srgb, var(--accent) 38%, transparent);
@@ -201,6 +253,11 @@
 [data-defer] {
   content-visibility: auto;
   contain-intrinsic-size: auto 56rem;
+}
+
+/* The method is longer: guessed too short, the sections after it would jump. */
+#methode[data-defer] {
+  contain-intrinsic-size: auto 105rem;
 }
 
 /* ---------- Base ---------- */

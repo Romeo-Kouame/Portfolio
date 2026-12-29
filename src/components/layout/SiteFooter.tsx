@@ -37,6 +37,7 @@ export function SiteFooter({ lang, content }: { lang: Lang; content: Content }) 
   const [first, last] = bigName(content.header.name);
   const pages = [
     { href: '/projets', label: copy.nav.projects },
+    { href: '/methode', label: copy.methodPage.title },
     { href: '/parcours', label: copy.nav.career },
     { href: '/a-propos', label: copy.nav.about },
     { href: '/contact', label: copy.nav.contact },

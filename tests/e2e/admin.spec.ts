@@ -30,7 +30,7 @@ async function openAdmin(page: Page, { conflict = false } = {}) {
   const answers: Record<string, unknown> = {
     '/api/auth/me': { authenticated: true, twoFactor: false },
     '/api/content': { data: { projects: PROJECTS }, versions: { projects: 'v1' } },
-    '/api/visit': { visitCount: 12, cvCount: 3, days: { [new Date().toISOString().slice(0, 10)]: 5 } },
+    '/api/visit': { visitCount: 12, cvCount: 3, days: { [new Date().toISOString().slice(0, 10)]: 5 }, projects: { beta: 4, alpha: 1 } },
     '/api/messages': { messages: [MESSAGE] },
     '/api/journal': { journal: [{ id: 1, event: 'login', detail: '', at: '2026-12-01T09:00:00.000Z' }] },
     '/api/upload': {
@@ -220,7 +220,7 @@ test('a project can be started from the home screen', async ({ page }) => {
   await page.getByRole('button', { name: 'Ajouter un projet' }).click();
   await expect(page.getByRole('heading', { level: 2, name: /Nouvelle entrée/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Ajouter et publier' })).toBeVisible();
-  await expect(page.getByText('0 sur 10')).toBeVisible();
+  await expect(page.getByText('0 sur 11')).toBeVisible();
 });
 
 test('the home shows the visits day by day, and the search opens a project', async ({ page, isMobile }) => {
@@ -334,7 +334,7 @@ test('a sheet file opens unpublished, updates the project of that name, and a wr
   const saved = await openAdmin(page);
   await openProjects(page);
   const pickSheet = (text: string) =>
-    page.getByLabel('Fichier de la fiche projet').setInputFiles({ name: 'FICHE-PROJET.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
+    page.getByLabel('Fichiers des fiches projets').setInputFiles({ name: 'FICHE-PROJET.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
 
   await pickSheet('bonjour');
   await expect(page.getByRole('alert').filter({ hasText: 'Nom du projet introuvable' })).toBeVisible();
@@ -347,7 +347,7 @@ test('a sheet file opens unpublished, updates the project of that name, and a wr
   expect(saved).toHaveLength(0);
   await page.getByRole('button', { name: 'Ajouter et publier' }).click();
   await expect.poll(() => saved.length).toBe(1);
-  expect(saved[0].data.at(-1)).toMatchObject({ id: 3, projectName: 'Gamma', approach: { fr: '• Comprendre\n• Construire' } });
+  expect(saved[0].data.at(-1)).toMatchObject({ id: 3, projectName: 'Gamma', approach: { fr: 'Comprendre\nConstruire' } });
 
   await pickSheet('# Beta\n- Ce que ça fait : Bêta corrigé');
   await expect(page.getByText('Projet mis à jour avec ta fiche')).toBeVisible();
@@ -355,6 +355,49 @@ test('a sheet file opens unpublished, updates the project of that name, and a wr
   await expect.poll(() => saved.length).toBe(2);
   expect(saved[1].data).toHaveLength(3);
   expect(saved[1].data[1]).toMatchObject({ id: 2, summary: { fr: 'Bêta corrigé', en: 'Beta summary' }, tags: ['React'] });
+});
+
+test('several sheets are read at once and published together', async ({ page }) => {
+  const saved = await openAdmin(page);
+  await openProjects(page);
+  const file = (name: string, text: string) => ({ name, mimeType: 'text/markdown', buffer: Buffer.from(text) });
+  await page
+    .getByLabel('Fichiers des fiches projets')
+    .setInputFiles([
+      file('beta.md', '# Beta\n- Ce que ça fait : Bêta corrigé\n- Mon rôle : [À compléter]'),
+      file('gamma.md', '# Gamma\n- Le problème en une phrase : Compter sans se tromper.'),
+      file('notes.md', 'bonjour'),
+    ]);
+  await expect(page.getByText('3 fiches lues.')).toBeVisible();
+  await expect(page.getByText('Beta : 1 rubrique mise à jour')).toBeVisible();
+  await expect(page.getByText('À compléter dans la fiche : Mon rôle.')).toBeVisible();
+  await expect(page.getByText('Gamma : nouveau projet')).toBeVisible();
+  await expect(page.getByText('notes.md : fiche ignorée')).toBeVisible();
+  expect(saved).toHaveLength(0);
+
+  await page.getByRole('button', { name: 'Publier les 2 fiches' }).click();
+  await expect.poll(() => saved.length).toBe(1);
+  expect(saved[0].data).toHaveLength(3);
+  expect(saved[0].data[1]).toMatchObject({ id: 2, summary: { fr: 'Bêta corrigé' } });
+  expect(saved[0].data[2]).toMatchObject({ id: 3, projectName: 'Gamma', hook: { fr: 'Compter sans se tromper.' } });
+  await expect(page.getByText('3 fiches lues.')).toHaveCount(0);
+});
+
+test('the form shows the card of a phone and says when its sentence is too long', async ({ page }) => {
+  await openAdmin(page);
+  await openProjects(page);
+  await page.getByRole('button', { name: 'Modifier' }).first().click();
+  const hook = page.locator('[data-field="hook"] input, [data-field="hook"] textarea').first();
+  await hook.fill('Une phrase courte.');
+  const phone = page.locator('.admin-tile-preview--phone');
+  await expect(phone.getByText('Une phrase courte.')).toBeVisible();
+  await hook.fill('Une phrase beaucoup trop longue '.repeat(4));
+  await expect(page.getByText(/La phrase de la carte fait \d+ signes/)).toBeVisible();
+});
+
+test('the home says which projects are opened most', async ({ page }) => {
+  await openAdmin(page);
+  await expect(page.getByRole('region', { name: 'Projets les plus ouverts' }).getByRole('listitem')).toHaveText(['Beta4', 'Alpha1']);
 });
 
 test('the home opens the projects on the form that prepares a sheet from links', async ({ page }) => {

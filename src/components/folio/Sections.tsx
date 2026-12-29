@@ -8,6 +8,7 @@ import { formatPhone, telHref } from '@/lib/format';
 import type { Lang } from '@/lib/types';
 import { blurProps, canOptimize } from '@/lib/image';
 import { QuoteSlider } from './QuoteSlider';
+import { FolderStack } from './FolderStack';
 import type { WorkItem } from './work';
 import styles from './Sections.module.css';
 
@@ -122,26 +123,44 @@ interface WorkProps {
   items: WorkItem[];
   openLabel: string;
   all: { href: string; label: string };
+  /** The folder that closes the pile, on phones. */
+  last: { title: string; text: string };
 }
 
-export function Work({ title, items, openLabel, all }: WorkProps) {
+/** On a phone, the pile holds this many projects; the folder under them leads to the others. */
+const PILE = 4;
+
+/** Wide screens: framed shots, told by the card on the left. Phones: folders that pile up (FolderStack). */
+export function Work({ title, items, openLabel, all, last }: WorkProps) {
   if (items.length === 0) return null;
   const total = items.length;
+  const piled = Math.min(total, PILE);
   return (
     <section id="realisations" className={styles.section} aria-labelledby="work-title">
       <Head id="work-title" icon="squaresFour">
         {title}
       </Head>
       <div className={styles.works} data-work-list="">
-        {items.map((item, i) => (
+        {items.flatMap((item, i) => [
+          // Stays where the folder lay before it stuck: the way back to it.
+          <span key={`${item.slug}-mark`} className={styles.mark} style={{ '--i': i } as CSSProperties} aria-hidden="true" />,
           <article
             key={item.slug}
             className={styles.work}
             data-work={i}
+            data-folder=""
+            data-beyond={i >= PILE ? '' : undefined}
+            data-tab={i % 3}
+            data-shade={item.shade}
             aria-labelledby={`work-${item.slug}`}
             // The tiny blurred copy of the screenshot lights the frame in its own colours on hover.
-            style={item.image.blur ? ({ '--glow': `url("${item.image.blur}")` } as CSSProperties) : undefined}
+            style={{ '--i': i, ...(item.image.blur ? { '--glow': `url("${item.image.blur}")` } : {}) } as CSSProperties}
           >
+            <h3 id={`work-${item.slug}`} className={styles.infoName}>
+              {item.name}
+            </h3>
+            {/* The whole tab answers to the finger; the links below say the same to everyone else. */}
+            <Link className={styles.tabHit} href={item.href} tabIndex={-1} aria-hidden="true" />
             <Link className={styles.shot} href={item.href} aria-labelledby={`work-${item.slug}`} data-tilt="">
               <Image
                 className={styles.shotImage}
@@ -157,10 +176,8 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
               </span>
             </Link>
             <div className={styles.info}>
-              <h3 id={`work-${item.slug}`} className={styles.infoName}>
-                {item.name}
-              </h3>
               <p className={styles.infoSummary}>{item.summary}</p>
+              <p className={styles.infoHook}>{item.hook}</p>
               {item.facts.length > 0 ? (
                 <dl className={styles.infoFacts}>
                   {item.facts.map((fact) => (
@@ -191,10 +208,39 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
                 </p>
               </div>
             </div>
-          </article>
-        ))}
+          </article>,
+        ])}
+        <span className={styles.mark} style={{ '--i': piled } as CSSProperties} aria-hidden="true" />
+        <div className={`${styles.work} ${styles.lastFolder}`} data-folder="" data-tab={piled % 3} style={{ '--i': piled } as CSSProperties}>
+          <h3 className={styles.infoName}>{last.title}</h3>
+          <Link className={styles.tabHit} href={all.href} tabIndex={-1} aria-hidden="true" />
+          <div className={styles.info}>
+            <div>
+              <p className={styles.infoHook}>{last.text}</p>
+              {total > PILE ? (
+                <p className={styles.lastNames}>
+                  {items
+                    .slice(PILE)
+                    .map((item) => item.name)
+                    .join(', ')}
+                </p>
+              ) : null}
+            </div>
+            <div className={styles.infoFoot}>
+              <Link className={styles.open} href={all.href}>
+                <span className={styles.openIcon} aria-hidden="true">
+                  <Icon name="arrowRight" size={18} />
+                </span>
+                {all.label}
+              </Link>
+            </div>
+          </div>
+        </div>
+        <FolderStack />
       </div>
-      <More href={all.href}>{all.label}</More>
+      <div className={styles.allLink}>
+        <More href={all.href}>{all.label}</More>
+      </div>
     </section>
   );
 }
@@ -203,54 +249,45 @@ export function Work({ title, items, openLabel, all }: WorkProps) {
 
 interface MethodProps {
   title: string;
-  steps: { title: string; text: string }[];
-  example?: { label: string; href: string; image?: { url: string; blur?: string }; lines: string[] };
+  /** The way of working in one sentence. */
+  lead: string;
+  givesLabel: string;
+  steps: { title: string; question: string; output: string; example?: { label: string; href: string; text: string } }[];
+  more: { href: string; label: string };
 }
 
-export function Method({ title, steps, example }: MethodProps) {
+/** Every step open, short: the question asked, what comes out of it, and what it gave on a real project. */
+export function Method({ title, lead, givesLabel, steps, more }: MethodProps) {
   return (
     <section id="methode" className={styles.section} aria-labelledby="method-title" data-defer="">
       <Head id="method-title" icon="stack">
         {title}
       </Head>
-      <div className={styles.steps}>
-        {steps.map((step, i) => {
-          const line = example?.lines[i];
-          return (
-            <details key={step.title} className={styles.step} name="methode" open={i === 0}>
-              <summary className={styles.stepHead}>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <span className={styles.toggle} aria-hidden="true">
-                  <Icon name="plus" size={20} className={styles.plus} />
-                  <Icon name="minus" size={20} className={styles.minus} />
-                </span>
-              </summary>
-              <div className={styles.stepBody}>
-                <p className={styles.stepText}>{step.text}</p>
-                {example && line ? (
-                  <Link className={styles.example} href={example.href}>
-                    {example.image ? (
-                      <Image
-                        className={styles.exampleImage}
-                        src={example.image.url}
-                        alt=""
-                        width={112}
-                        height={80}
-                        unoptimized={!canOptimize(example.image.url)}
-                        {...blurProps(example.image.blur)}
-                      />
-                    ) : null}
-                    <span className={styles.exampleText}>
-                      <span className={styles.exampleLabel}>{example.label}</span>
-                      {line}
-                    </span>
-                  </Link>
-                ) : null}
-              </div>
-            </details>
-          );
-        })}
-      </div>
+      <p className={styles.lead}>{lead}</p>
+      <ol className={styles.steps}>
+        {steps.map((step, i) => (
+          <li key={step.title} className={styles.step}>
+            <span className={styles.stepNumber} aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 className={styles.stepTitle}>{step.title}</h3>
+            <div className={styles.stepBody}>
+              <p className={styles.stepQuestion}>{step.question}</p>
+              <p className={styles.stepText}>
+                <span className="visually-hidden">{givesLabel} : </span>
+                <Icon name="arrowRight" size={16} />
+                {step.output}
+              </p>
+              {step.example ? (
+                <p className={styles.example}>
+                  <Link href={step.example.href}>{step.example.label}</Link> : {step.example.text}
+                </p>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <More href={more.href}>{more.label}</More>
     </section>
   );
 }

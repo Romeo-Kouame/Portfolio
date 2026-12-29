@@ -20,11 +20,11 @@ export default defineConfig({
     locale: 'fr-FR',
   },
   projects: [
-    // The other engines only read the pages: what they could break is layout.
+    // The other engines read the pages: what they could break is layout. Safari's also piles up the folders.
     ...(process.env.CI
       ? [
           { name: 'firefox', testMatch: 'pages.spec.ts', use: { ...devices['Desktop Firefox'] } },
-          { name: 'webkit', testMatch: 'pages.spec.ts', use: { ...devices['iPhone 14'] } },
+          { name: 'webkit', testMatch: ['pages.spec.ts', 'build.spec.ts'], use: { ...devices['iPhone 14'] } },
         ]
       : []),
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'chrome' } },

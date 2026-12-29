@@ -109,13 +109,22 @@ export interface Counts {
   /** Visits and CV downloads per day, keyed YYYY-MM-DD (UTC), only days with at least one. */
   days: Record<string, number>;
   cvDays: Record<string, number>;
+  /** Project pages opened, by slug, since the count began. */
+  projects: Record<string, number>;
 }
 
 export async function fetchCounts(): Promise<Counts | null> {
   const res = await fetch('/api/visit');
   const json = await parseJson<Counts>(res);
   return res.ok && typeof json?.visitCount === 'number'
-    ? { visitCount: json.visitCount, cvCount: json.cvCount || 0, sources: json.sources || {}, days: json.days || {}, cvDays: json.cvDays || {} }
+    ? {
+        visitCount: json.visitCount,
+        cvCount: json.cvCount || 0,
+        sources: json.sources || {},
+        days: json.days || {},
+        cvDays: json.cvDays || {},
+        projects: json.projects || {},
+      }
     : null;
 }
 

@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { topicName } from '@/lib/contact';
+import { slugify } from '@/lib/format';
 import { type Source, SOURCE_NAMES } from '@/lib/sources';
 import type { Counts, Message } from './adminApi';
 import { listOf, plural, entriesOf } from './AdminViews';
@@ -275,6 +276,14 @@ export function AdminHome({
     ? `D’où viennent les visites, depuis le début : ${sources.map(([source, n]) => `${SOURCE_NAMES[source as Source] || source} ${NUMBER.format(n)}`).join(', ')}.`
     : '';
 
+  const opened = projects
+    .map((item) => {
+      const name = String(item.projectName || '');
+      return { name: name.split(' — ')[0], count: counts?.projects[slugify(name)] || 0 };
+    })
+    .sort((a, b) => b.count - a.count);
+  const mostOpened = opened[0]?.count || 0;
+
   const untranslated = Object.keys(sectionConfigs)
     .map((key) => ({ key, count: entriesOf(content, key).filter((entry) => missingEnglish(sectionConfigs[key].fields, entry).length > 0).length }))
     .filter((section) => section.count > 0);
@@ -430,6 +439,29 @@ export function AdminHome({
           </div>
         </section>
       </div>
+
+      {counts ? (
+        <section className="admin-card" aria-labelledby="admin-opened-title">
+          <header className="admin-card--head">
+            <div>
+              <h3 id="admin-opened-title">Projets les plus ouverts</h3>
+              <p className="admin-card--sub">Depuis le début du comptage, une ouverture par personne et par demi-journée</p>
+            </div>
+          </header>
+          {mostOpened > 0 ? (
+            <ol className="admin-opened">
+              {opened.map((project) => (
+                <li key={project.name} style={{ '--v': project.count / mostOpened } as CSSProperties}>
+                  <span>{project.name}</span>
+                  <strong>{NUMBER.format(project.count)}</strong>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="admin-card--empty">Aucune fiche ouverte pour l’instant : le comptage commence avec cette version.</p>
+          )}
+        </section>
+      ) : null}
 
       <section className="admin-card" aria-labelledby="admin-latest-title">
         <header className="admin-card--head">

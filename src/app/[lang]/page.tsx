@@ -4,14 +4,14 @@ import { Suspense } from 'react';
 import { ContactForm, ContactFormFromLink } from '@/components/contact/ContactForm';
 import { Intro } from '@/components/folio/Intro';
 import home from '@/components/folio/Home.module.css';
+import { methodExamples } from '@/components/folio/method';
 import { ProfileCard } from '@/components/folio/ProfileCard';
 import { About, Career, Contact, Method, Quotes, Stack, Work } from '@/components/folio/Sections';
 import { workItems } from '@/components/folio/work';
 import { socialLinks } from '@/components/layout/SiteFooter';
 import { getContent, leadProject, resumeFor } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
-import { sentences, shortName, tellingSentence, truncate } from '@/lib/format';
-import { coverImage } from '@/lib/gallery';
+import { sentences, shortName } from '@/lib/format';
 import { isLang, localePath, pick } from '@/lib/i18n';
 import { inventory } from '@/lib/parts';
 import { personSchema } from '@/lib/person';
@@ -117,21 +117,12 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
     current: item.endYear === 'Present',
   }));
 
-  // Method: each step as it happened on the lead project.
   const leadCase = leadProject(content);
   const proof = {
     now: current ? [currentJob, f.at(current.company)].filter(Boolean).join(' ') : undefined,
     lead: leadCase ? { label: f.leadProject(shortName(leadCase)), href: localePath(lang, `/projets/${leadCase.slug}`) } : undefined,
   };
-  const leadImage = leadCase ? coverImage(leadCase, lang) : null;
-  const example = leadCase
-    ? {
-        label: copy.method.example(shortName(leadCase)),
-        href: localePath(lang, `/projets/${leadCase.slug}`),
-        image: leadImage ? { url: leadImage.url, blur: leadImage.blur } : undefined,
-        lines: [leadCase.problem, leadCase.architecture, leadCase.solution, leadCase.result].map((field) => truncate(tellingSentence(pick(field, lang)), 190)),
-      }
-    : undefined;
+  const examples = methodExamples(content, lang, copy);
 
   // Tools
   const used = parts.filter((part) => part.count > 0);
@@ -202,9 +193,21 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
 
         <Career title={f.sections.career} events={events} currentLabel={f.current} more={{ href: localePath(lang, '/parcours'), label: f.careerAll }} />
 
-        <Work title={f.sections.work} items={work} openLabel={f.open} all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }} />
+        <Method
+          title={f.sections.method}
+          lead={copy.method.lead}
+          givesLabel={copy.method.gives}
+          steps={copy.method.steps.map((step, i) => ({ ...step, example: examples[i] }))}
+          more={{ href: localePath(lang, '/methode'), label: copy.method.more }}
+        />
 
-        <Method title={f.sections.method} steps={copy.method.steps} example={example} />
+        <Work
+          title={f.sections.work}
+          items={work}
+          openLabel={f.open}
+          all={{ href: localePath(lang, '/projets'), label: f.allProjects(listed.length) }}
+          last={{ title: f.allFolder, text: f.allFolderText }}
+        />
 
         <Stack
           title={f.sections.stack}

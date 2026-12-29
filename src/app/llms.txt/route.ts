@@ -49,6 +49,7 @@ export async function GET() {
       : []),
     '## Pages',
     `- [Projets](${SITE_URL}/projets)`,
+    `- [Ma façon de travailler](${SITE_URL}/methode)`,
     `- [Parcours](${SITE_URL}/parcours)`,
     `- [À propos](${SITE_URL}/a-propos)`,
     `- [Contact](${SITE_URL}/contact)`,

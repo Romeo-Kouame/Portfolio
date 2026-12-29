@@ -58,6 +58,14 @@ interface Work {
   imported?: boolean;
 }
 
+/** Several sheets read at once: the whole list as it would be, published in one go or not at all. */
+interface Batch {
+  items: Entry[];
+  lines: { name: string; what: string; notes: string[] }[];
+  /** How many sheets change something. */
+  count: number;
+}
+
 // A sheet is a few pages of text: anything bigger is another file.
 const MAX_SHEET = 200_000;
 
@@ -94,6 +102,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
   const [drafting, setDrafting] = useState(Boolean(startDraft));
   const [completing, setCompleting] = useState(false);
   const [sheetError, setSheetError] = useState('');
+  const [batch, setBatch] = useState<Batch | null>(null);
   const sheetInput = useRef<HTMLInputElement>(null);
   const [found, setFound] = useState(() => readLocalDraft<Work>(section));
   const { status, error, shown: lastPreview, publish, preview } = usePublish(section, { version, onSaved });
@@ -152,12 +161,16 @@ export default function ListEditor({ section, config, initialValue, version, onS
   };
 
   /** A FICHE-PROJET.md file: a new entry, or the project of that name brought up to date. Nothing is published. */
-  const takeSheet = async (file: File | undefined) => {
-    if (!file) return;
+  const readSheet = async (file: File) => {
+    if (file.size > MAX_SHEET) throw new Error('Ce fichier est trop lourd pour une fiche (200 Ko au plus).');
+    return parseProjectSheet(await file.text());
+  };
+
+  const takeSheet = async (file: File) => {
     setSheetError('');
+    setBatch(null);
     try {
-      if (file.size > MAX_SHEET) throw new Error('Ce fichier est trop lourd pour une fiche (200 Ko au plus).');
-      const sheet = parseProjectSheet(await file.text());
+      const sheet = await readSheet(file);
       const known = sameProject(items, sheet);
       if (known) {
         const { entry, review } = mergeSheet(known, sheet);
@@ -169,6 +182,39 @@ export default function ListEditor({ section, config, initialValue, version, onS
     } catch (err) {
       setSheetError(errorText(err, 'La fiche n’a pas pu être lue.'));
     }
+  };
+
+  /** Several sheets at once: each one updates its project or adds it, and the owner publishes them together. */
+  const takeSheets = async (files: File[]) => {
+    if (files.length === 1) return takeSheet(files[0]);
+    if (files.length === 0) return undefined;
+    setSheetError('');
+    const next: Batch = { items: [...items], lines: [], count: 0 };
+    for (const file of files) {
+      try {
+        const sheet = await readSheet(file);
+        const known = sameProject(next.items, sheet);
+        const { entry, review } = known
+          ? mergeSheet(known, sheet)
+          : { entry: { ...emptyEntryFor(fields), ...sheet.entry, id: nextId(next.items) }, review: sheet.review };
+        next.items = known ? next.items.map((item) => (item === known ? entry : item)) : [...next.items, entry];
+        const names = fields.filter((field) => review.includes(field.key)).length;
+        if (names > 0) next.count += 1;
+        next.lines.push({
+          name: shortName(entry),
+          what: !known ? 'nouveau projet' : names > 0 ? `${names} rubrique${names > 1 ? 's' : ''} mise${names > 1 ? 's' : ''} à jour` : 'rien ne change',
+          notes: sheet.notes,
+        });
+      } catch (err) {
+        next.lines.push({ name: file.name, what: 'fiche ignorée', notes: [errorText(err, 'La fiche n’a pas pu être lue.')] });
+      }
+    }
+    setBatch(next);
+    return undefined;
+  };
+
+  const publishBatch = async () => {
+    if (batch && (await persist(batch.items))) setBatch(null);
   };
 
   /** On a sheet already online, only the empty fields take what the links told. */
@@ -320,16 +366,17 @@ export default function ListEditor({ section, config, initialValue, version, onS
           <>
             <button type="button" className="admin-btn admin-btn--add" onClick={() => sheetInput.current?.click()}>
               <Icon name="download" size={18} className="admin-flip" />
-              Importer une fiche
+              Importer des fiches
             </button>
             <input
               ref={sheetInput}
               type="file"
               accept=".md,.txt,text/markdown,text/plain"
-              aria-label="Fichier de la fiche projet"
+              multiple
+              aria-label="Fichiers des fiches projets"
               hidden
               onChange={(event) => {
-                void takeSheet(event.target.files?.[0]);
+                void takeSheets([...(event.target.files || [])]);
                 event.target.value = '';
               }}
             />
@@ -338,7 +385,7 @@ export default function ListEditor({ section, config, initialValue, version, onS
       </div>
       {config.sheetModel ? (
         <p className="admin-field--hint">
-          La fiche est le fichier FICHE-PROJET.md rempli dans ton projet.{' '}
+          Une fiche est le fichier FICHE-PROJET.md rempli dans ton projet. Tu peux en choisir plusieurs à la fois.{' '}
           <a href={config.sheetModel} download="FICHE-PROJET.md">
             Télécharger le modèle
           </a>
@@ -348,6 +395,38 @@ export default function ListEditor({ section, config, initialValue, version, onS
         <p className="admin-field--error" role="alert">
           {sheetError}
         </p>
+      ) : null}
+      {batch ? (
+        <div className="admin-list-item--new admin-draft--done" role="status">
+          <p>
+            <strong>{batch.lines.length} fiches lues.</strong> Rien n’est en ligne avant « Publier ».
+          </p>
+          <ul>
+            {batch.lines.map((line) => (
+              <li key={line.name}>
+                <strong>{line.name}</strong> : {line.what}
+                {line.notes.map((note) => (
+                  <span key={note} className="admin-batch--note">
+                    {note}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <div className="admin-editor--actions">
+            {batch.count > 0 ? (
+              <>
+                <button type="button" className="admin-btn" onClick={publishBatch} disabled={saving}>
+                  Publier {batch.count > 1 ? `les ${batch.count} fiches` : 'la fiche'}
+                </button>
+                <PreviewButtons onPreview={(size) => preview(batch.items, pathFor(), size)} disabled={status === 'previewing'} shown={lastPreview} />
+              </>
+            ) : null}
+            <button type="button" className="admin-link-btn" onClick={() => setBatch(null)}>
+              Annuler
+            </button>
+          </div>
+        </div>
       ) : null}
       {drafting ? <DraftFromLinks onReady={takeDraft} onCancel={() => setDrafting(false)} /> : null}
 

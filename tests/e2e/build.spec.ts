@@ -16,13 +16,44 @@ test('the home page opens on the card and the tagline, and the card leads to con
   expect(problems).toEqual([]);
 });
 
-test('the method opens one step at a time', async ({ page }) => {
+test('the five steps of the method are all told, before the projects, each with a real project', async ({ page }) => {
   await page.goto('/#methode');
-  const steps = page.locator('#methode details');
-  await expect(steps.first()).toHaveAttribute('open', '');
-  await steps.nth(1).locator('summary').click();
-  await expect(steps.nth(1)).toHaveAttribute('open', '');
-  await expect(steps.first()).not.toHaveAttribute('open', '');
+  const method = page.locator('#methode');
+  await expect(method.getByRole('heading', { level: 3 })).toHaveText(['Comprendre', 'Cadrer', 'Construire', 'Vérifier', 'Livrer']);
+  await expect(method.getByRole('link', { name: 'Polo ESATIC' }).first()).toBeVisible();
+  const order = await page.evaluate(() => [...document.querySelectorAll('#methode, #realisations')].map((section) => section.id));
+  expect(order).toEqual(['methode', 'realisations']);
+  await method.getByRole('link', { name: 'Ma façon de travailler en détail' }).click();
+  await expect(page).toHaveURL(/\/methode$/, { timeout: 15_000 });
+});
+
+test('on a phone the projects pile up like folders, and a tab brings its project back', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The pile belongs to phones.');
+  await page.goto('/');
+  const folders = page.locator('[data-folder]:visible');
+  // Four projects at most, then the folder that leads to all of them.
+  expect(await folders.count()).toBeLessThanOrEqual(5);
+  const last = page.locator('[data-folder]').last();
+  // The sections above take their real height as they are met, which can move the pile: aim again until it holds.
+  await expect(async () => {
+    await last.evaluate((node) => node.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await expect(folders.first()).toHaveAttribute('data-under', '', { timeout: 1500 });
+  }).toPass({ timeout: 15_000 });
+  // Covered, the first folder still shows its tab, inside the screen.
+  const tab = folders.first().getByRole('heading', { level: 3 });
+  await expect(tab).toBeInViewport();
+  const at = await tab.boundingBox();
+  await page.mouse.click((at?.x ?? 0) + 30, (at?.y ?? 0) + 12);
+  await expect(folders.first()).not.toHaveAttribute('data-under', '');
+  // It was only brought back: the page did not change.
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('without animations the folders are a plain list', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'The pile belongs to phones.');
+  await page.addInitScript(() => localStorage.setItem('motion', 'off'));
+  await page.goto('/');
+  await expect(page.locator('[data-folder]').first()).not.toHaveCSS('position', 'sticky');
 });
 
 test('the card follows the projects as they cross the screen', async ({ page, isMobile }) => {

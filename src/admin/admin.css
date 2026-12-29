@@ -1416,6 +1416,72 @@ p.admin-field--hint:not(:last-child) {
   color: var(--admin-text);
 }
 
+/* The folder of a phone: a tab, then the sheet it belongs to. */
+.admin-tile-preview--phone {
+  margin-bottom: 0.75rem;
+}
+
+.admin-tile-preview--tab {
+  overflow: hidden;
+  width: 64%;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 14px 14px 0 0;
+  background: var(--surface-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-tile-preview--folder {
+  padding-top: 0.75rem;
+  border-radius: 0 20px 20px 20px;
+  background: var(--surface-3);
+}
+
+.admin-tile-preview--folder p {
+  margin: 0;
+}
+
+/* What a sheet of the pile still lacks. */
+.admin-batch--note {
+  display: block;
+  color: var(--admin-text-dim);
+}
+
+/* How often each project is opened: the name over a bar as long as its share of the first. */
+.admin-opened {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-opened li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  isolation: isolate;
+}
+
+.admin-opened li::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 10px;
+  background: var(--admin-panel-alt);
+  content: '';
+}
+
+.admin-opened strong {
+  font-variant-numeric: tabular-nums;
+}
+
 /* The public stylesheet gives links the text colour; the admin must say it here. */
 .admin-tile-preview--stage a {
   color: inherit;
@@ -2748,7 +2814,18 @@ p.admin-field--hint:not(:last-child) {
     display: none;
   }
 
+  /* On a phone the form comes first; under it, the card as a phone shows it. */
+  .admin-entry {
+    display: flex;
+    flex-direction: column;
+  }
+
   .admin-entry--aside {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+
+  .admin-tile-preview--wide {
     display: none;
   }
 }
