@@ -170,6 +170,10 @@ One card for a project everywhere (`ProjectCard`), on the model its owner chose:
 
 Schools and companies show their official logo on a white tile in both themes (`PlaceLogo`, `lib/logos.ts`), or their letters when no official file is known. A logo is never redrawn or guessed.
 
+### Contact form
+
+The only pane of frosted glass in the page (`ContactForm`), so the form is found at a glance: a translucent surface, `backdrop-filter`, a light edge and a shadow. Two soft lights sit behind it, one green, one grey, because frost shows nothing over a plain ground; this is the one place where the green lights without acting. On the glass, quiet greys move one step up to keep their contrast. A device that asks for less transparency gets a solid pane.
+
 ### Project drawings
 
 The isometric brick models of the inner pages use the same palette: green for the new piece, white, silver and graphite on a dark plate, with green dashed guides.
