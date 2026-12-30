@@ -10,6 +10,9 @@ import styles from './ProjectFilter.module.css';
 
 const VIEWS = ['gallery', 'list'] as const;
 type View = (typeof VIEWS)[number];
+/** Technologies shown before « Plus de filtres »: those that most projects use. */
+const TOP_TAGS = 6;
+
 type Order = 'featured' | 'recent';
 
 /** What the tray needs to know about a project to sort it, filter it and list it. */
@@ -36,6 +39,8 @@ export interface FilterCopy {
   filterAll: string;
   filterEmpty: string;
   filterLabel: string;
+  filterMore: string;
+  filterLess: string;
   reset: string;
   searchHint: string;
   searchLabel: string;
@@ -102,10 +107,16 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles }
   const [sector, setSector] = useState('');
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState<Order>('featured');
+  const [allShown, setAllShown] = useState(false);
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => 'gallery' as View);
 
   const live = useMemo(() => [...studies, ...others], [studies, others]);
   const tags = useMemo(() => allTags(live.map((project) => project.tags)), [live]);
+  const top = useMemo(() => {
+    const uses = (name: string) => live.filter((project) => project.tags.some((t) => t.toLowerCase() === name.toLowerCase())).length;
+    return new Set([...tags].sort((a, b) => uses(b) - uses(a)).slice(0, TOP_TAGS));
+  }, [tags, live]);
+  const shownTags = allShown ? tags : tags.filter((name) => top.has(name) || name === tag);
   const sectors = [...new Set(live.map((project) => project.sector).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale));
 
   // A shared address opens on its filters; unknown values are ignored.
@@ -233,7 +244,7 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles }
                 {pool.length}
               </span>
             </button>
-            {tags.map((t) => {
+            {shownTags.map((t) => {
               const n = tagCount(t);
               return (
                 <button
@@ -251,6 +262,11 @@ export function ProjectFilter({ copy, locale, studies, others, archived, tiles }
                 </button>
               );
             })}
+            {tags.length > TOP_TAGS + 1 ? (
+              <button type="button" className={styles.moreTags} aria-expanded={allShown} onClick={() => setAllShown(!allShown)}>
+                {allShown ? copy.filterLess : copy.filterMore}
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

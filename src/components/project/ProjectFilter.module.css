@@ -199,6 +199,24 @@
   color: inherit;
 }
 
+/* The rest of the technologies, one click away. */
+.moreTags {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.moreTags:hover {
+  color: var(--accent-text);
+}
+
 /* A technology the other filters already rule out: still there, but quiet. */
 .chip[data-none] {
   opacity: 0.5;

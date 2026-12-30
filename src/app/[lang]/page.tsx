@@ -183,6 +183,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <About
           title={f.sections.about}
           lead={lead}
+          marks={f.marks}
           paragraphs={paragraphs}
           rowsTitle={f.diplomas}
           rows={degrees}
@@ -194,7 +195,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <Method
           title={f.sections.method}
           lead={copy.method.lead}
+          marks={f.marks}
           givesLabel={copy.method.gives}
+          colon={lang === 'fr' ? ' : ' : ': '}
           steps={copy.method.steps.map((step, i) => ({ ...step, example: examples[i] }))}
           more={{ href: localePath(lang, '/methode'), label: copy.method.more }}
         />
@@ -225,6 +228,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <Contact
           title={f.sections.contact}
           lead={f.contactLead}
+          marks={f.marks}
           email={content.contact.email}
           phone={content.contact.phone}
           lang={lang}

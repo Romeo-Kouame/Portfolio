@@ -18,7 +18,7 @@ colors:
   day-bg: '#f2f2ef'
   day-surface: '#ffffff'
   day-text: '#0f0f0f'
-  day-accent-text: '#00792c'
+  day-accent-text: '#006626'
 typography:
   tagline:
     fontFamily: 'Apfel Grotezk, Inter, system-ui, sans-serif'
@@ -87,11 +87,11 @@ components:
     textColor: '{colors.text}'
     rounded: '{rounded.pill}'
     padding: '0.75rem 1.25rem'
-  section-pill:
+  section-badge:
     backgroundColor: '{colors.surface-3}'
-    textColor: '{colors.text}'
+    textColor: '{colors.accent}'
     rounded: '{rounded.pill}'
-    padding: '0.45rem 0.9rem'
+    size: '2.75rem'
   rail-button:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.text-soft}'
@@ -110,7 +110,7 @@ Key characteristics:
 - Dark by default on every device, with an optional day theme; following the device is a choice in the settings. The card stays dark in both.
 - One bright colour, green `#00de51`, for what can be acted on and for the few words that matter. Everything else is grey.
 - Large, light headings (Apfel Grotezk 400, tight tracking) over Inter for reading.
-- Each section opens with a small pill that is its h2, with an icon. Nothing sits above a heading.
+- Each section opens with its name, large, beside a round icon that turns green while the section is read. Nothing sits above a heading.
 - Real facts only: counts come from the content, and the testimonials section shows only when there are testimonials.
 
 ## Colors
@@ -123,6 +123,8 @@ The older names (`--ground`, `--fg`, `--panel`, `--line`, `--action`…) are kep
 
 - **Green is for action.** Primary buttons, the active rail item, the first pill of the tagline, timeline nodes. Never a background for a whole block.
 - **Text on green is near-black** (`--on-accent`), never white.
+- **Day is a sheet of paper.** The night is a studio, the day a calm table with white sheets on it: cards are pure white with a visible outline, opening sentences and points are in full ink, lines are darker (`--border` #c9c9c1, `--border-strong` #96968e), and the silk behind is almost flat (alpha 0.08). Small green words use `--accent-text` #006626, at least 4.5:1 on the ground.
+- **Green as a highlighter.** On the home page a marker passes behind one group of words per opening sentence (`copy.folio.marks`): the ink keeps its colour. It says « read this », never « press this », and stays rare: three per page at most.
 - **The smoke.** Four blurred grey blobs drift behind the page (fixed, `z-index: -1`). They carry no information and stop with reduced motion.
 
 ## Typography
@@ -144,7 +146,7 @@ Flat surfaces separated by 1px borders. The only shadows are the card's, the one
 
 ## Shapes
 
-Pills (999px) for buttons, tags and section labels; 22px for frames; 30px for the card; circles for the rail and social buttons.
+Pills (999px) for buttons and tags; 22px for frames; 30px for the card; circles for the rail and social buttons.
 
 ## Components
 
@@ -174,6 +176,14 @@ Schools and companies show their official logo on a white tile in both themes (`
 
 The only pane of frosted glass in the page (`ContactForm`), so the form is found at a glance: a translucent surface, `backdrop-filter`, a light edge and a shadow. Two soft lights sit behind it, one green, one grey, because frost shows nothing over a plain ground; this is the one place where the green lights without acting. On the glass, quiet greys move one step up to keep their contrast. A device that asks for less transparency gets a solid pane.
 
+### Project texts
+
+A project page speaks to someone who does not code: the summary gives the result in one line, the solution is four points that each open on a word in bold (`src/data/plainTexts.ts`). The words of the sheet, with their technical detail, stand in full under « Comment je l’ai construit ». A plain text is tied to the published one it was written from: edited in `/admin`, the edited one shows. A sentence is never cut with « … »: better a shorter one, or none.
+
+### Filters
+
+`/projets` shows the six technologies most used, then « Plus de filtres », so the first project is close to the top.
+
 ### Project drawings
 
 The isometric brick models of the inner pages use the same palette: green for the new piece, white, silver and graphite on a dark plate, with green dashed guides.
@@ -197,7 +207,7 @@ Typing, the ribbon drawing itself, the badge turning, the marquee, scroll-driven
 
 ### Don't:
 
-- Put a label or kicker above a heading: the pill is the heading.
+- Put a label or kicker above a heading: the section title stands alone.
 - Add a second bright colour.
 - Show testimonials, awards, logos or percentages that are not real.
 - Copy the reference template's photos, video or logo.

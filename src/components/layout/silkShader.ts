@@ -66,7 +66,7 @@ void main() {
   lum = lum * lum * (3.0 - 2.0 * lum);
   vec2 c = gl_FragCoord.xy / u_res - 0.5;
   lum *= 1.0 - dot(c, c) * 0.8;
-  float a = lum * mix(0.3, 0.22, u_light);
+  float a = lum * mix(0.3, 0.08, u_light);
   vec3 ink = mix(vec3(0.93, 1.0, 0.95), vec3(0.05, 0.11, 0.08), u_light);
   gl_FragColor = vec4(ink * a, a);
 }`;

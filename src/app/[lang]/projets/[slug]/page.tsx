@@ -15,7 +15,7 @@ import { ShareButton } from '@/components/site/ShareButton';
 import { TrackedLink } from '@/components/site/TrackedLink';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { approachSteps, beforeAfter, briefOf, keyDecision, points } from '@/lib/approach';
+import { approachSteps, beforeAfter, briefOf, keyDecision, namedPoint, points } from '@/lib/approach';
 import { getContent } from '@/lib/content';
 import { getCopy } from '@/lib/copy';
 import { displayUrl, externalUrl, formatMonth, isoMonth, parseLines, parseStack, shortName, subtitle, truncate } from '@/lib/format';
@@ -85,7 +85,11 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
     lang: shownLang(project[key], lang),
   });
   const core = CORE.map(toPart).filter((part) => part.text);
-  const extra = EXTRA.map(toPart).filter((part) => part.text);
+  const extra = [
+    ...EXTRA.map(toPart),
+    // The words of the sheet in full, when a plain version stands above.
+    { key: 'detail', title: copy.project.sections.detail, text: pick(project.detail, lang), lang: shownLang(project.detail, lang) },
+  ].filter((part) => part.text);
   const steps = approachSteps(project.approach, lang);
   const decision = keyDecision(project.decisions, lang);
   const change = beforeAfter(project.change, lang);
@@ -203,9 +207,16 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/projets
         ) : null}
         {items.length > 0 ? (
           <ul className={styles.points} lang={at}>
-            {items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+            {items.map((item) => {
+              const { name: head, text: rest } = namedPoint(item);
+              return (
+                <li key={item}>
+                  {head ? <strong>{head}</strong> : null}
+                  {head ? copy.colon : null}
+                  {rest}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </>

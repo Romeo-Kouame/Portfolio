@@ -3,49 +3,61 @@
   padding-block: clamp(3rem, 2rem + 2.5vw, 4.75rem);
 }
 
-/* The section's name, in a pill: it is the heading itself. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.9rem 0.45rem 0.75rem;
-  border-radius: 999px;
-  background: var(--pill-soft);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+/* By day the opening sentences are in full ink, and the highlighter is stronger. */
+:global(:root[data-theme='light']) .section {
+  --lead: var(--text);
+  --marker: 62%;
 }
 
-/* The section being read: its name takes the green. */
-.pill {
+/* The section's name, large enough to find one's place while scrolling. */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: clamp(2.125rem, 1.6rem + 2vw, 3.125rem);
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1em;
+  min-width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pill-soft);
+  color: var(--accent-text);
   transition:
     background-color 0.4s var(--ease-out),
     color 0.4s var(--ease-out);
 }
 
-:global(section[data-reading]) .pill {
-  background: color-mix(in srgb, var(--accent) 16%, var(--pill-soft));
-  color: var(--accent-text);
-}
-
-.pill [data-icon] {
-  color: var(--accent-text);
-  --icon-tone-opacity: 0.35;
+/* The section being read: its icon takes the green. */
+:global(section[data-reading]) .badge {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .lead {
-  max-width: 21em;
-  margin-top: 2.25rem;
+  max-width: 32em;
+  margin-top: 1.5rem;
   color: var(--lead);
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.8125rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+/* The green as a highlighter: behind the words that matter, never in place of their ink. */
+.mark {
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  border-radius: 0.2em;
+  background: linear-gradient(transparent 52%, color-mix(in srgb, var(--accent) var(--marker, 34%), transparent) 52% 92%, transparent 92%);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .leadBright {
@@ -454,8 +466,20 @@
   transition: filter 0.3s var(--ease-out);
 }
 
+/* By day, their own colours on a white tile. */
+:global(:root[data-theme='light']) .toolIcon {
+  background: var(--surface);
+}
+
 :global(:root[data-theme='light']) .toolIcon img {
-  filter: grayscale(1) brightness(0.45);
+  background: var(--surface);
+  filter: none;
+}
+
+/* Marks asked for in light grey, for the night (lib/techIcons.ts): turned to ink, their ground from black to white. */
+:global(:root[data-theme='light']) .toolIcon img[src$='/e6e6e6'] {
+  background: #000;
+  filter: invert(1);
 }
 
 .tool:hover .toolIcon img {
@@ -504,6 +528,12 @@ a.toolName:hover {
   font-size: 0.9375rem;
 }
 
+/* By day the bright green is lost on a pale ground: the bar takes the ink green, on a track one can see. */
+:global(:root[data-theme='light']) .tools {
+  --meter: var(--accent-text);
+  --track: var(--border);
+}
+
 /* How many projects use it: a thin bar, and the count aligned on the right. */
 .meter {
   display: grid;
@@ -515,7 +545,7 @@ a.toolName:hover {
 .meterTrack {
   height: 0.375rem;
   border-radius: 999px;
-  background: var(--surface-3);
+  background: var(--track, var(--surface-3));
   overflow: hidden;
 }
 
@@ -524,7 +554,7 @@ a.toolName:hover {
   width: calc(max(var(--share), 0.06) * 100%);
   height: 100%;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--meter, var(--accent));
 }
 
 .meterLabel {
