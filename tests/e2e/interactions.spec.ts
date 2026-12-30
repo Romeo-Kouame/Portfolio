@@ -208,3 +208,24 @@ test('a mistyped address is pointed out, and a corrected mistake disappears', as
   await expect(form.getByLabel('E-mail', { exact: true })).toHaveValue('awa@gmail.com');
   await expect(form.getByRole('button', { name: 'awa@gmail.com' })).toHaveCount(0);
 });
+
+test('the names of the rail show when pointed at, never on their own nor after a click', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The rail is for wide screens.');
+  await page.goto('/projets');
+  const rail = page.locator('nav[data-keynav]');
+  const name = rail.locator('a[data-section="methode"] > span');
+  // Longer than the few seconds they used to show on a first visit.
+  for (let i = 0; i < 6; i++) {
+    await expect(name).toHaveCSS('opacity', '0');
+    await page.waitForTimeout(500);
+  }
+  await rail.locator('a[data-section="outils"]').hover();
+  await expect(name).toHaveCSS('opacity', '1');
+  await rail.locator('a[data-section="outils"]').click();
+  await expect(page).toHaveURL(/#outils$/);
+  await page.mouse.move(300, 300);
+  await expect(name).toHaveCSS('opacity', '0');
+  await page.keyboard.press('Tab');
+  await rail.locator('a').first().focus();
+  await expect(name).toHaveCSS('opacity', '1');
+});
