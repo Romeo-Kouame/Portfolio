@@ -425,10 +425,10 @@
   transition-delay: 0.15s;
 }
 
-/* Pointing at the sections opens them like a drawer: every name at once, the one in use in green. */
+/* Pointing at the sections, or reaching them with the keyboard, opens them like a drawer: every name at once, the one
+   in use in green. Never on their own, nor after a click: they would cover the page. */
 .nav:hover .tip,
-.nav:focus-within .tip,
-.nav[data-peek] .tip {
+.nav:has(:focus-visible) .tip {
   opacity: 1;
   transform: translate(0, -50%);
   transition-delay: calc(var(--n, 0) * 25ms + 0.15s);

@@ -230,26 +230,6 @@ export function Rail({ lang, copy, sections, projectsKey }: Props) {
     };
   }, [projectsKey, onHome, page]);
 
-  // On a first visit the names of the sections show for a moment, to teach the icons.
-  useEffect(() => {
-    const list = nav.current;
-    if (!list || !matchMedia('(pointer: fine)').matches) return undefined;
-    try {
-      if (localStorage.getItem('rail-peek')) return undefined;
-      localStorage.setItem('rail-peek', '1');
-    } catch {
-      return undefined;
-    }
-    const host = list.parentElement ?? list;
-    const show = window.setTimeout(() => (host.dataset.peek = ''), 1500);
-    const hide = window.setTimeout(() => delete host.dataset.peek, 3700);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-      delete host.dataset.peek;
-    };
-  }, []);
-
   // A first visit with a mouse and a keyboard hears of the shortcuts once, a few seconds in.
   useEffect(() => {
     if (document.documentElement.dataset.keys === 'off' || !matchMedia('(pointer: fine)').matches) return undefined;
